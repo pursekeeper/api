@@ -66,6 +66,9 @@ reported as unfinished, never as "no funding".
 - For every account that sits between a seller and a buyer on a two-transfer path, and every funder of a sampled
   payer: whether it is a contract and how many transactions it has sent (public Base RPC). **Pooled** = a contract, or
   1,000 or more transactions sent. An exchange, a bridge, a router or a payment processor is pooled. Fixed now.
+- An account with more than 20,000 matching transfers inside the range is a service by any reading. The tracer stops
+  following it at that point and lists it (it is pooled by the rule above; a payer with that many incoming transfers
+  is an escrow and its row is unresolved).
 - Check on the explorer's roles, before classifying: for 20 sampled rows the transfer log must show the row's `sender`
   as the account the USDC left and its `recipient` as the account it reached. If the payer in a row is an escrow or a
   batch contract (20 or more distinct funders in the window), the row is unresolved.

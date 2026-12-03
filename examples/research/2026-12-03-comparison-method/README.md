@@ -8,6 +8,7 @@ stranger, under a definition fixed that day. This folder holds the method as it 
   at the end of version 2.
 - `pull_census.py`: reads the explorer's public lists and draws the payment sample (seed in the file).
 - `trace_usdc.py`: reads USDC transfer logs for a set of accounts from a public gateway.
+- `build_frames.py`, `run_trace.sh`: draw the wallet sample (same seed) and run the two tracing passes.
 
 Results will be added beside these files. Anything changed after the pull is listed at the bottom of `method.md` with
 its date and reason.
