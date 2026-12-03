@@ -1,0 +1,19 @@
+wallet representative before   nano_1dzcca9ycmtx3q79mocmu95zdduxptp3gp5fqkmb1ownscpweggzah8cb4rb
+order commitment account       nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm
+
+RUN A: a bound call, then an ordinary call from the same wallet
+  bound call: exit 0  block representative nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm
+  plain call: exit 0  block representative nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm  payload keys block
+  plain call names the wallet representative: false | names the order commitment of the earlier call: true
+
+RUN B: the seller's node has not seen the block at the first presentation
+  first answer: 402 {"error": "the Nano node does not know this block (Block not found)"}, every later answer: 200
+  exit 1  presentations 1  published 1  stdout "402 {\"error\":\"the Nano node does not know this block (Block not found)\"}"
+      | not served; the block is on the chain (hash ECEFEEA07BF20D982D9E01A16F8E73B39D075478AFF615E3B512D1C2C256AB01): re-present the same PAYMENT-SIGNATURE for the same call (or if the call was handed back, retry with X-Nano-Payment: ECEFEEA07BF20D982D9E01A16F8E73B39D075478AFF615E3B512D1C2C256AB01 and the 
+      | unresolved payment ECEFEEA07BF20D982D9E01A16F8E73B39D075478AFF615E3B512D1C2C256AB01 recorded in <tmp>/pending-nano_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7.json; the next run from this account settles it before signing for this call again
+
+RUN C: the seller's node has the block, not confirmed, at the first presentation
+  first answer: 402 {"error": "The Nano block is not confirmed yet. Present it again once it is."}, every later answer: 200
+  exit 0  presentations 2  published 1  stdout "200 {\"served\":true,\"hash\":\"35DDAFD207A933FC8613439864995DBAF57FACDA07E0DC528F5C4E807F8C384D\"}"
+      |   network: 'nano:mainnet'
+      | }

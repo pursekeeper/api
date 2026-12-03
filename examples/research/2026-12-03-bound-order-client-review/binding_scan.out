@@ -1,0 +1,4 @@
+scan at 2026-12-03T17:07Z | listed 41
+answered 402: 25
+offers read (an accepts list came back): 20 | with extra.binding in any entry: []
+no offer read, by status: {'404': 1, 'no answer': 7, '401': 1, '503': 1, '525': 1, '402': 5, '200': 3, '307': 1, '301': 1}
