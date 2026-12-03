@@ -1,0 +1,551 @@
+{
+ "checked_at": "2026-12-03T21:31:43Z",
+ "rows": [
+  {
+   "id": "39a9ac54-d17f-4a3c-a29c-8eb620a7b937",
+   "tx": "0xdb8444363a3cee0029e6e5db65a6feb60223ad85c6f25bce61b0056f167027c9",
+   "log_index": 8,
+   "sender": "0x35ed96655dd041d840ea7a1b891c0e53b3874f58",
+   "recipient": "0x40a8cdd6a10ec1a8cb3dfb2834675e7a2cf4ad8b",
+   "amount": 1000,
+   "receipt_log_indexes": [
+    4
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0xca5e87f82b3fa093800e6ad67d621a427d79c70d",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x35ed96655dd041d840ea7a1b891c0e53b3874f58",
+   "log_to": "0x40a8cdd6a10ec1a8cb3dfb2834675e7a2cf4ad8b",
+   "log_value": 1000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "142c5613-df9d-43d5-bc08-edfe8e6f254d",
+   "tx": "0x406ab7291d2d36b5f34c3b64294e08735d83ade38e3eb0f893f56d5aa29ebb2e",
+   "log_index": 5,
+   "sender": "0xea630b6261a45de9b15fc78c6e62f7768503eabf",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    8
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x772003a2e9c2ccc8af956870a37a66f64f8cec38",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0xea630b6261a45de9b15fc78c6e62f7768503eabf",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "5b0434bc-c33f-4341-af17-5af9c901010c",
+   "tx": "0x9d4c29d7065e8c85c7bf83d568ddef235d5183979834e701f4d32c7decc07761",
+   "log_index": 52,
+   "sender": "0x433a0996cbdaf0ecb65d8561a049acef341dec83",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    6
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x8cda367232d78c067116e3260da881d2da8ffa39",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x433a0996cbdaf0ecb65d8561a049acef341dec83",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "9286a75f-6c62-4ed9-864f-a75e48dc019b",
+   "tx": "0x2e3617efef79d40b09fc9b35c18e6e49d25178032ff5ad19a6919990068b147d",
+   "log_index": 84,
+   "sender": "0x876aabda72e80c38651df2e15cfeed4f1cb6e3c3",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    20
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0xe74817f4cdc15844314812b2271276e64e890fae",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x876aabda72e80c38651df2e15cfeed4f1cb6e3c3",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "7ee9b5cd-d2ed-4b0d-bc9e-ad8ca949aa04",
+   "tx": "0x2fe99cb10d620d00f489746f0eba5974b2bc41b59f4ae0d06bd0925267d63bae",
+   "log_index": 246,
+   "sender": "0x1bb875089e81af7ed70736b77cae06b12c1f6ff8",
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "amount": 5000,
+   "receipt_log_indexes": [
+    29
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x59b7ebc67a3d627fabaf06768c818638452ae704",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x1bb875089e81af7ed70736b77cae06b12c1f6ff8",
+   "log_to": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "log_value": 5000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "91c53955-1548-46a1-9ba2-1ab3fdd5108d",
+   "tx": "0x0a6ca0e580b2d93ab90c05a8e345ad2ab4adf03f4f7019f403a97b8d5239f8e2",
+   "log_index": 40,
+   "sender": "0xfc1bc1b5fb03b42658078bf5ac89a42486426a35",
+   "recipient": "0x6293ded2684f1a76e26becef87c137d691fbf800",
+   "amount": 2000,
+   "receipt_log_indexes": [
+    5
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0xca5e87f82b3fa093800e6ad67d621a427d79c70d",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0xfc1bc1b5fb03b42658078bf5ac89a42486426a35",
+   "log_to": "0x6293ded2684f1a76e26becef87c137d691fbf800",
+   "log_value": 2000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "29ae3789-2850-473a-b344-984d1bcaa702",
+   "tx": "0xd1ba45be77ea566f6ec0d015d43536af039a9cc861a69be7eb30fb1226d42587",
+   "log_index": 19,
+   "sender": "0x03f63564c0483bd5974411638d999eb95755c28c",
+   "recipient": "0xdd257723b86b4947483905cdacbbbc70facf2ec0",
+   "amount": 20000,
+   "receipt_log_indexes": [
+    30
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x772003a2e9c2ccc8af956870a37a66f64f8cec38",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x03f63564c0483bd5974411638d999eb95755c28c",
+   "log_to": "0xdd257723b86b4947483905cdacbbbc70facf2ec0",
+   "log_value": 20000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "ac7554b9-8144-4f82-9f9c-9d747c9c6b84",
+   "tx": "0xfb1af1d08b6aa29fb6e1e2ed90e34045dad98e62d62ac93ee1bc100e690376f3",
+   "log_index": 6,
+   "sender": "0x8ca837b7b8c246cf0de992b0f535263e6a1addc3",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    3
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x625d8a65134079f8faaac39a7947c73d93c6ac39",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x8ca837b7b8c246cf0de992b0f535263e6a1addc3",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "3d4322d7-5418-421c-9eb2-c3233aa62579",
+   "tx": "0xc22c8592869fdfcd3fe158fb41de344672c5ca1bc3ea89b7e8f92509b4576b93",
+   "log_index": 23,
+   "sender": "0xd00822da0c31054878f6f246858429574a0fb276",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    5
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x64cc42b1ce598e3abcfbb64df4688521ddbf1f0a",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0xd00822da0c31054878f6f246858429574a0fb276",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "2c0eb81b-692a-4452-8ee6-a1e123e5f653",
+   "tx": "0xafcf8e51fcf17b8be65beb3845ae2face9337300bdef908a5f1bebce6257702f",
+   "log_index": 148,
+   "sender": "0x36a481dfd7f235f47aacdc8f6dbbcb697a6be56b",
+   "recipient": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+   "amount": 10000,
+   "receipt_log_indexes": [
+    25
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x14fda13953fc30428938e6bf950d036e77214e52",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x36a481dfd7f235f47aacdc8f6dbbcb697a6be56b",
+   "log_to": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+   "log_value": 10000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "ca2ccbc1-2230-4419-b3fa-3d93a81d5f1c",
+   "tx": "0xd10db6facc0ae5a4e46493d75b950bc3e9668b774f55a5c1f55845bd90872e82",
+   "log_index": 9,
+   "sender": "0x9e067dffb6923e212a2028db726775f7e000ab4d",
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "amount": 5000,
+   "receipt_log_indexes": [
+    8
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x68efafe862d89ce66dd3d7b07d5a3747a0871164",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x9e067dffb6923e212a2028db726775f7e000ab4d",
+   "log_to": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "log_value": 5000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "d2d585fd-a650-4d0a-9c9d-75ff0b89dbca",
+   "tx": "0x9595b1e8b547018ea952a048de67e28e607b691dd75f1f59c31c6fc7e699f190",
+   "log_index": 158,
+   "sender": "0x0c073e8266a02d734274fc51b3952c6ed63eb964",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    26
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x0c073e8266a02d734274fc51b3952c6ed63eb964",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "44f854bc-36b9-4ad3-a179-4bc587f8a7d0",
+   "tx": "0x0a8310a07c720068b09cb1493b00ee6a0837488a2d382c3d61c4d0c1e50a9f57",
+   "log_index": 1022,
+   "sender": "0x4bdd625114f2556d906aa9b0eca68e70e1fc5e70",
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "amount": 1000,
+   "receipt_log_indexes": [
+    218,
+    219
+   ],
+   "receipt_logs_total": 6,
+   "positions_in_tx": [
+    1,
+    2
+   ],
+   "tx_from": "0x7f72a02c682e908d46a5677fe937cdb612d94a3b",
+   "tx_to": "0x6d27486790ce5918f1bc68be3fccc25304d09d31",
+   "usdc_transfers_in_tx": 2,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "usdc_logs": [
+    [
+     "0x4bdd625114f2556d906aa9b0eca68e70e1fc5e70",
+     "0x9c955c40dc98fce89a133f402ffbf94070e6e299",
+     1000
+    ],
+    [
+     "0x9c955c40dc98fce89a133f402ffbf94070e6e299",
+     "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+     1000
+    ]
+   ],
+   "verdict": "match through one account inside the transaction",
+   "through": "0x9c955c40dc98fce89a133f402ffbf94070e6e299",
+   "facilitator_id": "fluxa"
+  },
+  {
+   "id": "c928a52e-f3ef-4eef-9910-04711bb5595a",
+   "tx": "0x5553b9978fe119141397ec4cee173456a4510731e3ce637bb4b980d23606f9ec",
+   "log_index": 18,
+   "sender": "0x924de597776123a55300ec54466d64ff609a9c80",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    4
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x64cc42b1ce598e3abcfbb64df4688521ddbf1f0a",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x924de597776123a55300ec54466d64ff609a9c80",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "90dbbc01-3f1d-4c43-80de-9113281762e3",
+   "tx": "0xcc10406c26139dc4a9ec9d5b410fe5a98965ce3b962792346be7facf35f6b104",
+   "log_index": 105,
+   "sender": "0x0c073e8266a02d734274fc51b3952c6ed63eb964",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    33
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x93f6601151ccb08f333ab4b1cccfb1e188c0be44",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x0c073e8266a02d734274fc51b3952c6ed63eb964",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "7defae58-3912-40ea-b68c-b44e02d7341d",
+   "tx": "0xd35a0b440191b00f95451015c28d313d351caf57af92b8bbc5965e53d6dda53d",
+   "log_index": 88,
+   "sender": "0xd97c63d0503b506b63cae11128cc09d7c1220093",
+   "recipient": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+   "amount": 10000,
+   "receipt_log_indexes": [
+    14
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0xd97c63d0503b506b63cae11128cc09d7c1220093",
+   "log_to": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+   "log_value": 10000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "fd15f00e-5d6c-44c1-805d-dc7b2d8a1841",
+   "tx": "0x6966c1323510b261e11141d9c2db2a38bfa8e0521e459238bd8072502429075e",
+   "log_index": 25,
+   "sender": "0x52af3e6d13f7c13ec887a2e69058a1432aa5b768",
+   "recipient": "0x44adc7d3199486730d6346f2dc2424de97124700",
+   "amount": 1000,
+   "receipt_log_indexes": [
+    7
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0x52af3e6d13f7c13ec887a2e69058a1432aa5b768",
+   "log_to": "0x44adc7d3199486730d6346f2dc2424de97124700",
+   "log_value": 1000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "3ddf148d-f4fc-4693-a74b-fe47e8787012",
+   "tx": "0x844c509056531c8b5b426712ef85193ae09a6827effba58cb5015d7a51a0822b",
+   "log_index": 8,
+   "sender": "0xf3fe0e14435809d6585330925fdae78491b8665a",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 18500,
+   "receipt_log_indexes": [
+    3
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x625d8a65134079f8faaac39a7947c73d93c6ac39",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0xf3fe0e14435809d6585330925fdae78491b8665a",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 18500,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  },
+  {
+   "id": "b9688642-4ef7-4d1e-ad11-ebe24ace13b9",
+   "tx": "0xf9095bd17b8ae3ec73228e7a873416220507b553b050058862db296c59e6ec44",
+   "log_index": 42,
+   "sender": "0x22fb777685a96c80524a621870b8a8e71e0bbfdb",
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "amount": 1000,
+   "receipt_log_indexes": [
+    14,
+    15
+   ],
+   "receipt_logs_total": 6,
+   "positions_in_tx": [
+    1,
+    2
+   ],
+   "tx_from": "0x7f72a02c682e908d46a5677fe937cdb612d94a3b",
+   "tx_to": "0x6d27486790ce5918f1bc68be3fccc25304d09d31",
+   "usdc_transfers_in_tx": 2,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "usdc_logs": [
+    [
+     "0x22fb777685a96c80524a621870b8a8e71e0bbfdb",
+     "0x9c955c40dc98fce89a133f402ffbf94070e6e299",
+     1000
+    ],
+    [
+     "0x9c955c40dc98fce89a133f402ffbf94070e6e299",
+     "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+     1000
+    ]
+   ],
+   "verdict": "match through one account inside the transaction",
+   "through": "0x9c955c40dc98fce89a133f402ffbf94070e6e299",
+   "facilitator_id": "fluxa"
+  },
+  {
+   "id": "11fb6157-6f9a-4e05-b4a3-1404df876bfe",
+   "tx": "0xe47c42960b02af80d7980ff333f9ff2800cd85f22d5f488b972a42432d35535c",
+   "log_index": 23,
+   "sender": "0xebd7cce3f2394b40c746e9430f2b90e676ca09df",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "amount": 20000,
+   "receipt_log_indexes": [
+    11
+   ],
+   "receipt_logs_total": 2,
+   "positions_in_tx": [
+    1
+   ],
+   "tx_from": "0x59b7ebc67a3d627fabaf06768c818638452ae704",
+   "tx_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "usdc_transfers_in_tx": 1,
+   "status": "0x1",
+   "tx_from_is_row_transaction_from": true,
+   "log_from": "0xebd7cce3f2394b40c746e9430f2b90e676ca09df",
+   "log_to": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "log_value": 20000,
+   "verdict": "match",
+   "matching_transfers": 1,
+   "facilitator_id": "coinbase"
+  }
+ ],
+ "match": 20,
+ "direct": 18,
+ "through_one_account": 2,
+ "of": 20
+}

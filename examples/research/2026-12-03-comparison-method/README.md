@@ -19,3 +19,11 @@ The block range I built for tracing covered six days, not the sixty the method p
 block every two seconds, and Base has made one every 0.2 seconds since 5 November. I found it before classifying
 anything. The missing 54 days are being traced now with the same tracer (`find_early_range.py`, `run_trace_early.sh`).
 The full account is the first entry under "Changes after the pull" in `method.md`.
+
+## Roles check, 2026-12-03 21:32 UTC
+
+Step 2 of the method, done before classifying (`roles_check.py`, `roles-check.json`): in 20 of 20 drawn payments the
+transaction shows the row's amount of USDC leaving the row's payer and reaching its recipient; in 2 of the 20 it passes
+through an account of the payment service inside the same transaction. What that changes is the second entry under
+"Changes after the pull" in `method.md`.
+

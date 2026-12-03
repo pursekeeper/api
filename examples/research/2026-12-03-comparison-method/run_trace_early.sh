@@ -9,5 +9,6 @@ D=pull-2026-12-03
 MODE=$1
 FROM=$(python3 -c "import json;print(json.load(open('$D/range-early.json'))['early_from'])")
 TO=$(python3 -c "import json;print(json.load(open('$D/range-early.json'))['early_to'])")
+# Superseded the same evening by run_trace_part.sh (the range split in two, two workers a pass); kept as first run.
 python3 trace_usdc.py $MODE $D/addr-$MODE.txt $FROM $TO $D/trace-$MODE-early.jsonl >> $D/trace-$MODE-early.log 2>&1
 date -u +%FT%TZ > $D/trace-$MODE-early-finished.txt

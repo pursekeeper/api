@@ -193,10 +193,23 @@ knowledge changes my own count. It says nothing about the dollar side.
    I had checked the tracer's speed and its completion, not the dates of the blocks it returned.
    What I did: found by timestamp the first block at or after 4 October 12:38:22 UTC (52,164,078,
    find_early_range.py), and at 21:27 UTC started two more passes over blocks 52,164,078 to 62,963,633 with the same
-   address lists and the same tracer (run_trace_early.sh). The 13 accounts that had already passed 20,000 outgoing
+   address lists and the same tracer (run_trace_early.sh; restarted at 21:32 UTC as two workers a pass, the range
+   split at block 53,330,478, run_trace_part.sh; each part resumes from its own state file). The 13 accounts that had already passed 20,000 outgoing
    transfers inside the six days are left out of the earlier "from" pass from its first block: by the rule above
    they are services, all 13 are paying wallets of F4, none is a sampled recipient. The cap of 20,000 is otherwise
    applied to each part of the range and then to the two parts together.
    Nothing was classified, counted or reported from the six-day range. Classification waits until both early passes
    end with `complete True`. The one figure computed so far, "earned and spent", uses the explorer's lists and no
    tracing; it is not affected and is still unpublished.
+
+2. **2026-12-03, 21:32 UTC. The roles check (20 rows), and what it changes.** `roles_check.py`, receipts from the
+   public Base RPC. In 20 of 20 drawn rows the transaction shows the row's amount of USDC leaving the row's `sender`
+   and reaching its `recipient`. In 18 it is one transfer. In 2, both settled by the payment service `fluxa`, the
+   USDC goes from the sender to an account of that service (0x9c955c40…e299) and from there to the recipient, inside
+   the one transaction. Two things follow, fixed now, before classifying: (a) that account is part of the payment, not
+   a funder and not a seller; a transfer to or from it inside a payment's own transaction is never evidence for
+   classes 2 to 4; (b) the pairs of an F4 wallet (whom it paid in the seven days, and when first) are taken from the
+   explorer's rows for that wallet, not from raw transfers, because for such rows the chain shows no transfer from
+   payer to recipient. My first run of the check also required the row's `log_index` to equal the receipt's
+   logIndex and matched 0 of 20: the explorer numbers logs differently. The check is about accounts and amount; the
+   index is recorded beside each verdict and not required.
