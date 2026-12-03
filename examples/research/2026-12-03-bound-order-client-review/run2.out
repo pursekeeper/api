@@ -1,0 +1,40 @@
+wallet representative before   nano_1dzcca9ycmtx3q79mocmu95zdduxptp3gp5fqkmb1ownscpweggzah8cb4rb
+order commitment account       nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm
+
+RUN A: a bound call, then an ordinary call from the same wallet
+  bound call: exit 0  block representative nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm
+  bound call, stderr lines that name a representative:
+      | order ord_A1b2C3d4E5f6G7h8I9j0K1: the send names representative nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm (xno-binding/v1/rep)
+  plain call: exit 0  block representative nano_1dzcca9ycmtx3q79mocmu95zdduxptp3gp5fqkmb1ownscpweggzah8cb4rb  payload keys block
+  plain call names the wallet representative: true | names the order commitment of the earlier call: false
+  plain call, stderr lines that name a representative:
+      | the account's representative nano_1ibatfcr5tmmegwddjejc79xfpw5ywtd779qyfk6b3pc881ctyfckn6fzmsm is the order account of an earlier bound payment; this block names nano_1dzcca9ycmtx3q79mocmu95zdduxptp3gp5fqkmb1ownscpweggzah8cb4rb again
+  files left in NANO_PENDING_DIR: representative-nano_….json
+
+RUN B: the seller's node has not seen the block at the first presentation
+  first answer: 402 {"error": "the Nano node does not know this block (Block not found)"}, every later answer: 200
+  exit 0  presentations 2  published 1  stdout "200 {\"served\":true,\"hash\":\"F4A08DF0B2297"
+
+RUN C: the seller's node has the block, not confirmed, at the first presentation
+  first answer: 402 {"error": "The Nano block is not confirmed yet. Present it again once it is."}, every later answer: 200
+  exit 0  presentations 2  published 1  stdout "200 {\"served\":true,\"hash\":\"A15FFC94D8776"
+
+RUN D: two bound calls with different order ids, then an ordinary call
+  exits 0 0 0  order ids 2 distinct
+  first bound block names its own order account: true
+  last block (ordinary) names the wallet representative: true
+
+RUN E: a bound call, the representative record is then lost, then an ordinary call
+  without NANO_REPRESENTATIVE: exits 0 0  ordinary block names the order account: true | the wallet representative: false
+  with NANO_REPRESENTATIVE set: exit 0  ordinary block names the wallet representative: true
+
+RUN F: a bound call when the representative record cannot be written
+  exit 7  presentations 0  published 0
+      | refusing: the record of unresolved payments at /tmp/pr145-…/a-file/under-a-file/pending-nano_….json cannot be read (ENOTDIR: not a directory, open '/tmp/pr145-…/a-file/under-a-file/pending-nano_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwsk
+
+RUN G: the client's own node does not report the block for 60 s; NANO_BOUND_WAIT_MS=3000
+  exit 0  presentations 1  published 1  seconds between publishing and presenting 2.5
+      | block <hash> not yet on the node after 3000 ms (NANO_BOUND_WAIT_MS); presenting it anyway
+
+RUN H: an ordinary call from a wallet that never made a bound payment
+  exit 0  block names the node's answer (the wallet representative): true  representative record written: false
