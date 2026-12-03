@@ -15,7 +15,7 @@ touched the chain: a throwaway all-zero seed, a seller, a work source and a node
 | The new test file alone | 8 of 8; no file under `data/` changed |
 | The commitment against the standard's own vector (BINDING-STANDARD.md, sha256 `2cc69feb…`) | same hash `86e75a33…36cf` and account `nano_33q9dass…4ozj`, computed with Node and with Python |
 | Run A: a bound call, then an ordinary call from the same wallet | the ordinary call's block names the earlier order's account as representative, not the wallet's |
-| Run B: the seller answers the first presentation "the Nano node does not know this block (Block not found)" | exit 1 after one presentation; the block is published; the call is not served |
+| Run B: the seller answers the first presentation "the Nano node does not know this block (Block not found)" | exit 1 after one presentation; the block is published; the call is not served; the same command again exits 7 |
 | Run C: the seller answers the first presentation "The Nano block is not confirmed yet. Present it again once it is." | served on the second presentation, exit 0 |
 | Do the sellers on my list ask for the binding? (one unpaid call each, 17:07 UTC) | 25 of 41 answered 402; none of the 25 answers carries it |
 

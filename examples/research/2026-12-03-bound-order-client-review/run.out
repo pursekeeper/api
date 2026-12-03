@@ -9,11 +9,13 @@ RUN A: a bound call, then an ordinary call from the same wallet
 RUN B: the seller's node has not seen the block at the first presentation
   first answer: 402 {"error": "the Nano node does not know this block (Block not found)"}, every later answer: 200
   exit 1  presentations 1  published 1  stdout "402 {\"error\":\"the Nano node does not know this block (Block not found)\"}"
-      | not served; the block is on the chain (hash ECEFEEA07BF20D982D9E01A16F8E73B39D075478AFF615E3B512D1C2C256AB01): re-present the same PAYMENT-SIGNATURE for the same call (or if the call was handed back, retry with X-Nano-Payment: ECEFEEA07BF20D982D9E01A16F8E73B39D075478AFF615E3B512D1C2C256AB01 and the 
-      | unresolved payment ECEFEEA07BF20D982D9E01A16F8E73B39D075478AFF615E3B512D1C2C256AB01 recorded in <tmp>/pending-nano_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7.json; the next run from this account settles it before signing for this call again
+      | not served; the block is on the chain (hash 609DEB0001C55EBE066E0F93D52A2E7CD71E34A8699DC157278961B24B5DB9C6): re-present the same PAYMENT-SIGNATURE for the same call (or if the call was handed back, retry with X-Nano-Payment: 609DEB0001C55EBE066E0F93D52A2E7CD71E34A8699DC157278961B24B5DB9C6 and the 
+      | unresolved payment 609DEB0001C55EBE066E0F93D52A2E7CD71E34A8699DC157278961B24B5DB9C6 recorded in <tmp>/pending-nano_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7.json; the next run from this account settles it before signing for this call again
+  the same command again: exit 7  presentations in total 1  published in total 1
+      | refusing: this call was already paid. Block 609DEB0001C55EBE066E0F93D52A2E7CD71E34A8699DC157278961B24B5DB9C6 (0.000001 NANO to nano_3rrf6cus8pye6o1kzi5n6wwjof8bjb7ff4xcgesi3njxid6x64pms6onw1f9, signed 2026-12-03T17:08:18.861Z) is on the chain and paid for GET http://127.0.0.1:37615/bound with this b
 
 RUN C: the seller's node has the block, not confirmed, at the first presentation
   first answer: 402 {"error": "The Nano block is not confirmed yet. Present it again once it is."}, every later answer: 200
-  exit 0  presentations 2  published 1  stdout "200 {\"served\":true,\"hash\":\"35DDAFD207A933FC8613439864995DBAF57FACDA07E0DC528F5C4E807F8C384D\"}"
+  exit 0  presentations 2  published 1  stdout "200 {\"served\":true,\"hash\":\"603E66B06C3261EEB5BD86C55CEE861D84E969A4B294E29C7097475C69141BE8\"}"
       |   network: 'nano:mainnet'
       | }

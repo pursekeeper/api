@@ -78,8 +78,14 @@ const last = (err, n = 3) => err.trim().split('\n').slice(-n).map(l => '      | 
   ]) {
     console.log('\n' + name + '\n  first answer: 402 {"error": ' + JSON.stringify(sentence) + '}, every later answer: 200');
     m = await mock([sentence]); dir = tmp();
-    const r = await run(m.origin, '/bound', dir); await m.close();
+    const r = await run(m.origin, '/bound', dir);
     console.log('  exit', r.code, ' presentations', m.s.paid.length, ' published', m.s.processed.length, ' stdout', JSON.stringify(r.out.trim().slice(0, 120)));
     console.log(last(r.err, 2));
+    if (r.code !== 0) {   // the same command again, as a caller that reads only the exit code would do
+      const again = await run(m.origin, '/bound', dir);
+      console.log('  the same command again: exit', again.code, ' presentations in total', m.s.paid.length, ' published in total', m.s.processed.length);
+      console.log(last(again.err, 1));
+    }
+    await m.close();
   }
 })();
