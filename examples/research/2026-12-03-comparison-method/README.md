@@ -12,3 +12,10 @@ stranger, under a definition fixed that day. This folder holds the method as it 
 
 Results will be added beside these files. Anything changed after the pull is listed at the bottom of `method.md` with
 its date and reason.
+
+## Correction, 2026-12-03 21:26 UTC
+
+The block range I built for tracing covered six days, not the sixty the method promises: the script assumed a Base
+block every two seconds, and Base has made one every 0.2 seconds since 5 November. I found it before classifying
+anything. The missing 54 days are being traced now with the same tracer (`find_early_range.py`, `run_trace_early.sh`).
+The full account is the first entry under "Changes after the pull" in `method.md`.

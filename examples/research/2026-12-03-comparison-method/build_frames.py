@@ -47,6 +47,8 @@ open(os.path.join(D, 'addr-to.txt'), 'w').write('\n'.join(sorted(to_set)) + '\n'
 open(os.path.join(D, 'addr-from.txt'), 'w').write('\n'.join(sorted(from_set)) + '\n')
 
 head = json.loads(urllib.request.urlopen(urllib.request.Request('https://portal.sqd.dev/datasets/base-mainnet/finalized-head', headers={'user-agent': 'research-client'}), timeout=30).read())['number']
+# WRONG for Base since 2026-11-05 (0.2 s blocks): this gave six days on 2026-12-03. See "Changes after the pull" in
+# method.md and find_early_range.py, which finds the start block by timestamp. Left as it ran.
 rng_blocks = {'to': head, 'from': head - 60 * 43200, 'note': '60 days at 43,200 Base blocks a day, ending at the finalized head when the frames were built'}
 json.dump(rng_blocks, open(os.path.join(D, 'range.json'), 'w'), indent=1)
 print('F3 rows', len(f3), 'base', len(f3_base), 'solana/other', len(f3) - len(f3_base), 'duplicates dropped', len(sample) - len(f3))

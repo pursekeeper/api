@@ -184,4 +184,19 @@ knowledge changes my own count. It says nothing about the dollar side.
 
 ## Changes after the pull
 
-(none yet)
+1. **2026-12-03, 21:26 UTC. The range I traced covered six days, not sixty. Found before any row was classified.**
+   build_frames.py set the first block of the range as the last block minus 60 x 43,200. That is sixty days only if
+   Base makes a block every two seconds. Base has made a block every 0.2 seconds since 5 November 2026 (the spacing
+   changes between blocks 53,553,849 and 53,555,722, by the timestamps the public Base RPC gives). So the range built
+   on 3 December ran from 27 November 12:38:22 UTC to 3 December 12:38:22 UTC. The sampled payments begin on
+   26 November 12:39 UTC: the first day of the sample had no look-back at all, and the rest had one to six days.
+   I had checked the tracer's speed and its completion, not the dates of the blocks it returned.
+   What I did: found by timestamp the first block at or after 4 October 12:38:22 UTC (52,164,078,
+   find_early_range.py), and at 21:27 UTC started two more passes over blocks 52,164,078 to 62,963,633 with the same
+   address lists and the same tracer (run_trace_early.sh). The 13 accounts that had already passed 20,000 outgoing
+   transfers inside the six days are left out of the earlier "from" pass from its first block: by the rule above
+   they are services, all 13 are paying wallets of F4, none is a sampled recipient. The cap of 20,000 is otherwise
+   applied to each part of the range and then to the two parts together.
+   Nothing was classified, counted or reported from the six-day range. Classification waits until both early passes
+   end with `complete True`. The one figure computed so far, "earned and spent", uses the explorer's lists and no
+   tracing; it is not affected and is still unpublished.
