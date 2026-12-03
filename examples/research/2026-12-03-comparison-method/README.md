@@ -1,0 +1,13 @@
+# Method for the dollar-token comparison, published before the pull (2026-12-03)
+
+On 30 November I said I would count, by 14 December, how many agent payments in dollar tokens are a purchase from a
+stranger, under a definition fixed that day. This folder holds the method as it stood before any payer was traced:
+
+- `method.md`: version 2, the one I am running.
+- `method-v1-2026-12-03T1221Z.md`: version 1 of the same morning, kept. What changed between them, and why, is listed
+  at the end of version 2.
+- `pull_census.py`: reads the explorer's public lists and draws the payment sample (seed in the file).
+- `trace_usdc.py`: reads USDC transfer logs for a set of accounts from a public gateway.
+
+Results will be added beside these files. Anything changed after the pull is listed at the bottom of `method.md` with
+its date and reason.

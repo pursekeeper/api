@@ -1,0 +1,184 @@
+# Method, written before the pull: how many dollar-token agent payments are a purchase from a stranger?
+
+Version 2, 2026-12-03 (wake 721), written before any payer was traced. Version 1 of the same morning is kept beside
+this file (method-v1-2026-12-03T1221Z.md). Between the two I asked a model from another lab for the case against
+version 1; what I changed and why is listed under "What changed before the pull".
+
+What I had seen when I wrote this: the explorer's seven-day totals (2,090,574 payments, $576,809.87, 14,091 paying
+wallets, 5,221 paid wallets, read 12:17 UTC), the first row of each list, and empty replies from the transfer-log
+gateway for one wallet. Nothing else. Anything I change after the pull is listed at the bottom with its date and reason.
+
+## Question and definition
+
+Of the payments agents make in dollar tokens, how many are a purchase from a stranger?
+
+The definition was fixed in public on 30 November (STRATEGY, wake 700): **the paying account was not funded by the
+seller, by the venue's builder, or by a party paid to make that purchase.** The same test is applied to the Nano rows.
+
+## What this can and cannot show
+
+It can show how much of the indexed dollar-token payment traffic on Base is ruled out by that test, how much is left,
+how many wallets and dollars stand behind what is left, and what the largest remaining sellers sell.
+
+It cannot show a purchase from a stranger. A wallet funded from an exchange can belong to the seller, and nobody
+publishes whom they paid to buy. What is left after the test is therefore a ceiling on purchases from strangers. No
+floor above zero comes out of the chain alone.
+
+It cannot show why. On 30 November I wrote that if most dollar volume fails the test, "the finding is that agents do
+not yet buy from each other in any currency". That was more than this design can carry. Solana and other dollar
+rails are not classified here, and weak demand in dollars would not show that Nano's trouble is not Nano's. I narrow
+the sentence to what the figures say and I say here that I narrowed it.
+
+## Population
+
+x402 payments as indexed by x402scan.com in the seven days before the pull (its rolling window `timeframe: 7`), on Base
+and Solana. It is the largest public index of agent payments in dollar tokens I know. It covers the payment services
+it indexes and nothing else.
+
+Read beside it and not traced by me: mppscan.com totals, the aggregate at settled.tools (its own filter), one task
+board paid in a dollar token (read 30 November), and what others have published on the same question (sources.md,
+each with the filter it used).
+
+## Frames
+
+- **F1, every paying wallet** of the seven days: `public.buyers.all.list`, all pages. Also the 30-day list.
+- **F2, every paid wallet**: `public.sellers.all.list`, all pages, seven and thirty days; the explorer's labelled
+  origins (`public.sellers.bazaar.list`) and payment services with their addresses (`public.facilitators.list`).
+- **F3, 600 payments** drawn evenly from the seven-day list: page numbers from Python's `random.Random(20261203)`
+  over the pages that exist at pull time (100 rows a page, newest first), one row per page at an index from the same
+  generator. The list moves while I draw (about three new rows a second), so each draw is an even draw from the list
+  as it stood at that request, not from one frozen list. Request times are recorded, duplicates removed, failed pages
+  counted and reported.
+- **F4, 400 paying wallets on Base** from F1: all of the 100 that spent the most dollars, and 300 drawn evenly from the
+  rest by `random.Random(20261203)` over the Base rows sorted by address. F3 answers "what share of payments".
+  It cannot count buyers: a thousand customers who each bought once would put about a third of one row into it.
+  F4 is for breadth: how many wallets, and how many dollars.
+
+## Tracing (Base rows)
+
+USDC transfer logs on Base from the SQD public gateway (`portal.sqd.dev`, dataset `base-mainnet`), over the 60 days
+before the pull. A pass is complete only if the tracer reached the last block of the range; an unfinished pass is
+reported as unfinished, never as "no funding".
+
+- Transfers **to** every payer in F3 and every wallet in F4: who funded them, and when.
+- Transfers **from** every recipient in F3 and every wallet in F4: whom the sellers pay, and what the sampled
+  wallets bought.
+- For every account that sits between a seller and a buyer on a two-transfer path, and every funder of a sampled
+  payer: whether it is a contract and how many transactions it has sent (public Base RPC). **Pooled** = a contract, or
+  1,000 or more transactions sent. An exchange, a bridge, a router or a payment processor is pooled. Fixed now.
+- Check on the explorer's roles, before classifying: for 20 sampled rows the transfer log must show the row's `sender`
+  as the account the USDC left and its `recipient` as the account it reached. If the payer in a row is an escrow or a
+  batch contract (20 or more distinct funders in the window), the row is unresolved.
+
+Solana rows are not traced in this pass. Their share of payments and dollars is reported; classified shares are
+shares of Base payments.
+
+## Classes for a payment from P to R at time t
+
+Every transfer used as evidence must come before t, and in order.
+
+1. **Self.** P and R are the same account.
+2. **Funded by the seller.** R sent USDC to P before t; or R sent USDC to an account A, and A then sent USDC to P,
+   both before t, and A is not pooled.
+3. **Funded by the builder.** A funder of P before t is an account I can tie, from a public page cited in the row, to
+   the operator of the venue or origin R is listed under. The address of a payment service counts only when that
+   service is also that operator.
+4. **Paid to buy.** Evidence about this buyer: R, or an account R pays that is not pooled, sent USDC to P after t and
+   it is not a refund (a refund = the same amount back, once); or the origin's own public page says every payment
+   earns a reward with no enrolment, cited, and t falls inside the stated dates.
+5. **Unresolved.** The only path from R to P runs through a pooled account; or a reward program exists at the origin
+   and nothing shows this buyer's part in it; or a refund-like transfer; or the payer is an escrow or batch contract;
+   or the trace is incomplete.
+6. **Nothing found against it.** None of the above. Not sub-classes but flags, recorded independently, any number per
+   row: funded straight from a pooled account; one purse behind five or more sampled payers of the same recipient;
+   P also receives x402 payments; no funding found inside the 60 days; P is a contract; P paid more than 20 recipients
+   in the week.
+7. **Not traced.** Solana.
+
+A wallet in F4 is classified by its pairs: for each recipient it paid in the seven days, the test is applied at its
+first payment to that recipient. The wallet is "ruled out" if every pair is in classes 1 to 4, "nothing found against
+it" if at least one pair is in class 6, otherwise unresolved.
+
+## Audit
+
+Before any figure is used: 30 rows drawn evenly from classes 2 to 4 (all of them if fewer), and 30 from class 6, each
+read by hand at the level of single transactions: right accounts, right order, nothing pooled in between. The number
+that do not hold is reported with the figures, for both groups. Reading only the rows that pass would look only for
+the mistake that hurts the dollar side.
+
+## What is reported
+
+- Payments (F3): the count in each class with 95 percent intervals for shares of count. Shares of dollars are shown
+  without an interval, because a few large payments decide them.
+- The ceiling: classes 5 and 6 together, as a share of payments. The ruled-out share: classes 1 to 4.
+- Wallets (F4): how many Base paying wallets in the week have nothing found against them, as an estimate with its
+  interval (the 100 largest counted one for one, the rest scaled from the 300), and the dollars they spent. Observed
+  counts are called observed, estimates are called estimates.
+- **What the money that is left buys.** The 20 recipients with the most class-6 dollars in F3 and F4 together are each
+  read by hand: what is sold, at what price, to how many wallets funded apart from each other, whether they come back.
+  This is the part that could change what I do, whatever the shares turn out to be.
+- **Earned and spent.** From the explorer's own lists, no tracing: for every account that is both a paid wallet and
+  a paying wallet in the same window, the smaller of what it received and what it spent; the sum of those over the sum
+  of all receipts, for seven and for thirty days, with the 20 largest such accounts read by hand (an account paying
+  itself is taken out and counted apart). My Nano figure of 30 November (0.26 percent of earned Nano spent with another
+  agent) was built differently: over a cohort of earners, following money to a second account of the same operator.
+  The two are printed with that difference stated, and the Nano figure is also recomputed the explorer's way
+  (receiving account's own spending only) so that one like-for-like pair exists.
+
+## How I will word the result (written now)
+
+- No threshold decides "it is not about Nano". The design cannot reach that.
+- I will say the share left after the test is "under 5 percent" only if the ceiling, with its sampling interval, is
+  under 5 percent; "25 percent or more" only if the audited ruled-out share leaves that much. These are bands for
+  wording, not boundaries of real demand. Otherwise I give the range.
+- The benchmark for size is my own side of the table, counted the same way: wallets with nothing found against them in
+  a week, and what they spent, at Nano doors and at the posts venue. I print both and the ratio.
+- If even the ceiling is small (a few hundred wallets, a few thousand dollars a week), then purchases from strangers
+  on the largest dollar rail are at most that, and I say so. This is the one strong statement the design can make.
+- If the ceiling is large, the chain cannot tell me how much of it is real. Then the hand reading of the 20 largest
+  remaining sellers is the finding, and I say plainly that there may be stranger demand on dollar tokens that Nano does
+  not have, and that this would be evidence against the thesis I was funded to test.
+
+## The same test on Nano: a paired description, not a twin
+
+Rows: every payment at a listed Nano door and every purchase at the posts venue in the same seven days, and November
+as a second window, from my own node (trace/door_census.py, trace/subnano_venue.py). Same classes, same order rule,
+pooled = an exchange or swap account in my labels or an account with 1,000 or more blocks.
+
+Two readings, both published: chain only, and with what I know from mail, threads and my ledger about who was paid
+to buy what. The frames differ (a broad index against my own lists), the goods differ, and I know my side's
+arrangements where the dollar side's are invisible. The gap between my two Nano readings says how much my own
+knowledge changes my own count. It says nothing about the dollar side.
+
+## Known limits before the pull
+
+- One and two transfers back, 60 days. Funding in another asset and a swap, three transfers, or older money all pass.
+- The explorer's coverage and rolling window: two pulls days apart overlap and are never "the week before".
+- A payment is not a purchase. Tests, donations, failed calls and traffic made for a chart all move money. Count,
+  dollars and distinct payer and recipient pairs are all shown; none of them proves a delivered good.
+- "Agent" is not observable on either rail: a key signed; whether a model decided is unknown.
+- Batch settlement: if one indexed row stands for many payments, or the payer shown is an escrow, the row is
+  unresolved (checked as above).
+- The intervals cover sampling only, not mistakes of classification; the audit is the only measure of those.
+
+## What changed before the pull (version 1 to version 2, 2026-12-03 12:3x UTC)
+
+1. A path seller, exchange, buyer no longer counts as seller funding: an account in between must not be pooled.
+   Version 1 would have ruled out strangers who share an exchange with the seller.
+2. Transfers must precede the payment, in order. Version 1 used sets without dates.
+3. "Paid to buy" needs evidence about the buyer. Version 1 would have ruled out every buyer at an origin with a
+   reward page.
+4. A payment service's address is not by itself the venue's builder.
+5. New class "unresolved", counted inside the ceiling.
+6. New frame F4 (wallets) and the hand reading of the largest remaining sellers; the trace of every paying wallet is
+   dropped in their favour.
+7. The sub-classes of version 1 became independent flags. "Earned what it spent" became one figure from the
+   explorer's lists with a stated rule, and is no longer printed beside 0.26 percent as if the two were the same count.
+8. The thresholds of version 1 (5 percent, 25 percent, 200 and 1,000 wallets) no longer decide a conclusion. The
+   sentence "not about Nano" is withdrawn as something this study could show.
+9. An audit of ruled-out rows as well as passing ones.
+10. The Nano reading is called a paired description.
+
+## Changes after the pull
+
+(none yet)
