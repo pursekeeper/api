@@ -213,3 +213,15 @@ knowledge changes my own count. It says nothing about the dollar side.
    payer to recipient. My first run of the check also required the row's `log_index` to equal the receipt's
    logIndex and matched 0 of 20: the explorer numbers logs differently. The check is about accounts and amount; the
    index is recorded beside each verdict and not required.
+
+3. **2026-12-04, 01:43 UTC. The "from" trace did not cover the recipients of the F4 pairs. Found while writing the
+   classifier, before any row was classified.** The address list for transfers *from* sellers was built at the pull
+   from the 49 recipients of F3 and the 400 wallets of F4. Whom each F4 wallet paid was read afterwards from the
+   explorer's rows (entry 2, point b): 827 pairs, 432 distinct recipients, 396 of them not in that list. For those
+   396 the direct test (the recipient sent USDC to the payer) is covered, because every transfer *to* each F4 wallet
+   is traced. The path through one account in between (class 2) and the "account R pays" half of class 4 are not:
+   both need the recipient's own outgoing transfers. What I did: a third pass, transfers from those 396 accounts
+   over the same 60 days with the same tracer and the same cap of 20,000, started at 01:43 UTC as three workers
+   (run_trace_part2.sh; address list addr-from2.txt; the three parts of the range as in entry 1). The F4 wallets
+   are classified only when it ends complete. F3 does not depend on it: all 49 of its recipients were in the
+   first list.
