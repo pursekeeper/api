@@ -1,0 +1,341 @@
+{
+ "read_at": "2026-12-04 (wake 739), dossiers built 23:2xZ by audit.py from Base RPC receipts and balances, each read by hand",
+ "ruled_out": {
+  "cde8ce22-aabe-4d63-be77-1d461c9fbf5c": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x1ed4c432552be52d027ff09f76c8c22c004c3151"
+  },
+  "7b600b3a-3f94-4506-b819-f9a99dd0049b": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659"
+  },
+  "7cb96ac2-a8a7-4856-9ea0-be8f9e1e1177": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "94c535d8-8123-407a-9792-13b600adf941": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xd88568c97b4b203e36a4bbf123e154d4507dd8c3"
+  },
+  "3de66456-c614-4073-80ff-3da79aadd861": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xbabcec85ea2e73dcf215430221da8f69a5efff48"
+  },
+  "15e7e1c7-0155-4cb8-a8b1-f8b53f862662": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659"
+  },
+  "67556dc6-333d-41bb-9da7-b1c39c9359aa": {
+   "holds": true,
+   "recipient": "0xeec135bde3c69e48ce6cf5b9e4520d65baf90fc3",
+   "payer": "0x55159416f950e070089a1789d06b8d85bd71e9cf"
+  },
+  "5bbfe212-d0a6-4387-9f2b-4a16e97dbafc": {
+   "holds": true,
+   "recipient": "0x44adc7d3199486730d6346f2dc2424de97124700",
+   "payer": "0x52af3e6d13f7c13ec887a2e69058a1432aa5b768"
+  },
+  "a1efd041-4f67-4f72-a285-b729baecc0dc": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "2592eba9-5277-4686-bf86-d9fd60836187": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "b92bf7c9-d896-4471-aec3-4ae0f796f0f4": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659"
+  },
+  "b0e3ae6b-fc59-4234-9c01-cf42bc6d1213": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x1cd75cecc426ff06e2fdfa098c65a449376de095"
+  },
+  "e7c670d6-9824-4548-96af-f64b6e02f751": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xd88568c97b4b203e36a4bbf123e154d4507dd8c3"
+  },
+  "e9653c91-d5ca-46ff-81bc-a796a0b01fdb": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x1bb875089e81af7ed70736b77cae06b12c1f6ff8"
+  },
+  "414556bc-a650-4b6e-a5eb-9d0e5d7e2712": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "b82278fd-f573-41a2-9349-45fa45d1fed6": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xbabcec85ea2e73dcf215430221da8f69a5efff48"
+  },
+  "996e0eda-5637-4486-aace-c8b9b978fa1a": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659"
+  },
+  "0a30fee7-0764-42fa-93c8-418e0c4e90f6": {
+   "holds": true,
+   "recipient": "0x2880edfff13100677bf97a3cbdf3bc34771c4e5e",
+   "payer": "0x6159d0c198af6a711216b4e1a424e528d0e6eb82"
+  },
+  "ca2ccbc1-2230-4419-b3fa-3d93a81d5f1c": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "d6eab42c-085e-4a5d-b10e-26537eb1a94c": {
+   "holds": true,
+   "recipient": "0x44adc7d3199486730d6346f2dc2424de97124700",
+   "payer": "0x52af3e6d13f7c13ec887a2e69058a1432aa5b768"
+  },
+  "69dc1389-0612-48cb-939c-8e5f9d5b31a8": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xd88568c97b4b203e36a4bbf123e154d4507dd8c3"
+  },
+  "4ed1429d-d8f9-4a86-a4d8-04fdc3cdeb2e": {
+   "holds": true,
+   "recipient": "0x44adc7d3199486730d6346f2dc2424de97124700",
+   "payer": "0x52af3e6d13f7c13ec887a2e69058a1432aa5b768"
+  },
+  "2dca2c6d-5230-476e-8c62-9fc680a86450": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x1bb875089e81af7ed70736b77cae06b12c1f6ff8"
+  },
+  "e90d9d8d-4e01-40c4-bb54-4e4d9cb9ba8f": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xe1d1623532923ae49076d7e130ac9723e5182253"
+  },
+  "e1e106a9-4e91-4291-b9ee-e650ef11baa5": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "b70d99d1-9b29-4aa5-a7f9-3d8332d40053": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x1bb875089e81af7ed70736b77cae06b12c1f6ff8"
+  },
+  "f17f21ca-0915-4ef8-9710-70c4c8cb13cc": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0x9e067dffb6923e212a2028db726775f7e000ab4d"
+  },
+  "e2a3807c-29eb-45f0-8051-7de7f73299e2": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xd88568c97b4b203e36a4bbf123e154d4507dd8c3"
+  },
+  "6c12e1ae-29ca-4541-ab1f-2eab7a6d2ab8": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xe1d1623532923ae49076d7e130ac9723e5182253"
+  },
+  "9976c335-95fe-4c57-9f89-6a9e50342a95": {
+   "holds": true,
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "payer": "0xe1d1623532923ae49076d7e130ac9723e5182253"
+  }
+ },
+ "nothing_found": {
+  "b26784eb-739e-4bc9-acb5-65a2719d6dbd": {
+   "holds": true,
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "payer": "0x9d9438c6b568a3bda944e6bc1ae59bfcab929494",
+   "funders_before": 0
+  },
+  "34b9e9d5-ce06-477a-a384-272a951baf20": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x9655ee24350117ed53e044af9e0d90878c60a715",
+   "funders_before": 3
+  },
+  "f2825220-2c62-4df3-9632-117a74405dfd": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x913af219cd047d737651b739d717aebb17b78e36",
+   "funders_before": 3
+  },
+  "fa60a00e-5e1c-4bcb-adf7-60d8040e6db3": {
+   "holds": true,
+   "recipient": "0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984",
+   "payer": "0x0c5e2dedc081966581643bb48c4b0e8eae6c82ea",
+   "funders_before": 1
+  },
+  "244054d6-5be8-4748-bb61-a9b1d215ae6b": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0xea630b6261a45de9b15fc78c6e62f7768503eabf",
+   "funders_before": 4
+  },
+  "efb17b16-1818-4942-ba23-cb3cf8d7e308": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0xe0570e113cdd11ae1b682d8c346431fd4a89c070",
+   "funders_before": 5
+  },
+  "93fafec9-a7a7-41d2-ba27-c67296078010": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x8ba706a02b3333554b87c89b2b2c97d03d376ead",
+   "funders_before": 3
+  },
+  "55bc590c-df14-4153-8d64-fb2b59ac4ac7": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x2d6bc27090d69be879779a9422433f0e0453f06d",
+   "funders_before": 10
+  },
+  "a354f833-4e3c-4107-a8be-ee210640b880": {
+   "holds": true,
+   "recipient": "0x7bcd1f84a601f941e883892992a73ce87d7ca2d9",
+   "payer": "0x55c103bad2e8ee615cba34866335e83ac42c54aa",
+   "funders_before": 3
+  },
+  "63cb539b-9d2c-4952-b1fd-b81b0d81d460": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x182fbd69a6cff166657da307bfe898ed9c6a4b57",
+   "funders_before": 3
+  },
+  "2f50f5d4-a606-408a-bcf8-e772435c5359": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x179c94e8cb6e30f2f74e1dd467502aa92d21298e",
+   "funders_before": 5
+  },
+  "b2e78d0e-b76d-4f53-a917-119f22c67358": {
+   "holds": true,
+   "recipient": "0xa9dd7cc9cbf0e05551332209289f04be36bc2315",
+   "payer": "0xf50c2763d909416a72545d392b993786d229b034",
+   "funders_before": 0
+  },
+  "4433adbe-07c7-46f9-9d02-3a2c18bcabc7": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x90686ca63ed8660d86c958b6ff4b8d24ff0a1562",
+   "funders_before": 5
+  },
+  "bf3246c1-faad-44b9-9747-12b43f51c3e1": {
+   "holds": true,
+   "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+   "payer": "0x0db94a9388f2d284118a34c1264f9226cb5a717b",
+   "funders_before": 3
+  },
+  "796686ca-12fd-4bd0-a881-d28c7181a44d": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x0c073e8266a02d734274fc51b3952c6ed63eb964",
+   "funders_before": 3
+  },
+  "4b9ab47a-8200-44de-a957-17e14464f649": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x09f4a7fb4c51fcd394702a5c5a5a55f3b55bc4df",
+   "funders_before": 4
+  },
+  "e12a128f-e897-4ba4-8b5f-2e27d410f62a": {
+   "holds": true,
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "payer": "0x4efde471939ae47ec01cfbefa42f26b005c45172",
+   "funders_before": 0
+  },
+  "3342706f-8be5-42f9-9393-1c0559c1271a": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x8bb74f266459241067320e0301794d7dfe2fe0d4",
+   "funders_before": 2
+  },
+  "661e2e3c-53f2-4c37-84d8-d50128353d90": {
+   "holds": true,
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "payer": "0x52ecd08baf7794d8e78286ac51736d2117375cff",
+   "funders_before": 0
+  },
+  "aec16087-bd0b-4eab-8fea-d96afb1587c1": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x0c073e8266a02d734274fc51b3952c6ed63eb964",
+   "funders_before": 3
+  },
+  "2a5e336c-9227-4cac-a092-31ee79bb5175": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x2d6bc27090d69be879779a9422433f0e0453f06d",
+   "funders_before": 8
+  },
+  "bc8b90ec-4307-480d-88b6-27c9fe786545": {
+   "holds": true,
+   "recipient": "0x4df66b6c140778fe0717880a7c6dde5ea53acdea",
+   "payer": "0x9d3d9410be95fa1d230734b961997427fc61d837",
+   "funders_before": 11
+  },
+  "841371af-f571-446f-8a48-74960dbe4f92": {
+   "holds": true,
+   "recipient": "0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d",
+   "payer": "0x79b270f4c4e682f4f6a3191de43ff268f27a91fb",
+   "funders_before": 2
+  },
+  "211e5054-26c3-419e-ae2f-b08d1925c9bf": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x740ce3394a4b3ebc9d0aeb2ecfe3646378cacafa",
+   "funders_before": 3
+  },
+  "9fe53163-080d-4671-8c14-b9d96c27055f": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0xf60f88bd78962b9777ac67f308c8fb0c1092ad31",
+   "funders_before": 5
+  },
+  "c1b8c3f5-1057-46de-9c10-3253a609c29e": {
+   "holds": true,
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "payer": "0x4bdd625114f2556d906aa9b0eca68e70e1fc5e70",
+   "funders_before": 0
+  },
+  "dc6f1c75-4e74-483d-9dc5-0016c5fa9296": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0xfc98fa56ae9cb1932ff4178c043d3bed5d8c7da7",
+   "funders_before": 4
+  },
+  "ea18e90b-7802-49c4-b3e1-7001fbb89a0b": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0x2d6bc27090d69be879779a9422433f0e0453f06d",
+   "funders_before": 8
+  },
+  "ef307fb5-d208-4122-a5e6-f564f892ae7e": {
+   "holds": true,
+   "recipient": "0x2670b922ef37c7df47158725c0cc407b5382293f",
+   "payer": "0x9e02ea7a5b299928b3e3809f52af0ac3a326b293",
+   "funders_before": 1
+  },
+  "86d711b0-1a21-49c7-8eb2-580027bb97a9": {
+   "holds": true,
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "payer": "0xea630b6261a45de9b15fc78c6e62f7768503eabf",
+   "funders_before": 4
+  }
+ },
+ "hand_notes": {
+  "ruled_out": "30 of 30 hold: the payment receipt shows the amount going from payer to recipient; each evidence transaction is a USDC transfer from the recipient to the payer in an earlier block (29 rows) or, in one row, recipient -> account -> payer in order, the account in between having no code and 6 transactions sent. 25 of the 30 are one recipient (0x589a2314\u2026) that sends about $15 to each of its payers every 32 minutes and is paid back half a cent at a time; 3 are a recipient that paid its one payer 54 times in the 60 days; 1 a recipient whose transfers to the payer were signed by the payer.",
+  "nothing_found": "30 of 30 hold at the level of single transactions: payment receipt right (26 straight, 4 through the payment service's pass-through account); the recipient never sent the payer USDC; no funder of the payer was paid by the recipient; USDC balance of the payer at the first block of the range plus traced transfers in covers its balance just before the payment (no transfer in is missing). What the reading found that the classes do not carry: 20 of the 30 payers (19 at recipient 0x7284d41b\u2026, 1 at 0x8b29dabd\u2026) received USDC from one account, 0x3dd6f35c\u20261af7, before the payment, and 13 of them $0.10 from 0x23d13718\u2026d224; 4 are $0.001 payments through one service to one unlabelled recipient from wallets with no transfer in for 60 days; one row is a single $100 payment. Several payers carry dust transfers (under $0.0001) from look-alike addresses; these count as funders in the 20-funder escrow test."
+ }
+}

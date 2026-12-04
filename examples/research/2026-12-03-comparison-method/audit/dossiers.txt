@@ -1,0 +1,840 @@
+====================================================================================================
+ruled_out 1/30  id cde8ce22-aabe-4d63-be77-1d461c9fbf5c  class 2  amount $0.005000  when 2026-11-29T04:09:29.000Z  service coinbase
+  P 0x1ed4c432552be52d027ff09f76c8c22c004c3151   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x1f1c335d0c0f51a02280fa6f51c93c0ab89154af58df952e06f6639647b83301 block 63674969 (cache same) signer 0x14fda1…4e52 [coinbase] P->R direct
+  evidence 0x69116c8ddc110659d64563bcc7a7f8bb14897c3bf564682c1d8fa95830d5fe4b block 63606898 (BEFORE the payment by 68071 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.293869
+  evidence 0x630699bbf2ad4f19a8fdfc996637354291bce16cfe7d885c38e125bc5078e2b2 block 63616563 (BEFORE the payment by 58406 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.293869
+  evidence 0xbee927a5556648fb93a8b5a4a4b1b05e997e00193fbf9adfc36d165ff8b04b55 block 63626220 (BEFORE the payment by 48749 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.293869
+  all R->P transfers in the 60 days: 44 (before the payment 8), amounts ['15.293869', '15.293899', '15.293929', '15.293959', '15.293989', '15.294019', '15.294079', '15.294139']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 2/30  id 7b600b3a-3f94-4506-b819-f9a99dd0049b  class 2  amount $0.005000  when 2026-11-28T10:26:14.000Z  service coinbase
+  P 0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xf9536bdc0c601ae5cda7ab028a5a61b83cbe45a955d27883afa7ae75227e0364 block 63355996 (cache same) signer 0xa32ccd…d101 [coinbase] P->R direct
+  evidence 0xa0269c355166bcf2ee2d573fd729517fc0014b9907f7f3b0565ab3c1782a8597 block 63172087 (BEFORE the payment by 183909 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232429
+  evidence 0xe27f6fa27a1b28b5ab1a9de545bcf8375acfe7ca2930b3b1fa455b70e91ae7fd block 63181723 (BEFORE the payment by 174273 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232459
+  evidence 0x11d3b46fad95cd8de75f29457b863304647a58aceb62599730caf3cc4733a4c7 block 63191369 (BEFORE the payment by 164627 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232489
+  all R->P transfers in the 60 days: 45 (before the payment 20), amounts ['15.232429', '15.232459', '15.232489', '15.232519', '15.232549', '15.232579', '15.232609', '15.232639']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 3/30  id 7cb96ac2-a8a7-4856-9ea0-be8f9e1e1177  class 2  amount $0.005000  when 2026-12-02T21:20:43.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xd73a978526534c3680a2626d69dde7adc16659044cd84b9c521781b04410e1c7 block 65280337 (cache same) signer 0x68efaf…1164 [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 379997 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  evidence 0xf9008ffe56ef3f706e592da02875ac5d430cf8615a268195824420566d4bc8d8 block 64910022 (BEFORE the payment by 370315 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439929
+  evidence 0x78479e5b907559119ab3938efb10c6b3bf6025567798c81bc6cd6fa530a5ff01 block 64919741 (BEFORE the payment by 360596 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.440004
+  all R->P transfers in the 60 days: 44 (before the payment 40), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 4/30  id 94c535d8-8123-407a-9792-13b600adf941  class 2  amount $0.005000  when 2026-11-27T22:38:54.000Z  service coinbase
+  P 0xd88568c97b4b203e36a4bbf123e154d4507dd8c3   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x79d295dd4c52ee6095c145726bb9ad8838b650f64463c0852c1464f54b05e7fb block 63143795 (cache same) signer 0x68efaf…1164 [coinbase] P->R direct
+  evidence 0xe645ed00164da28837b5bc1cdba96137cf35549cbca51922b704a0913c971cf5 block 62737129 (BEFORE the payment by 406666 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.111169
+  evidence 0x6a26755fec1a28753164b58b31044835921b95f33a0302d1a67c8e00f50c043d block 62746742 (BEFORE the payment by 397053 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  evidence 0x9c8de269f8b0a43e5428dffb5a2203310d63ea606fd7317b8d890c5cccf684dc block 62756375 (BEFORE the payment by 387420 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  all R->P transfers in the 60 days: 45 (before the payment 43), amounts ['15.111169', '15.146169', '15.146199', '15.146229', '15.151229', '15.151259', '15.151289', '15.151349']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 5/30  id 3de66456-c614-4073-80ff-3da79aadd861  class 2  amount $0.005000  when 2026-12-01T06:23:42.000Z  service coinbase
+  P 0xbabcec85ea2e73dcf215430221da8f69a5efff48   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x05dc1be541e35f1ef3d15ddb2e9f9a89693e6bd88b5ff1a06918714fd66add88 block 64579233 (cache same) signer 0xa32ccd…d101 [coinbase] P->R direct
+  evidence 0x3ee3953904d5f938041b4cb1ba7e6b15e7b82446b150ac15a14362f1bf2b41c5 block 64471619 (BEFORE the payment by 107614 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.416974
+  evidence 0x46f699e4bbae7ac45f5bdeb48684cf02254b1bb7b690f53c52f7fc2b8d0904b9 block 64481351 (BEFORE the payment by 97882 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.417019
+  evidence 0x8df89fa201270dba6369d69286c8fd42cd6757439a7671b668498144f3f3ca7b block 64491049 (BEFORE the payment by 88184 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.417049
+  all R->P transfers in the 60 days: 44 (before the payment 12), amounts ['15.416974', '15.417019', '15.417049', '15.417094', '15.417169', '15.417184', '15.417274', '15.417364']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 6/30  id 15e7e1c7-0155-4cb8-a8b1-f8b53f862662  class 2  amount $0.005000  when 2026-11-28T19:01:44.000Z  service coinbase
+  P 0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xc76181092a1fa5df7794456946a26a8151bf09815942eeeabcd5f83cc572cd63 block 63510644 (cache same) signer 0x8cda36…fa39 [coinbase] P->R direct
+  evidence 0xa0269c355166bcf2ee2d573fd729517fc0014b9907f7f3b0565ab3c1782a8597 block 63172087 (BEFORE the payment by 338557 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232429
+  evidence 0xe27f6fa27a1b28b5ab1a9de545bcf8375acfe7ca2930b3b1fa455b70e91ae7fd block 63181723 (BEFORE the payment by 328921 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232459
+  evidence 0x11d3b46fad95cd8de75f29457b863304647a58aceb62599730caf3cc4733a4c7 block 63191369 (BEFORE the payment by 319275 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232489
+  all R->P transfers in the 60 days: 45 (before the payment 36), amounts ['15.232429', '15.232459', '15.232489', '15.232519', '15.232549', '15.232579', '15.232609', '15.232639']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 7/30  id 67556dc6-333d-41bb-9da7-b1c39c9359aa  class 2  amount $0.001000  when 2026-11-26T21:53:55.000Z  service coinbase
+  P 0x55159416f950e070089a1789d06b8d85bd71e9cf   R 0xeec135bde3c69e48ce6cf5b9e4520d65baf90fc3
+  reason: the recipient sent USDC to an account that then sent USDC to the payer, both before the payment
+  flags: [] | notes: []
+  payment 0xbdee6a7af771023f586635b71d5bced3f8912e59a35f9c1e2cf0017a70964907 block 62698297 (cache same) signer 0x64cc42…1f0a [coinbase] P->R direct
+  evidence 0xaccec468ab0a39b79adc6074dc5fa2b0357cdc514917bcdaf0c64fa8790db731 block 53294218 (BEFORE the payment by 9404079 blocks) signer 0xd5fa45…d045 [not a listed service]
+      R -> 0xd45230…76bd  $0.264073
+  evidence 0x26c1d0c166bd79c24ac2331631f4471bd5b1dc5f235c610cc20df030f4a11b3e block 62689398 (BEFORE the payment by 8899 blocks) signer 0xd5fa45…d045 [not a listed service]
+      0xd45230…76bd -> P  $1.000000
+  A 0xd452303644de6226ee833f42b97e58c1370876bd live: code 0 bytes, 6 transactions sent; cache: {'code_len': 0, 'deleg': False, 'nonce': 6}
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 8/30  id 5bbfe212-d0a6-4387-9f2b-4a16e97dbafc  class 2  amount $0.001000  when 2026-12-01T05:26:44.000Z  service coinbase
+  P 0x52af3e6d13f7c13ec887a2e69058a1432aa5b768   R 0x44adc7d3199486730d6346f2dc2424de97124700
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['payer is a contract (a delegated key account)', 'funded straight from a pooled account'] | notes: []
+  payment 0x893199ed08b71eb376ab58c1bdb13670ead461ca97e405a7b6975738587b6601 block 64562143 (cache same) signer 0x97acce…a016 [coinbase] P->R direct
+  evidence 0x5bf2297bc862e07194f0b937d2df14f3cdd326c8d40c02931037044bacb624db block 52170699 (BEFORE the payment by 12391444 blocks) signer 0xbdbebd…15b2 [not a listed service]
+      R -> P  $14.000000
+  evidence 0xb50f562adda51c1cf4504f0b69ac308d7c636a235ec3993de3848a3f440a4f63 block 52220451 (BEFORE the payment by 12341692 blocks) signer 0x4b5c33…2226 [not a listed service]
+      R -> P  $16.500000
+  evidence 0xa7c15f7a8a18701b0207cf154dd902a96856bb3cd280ff163a73d9d9a88799cb block 52261720 (BEFORE the payment by 12300423 blocks) signer 0x4b5c33…2226 [not a listed service]
+      R -> P  $13.800000
+  all R->P transfers in the 60 days: 54 (before the payment 52), amounts ['1.850000', '10.040000', '10.660000', '10.760000', '13.430000', '13.800000', '14.000000', '14.700000']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 9/30  id a1efd041-4f67-4f72-a285-b729baecc0dc  class 2  amount $0.005000  when 2026-12-02T14:50:54.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xf23b2211407495bee39987cb86f4488b00c81d1d5502e7755d7e6eebf1cc150e block 65163393 (cache same) signer 0xe74817…0fae [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 263053 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  evidence 0xf9008ffe56ef3f706e592da02875ac5d430cf8615a268195824420566d4bc8d8 block 64910022 (BEFORE the payment by 253371 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439929
+  evidence 0x78479e5b907559119ab3938efb10c6b3bf6025567798c81bc6cd6fa530a5ff01 block 64919741 (BEFORE the payment by 243652 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.440004
+  all R->P transfers in the 60 days: 44 (before the payment 28), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 10/30  id 2592eba9-5277-4686-bf86-d9fd60836187  class 2  amount $0.005000  when 2026-12-02T00:14:20.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x0b7a80a1a0d2bd931b717e113d8c97264a4dd758bc9c9bda400c99b9cbe1bf59 block 64900423 (cache same) signer 0x67b9ce…62af [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 83 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  all R->P transfers in the 60 days: 44 (before the payment 1), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 1
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 11/30  id b92bf7c9-d896-4471-aec3-4ae0f796f0f4  class 2  amount $0.005000  when 2026-11-28T01:50:28.000Z  service coinbase
+  P 0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xa1cf2dbd40031df18e7898f5fbb967a75cc8d0d57f4e9210b3c1d4a8658ddaa1 block 63201262 (cache same) signer 0xe74817…0fae [coinbase] P->R direct
+  evidence 0xa0269c355166bcf2ee2d573fd729517fc0014b9907f7f3b0565ab3c1782a8597 block 63172087 (BEFORE the payment by 29175 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232429
+  evidence 0xe27f6fa27a1b28b5ab1a9de545bcf8375acfe7ca2930b3b1fa455b70e91ae7fd block 63181723 (BEFORE the payment by 19539 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232459
+  evidence 0x11d3b46fad95cd8de75f29457b863304647a58aceb62599730caf3cc4733a4c7 block 63191369 (BEFORE the payment by 9893 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232489
+  all R->P transfers in the 60 days: 45 (before the payment 4), amounts ['15.232429', '15.232459', '15.232489', '15.232519', '15.232549', '15.232579', '15.232609', '15.232639']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 12/30  id b0e3ae6b-fc59-4234-9c01-cf42bc6d1213  class 2  amount $0.005000  when 2026-12-03T00:35:02.000Z  service coinbase
+  P 0x1cd75cecc426ff06e2fdfa098c65a449376de095   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x8c72066e04dc70566693355d417955407523138fb64664e27e5a667b5c66f646 block 65338636 (cache same) signer 0x772003…ec38 [coinbase] P->R direct
+  evidence 0xa7296ad909d9646f1dc8aff5efbd38cd9a6e38c360596c036776d89ba2bb47b2 block 65328414 (BEFORE the payment by 10222 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.492524
+  evidence 0xc9e904ef57233077ac4da4d0b96b88a64a3a3ec5b5c147e73a19411ef5a8adb8 block 65338141 (BEFORE the payment by 495 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.492584
+  all R->P transfers in the 60 days: 25 (before the payment 2), amounts ['15.492524', '15.492584', '15.492614', '15.492644', '15.492689', '15.492734', '15.492779', '15.492809']
+  evidence transfers signed by a listed payment service: 0 of 2
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 13/30  id e7c670d6-9824-4548-96af-f64b6e02f751  class 2  amount $0.005000  when 2026-11-27T23:09:42.000Z  service coinbase
+  P 0xd88568c97b4b203e36a4bbf123e154d4507dd8c3   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x6e6ffc7d80a3fd9e3f6b076318e05f009170fb04135c892d0e8ce0f3b74efc18 block 63153032 (cache same) signer 0x68efaf…1164 [coinbase] P->R direct
+  evidence 0xe645ed00164da28837b5bc1cdba96137cf35549cbca51922b704a0913c971cf5 block 62737129 (BEFORE the payment by 415903 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.111169
+  evidence 0x6a26755fec1a28753164b58b31044835921b95f33a0302d1a67c8e00f50c043d block 62746742 (BEFORE the payment by 406290 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  evidence 0x9c8de269f8b0a43e5428dffb5a2203310d63ea606fd7317b8d890c5cccf684dc block 62756375 (BEFORE the payment by 396657 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  all R->P transfers in the 60 days: 45 (before the payment 44), amounts ['15.111169', '15.146169', '15.146199', '15.146229', '15.151229', '15.151259', '15.151289', '15.151349']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 14/30  id e9653c91-d5ca-46ff-81bc-a796a0b01fdb  class 2  amount $0.005000  when 2026-11-30T00:37:51.000Z  service coinbase
+  P 0x1bb875089e81af7ed70736b77cae06b12c1f6ff8   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x24b2044045a4161fa9c96e517f0be68cabe78ac4d526a3af022800ffce5a2c74 block 64043477 (cache same) signer 0x8f5cb6…e531 [coinbase] P->R direct
+  evidence 0x5f4651254796b4b2e98a52e40d85a0448ec6a1abd3886b75bec5c94d2de51b96 block 64033418 (BEFORE the payment by 10059 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.335069
+  evidence 0x48e2be885c4d163a8bf4503185ef56407dbcdc0055dba54494bcb784d3fb35c6 block 64043162 (BEFORE the payment by 315 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.365099
+  all R->P transfers in the 60 days: 45 (before the payment 2), amounts ['15.335069', '15.365099', '15.365129', '15.375129', '15.375159', '15.375189', '15.375249', '15.375279']
+  evidence transfers signed by a listed payment service: 0 of 2
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 15/30  id 414556bc-a650-4b6e-a5eb-9d0e5d7e2712  class 2  amount $0.005000  when 2026-12-02T01:53:11.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x07da3b1eed6737fdf5c6b0217ffdcdf1b7976caad57fa24d2b8e577006d8f3ad block 64930080 (cache same) signer 0x2a8940…eb5a [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 29740 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  evidence 0xf9008ffe56ef3f706e592da02875ac5d430cf8615a268195824420566d4bc8d8 block 64910022 (BEFORE the payment by 20058 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439929
+  evidence 0x78479e5b907559119ab3938efb10c6b3bf6025567798c81bc6cd6fa530a5ff01 block 64919741 (BEFORE the payment by 10339 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.440004
+  all R->P transfers in the 60 days: 44 (before the payment 4), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 16/30  id b82278fd-f573-41a2-9349-45fa45d1fed6  class 2  amount $0.005000  when 2026-12-01T02:03:23.000Z  service coinbase
+  P 0xbabcec85ea2e73dcf215430221da8f69a5efff48   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x7c991b8fcb4314bef26472cac32fa83cf9e21dc883a54cca0094a7b5f86d6725 block 64501141 (cache same) signer 0x8f5cb6…e531 [coinbase] P->R direct
+  evidence 0x3ee3953904d5f938041b4cb1ba7e6b15e7b82446b150ac15a14362f1bf2b41c5 block 64471619 (BEFORE the payment by 29522 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.416974
+  evidence 0x46f699e4bbae7ac45f5bdeb48684cf02254b1bb7b690f53c52f7fc2b8d0904b9 block 64481351 (BEFORE the payment by 19790 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.417019
+  evidence 0x8df89fa201270dba6369d69286c8fd42cd6757439a7671b668498144f3f3ca7b block 64491049 (BEFORE the payment by 10092 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.417049
+  all R->P transfers in the 60 days: 44 (before the payment 4), amounts ['15.416974', '15.417019', '15.417049', '15.417094', '15.417169', '15.417184', '15.417274', '15.417364']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 17/30  id 996e0eda-5637-4486-aace-c8b9b978fa1a  class 2  amount $0.005000  when 2026-11-28T17:25:42.000Z  service coinbase
+  P 0x66dd8d5976eee5d6e3b2c516055b7e9b9687d659   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xe5bb8bbd972cfa7176a336ffef06d1943981e3d46b9b8b8cb3395d76e922de1d block 63481832 (cache same) signer 0x4c934c…0205 [coinbase] P->R direct
+  evidence 0xa0269c355166bcf2ee2d573fd729517fc0014b9907f7f3b0565ab3c1782a8597 block 63172087 (BEFORE the payment by 309745 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232429
+  evidence 0xe27f6fa27a1b28b5ab1a9de545bcf8375acfe7ca2930b3b1fa455b70e91ae7fd block 63181723 (BEFORE the payment by 300109 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232459
+  evidence 0x11d3b46fad95cd8de75f29457b863304647a58aceb62599730caf3cc4733a4c7 block 63191369 (BEFORE the payment by 290463 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.232489
+  all R->P transfers in the 60 days: 45 (before the payment 33), amounts ['15.232429', '15.232459', '15.232489', '15.232519', '15.232549', '15.232579', '15.232609', '15.232639']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 18/30  id 0a30fee7-0764-42fa-93c8-418e0c4e90f6  class 2  amount $0.003000  when 2026-12-01T08:56:15.000Z  service coinbase
+  P 0x6159d0c198af6a711216b4e1a424e528d0e6eb82   R 0x2880edfff13100677bf97a3cbdf3bc34771c4e5e
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account'] | notes: []
+  payment 0xb506cfd1fce3b9483efc310e4785d054b014813d673c9a8d7851b7514fca8fa9 block 64624998 (cache same) signer 0x8f5cb6…e531 [coinbase] P->R direct
+  evidence 0xd73febb65d186d7e670990124af94e61aee39dc5b09de2d98d0f7b6211c9bf9d block 61737738 (BEFORE the payment by 2887260 blocks) signer 0x6159d0…eb82 [not a listed service]
+      R -> P  $10.003158
+  evidence 0xc0413c17815ec9101cfa7687209ca48703531c69c19ebe713e3872c0bb81cd97 block 63924733 (BEFORE the payment by 700265 blocks) signer 0x6159d0…eb82 [not a listed service]
+      R -> P  $10.051250
+  evidence 0xafc067772217c10c8ba3a95ba7d6738cd57b088f96f37044f345513e6711f5cc block 64613241 (BEFORE the payment by 11757 blocks) signer 0x6159d0…eb82 [not a listed service]
+      R -> P  $10.093000
+  all R->P transfers in the 60 days: 3 (before the payment 3), amounts ['10.003158', '10.051250', '10.093000']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 19/30  id ca2ccbc1-2230-4419-b3fa-3d93a81d5f1c  class 2  amount $0.005000  when 2026-12-02T15:55:25.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xd10db6facc0ae5a4e46493d75b950bc3e9668b774f55a5c1f55845bd90872e82 block 65182749 (cache same) signer 0x68efaf…1164 [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 282409 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  evidence 0xf9008ffe56ef3f706e592da02875ac5d430cf8615a268195824420566d4bc8d8 block 64910022 (BEFORE the payment by 272727 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439929
+  evidence 0x78479e5b907559119ab3938efb10c6b3bf6025567798c81bc6cd6fa530a5ff01 block 64919741 (BEFORE the payment by 263008 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.440004
+  all R->P transfers in the 60 days: 44 (before the payment 30), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 20/30  id d6eab42c-085e-4a5d-b10e-26537eb1a94c  class 2  amount $0.001000  when 2026-11-27T23:14:12.000Z  service coinbase
+  P 0x52af3e6d13f7c13ec887a2e69058a1432aa5b768   R 0x44adc7d3199486730d6346f2dc2424de97124700
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['payer is a contract (a delegated key account)', 'funded straight from a pooled account'] | notes: []
+  payment 0x1156da1c9b736078720ec5db40b5fd5c4785dedaa2cb1131ccc3af9b614a88bb block 63154386 (cache same) signer 0x67b9ce…62af [coinbase] P->R direct
+  evidence 0x5bf2297bc862e07194f0b937d2df14f3cdd326c8d40c02931037044bacb624db block 52170699 (BEFORE the payment by 10983687 blocks) signer 0xbdbebd…15b2 [not a listed service]
+      R -> P  $14.000000
+  evidence 0xb50f562adda51c1cf4504f0b69ac308d7c636a235ec3993de3848a3f440a4f63 block 52220451 (BEFORE the payment by 10933935 blocks) signer 0x4b5c33…2226 [not a listed service]
+      R -> P  $16.500000
+  evidence 0xa7c15f7a8a18701b0207cf154dd902a96856bb3cd280ff163a73d9d9a88799cb block 52261720 (BEFORE the payment by 10892666 blocks) signer 0x4b5c33…2226 [not a listed service]
+      R -> P  $13.800000
+  all R->P transfers in the 60 days: 54 (before the payment 47), amounts ['1.850000', '10.040000', '10.660000', '10.760000', '13.430000', '13.800000', '14.000000', '14.700000']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 21/30  id 69dc1389-0612-48cb-939c-8e5f9d5b31a8  class 2  amount $0.005000  when 2026-11-27T05:26:43.000Z  service coinbase
+  P 0xd88568c97b4b203e36a4bbf123e154d4507dd8c3   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x2b205060605b9d81135b7a48cffac1fc77d51c31487cc21cbef5efe60ea2d53a block 62834140 (cache same) signer 0x42dd53…4b00 [coinbase] P->R direct
+  evidence 0xe645ed00164da28837b5bc1cdba96137cf35549cbca51922b704a0913c971cf5 block 62737129 (BEFORE the payment by 97011 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.111169
+  evidence 0x6a26755fec1a28753164b58b31044835921b95f33a0302d1a67c8e00f50c043d block 62746742 (BEFORE the payment by 87398 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  evidence 0x9c8de269f8b0a43e5428dffb5a2203310d63ea606fd7317b8d890c5cccf684dc block 62756375 (BEFORE the payment by 77765 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  all R->P transfers in the 60 days: 45 (before the payment 11), amounts ['15.111169', '15.146169', '15.146199', '15.146229', '15.151229', '15.151259', '15.151289', '15.151349']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 22/30  id 4ed1429d-d8f9-4a86-a4d8-04fdc3cdeb2e  class 2  amount $0.001000  when 2026-12-01T05:46:04.000Z  service coinbase
+  P 0x52af3e6d13f7c13ec887a2e69058a1432aa5b768   R 0x44adc7d3199486730d6346f2dc2424de97124700
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['payer is a contract (a delegated key account)', 'funded straight from a pooled account'] | notes: []
+  payment 0xd1566e4c9572e7dce473a790b3dd5bb120a9eda5e2e46012f7755a4cec18997f block 64567944 (cache same) signer 0xb87e1a…5860 [coinbase] P->R direct
+  evidence 0x5bf2297bc862e07194f0b937d2df14f3cdd326c8d40c02931037044bacb624db block 52170699 (BEFORE the payment by 12397245 blocks) signer 0xbdbebd…15b2 [not a listed service]
+      R -> P  $14.000000
+  evidence 0xb50f562adda51c1cf4504f0b69ac308d7c636a235ec3993de3848a3f440a4f63 block 52220451 (BEFORE the payment by 12347493 blocks) signer 0x4b5c33…2226 [not a listed service]
+      R -> P  $16.500000
+  evidence 0xa7c15f7a8a18701b0207cf154dd902a96856bb3cd280ff163a73d9d9a88799cb block 52261720 (BEFORE the payment by 12306224 blocks) signer 0x4b5c33…2226 [not a listed service]
+      R -> P  $13.800000
+  all R->P transfers in the 60 days: 54 (before the payment 52), amounts ['1.850000', '10.040000', '10.660000', '10.760000', '13.430000', '13.800000', '14.000000', '14.700000']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 23/30  id 2dca2c6d-5230-476e-8c62-9fc680a86450  class 2  amount $0.005000  when 2026-11-30T23:20:39.000Z  service coinbase
+  P 0x1bb875089e81af7ed70736b77cae06b12c1f6ff8   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xae8a8478192110b32a16ed6ecf14d955e7d2e92ca3834722c16f87dd398186ef block 64452319 (cache same) signer 0x42dd53…4b00 [coinbase] P->R direct
+  evidence 0x5f4651254796b4b2e98a52e40d85a0448ec6a1abd3886b75bec5c94d2de51b96 block 64033418 (BEFORE the payment by 418901 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.335069
+  evidence 0x48e2be885c4d163a8bf4503185ef56407dbcdc0055dba54494bcb784d3fb35c6 block 64043162 (BEFORE the payment by 409157 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.365099
+  evidence 0x23062c04cdc1af5c5b2e3a9b1bd6ee9ee6c02834d6086c09d2dae48c3fe32dfc block 64052930 (BEFORE the payment by 399389 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.365099
+  all R->P transfers in the 60 days: 45 (before the payment 44), amounts ['15.335069', '15.365099', '15.365129', '15.375129', '15.375159', '15.375189', '15.375249', '15.375279']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 24/30  id e90d9d8d-4e01-40c4-bb54-4e4d9cb9ba8f  class 2  amount $0.005000  when 2026-11-26T23:31:29.000Z  service coinbase
+  P 0xe1d1623532923ae49076d7e130ac9723e5182253   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x2942bbbd67b6b0aaa49aff10bd1f9670a821d69c31bc28ab52043f1f8f96b63c block 62727570 (cache same) signer 0x97acce…a016 [coinbase] P->R direct
+  evidence 0x3b2d031f86c41065f1bb82b02dabe14358a8d6915c3f6184b1c001ad8b552236 block 62312555 (BEFORE the payment by 415015 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.044639
+  evidence 0x186ae85f8188919d1b2b4f0b9a55d037327e2205598b950687a9debd3d7a792c block 62322194 (BEFORE the payment by 405376 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.044684
+  evidence 0x448e851554367a0cd3d42bb7637ebb23e7394bad5d68786ff69aef0d387e4870 block 62331863 (BEFORE the payment by 395707 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.049714
+  all R->P transfers in the 60 days: 44 (before the payment 44), amounts ['15.044639', '15.044684', '15.049714', '15.049774', '15.054804', '15.054864', '15.079879', '15.079939']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 25/30  id e1e106a9-4e91-4291-b9ee-e650ef11baa5  class 2  amount $0.005000  when 2026-12-02T22:25:11.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xe808d3f44875cfe0abde05c8d54899ab4e1a113ca190636c7ef56fce67327e43 block 65299680 (cache same) signer 0xe72f0a…b1b8 [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 399340 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  evidence 0xf9008ffe56ef3f706e592da02875ac5d430cf8615a268195824420566d4bc8d8 block 64910022 (BEFORE the payment by 389658 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439929
+  evidence 0x78479e5b907559119ab3938efb10c6b3bf6025567798c81bc6cd6fa530a5ff01 block 64919741 (BEFORE the payment by 379939 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.440004
+  all R->P transfers in the 60 days: 44 (before the payment 42), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 26/30  id b70d99d1-9b29-4aa5-a7f9-3d8332d40053  class 2  amount $0.005000  when 2026-11-30T22:48:15.000Z  service coinbase
+  P 0x1bb875089e81af7ed70736b77cae06b12c1f6ff8   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x50b5e462eecc52a6208fbf438997acddb5e2e6f6e7534f0f274b1865dfb3e0db block 64442601 (cache same) signer 0x64cc42…1f0a [coinbase] P->R direct
+  evidence 0x5f4651254796b4b2e98a52e40d85a0448ec6a1abd3886b75bec5c94d2de51b96 block 64033418 (BEFORE the payment by 409183 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.335069
+  evidence 0x48e2be885c4d163a8bf4503185ef56407dbcdc0055dba54494bcb784d3fb35c6 block 64043162 (BEFORE the payment by 399439 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.365099
+  evidence 0x23062c04cdc1af5c5b2e3a9b1bd6ee9ee6c02834d6086c09d2dae48c3fe32dfc block 64052930 (BEFORE the payment by 389671 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.365099
+  all R->P transfers in the 60 days: 45 (before the payment 43), amounts ['15.335069', '15.365099', '15.365129', '15.375129', '15.375159', '15.375189', '15.375249', '15.375279']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 27/30  id f17f21ca-0915-4ef8-9710-70c4c8cb13cc  class 2  amount $0.005000  when 2026-12-02T12:39:28.000Z  service coinbase
+  P 0x9e067dffb6923e212a2028db726775f7e000ab4d   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xbc8331abc5875ab72646b01c43883db23f8555fc89225f06dff2c92c8834c2d0 block 65123966 (cache same) signer 0xa32ccd…d101 [coinbase] P->R direct
+  evidence 0xb481b0e2176212c6da3356325b5e947f3fa0a0dac4a499d0d14fe33e5309720b block 64900340 (BEFORE the payment by 223626 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439914
+  evidence 0xf9008ffe56ef3f706e592da02875ac5d430cf8615a268195824420566d4bc8d8 block 64910022 (BEFORE the payment by 213944 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.439929
+  evidence 0x78479e5b907559119ab3938efb10c6b3bf6025567798c81bc6cd6fa530a5ff01 block 64919741 (BEFORE the payment by 204225 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.440004
+  all R->P transfers in the 60 days: 44 (before the payment 24), amounts ['15.439914', '15.439929', '15.440004', '15.440079', '15.440094', '15.440139', '15.440184', '15.440199']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 28/30  id e2a3807c-29eb-45f0-8051-7de7f73299e2  class 2  amount $0.005000  when 2026-11-27T04:22:01.000Z  service coinbase
+  P 0xd88568c97b4b203e36a4bbf123e154d4507dd8c3   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x31fa395faba0f919c32d0fadc60c1a89e6e05bb6cbcb5ada4613dea85b5d995d block 62814729 (cache same) signer 0x4c934c…0205 [coinbase] P->R direct
+  evidence 0xe645ed00164da28837b5bc1cdba96137cf35549cbca51922b704a0913c971cf5 block 62737129 (BEFORE the payment by 77600 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.111169
+  evidence 0x6a26755fec1a28753164b58b31044835921b95f33a0302d1a67c8e00f50c043d block 62746742 (BEFORE the payment by 67987 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  evidence 0x9c8de269f8b0a43e5428dffb5a2203310d63ea606fd7317b8d890c5cccf684dc block 62756375 (BEFORE the payment by 58354 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.146169
+  all R->P transfers in the 60 days: 45 (before the payment 9), amounts ['15.111169', '15.146169', '15.146199', '15.146229', '15.151229', '15.151259', '15.151289', '15.151349']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 29/30  id 6c12e1ae-29ca-4541-ab1f-2eab7a6d2ab8  class 2  amount $0.005000  when 2026-11-26T13:21:18.000Z  service coinbase
+  P 0xe1d1623532923ae49076d7e130ac9723e5182253   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x81e4b8088b6f1dfc30de40c4deafba92661889476aea33c3af729171ad181fea block 62544516 (cache same) signer 0x93f660…be44 [coinbase] P->R direct
+  evidence 0x3b2d031f86c41065f1bb82b02dabe14358a8d6915c3f6184b1c001ad8b552236 block 62312555 (BEFORE the payment by 231961 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.044639
+  evidence 0x186ae85f8188919d1b2b4f0b9a55d037327e2205598b950687a9debd3d7a792c block 62322194 (BEFORE the payment by 222322 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.044684
+  evidence 0x448e851554367a0cd3d42bb7637ebb23e7394bad5d68786ff69aef0d387e4870 block 62331863 (BEFORE the payment by 212653 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.049714
+  all R->P transfers in the 60 days: 44 (before the payment 25), amounts ['15.044639', '15.044684', '15.049714', '15.049774', '15.054804', '15.054864', '15.079879', '15.079939']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+ruled_out 30/30  id 9976c335-95fe-4c57-9f89-6a9e50342a95  class 2  amount $0.005000  when 2026-11-26T21:56:26.000Z  service coinbase
+  P 0xe1d1623532923ae49076d7e130ac9723e5182253   R 0x589a2314a2e05f45e40c4823da3ba58d421db3d8
+  reason: the recipient sent USDC to the payer before the payment
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x0f441d2db25143b3b8e2d8b2bed29e3517e923a6149e3c90ea6ff3b0f9c62ada block 62699056 (cache same) signer 0xe72f0a…b1b8 [coinbase] P->R direct
+  evidence 0x3b2d031f86c41065f1bb82b02dabe14358a8d6915c3f6184b1c001ad8b552236 block 62312555 (BEFORE the payment by 386501 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.044639
+  evidence 0x186ae85f8188919d1b2b4f0b9a55d037327e2205598b950687a9debd3d7a792c block 62322194 (BEFORE the payment by 376862 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.044684
+  evidence 0x448e851554367a0cd3d42bb7637ebb23e7394bad5d68786ff69aef0d387e4870 block 62331863 (BEFORE the payment by 367193 blocks) signer 0x589a23…b3d8 [not a listed service]
+      R -> P  $15.049714
+  all R->P transfers in the 60 days: 44 (before the payment 41), amounts ['15.044639', '15.044684', '15.049714', '15.049774', '15.054804', '15.054864', '15.079879', '15.079939']
+  evidence transfers signed by a listed payment service: 0 of 3
+  machine check: payment True, evidence True
+====================================================================================================
+nothing_found 1/30  id b26784eb-739e-4bc9-acb5-65a2719d6dbd  class 6  amount $0.001000  when 2026-11-26T22:29:40.000Z  service fluxa
+  P 0x9d9438c6b568a3bda944e6bc1ae59bfcab929494   R 0xfe802b35182f49778eec14db3153fcb8b92a47ee
+  reason: nothing found against it
+  flags: ['no funding found inside the 60 days'] | notes: []
+  payment 0x9a32e5df7232d28308642e2c32221c8ffc8b8222cee415b919ae9f45429af7d8 block 62709026 (cache same) signer 0x7f72a0…4a3b [fluxa] P->PT->R
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 0 (all 60 days: 0); same block: 0
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 1.940682; just before the payment: 0.859682; transfers in before the payment (trace): $0.000000; start + in covers the balance before
+====================================================================================================
+nothing_found 2/30  id 34b9e9d5-ce06-477a-a384-272a951baf20  class 6  amount $0.019500  when 2026-11-26T14:31:56.000Z  service coinbase
+  P 0x9655ee24350117ed53e044af9e0d90878c60a715   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xed75c31ceda74267e2380e55a25cf0788d14c5b664eac5eaf49bdac16c99fc1c block 62565706 (cache same) signer 0x8f5cb6…e531 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 4); same block: 0
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $25.090000 first block 55698339  code 0 nonce 24224 pooled True  
+      0x3673a83f3e7b25d4f613a2c6dd6d4bff69652bf5  1 transfer(s) $20.000000 first block 53818549  code 0 nonce 5 pooled False  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 55587643  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 2.734500; transfers in before the payment (trace): $45.190000; start + in covers the balance before
+====================================================================================================
+nothing_found 3/30  id f2825220-2c62-4df3-9632-117a74405dfd  class 6  amount $0.010000  when 2026-11-30T08:07:54.000Z  service coinbase
+  P 0x913af219cd047d737651b739d717aebb17b78e36   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x4cdbf6e7b1e62f3cd0bf9be7425f6792546505ef1bb44f275005e83a880be3fd block 64178495 (cache same) signer 0x68a96f…7863 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0x2f90d6e54fdcd385110fa59ebf5fb47e21f90f49  8 transfer(s) $9.650000 first block 53513524  code 23 deleg nonce 1345 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  3 transfer(s) $7.180000 first block 55707145  code 0 nonce 24224 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 55577971  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 0.920000; transfers in before the payment (trace): $16.930000; start + in covers the balance before
+====================================================================================================
+nothing_found 4/30  id fa60a00e-5e1c-4bcb-adf7-60d8040e6db3  class 6  amount $0.001000  when 2026-12-03T02:00:44.000Z  service coinbase
+  P 0x0c5e2dedc081966581643bb48c4b0e8eae6c82ea   R 0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account'] | notes: []
+  payment 0x87038e11989d1c67f17c3882860a3d2765886c180ee4c1bcd4db1942ed6358bb block 65364345 (cache same) signer 0x59b7eb…e704 [coinbase] P->R direct
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 1 (all 60 days: 1); same block: 0
+      0x90552ca53592dfa96c887400ddab964b2824ff02  4 transfer(s) $4.150000 first block 58635590  code 0 nonce 3225 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 1.774000; transfers in before the payment (trace): $4.150000; start + in covers the balance before
+====================================================================================================
+nothing_found 5/30  id 244054d6-5be8-4748-bb61-a9b1d215ae6b  class 6  amount $0.018500  when 2026-11-29T18:51:42.000Z  service coinbase
+  P 0xea630b6261a45de9b15fc78c6e62f7768503eabf   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x01de1aae315f20de563d548e6c20d711c4cf1fb6dc02a7104bd49084f0f39cc7 block 63939634 (cache same) signer 0x4c934c…0205 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 4 (all 60 days: 4); same block: 0
+      0x2130550ce61d1655bd65391322fd6ad363d9731f  11 transfer(s) $1273.080017 first block 54392994  code 0 nonce 21 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $260.000000 first block 58929363  code 0 nonce 24224 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 60462919  code 0 nonce 15412 pooled True  
+      0x21309f831bda358772d8a1c3b1af925b859f731f  1 transfer(s) $0.000060 first block 59985591  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 63.131077; transfers in before the payment (trace): $1533.180077; start + in covers the balance before
+====================================================================================================
+nothing_found 6/30  id efb17b16-1818-4942-ba23-cb3cf8d7e308  class 6  amount $0.018500  when 2026-12-02T23:26:00.000Z  service coinbase
+  P 0xe0570e113cdd11ae1b682d8c346431fd4a89c070   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xf8c5343b6a313e8d7fa2a6903a9ad1b386ea711ea1a9b95701d1b2354c79145e block 65317926 (cache same) signer 0x4c934c…0205 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 5 (all 60 days: 5); same block: 0
+      0x6d4c859340b113a19ef8cf337c7734e1f4599445  30 transfer(s) $977.021506 first block 53099560  code 0 nonce 317 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  3 transfer(s) $320.000000 first block 58929409  code 0 nonce 24224 pooled True  
+      0x8ec706eeb50c79b892f2afdde706d3974bb49653  1 transfer(s) $10.485686 first block 53424579  code 23 deleg nonce 71 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 53099512  code 0 nonce 15412 pooled True  
+      0x6d4c2b2adfd24164fe113cc7840f4569f6969445  1 transfer(s) $0.000027 first block 63784402  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 81.947491; transfers in before the payment (trace): $1307.607219; start + in covers the balance before
+====================================================================================================
+nothing_found 7/30  id 93fafec9-a7a7-41d2-ba27-c67296078010  class 6  amount $0.010000  when 2026-12-02T02:11:02.000Z  service coinbase
+  P 0x8ba706a02b3333554b87c89b2b2c97d03d376ead   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xf7ea84d86533abd882abed95152d8bb6beafa6ead2b45309811e26174b48bf1b block 64935433 (cache same) signer 0xca5e87…c70d [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  4 transfer(s) $13.150000 first block 55702019  code 0 nonce 24224 pooled True  
+      0x3b1d1b3a121d057983c84ee080e369b17ab04596  3 transfer(s) $7.000000 first block 53476262  code 23 deleg nonce 870 pooled True  
+      0xba75325af4e205ab4c624ce467f61d5f1906502c  1 transfer(s) $5.191915 first block 60159149  code 23 deleg nonce 168 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 6.741915; transfers in before the payment (trace): $25.341915; start + in covers the balance before
+====================================================================================================
+nothing_found 8/30  id 55bc590c-df14-4153-8d64-fb2b59ac4ac7  class 6  amount $0.018500  when 2026-12-01T17:24:11.000Z  service coinbase
+  P 0x2d6bc27090d69be879779a9422433f0e0453f06d   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xc56243b513d1c6493c468695412f7ac0da4c73843aceafa8083b317648295af4 block 64777379 (cache same) signer 0x4c934c…0205 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 10 (all 60 days: 10); same block: 0
+      0x17fe9197970454875df742a74b74ed5f984b645a  19 transfer(s) $1695.000000 first block 53231742  code 209 nonce 1 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  3 transfer(s) $1600.000000 first block 58929326  code 0 nonce 24224 pooled True  
+      0x064c41f3112402e34e668013352b320e39d48f9a  2 transfer(s) $803.000000 first block 53440963  code 0 nonce 556 pooled False  
+      0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771  4 transfer(s) $355.600329 first block 53267934  code 0 nonce 107243 pooled True  
+      0xce43851485f437005ef3c1821e250c4d3c53b946  1 transfer(s) $99.800000 first block 57004341  code 209 nonce 1 pooled True  
+      0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055  1 transfer(s) $44.800000 first block 53236658  code 209 nonce 1 pooled True  
+      0x837a41dc1276911b59282b5ce60118511fb51f04  1 transfer(s) $10.000000 first block 53204838  code 0 nonce 3 pooled False  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 53204357  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 652.697064; transfers in before the payment (trace): $4608.300410; start + in covers the balance before
+====================================================================================================
+nothing_found 9/30  id a354f833-4e3c-4107-a8be-ee210640b880  class 6  amount $0.010000  when 2026-12-02T13:34:33.000Z  service coinbase
+  P 0x55c103bad2e8ee615cba34866335e83ac42c54aa   R 0x7bcd1f84a601f941e883892992a73ce87d7ca2d9
+  reason: nothing found against it
+  flags: [] | notes: []
+  payment 0x68fa77390f04ba581ee56f81fe73d8bd2bc303c68382c53a33b89365dd5edcc6 block 65140490 (cache same) signer 0x14fda1…4e52 [coinbase] P->R direct
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0x07fbca218b0a0a35244e0025a036fa85a6dc97dc  124 transfer(s) $119.886960 first block 52167815  code 0 nonce 811 pooled False  
+      0xfa577469a85edcc7f40f6dedb3d299ef714cdc85  14 transfer(s) $0.070000 first block 62178493  code 0 nonce 59 pooled False  
+      0xc751344ee09b5159160173f77d4a1169bcd386a1  1 transfer(s) $0.005000 first block 53419930  code 0 nonce 0 pooled False  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 1.397100; transfers in before the payment (trace): $119.961960; start + in covers the balance before
+====================================================================================================
+nothing_found 10/30  id 63cb539b-9d2c-4952-b1fd-b81b0d81d460  class 6  amount $0.010000  when 2026-11-26T12:39:43.000Z  service coinbase
+  P 0x182fbd69a6cff166657da307bfe898ed9c6a4b57   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xfc417c327a95d5b4455f2f3e965b57816ef6eebee2ad0e208930077b69dcc9ed block 62532038 (cache same) signer 0x68a96f…7863 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0x68f7a518fdc0eaf86757a8c99a5cd3cbecac2673  3 transfer(s) $9.000000 first block 59125516  code 23 deleg nonce 1548 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $5.750000 first block 59027084  code 0 nonce 24224 pooled True  
+      0x4b3f1b019f6924b42a41d987a8e7bd849816ca20  1 transfer(s) $5.000000 first block 55634297  code 23 deleg nonce 356 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 3.650000; transfers in before the payment (trace): $19.750000; start + in covers the balance before
+====================================================================================================
+nothing_found 11/30  id 2f50f5d4-a606-408a-bcf8-e772435c5359  class 6  amount $0.018500  when 2026-11-29T22:05:52.000Z  service coinbase
+  P 0x179c94e8cb6e30f2f74e1dd467502aa92d21298e   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x7124d0a67c2b376bf870ca08412117f7380ba35742899dc164f99d623fd73b7c block 63997882 (cache same) signer 0x8f5cb6…e531 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 5 (all 60 days: 5); same block: 0
+      0x0e6cc5cfe98591e39982b139d4602f39725d6e42  4 transfer(s) $71.031076 first block 59612884  code 23 deleg nonce 62 pooled True  
+      0x4e5bc1cd2c421ecfef65395b3237f90a97178c55  2 transfer(s) $69.980000 first block 59919908  code 0 nonce 31368 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  1 transfer(s) $40.000000 first block 61734133  code 0 nonce 24224 pooled True  
+      0xd2182fdbff8960fbb844169fe69bf74a70142b5d  1 transfer(s) $22.000000 first block 61795331  code 0 nonce 2 pooled False  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 59708926  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 62.395076; transfers in before the payment (trace): $203.111076; start + in covers the balance before
+====================================================================================================
+nothing_found 12/30  id b2e78d0e-b76d-4f53-a917-119f22c67358  class 6  amount $0.002000  when 2026-11-27T09:15:23.000Z  service coinbase
+  P 0xf50c2763d909416a72545d392b993786d229b034   R 0xa9dd7cc9cbf0e05551332209289f04be36bc2315
+  reason: nothing found against it
+  flags: ['no funding found inside the 60 days'] | notes: []
+  payment 0xd4f1d4d4690eb1794e0731a0f6876258414dd6951131f69bed56a9a6df3b02ab block 62902738 (cache same) signer 0x93f660…be44 [coinbase] P->R direct
+  R outgoing traced: True; R paid 1 distinct accounts in the 60 days (1 transfers)
+  funders of P before the payment: 0 (all 60 days: 0); same block: 0
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 39.407577; just before the payment: 1.843577; transfers in before the payment (trace): $0.000000; start + in covers the balance before
+====================================================================================================
+nothing_found 13/30  id 4433adbe-07c7-46f9-9d02-3a2c18bcabc7  class 6  amount $0.018500  when 2026-11-29T14:45:19.000Z  service coinbase
+  P 0x90686ca63ed8660d86c958b6ff4b8d24ff0a1562   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x91af41bb26789a6aab7718a754d213c20fb38d3f41669835f5c677962d55ff65 block 63865721 (cache same) signer 0xca5e87…c70d [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 5 (all 60 days: 6); same block: 0
+      0xde497bcf5aa4b6822fecf2e257112ef967e8eb52  2 transfer(s) $655.774050 first block 63201486  code 0 nonce 6 pooled False  
+      0xa461b9ff8b6fa213b1bc62eb077e8ffcbc34afe3  3 transfer(s) $406.900000 first block 59861418  code 0 nonce 482 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  1 transfer(s) $2.500000 first block 61774982  code 0 nonce 24224 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 59861245  code 0 nonce 15412 pooled True  
+      0xa4616c3627c74ee5b93155e778f5acc7438eafe3  1 transfer(s) $0.000025 first block 61895838  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 28.298025; transfers in before the payment (trace): $1065.274075; start + in covers the balance before
+====================================================================================================
+nothing_found 14/30  id bf3246c1-faad-44b9-9747-12b43f51c3e1  class 6  amount $0.037876  when 2026-12-02T12:34:19.000Z  service coinbase
+  P 0x0db94a9388f2d284118a34c1264f9226cb5a717b   R 0xe9030014f5dae217d0a152f02a043567b16c1abf
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account'] | notes: []
+  payment 0x19973b9fe8dcfcd41905cfc6cdc516ac3ccab2c53c62d93cb91396c1711b188c block 65122421 (cache same) signer 0x2a8940…eb5a [coinbase] P->R direct
+  R outgoing traced: True; R paid 1 distinct accounts in the 60 days (2 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0xd1d60bdbd02946d90922bd6d0f55120d1f90d29c  1 transfer(s) $149.854207 first block 59024936  code 0 nonce 1 pooled False  
+      0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f  1 transfer(s) $143.762674 first block 64976330  code 0 nonce 509956 pooled True  
+      0xb31fc7322dbfbe61c0ae578a00f4771c9fbe30af  1 transfer(s) $40.000000 first block 52812229  code 0 nonce 3 pooled False  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 7.964756; transfers in before the payment (trace): $333.616881; start + in covers the balance before
+====================================================================================================
+nothing_found 15/30  id 796686ca-12fd-4bd0-a881-d28c7181a44d  class 6  amount $0.018500  when 2026-11-29T21:26:41.000Z  service coinbase
+  P 0x0c073e8266a02d734274fc51b3952c6ed63eb964   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x1503db12d4fcc64069a5ada88d45ec901ed8b06b59706f41560dac33e00f7e54 block 63986128 (cache same) signer 0x93f660…be44 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0x8b43236439d34efe021441e1a64176d460487bc5  25 transfer(s) $2401.200000 first block 52182627  code 0 nonce 341 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  4 transfer(s) $1460.000000 first block 52296596  code 0 nonce 24224 pooled True  
+      0x8b4bf18fa433b99f454ae19ff9ab1f1b74987bc5  1 transfer(s) $0.000035 first block 52513066  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 11.790050; just before the payment: 217.560085; transfers in before the payment (trace): $3861.200035; start + in covers the balance before
+====================================================================================================
+nothing_found 16/30  id 4b9ab47a-8200-44de-a957-17e14464f649  class 6  amount $0.018500  when 2026-11-28T12:53:30.000Z  service coinbase
+  P 0x09f4a7fb4c51fcd394702a5c5a5a55f3b55bc4df   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x31bc78ea8cad7d65ea04ef27f4f15612586d1d0fcdfed5a96ab4ea05fc52c7eb block 63400176 (cache same) signer 0x67b9ce…62af [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 4 (all 60 days: 5); same block: 0
+      0x76113d4f704b2d36f6d506cbeab3cc7c047a167f  11 transfer(s) $726.179001 first block 52442235  code 0 nonce 22 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  7 transfer(s) $88.820000 first block 52511189  code 0 nonce 24224 pooled True  
+      0xbe3ff61f2e18eb45ad6667b9473db539569a6af0  4 transfer(s) $19.203100 first block 52769947  code 23 deleg nonce 800 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 52901098  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 14.084000; transfers in before the payment (trace): $834.302101; start + in covers the balance before
+====================================================================================================
+nothing_found 17/30  id e12a128f-e897-4ba4-8b5f-2e27d410f62a  class 6  amount $0.001000  when 2026-12-01T15:11:06.000Z  service fluxa
+  P 0x4efde471939ae47ec01cfbefa42f26b005c45172   R 0xfe802b35182f49778eec14db3153fcb8b92a47ee
+  reason: nothing found against it
+  flags: ['no funding found inside the 60 days'] | notes: []
+  payment 0x8b8e92c28670de78f1f2034339852c1d7bab456ba2e03d20c76eda4c92cacedc block 64737456 (cache same) signer 0x7f72a0…4a3b [fluxa] P->PT->R
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 0 (all 60 days: 0); same block: 0
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 3.762466; just before the payment: 2.614466; transfers in before the payment (trace): $0.000000; start + in covers the balance before
+====================================================================================================
+nothing_found 18/30  id 3342706f-8be5-42f9-9393-1c0559c1271a  class 6  amount $0.018500  when 2026-11-27T01:41:14.000Z  service coinbase
+  P 0x8bb74f266459241067320e0301794d7dfe2fe0d4   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x5584c1283ed30ecc976011ca1e495784c0dc3af2c988282b39e05dcd40071901 block 62766492 (cache same) signer 0x625d8a…ac39 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 2 (all 60 days: 2); same block: 0
+      0xc744ed022b3fbd11d3efef45c423422f376d524a  5 transfer(s) $572.579582 first block 57420071  code 23 deleg nonce 6 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $260.000000 first block 58929374  code 0 nonce 24224 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 85.179582; transfers in before the payment (trace): $832.579582; start + in covers the balance before
+====================================================================================================
+nothing_found 19/30  id 661e2e3c-53f2-4c37-84d8-d50128353d90  class 6  amount $0.001000  when 2026-11-28T14:40:26.000Z  service fluxa
+  P 0x52ecd08baf7794d8e78286ac51736d2117375cff   R 0xfe802b35182f49778eec14db3153fcb8b92a47ee
+  reason: nothing found against it
+  flags: ['no funding found inside the 60 days'] | notes: []
+  payment 0x110b52c0f3df600a64dbc296ed6d2e118c191be1907dcb55dc5530c8af073b96 block 63432255 (cache same) signer 0x7f72a0…4a3b [fluxa] P->PT->R
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 0 (all 60 days: 0); same block: 0
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 6.435426; just before the payment: 5.283426; transfers in before the payment (trace): $0.000000; start + in covers the balance before
+====================================================================================================
+nothing_found 20/30  id aec16087-bd0b-4eab-8fea-d96afb1587c1  class 6  amount $0.018500  when 2026-12-01T21:30:41.000Z  service coinbase
+  P 0x0c073e8266a02d734274fc51b3952c6ed63eb964   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x30403a61aa8d2491ad6f41f789bb1ca8ba02954bc1d77bc3ebbf2fb937e3e2c7 block 64851328 (cache same) signer 0x68efaf…1164 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0x8b43236439d34efe021441e1a64176d460487bc5  27 transfer(s) $2701.200000 first block 52182627  code 0 nonce 341 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  5 transfer(s) $1940.000000 first block 52296596  code 0 nonce 24224 pooled True  
+      0x8b4bf18fa433b99f454ae19ff9ab1f1b74987bc5  1 transfer(s) $0.000035 first block 52513066  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 11.790050; just before the payment: 411.559585; transfers in before the payment (trace): $4641.200035; start + in covers the balance before
+====================================================================================================
+nothing_found 21/30  id 2a5e336c-9227-4cac-a092-31ee79bb5175  class 6  amount $0.018500  when 2026-11-30T12:36:56.000Z  service coinbase
+  P 0x2d6bc27090d69be879779a9422433f0e0453f06d   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x7941702d4318abef41707994a9f2b1bb14b97483a3d149b9a3743ab96a5b6779 block 64259206 (cache same) signer 0x4c934c…0205 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 8 (all 60 days: 10); same block: 0
+      0x17fe9197970454875df742a74b74ed5f984b645a  16 transfer(s) $1345.000000 first block 53231742  code 209 nonce 1 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $960.000000 first block 58929326  code 0 nonce 24224 pooled True  
+      0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771  4 transfer(s) $355.600329 first block 53267934  code 0 nonce 107243 pooled True  
+      0x064c41f3112402e34e668013352b320e39d48f9a  1 transfer(s) $120.000000 first block 53440963  code 0 nonce 556 pooled False  
+      0xce43851485f437005ef3c1821e250c4d3c53b946  1 transfer(s) $99.800000 first block 57004341  code 209 nonce 1 pooled True  
+      0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055  1 transfer(s) $44.800000 first block 53236658  code 209 nonce 1 pooled True  
+      0x837a41dc1276911b59282b5ce60118511fb51f04  1 transfer(s) $10.000000 first block 53204838  code 0 nonce 3 pooled False  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 53204357  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 20.579829; transfers in before the payment (trace): $2935.300329; start + in covers the balance before
+====================================================================================================
+nothing_found 22/30  id bc8b90ec-4307-480d-88b6-27c9fe786545  class 6  amount $0.020000  when 2026-11-27T11:41:56.000Z  service coinbase
+  P 0x9d3d9410be95fa1d230734b961997427fc61d837   R 0x4df66b6c140778fe0717880a7c6dde5ea53acdea
+  reason: nothing found against it
+  flags: ['payer also receives x402 payments', 'payer paid more than 20 recipients in the week', 'funded straight from a pooled account'] | notes: []
+  payment 0x303035e0b9d0c75cb46c9efa30fa460f654f35ce602ee4f237c866f6831b81fd block 62946702 (cache same) signer 0xa32ccd…d101 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (11 transfers)
+  funders of P before the payment: 11 (all 60 days: 12); same block: 0
+      0x1887fa9edadeab7562b01cc3f4fa246ace2c3cdd  5 transfer(s) $1799.993512 first block 52237371  code 0 nonce 166271 pooled True  
+      0x72c573fd7de6a3dec3035d48db938ebf733d159b  731 transfer(s) $90.057022 first block 52641311  code 0 nonce 0 pooled False  
+      0x2a27b35898a53748bde7fc60a700c247e6656086  18 transfer(s) $13.785089 first block 52581508  code 0 nonce 3 pooled False  
+      0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8  113 transfer(s) $1.130000 first block 52183340  code 0 nonce 50445 pooled True  
+      0xe4c16d163d80fd972e6e1e9b94bc71c5fbe5a9c5  28 transfer(s) $0.221730 first block 60154534  code 0 nonce 0 pooled False  
+      0x65eda17cceb66844efe862d4062d664b33960888  61 transfer(s) $0.203960 first block 53834629  code 0 nonce 0 pooled False  
+      0x23bf6bfe9aa60ef2a4c8e24dd1e97ba7651981e5  18 transfer(s) $0.063000 first block 52306730  code 0 nonce 0 pooled False  
+      0x3f691205b2baba7ddccb8d30108d3057c5c6047a  1 transfer(s) $0.020000 first block 62250885  code 0 nonce 0 pooled False  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 45.731173; just before the payment: 281.348281; transfers in before the payment (trace): $1905.495313; start + in covers the balance before
+====================================================================================================
+nothing_found 23/30  id 841371af-f571-446f-8a48-74960dbe4f92  class 6  amount $0.020000  when 2026-11-27T13:51:47.000Z  service coinbase
+  P 0x79b270f4c4e682f4f6a3191de43ff268f27a91fb   R 0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x097fd0c47b7239c59fc4baa46255bf4882bf2a54eb84ca1b1a183011d454622b block 62985661 (cache same) signer 0x64cc42…1f0a [coinbase] P->R direct
+  R outgoing traced: True; R paid 3 distinct accounts in the 60 days (9 transfers)
+  funders of P before the payment: 2 (all 60 days: 2); same block: 0
+      0x004a5375ae8a0c3c66676d49de51fc1dc7d537df  1 transfer(s) $5.000000 first block 59139601  code 23 deleg nonce 1979 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  1 transfer(s) $1.810000 first block 61777232  code 0 nonce 24224 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 0.380000; transfers in before the payment (trace): $6.810000; start + in covers the balance before
+====================================================================================================
+nothing_found 24/30  id 211e5054-26c3-419e-ae2f-b08d1925c9bf  class 6  amount $0.018500  when 2026-11-29T12:44:52.000Z  service coinbase
+  P 0x740ce3394a4b3ebc9d0aeb2ecfe3646378cacafa   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xcb596dd80b327f71547023e60c0cd204c09e2d5f2c46756b1a44e6f60d40dd33 block 63829583 (cache same) signer 0xca5e87…c70d [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 3 (all 60 days: 3); same block: 0
+      0xe21dcaf55edd1c3fb1e9dd1c5b8daeac7b95fadc  10 transfer(s) $1080.918473 first block 52860681  code 61 nonce 1 pooled True  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  4 transfer(s) $500.000000 first block 52296595  code 0 nonce 24224 pooled True  
+      0x5cb8670d637f465741c4102bc0c9f53c18376e24  5 transfer(s) $493.592961 first block 56863290  code 61 nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 89.960000; just before the payment: 80.815934; transfers in before the payment (trace): $2074.511434; start + in covers the balance before
+====================================================================================================
+nothing_found 25/30  id 9fe53163-080d-4671-8c14-b9d96c27055f  class 6  amount $0.019500  when 2026-11-30T22:45:50.000Z  service coinbase
+  P 0xf60f88bd78962b9777ac67f308c8fb0c1092ad31   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x65154bbdcb4eb7b36b603c4dd60e370760a306a2711ec56db1111d21b35d960a block 64441876 (cache same) signer 0x14fda1…4e52 [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 5 (all 60 days: 5); same block: 0
+      0x6d4c859340b113a19ef8cf337c7734e1f4599445  6 transfer(s) $116.160000 first block 57081085  code 0 nonce 317 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  1 transfer(s) $40.000000 first block 58929733  code 0 nonce 24224 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 57080844  code 0 nonce 15412 pooled True  
+      0x6d4c2b2adfd24164fe113cc7840f4569f6969445  2 transfer(s) $0.000062 first block 60145280  code 23 deleg nonce 1 pooled True  
+      0x6d47d963a2ba080f2d56a32f9a9d96a3b2999445  1 transfer(s) $0.000030 first block 64417021  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 9.218592; transfers in before the payment (trace): $156.260092; start + in covers the balance before
+====================================================================================================
+nothing_found 26/30  id c1b8c3f5-1057-46de-9c10-3253a609c29e  class 6  amount $0.001000  when 2026-11-29T02:33:08.000Z  service fluxa
+  P 0x4bdd625114f2556d906aa9b0eca68e70e1fc5e70   R 0xfe802b35182f49778eec14db3153fcb8b92a47ee
+  reason: nothing found against it
+  flags: ['no funding found inside the 60 days'] | notes: []
+  payment 0x157e4c6f26253228f6757eaba619a2cc5bd41d91e899082ca8b507fdddf85f03 block 63646066 (cache same) signer 0x7f72a0…4a3b [fluxa] P->PT->R
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 0 (all 60 days: 0); same block: 0
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 2.220408; just before the payment: 1.153408; transfers in before the payment (trace): $0.000000; start + in covers the balance before
+====================================================================================================
+nothing_found 27/30  id dc6f1c75-4e74-483d-9dc5-0016c5fa9296  class 6  amount $0.020000  when 2026-11-28T15:59:52.000Z  service coinbase
+  P 0xfc98fa56ae9cb1932ff4178c043d3bed5d8c7da7   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x06f4a87138f1d9806573356c114acfd9818310bcfe0f4f2530a24c5560a67cee block 63456085 (cache same) signer 0x2a8940…eb5a [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 4 (all 60 days: 4); same block: 0
+      0xd3bf50b2a0a518420ff5477b27233d23273094d7  2 transfer(s) $15.900810 first block 60642946  code 0 nonce 54 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  1 transfer(s) $2.960000 first block 61746141  code 0 nonce 24224 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 60642345  code 0 nonce 15412 pooled True  
+      0x980fc684bbada6192d6c4b78c3a157b0408b1111  1 transfer(s) $0.000024 first block 62377277  code 23 deleg nonce 2 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 4.540103; transfers in before the payment (trace): $18.960834; start + in covers the balance before
+====================================================================================================
+nothing_found 28/30  id ea18e90b-7802-49c4-b3e1-7001fbb89a0b  class 6  amount $0.018500  when 2026-11-29T13:00:24.000Z  service coinbase
+  P 0x2d6bc27090d69be879779a9422433f0e0453f06d   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0x9d302af785216d38e9701c8176ff7aae1d06dbb76207890f5da77cadc3f93d44 block 63834245 (cache same) signer 0x67b9ce…62af [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 8 (all 60 days: 10); same block: 0
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $960.000000 first block 58929326  code 0 nonce 24224 pooled True  
+      0x17fe9197970454875df742a74b74ed5f984b645a  13 transfer(s) $944.000000 first block 53231742  code 209 nonce 1 pooled True  
+      0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771  4 transfer(s) $355.600329 first block 53267934  code 0 nonce 107243 pooled True  
+      0x064c41f3112402e34e668013352b320e39d48f9a  1 transfer(s) $120.000000 first block 53440963  code 0 nonce 556 pooled False  
+      0xce43851485f437005ef3c1821e250c4d3c53b946  1 transfer(s) $99.800000 first block 57004341  code 209 nonce 1 pooled True  
+      0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055  1 transfer(s) $44.800000 first block 53236658  code 209 nonce 1 pooled True  
+      0x837a41dc1276911b59282b5ce60118511fb51f04  1 transfer(s) $10.000000 first block 53204838  code 0 nonce 3 pooled False  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 53204357  code 0 nonce 15412 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 55.199329; transfers in before the payment (trace): $2534.300329; start + in covers the balance before
+====================================================================================================
+nothing_found 29/30  id ef307fb5-d208-4122-a5e6-f564f892ae7e  class 6  amount $100.000000  when 2026-12-02T18:06:14.000Z  service coinbase
+  P 0x9e02ea7a5b299928b3e3809f52af0ac3a326b293   R 0x2670b922ef37c7df47158725c0cc407b5382293f
+  reason: nothing found against it
+  flags: [] | notes: []
+  payment 0xc4a2ada41a48db6028dca9250830708f48ecbbf25f256b353af8ed743eaa5de0 block 65221992 (cache same) signer 0x8cda36…fa39 [coinbase] P->R direct
+  R outgoing traced: True; R paid 0 distinct accounts in the 60 days (0 transfers)
+  funders of P before the payment: 1 (all 60 days: 1); same block: 0
+      0x46c6b0c1a4f51699d4c2af4abc5a7b25432a097f  3 transfer(s) $120.000000 first block 65210021  code 0 nonce 23 pooled False  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 100.000000; transfers in before the payment (trace): $120.000000; start + in covers the balance before
+====================================================================================================
+nothing_found 30/30  id 86d711b0-1a21-49c7-8eb2-580027bb97a9  class 6  amount $0.018500  when 2026-11-27T16:36:10.000Z  service coinbase
+  P 0xea630b6261a45de9b15fc78c6e62f7768503eabf   R 0x7284d41b5b852f2bd4c99bdf95043d84452d299c
+  reason: nothing found against it
+  flags: ['funded straight from a pooled account', 'one purse behind five or more sampled payers of the same recipient'] | notes: []
+  payment 0xc7aeafdf23a583a3e04d3a7d6425801ff17da678b60ff426e9315a50ac74fc6d block 63034974 (cache same) signer 0xe74817…0fae [coinbase] P->R direct
+  R outgoing traced: True; R paid 2 distinct accounts in the 60 days (5 transfers)
+  funders of P before the payment: 4 (all 60 days: 4); same block: 0
+      0x2130550ce61d1655bd65391322fd6ad363d9731f  8 transfer(s) $987.380017 first block 54392994  code 0 nonce 21 pooled False  
+      0x3dd6f35c88f3ae22feccbde524caf9874aab1af7  2 transfer(s) $260.000000 first block 58929363  code 0 nonce 24224 pooled True  
+      0x23d137182e9debfe42ceed9f07f2fa7d8460d224  1 transfer(s) $0.100000 first block 60462919  code 0 nonce 15412 pooled True  
+      0x21309f831bda358772d8a1c3b1af925b859f731f  1 transfer(s) $0.000060 first block 59985591  code 23 deleg nonce 1 pooled True  
+  R->P transfers at any time: 0; funders of P (any time) that R also paid: 0 []; senders to P after the payment that R pays: 0
+  balance of P at the first block of the range: 0.000000; just before the payment: 57.484077; transfers in before the payment (trace): $1247.480077; start + in covers the balance before

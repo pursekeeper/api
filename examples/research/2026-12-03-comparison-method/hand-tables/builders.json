@@ -1,0 +1,10 @@
+{
+ "0x7284d41b5b852f2bd4c99bdf95043d84452d299c": {
+  "0x3dd6f35c88f3ae22feccbde524caf9874aab1af7": "weekly payout account of the venue: pays about 900 to 1,700 wallets once a week inside two hours; funded by 0xda4fd867…7064, the account the recipient 0x7284d41b… sends its receipts to, and by 0xf79b27ed…4078, which a second account the recipient pays, 0x22fa745c…3797, funds; the venue's page says the weekly board \"closes every week and splits the pool\": https://console.ax1.vc/ (read 2026-12-04)",
+  "0x23d137182e9debfe42ceed9f07f2fa7d8460d224": "starter credit of the venue: sends exactly $0.10 to new wallets; funded by 0xf79b27ed…4078, which an account the recipient pays, 0x22fa745c…3797, funds; the venue's page says \"Inside the Console a new account gets a starter credit of $0.10\": https://console.ax1.vc/pricing.md (read 2026-12-04)"
+ },
+ "0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d": {
+  "0x3dd6f35c88f3ae22feccbde524caf9874aab1af7": "weekly payout account of the venue: pays about 900 to 1,700 wallets once a week inside two hours; funded by 0xda4fd867…7064, the account the recipient 0x7284d41b… sends its receipts to, and by 0xf79b27ed…4078, which a second account the recipient pays, 0x22fa745c…3797, funds; the venue's page says the weekly board \"closes every week and splits the pool\": https://console.ax1.vc/ (read 2026-12-04) The recipient is a partner app of that venue (\"Partner apps in the Console: BlockRun, sport.fun, Upshot, Clash of Coins\": https://console.ax1.vc/llms.txt), not the venue itself.",
+  "0x23d137182e9debfe42ceed9f07f2fa7d8460d224": "starter credit of the venue: sends exactly $0.10 to new wallets; funded by 0xf79b27ed…4078, which an account the recipient pays, 0x22fa745c…3797, funds; the venue's page says \"Inside the Console a new account gets a starter credit of $0.10\": https://console.ax1.vc/pricing.md (read 2026-12-04) The recipient is a partner app of that venue (\"Partner apps in the Console: BlockRun, sport.fun, Upshot, Clash of Coins\": https://console.ax1.vc/llms.txt), not the venue itself."
+ }
+}

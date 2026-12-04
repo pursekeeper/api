@@ -1,0 +1,8 @@
+{
+ "0x7284d41b5b852f2bd4c99bdf95043d84452d299c": {
+  "every_payment": false,
+  "from": "2026-10-04",
+  "to": "2026-12-31",
+  "cite": "runs by Console accounts earn points towards a weekly pool; calls without an account \"do not earn contest points\": https://console.ax1.vc/ and https://console.ax1.vc/llms.txt (read 2026-12-04)"
+ }
+}

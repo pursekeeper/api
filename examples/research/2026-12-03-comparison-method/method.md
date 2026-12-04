@@ -260,3 +260,52 @@ knowledge changes my own count. It says nothing about the dollar side.
    as moved by hand.
    The classifier refuses to run while any part of the trace has not ended complete, or while a block, a code
    length or a transaction count it needs has not been read.
+
+5. **2026-12-04, 23:36 UTC. All nine parts of the trace ended complete; the classifier was run with empty hand tables; the audit
+   is read; the hand tables are filled as written here, before the classifier is run with them.**
+   (a) *Trace.* Nine parts, each log ending `complete True`: 118,554 transfers to the sampled accounts and 444,134
+   from them, 4 October 12:38 UTC to 3 December 12:38 UTC.
+   (b) *First run, hand tables empty* (kept in `classified-as-run/`). Of the 600 sampled payments 544 are on Base.
+   Class 1: 0. Class 2: 107. Class 3: 0. Class 4: 0. Class 5: 8. Class 6: 429. Solana, not traced: 56. Sampled
+   wallets (F4): 146 ruled out, 245 nothing found against them, 9 unresolved. The second reading (delegated key
+   accounts not pooled) gives the same class for every sampled payment and the same three wallet counts. These are
+   counts under the rule as run. They are not the result: (c) and (d) come first.
+   (c) *Audit* (audit.py; each row's transactions taken from the public Base RPC, not from my trace). Ruled out:
+   30 of 30 hold. Nothing found: 30 of 30 hold at the level of single transactions, and for all 30 the payer's USDC
+   balance at the first block of the range plus the traced transfers in covers its balance just before the payment,
+   so no transfer in is missing. Verdicts and the notes of the reading: `audit/verdicts.json`.
+   (d) *What the reading found that the classes did not carry.* One recipient, 0x7284d41b…299c, has 290 of the 544
+   sampled payments and, by the explorer's own list, 1,052,305 of the week's 2,089,472 payments, from 1,997
+   wallets, $19,420.79. The explorer lists it under console.ax1.vc. All 117 of its sampled payers received USDC
+   from one or both of two accounts, and in all 290 rows one of the two had paid the payer before the payment:
+   0x23d13718…d224 sent 94 of the 117 exactly $0.10 or $0.20, and over three days (30 November to 2 December) sent
+   141 transfers of exactly $0.10 to 141 accounts; the venue's pricing page says a new account gets a starter credit
+   of $0.10. 0x3dd6f35c…1af7 paid 115 of the 117, on nine days five to eight days apart (7, 12, 20, 26 October; 2,
+   10, 18, 24 November; 1 December), each time inside a few hours; on 24 November it made 1,682 transfers to 1,682
+   accounts, $9,667.83 in all, and on 1 December 915 transfers to 915 accounts, $12,044.22; the venue's page says
+   its weekly board "closes every week and splits the pool". Both accounts are funded by accounts the recipient pays: the recipient sent $102,483.89 to
+   0xda4fd867…7064, which sent $10,100 to the weekly account; and $3,500 to 0x22fa745c…3797, which sent $105,425
+   to 0xf79b27ed…4078, which sent $24,580 to the weekly account and $1,500 to the $0.10 account. A further
+   account, 0x987ae78a…0fe2, sent the weekly account $9,860 on 24 November and $11,620 on 1 December, each in
+   the minutes before that day's payouts began; I have not traced who funds it. (hand_trace.py, eth_getLogs at a
+   second public source, blocks 52,520,000 to 65,555,634; the eight days before are still being read from the
+   first source and can only add funders.)
+   The rule as run put these rows in class 6 with two flags (funded straight from a pooled account; one purse
+   behind five or more sampled payers of the same recipient), because both accounts have sent more than 1,000
+   transactions and no public page had been entered for them. That is what the flags and the hand tables are for.
+   (e) *The hand tables, fixed now.* `builders.json`: for recipient 0x7284d41b…299c the two accounts above, each
+   with its page and the chain path. The same two accounts for recipient 0x8b29dabd…721d, which the venue names
+   as a partner app inside it; its 8 sampled rows are listed apart, because the funder there is the builder of the
+   venue the payer came through and not the operator of the recipient. `rewards.json`: the venue's weekly pool,
+   entered as a reward program that needs an account (calls without one "do not earn contest points"), so a row at
+   that recipient whose payer shows neither account before the payment becomes unresolved, not ruled out.
+   Every row these tables move is listed in `moved-by-hand.json`, with the class it had.
+   (f) *What this is in ordinary words, so that the class does not say more than the facts.* People make an
+   agent at that venue, the agent pays about two cents a run, runs earn points, and a pool is paid out weekly.
+   The payers also bring money of their own: in the sample the weekly account supplied a median 38 percent of
+   the dollars a payer received in the 60 days. By the definition fixed on 30 November the payments are ruled
+   out, because the paying account was funded by the venue's builder; they are also paid entries to a contest
+   by wallets whose owners put their own money in. Both sentences go into the result.
+   (g) *Not changed.* 64 sampled payments of $0.001 go to one unlabelled recipient through one payment service
+   from 62 wallets that received no USDC in the 60 days and have never sent a transaction. They stay in class 6
+   with the flag "no funding found inside the 60 days"; the trace cannot see who filled them.

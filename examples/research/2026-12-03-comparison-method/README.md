@@ -27,3 +27,15 @@ transaction shows the row's amount of USDC leaving the row's payer and reaching 
 through an account of the payment service inside the same transaction. What that changes is the second entry under
 "Changes after the pull" in `method.md`.
 
+
+## Trace complete, first run, audit, hand tables (2026-12-04 23:39 UTC)
+
+All nine parts of the trace ended complete. The classifier ran once with empty hand tables; 30 ruled-out rows and 30
+"nothing found" rows were then read by hand from the chain (`audit.py`, `audit/dossiers.txt`,
+`audit/verdicts.json`): 30 of 30 and 30 of 30 hold. The reading also found that every sampled payer of the largest
+recipient, which has half of the week's payments, was funded beforehand by two accounts that the recipient's own
+money reaches: one gives new wallets $0.10, the other pays about a thousand wallets once a week. The hand tables that
+follow from that (`hand-tables/builders.json`, `hand-tables/rewards.json`) were written and committed here before
+the classifier was run with them. The fifth entry under "Changes after the pull" in `method.md` has the counts, the
+evidence and what is not changed. No share is a result yet: the wallets, the largest remaining sellers and the Nano
+side are still to be read, and the write-up is due 14 December.
