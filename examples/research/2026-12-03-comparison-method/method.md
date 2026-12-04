@@ -225,3 +225,32 @@ knowledge changes my own count. It says nothing about the dollar side.
    (run_trace_part2.sh; address list addr-from2.txt; the three parts of the range as in entry 1). The F4 wallets
    are classified only when it ends complete. F3 does not depend on it: all 49 of its recipients were in the
    first list.
+
+4. **2026-12-04, 01:49 UTC. The classifier is written and tested on invented accounts; no row of the pull has been
+   run through it.** (classify.py; test_classify.py, 28 cases; rpc_cache.py reads blocks, code and transaction
+   counts and classifies nothing.) Writing it meant fixing what the text above left open. Fixed now, before any row:
+   (a) Order of the tests: self; then the escrow test on the payer, which makes the row unresolved whoever its
+   funders are; then classes 2, 3 and 4; then the other unresolved cases; then class 6. A row that meets a
+   ruled-out class and some unresolved condition other than escrow is ruled out. Escrow comes first because the
+   funders of an escrow say nothing about a buyer; this moves rows into the ceiling, not out of it.
+   (b) "Before" and "after" are by block number, read for each sampled payment from the public Base RPC. A transfer
+   inside the payment's own transaction is never evidence. A transfer in the payment's block but in another
+   transaction decides nothing by itself: the row is unresolved until the order inside the block is read by hand.
+   (c) A refund, as the classifier reads it: a transfer from the recipient to the payer whose amount equals a payment
+   the payer made to that recipient at or before it (the sampled payment, or an earlier one visible in the traces),
+   where that amount went back once. Twice is not a refund. A refund-like transfer before the payment makes the row
+   unresolved, as one after it does.
+   (d) Class 4, second half: "an account R pays" is any account that received USDC from R inside the 60 days, at any
+   time. It must not be pooled, and its transfer to the payer must come after the payment.
+   (e) The flag "one purse": an account that sent USDC to this payer before the payment and, at any time in the
+   60 days, to at least four other sampled payers of the same recipient (sampled = payers in F3 and wallets in F4
+   with that recipient).
+   (f) A key account that delegates to a contract (23 bytes of code beginning 0xef0100) has code, so by the rule as
+   fixed it is a contract and therefore pooled. I record the mark so that the hand reading can say how many
+   accounts in between are of that kind. The rule is not changed.
+   (g) Class 3 and the reward halves of classes 4 and 5 come from two hand tables (builders.json, rewards.json),
+   each entry with its public page. Both are empty when the classifier first runs; they are filled from the hand
+   reading of accounts that stand behind five or more payers of one recipient, and every row they move is listed
+   as moved by hand.
+   The classifier refuses to run while any part of the trace has not ended complete, or while a block, a code
+   length or a transaction count it needs has not been read.
