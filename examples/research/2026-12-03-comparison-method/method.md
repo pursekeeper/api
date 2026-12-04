@@ -309,3 +309,16 @@ knowledge changes my own count. It says nothing about the dollar side.
    (g) *Not changed.* 64 sampled payments of $0.001 go to one unlabelled recipient through one payment service
    from 62 wallets that received no USDC in the 60 days and have never sent a transaction. They stay in class 6
    with the flag "no funding found inside the 60 days"; the trace cannot see who filled them.
+
+6. **2026-12-04, 23:40 UTC. The run with the hand tables of entry 5 (committed before it, api commit 707212a).** The tables moved
+   298 sampled payments from class 6 to class 3 and nothing else: 290 at recipient 0x7284d41b…299c, and 8 at its
+   partner app 0x8b29dabd…721d, which a reader who holds that a partner is not the venue can put back. Counts of
+   the 544 sampled Base payments now: class 2 (funded by the seller) 107; class 3 (funded by the venue's builder)
+   298; class 5 (unresolved) 8; class 6 (nothing found against it) 131, of which 64 are the $0.001 payments of
+   entry 5 (g); classes 1 and 4: 0. Sampled wallets: 52 moved from "nothing found against it" to "ruled out"
+   (every recipient they paid in the week is one of those two); now 198 ruled out, 193 nothing found, 9
+   unresolved. The second reading again gives the same classes. Every moved row and pair: `moved-by-hand.json`.
+   The first run is kept unchanged in `classified-as-run/`. The audit of entry 5 was drawn from the first run.
+   Still to be read before any share is a result: the wallet estimate with its interval, the 20 recipients with
+   the most class-6 dollars, the largest "earned and spent" accounts, the Nano side by the same test, and what
+   others have published with their filters.
