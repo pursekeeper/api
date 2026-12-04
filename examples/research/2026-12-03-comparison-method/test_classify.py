@@ -100,6 +100,13 @@ case('4c every payment earns a reward, inside the dates', 4, c7)
 c8 = ctx(inn=[(P, 50, A, 1_000_000, '0xa')]); c8.rewards = {R: {'every_payment': False, 'cite': 'https://example.invalid/rewards'}}
 case('5 reward program, no evidence about this buyer', 5, c8, reason_has='reward program')
 
+# second reading: a delegated key account in between is not pooled
+c9 = ctx(inn=[(P, 60, A, 2_000_000, '0xb')], out=[(R, 40, A, 2_000_000, '0xa')], acct_info={A: {'code_len': 23, 'deleg': True, 'nonce': 4}})
+case('2b through a delegated key account: unresolved under the rule as fixed', 5, c9, reason_has='pooled account')
+c10 = ctx(inn=[(P, 60, A, 2_000_000, '0xb')], out=[(R, 40, A, 2_000_000, '0xa')], acct_info={A: {'code_len': 23, 'deleg': True, 'nonce': 4}})
+c10.deleg_is_contract = False
+case('2b through a delegated key account: ruled out in the second reading', 2, c10)
+
 bad = 0
 for name, want, c, payer, recipient, flag, reason_has in CASES:
     v = run(c, payer, recipient)

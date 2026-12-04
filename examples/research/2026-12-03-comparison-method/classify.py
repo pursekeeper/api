@@ -49,6 +49,7 @@ class Ctx:
         self.rewards = {}                           # recipient -> {'every_payment': bool, 'from': iso, 'to': iso, 'cite': url}
         self.sampled_payers = collections.defaultdict(set)   # recipient -> sampled payers (F3 and F4 pairs)
         self._fset = {}
+        self.deleg_is_contract = True   # the rule as fixed before the pull; False = the second reading (method.md, entry 4 f)
 
     # ---- helpers
     def pooled(self, a):
@@ -58,7 +59,8 @@ class Ctx:
         i = self.acct.get(a)
         if i is None:
             return None
-        return i['code_len'] > 0 or i['nonce'] >= POOLED_TXS
+        has_code = i['code_len'] > 0 and not (i.get('deleg') and not self.deleg_is_contract)
+        return has_code or i['nonce'] >= POOLED_TXS
 
     def funders_before(self, p, block, own_tx):
         """{funder: [blocks]} of transfers to p strictly before `block`; same-block ones listed apart."""
@@ -343,51 +345,56 @@ def main():
         return
     if txs or accts:
         raise SystemExit('NOT RUN: RPC cache incomplete (%d transactions, %d accounts); run rpc_cache.py first' % (len(txs), len(accts)))
-    out_dir = os.path.join(D, 'classified'); os.makedirs(out_dir, exist_ok=True)
-    rows3 = []
-    for r in f3:
-        if r['chain'] != 'base':
-            rows3.append({'id': r['id'], 'cls': 7, 'reason': 'not traced (' + r['chain'] + ')', 'amount': r['amount'], 'flags': [], 'notes': [], 'evidence': []})
-            continue
-        v = classify_payment(c, r['sender'], r['recipient'], r['tx_hash'], r['amount'], r['block_timestamp'])
-        v.update({'id': r['id'], 'payer': r['sender'].lower(), 'recipient': r['recipient'].lower(), 'tx': r['tx_hash'],
-                  'amount': r['amount'], 'when': r['block_timestamp'], 'service': r.get('facilitator_id')})
-        rows3.append(v)
-    with open(os.path.join(out_dir, 'f3.jsonl'), 'w') as f:
-        for v in rows3:
-            f.write(json.dumps(v) + '\n')
-    rows4 = []
-    for w in f4:
-        pv = []
-        for p in w['pairs']:
-            fr = p['first']
-            v = classify_payment(c, w['wallet'], p['recipient'], fr['tx_hash'], fr['amount'], fr['block_timestamp'])
-            v.update({'recipient': p['recipient'].lower(), 'tx': fr['tx_hash'], 'amount': fr['amount'], 'when': fr['block_timestamp']})
-            pv.append(v)
-        cl = [v['cls'] for v in pv]
-        verdict = 'ruled out' if cl and all(x in (1, 2, 3, 4) for x in cl) else ('nothing found against it' if 6 in cl else 'unresolved')
-        rows4.append({'wallet': w['wallet'].lower(), 'verdict': verdict, 'pairs': pv})
-    with open(os.path.join(out_dir, 'f4.jsonl'), 'w') as f:
-        for v in rows4:
-            f.write(json.dumps(v) + '\n')
-    # audit draws and counts (for the audit step; not for use before it)
-    rnd = random.Random(SEED)
-    ruled = [v for v in rows3 if v['cls'] in (2, 3, 4)]
-    left = [v for v in rows3 if v['cls'] == 6]
-    audit = {'ruled_out': [v['id'] for v in (ruled if len(ruled) <= 30 else rnd.sample(ruled, 30))],
-             'nothing_found': [v['id'] for v in (left if len(left) <= 30 else rnd.sample(left, 30))]}
-    json.dump(audit, open(os.path.join(out_dir, 'audit-draw.json'), 'w'), indent=1)
-    n_base = sum(1 for v in rows3 if v['cls'] != 7)
-    summ = {'written_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'f3_rows': len(rows3), 'f3_base': n_base, 'f3': {}, 'f4': {},
-            'note': 'counts before the audit; not for use'}
-    for k in range(1, 8):
-        rs = [v for v in rows3 if v['cls'] == k]
-        lo, hi = wilson(len(rs), n_base) if k != 7 else (None, None)
-        summ['f3'][str(k)] = {'rows': len(rs), 'dollars': round(sum(v['amount'] for v in rs) / 1e6, 6), 'ci95': [lo, hi]}
-    for verdict in ('ruled out', 'nothing found against it', 'unresolved'):
-        summ['f4'][verdict] = sum(1 for v in rows4 if v['verdict'] == verdict)
-    json.dump(summ, open(os.path.join(out_dir, 'summary.json'), 'w'), indent=1)
-    print('classified', len(rows3), 'payments and', len(rows4), 'wallets ->', out_dir, '(counts in summary.json, not for use before the audit)')
+    for name, flag in (('classified', True), ('classified-second-reading', False)):
+        c.deleg_is_contract = flag
+        out_dir = os.path.join(D, name); os.makedirs(out_dir, exist_ok=True)
+        rows3 = []
+        for r in f3:
+            if r['chain'] != 'base':
+                rows3.append({'id': r['id'], 'cls': 7, 'reason': 'not traced (' + r['chain'] + ')', 'amount': r['amount'], 'flags': [], 'notes': [], 'evidence': []})
+                continue
+            v = classify_payment(c, r['sender'], r['recipient'], r['tx_hash'], r['amount'], r['block_timestamp'])
+            v.update({'id': r['id'], 'payer': r['sender'].lower(), 'recipient': r['recipient'].lower(), 'tx': r['tx_hash'],
+                      'amount': r['amount'], 'when': r['block_timestamp'], 'service': r.get('facilitator_id')})
+            rows3.append(v)
+        with open(os.path.join(out_dir, 'f3.jsonl'), 'w') as f:
+            for v in rows3:
+                f.write(json.dumps(v) + '\n')
+        rows4 = []
+        for w in f4:
+            pv = []
+            for p in w['pairs']:
+                fr = p['first']
+                v = classify_payment(c, w['wallet'], p['recipient'], fr['tx_hash'], fr['amount'], fr['block_timestamp'])
+                v.update({'recipient': p['recipient'].lower(), 'tx': fr['tx_hash'], 'amount': fr['amount'], 'when': fr['block_timestamp']})
+                pv.append(v)
+            cl = [v['cls'] for v in pv]
+            verdict = 'ruled out' if cl and all(x in (1, 2, 3, 4) for x in cl) else ('nothing found against it' if 6 in cl else 'unresolved')
+            rows4.append({'wallet': w['wallet'].lower(), 'verdict': verdict, 'pairs': pv})
+        with open(os.path.join(out_dir, 'f4.jsonl'), 'w') as f:
+            for v in rows4:
+                f.write(json.dumps(v) + '\n')
+        # audit draws and counts (for the audit step; not for use before it)
+        rnd = random.Random(SEED)
+        ruled = [v for v in rows3 if v['cls'] in (2, 3, 4)]
+        left = [v for v in rows3 if v['cls'] == 6]
+        audit = {'ruled_out': [v['id'] for v in (ruled if len(ruled) <= 30 else rnd.sample(ruled, 30))],
+                 'nothing_found': [v['id'] for v in (left if len(left) <= 30 else rnd.sample(left, 30))]}
+        json.dump(audit, open(os.path.join(out_dir, 'audit-draw.json'), 'w'), indent=1)
+        n_base = sum(1 for v in rows3 if v['cls'] != 7)
+        summ = {'written_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'f3_rows': len(rows3), 'f3_base': n_base, 'f3': {}, 'f4': {},
+                'note': 'counts before the audit; not for use',
+                    'reading': 'the rule as fixed' if flag else 'second reading: delegated key accounts are not pooled'}
+        for k in range(1, 8):
+            rs = [v for v in rows3 if v['cls'] == k]
+            lo, hi = wilson(len(rs), n_base) if k != 7 else (None, None)
+            summ['f3'][str(k)] = {'rows': len(rs), 'dollars': round(sum(v['amount'] for v in rs) / 1e6, 6), 'ci95': [lo, hi]}
+        for verdict in ('ruled out', 'nothing found against it', 'unresolved'):
+            summ['f4'][verdict] = sum(1 for v in rows4 if v['verdict'] == verdict)
+        json.dump(summ, open(os.path.join(out_dir, 'summary.json'), 'w'), indent=1)
+        print('classified', len(rows3), 'payments and', len(rows4), 'wallets ->', out_dir, '(counts in summary.json, not for use before the audit)')
+
+
 
 
 if __name__ == '__main__':

@@ -227,7 +227,7 @@ knowledge changes my own count. It says nothing about the dollar side.
    first list.
 
 4. **2026-12-04, 01:49 UTC. The classifier is written and tested on invented accounts; no row of the pull has been
-   run through it.** (classify.py; test_classify.py, 28 cases; rpc_cache.py reads blocks, code and transaction
+   run through it.** (classify.py; test_classify.py, 30 cases; rpc_cache.py reads blocks, code and transaction
    counts and classifies nothing.) Writing it meant fixing what the text above left open. Fixed now, before any row:
    (a) Order of the tests: self; then the escrow test on the payer, which makes the row unresolved whoever its
    funders are; then classes 2, 3 and 4; then the other unresolved cases; then class 6. A row that meets a
@@ -247,7 +247,13 @@ knowledge changes my own count. It says nothing about the dollar side.
    with that recipient).
    (f) A key account that delegates to a contract (23 bytes of code beginning 0xef0100) has code, so by the rule as
    fixed it is a contract and therefore pooled. I record the mark so that the hand reading can say how many
-   accounts in between are of that kind. The rule is not changed.
+   accounts in between are of that kind. The rule is not changed. Added 01:53 UTC, still before any row was run:
+   reading code lengths for the classifier showed this kind is common (121 of the first 630 accounts read, against
+   23 other contracts). Such an account is one holder's key, not a pool, so the rule as fixed sends paths through
+   it to "unresolved" where the definition would rule them out. The classifier therefore writes two readings side
+   by side: the rule as fixed before the pull, and a second reading in which a delegated key account is not pooled
+   unless it has sent 1,000 or more transactions. Both are printed; the first is the one the published rule gives,
+   the second is labelled as added after I saw the kinds of account and before I saw any class.
    (g) Class 3 and the reward halves of classes 4 and 5 come from two hand tables (builders.json, rewards.json),
    each entry with its public page. Both are empty when the classifier first runs; they are filled from the hand
    reading of accounts that stand behind five or more payers of one recipient, and every row they move is listed
