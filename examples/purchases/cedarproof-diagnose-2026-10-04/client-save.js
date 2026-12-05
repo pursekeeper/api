@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// A DATED RECORD, NOT A TOOL: this is the client as it ran for one purchase on 2026-10-04, kept so the purchase can be
+// read. Do not run it. It has a fault fixed in the current client on 2026-12-05 (skill 0.3.22): its request to the
+// seller's /v1/work follows redirects, so a seller could make the buyer's host send a request to an address the
+// seller chose. Use https://pursekeeper.dev/examples/client-x402.js.
 // x402 client for Nano (scheme "exact", network "nano:mainnet"), usable against
 // https://pursekeeper.dev or any other seller that speaks the same scheme.
 //
