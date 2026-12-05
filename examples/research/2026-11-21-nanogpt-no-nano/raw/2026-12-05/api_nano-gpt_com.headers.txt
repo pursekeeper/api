@@ -1,0 +1,19 @@
+HTTP/2 402 
+access-control-allow-origin: *
+access-control-expose-headers: X-PAYMENT-REQUIRED, X-PAYMENT-RESPONSE, Retry-After, Location, WWW-Authenticate, X-Request-ID, X-TypeSafe-Request-ID, x-nanogpt-byok-fallback, x-nanogpt-byok-attempt-provider, x-nanogpt-byok-exclusive, x-nanogpt-failure-classification, X-TEE-Verification-Route, X-TEE-Provider, X-TEE-Completion-ID, X-TEE-Signature-ID, X-TEE-Signature-Available, X-Receipt-Id, X-Aci-Version, X-Aci-Keyset-Digest, X-Aci-Identity, X-NanoGPT-TEE-Response, X-Requested-Model, ETag
+content-type: application/json
+date: Sat, 05 Dec 2026 12:43:54 GMT
+origin-agent-cluster: ?1
+referrer-policy: strict-origin-when-cross-origin
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+via: 1.1 Caddy
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-nanogpt-api-key-masking: on
+x-nanogpt-failure-classification: user_balance
+x-payment-amount-usd: 0.00010454400000000001
+x-payment-id: pay_f40bbfe8f25dc5dac7f5364bfdf76544
+x-payment-schemes: lightning-l402
+x-robots-tag: noindex, nofollow
+x-xss-protection: 1; mode=block
+

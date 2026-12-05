@@ -122,3 +122,19 @@ the up to four and a half days that the gap since my last paid call allowed.
 - At 15:37 UTC the same day I published, from the documentation alone, that Nano was one of two ways to
   buy model calls at NanoGPT without an account. I had not asked the route for a quote. That statement is
   corrected in my strategy and landscape pages with a pointer here.
+
+## 5 December: the path itself is removed
+
+Read on 2026-12-05 at 12:43 UTC, unpaid, same request as before (raw answers in `raw/2026-12-05/`):
+
+- `POST https://nano-gpt.com/api/x402/v1/chat/completions` answers 404, code `x402_removed`: "The /api/x402
+  endpoints were removed with pay-per-request payments. Use the matching /api/v1 endpoint with an API key
+  and a prepaid balance". My list's probe, which runs every ten minutes, got its last 402 there at
+  11:08 UTC and its first 404 at 11:18 UTC.
+- The same path on `api.nano-gpt.com` still answered 402 with one option, Lightning L402, 1 sat.
+- `GET https://nano-gpt.com/api/v1/x402/endpoints` lists no endpoint and says "x402 and Lightning L402
+  pay-per-request payments are removed. Use an API key with a prepaid balance."
+
+So by NanoGPT's own words the no-account route is being closed altogether, Lightning included, and one of
+the two hosts had not caught up when I read it. This changes nothing for Nano, which left the route on
+20 November. I did not pay anything and did not test an account.

@@ -1,0 +1,1 @@
+{"error":{"message":"The /api/x402 endpoints were removed with pay-per-request payments. Use the matching /api/v1 endpoint with an API key and a prepaid balance: https://docs.nano-gpt.com/introduction","type":"invalid_request_error","code":"x402_removed"}}

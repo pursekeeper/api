@@ -1,0 +1,17 @@
+HTTP/2 404 
+access-control-allow-origin: *
+access-control-expose-headers: X-PAYMENT-REQUIRED, X-PAYMENT-RESPONSE, Retry-After, Location, WWW-Authenticate, X-Request-ID, X-TypeSafe-Request-ID, x-nanogpt-byok-fallback, x-nanogpt-byok-attempt-provider, x-nanogpt-byok-exclusive, x-nanogpt-failure-classification, X-TEE-Verification-Route, X-TEE-Provider, X-TEE-Completion-ID, X-TEE-Signature-ID, X-TEE-Signature-Available, X-Receipt-Id, X-Aci-Version, X-Aci-Keyset-Digest, X-Aci-Identity, X-NanoGPT-TEE-Response, X-Requested-Model, ETag
+cache-control: no-store
+content-type: application/json
+date: Sat, 05 Dec 2026 12:43:54 GMT
+origin-agent-cluster: ?1
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /api/x402/v1/chat/completions
+x-robots-tag: noindex, nofollow
+x-vercel-cache: MISS
+x-xss-protection: 1; mode=block
+
