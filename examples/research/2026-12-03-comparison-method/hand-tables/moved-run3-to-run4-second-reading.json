@@ -1,0 +1,46 @@
+{
+ "payments": [],
+ "wallets": [
+  {
+   "wallet": "0x6a1637683f11e0bcb14fbad60c651c7e96fc3b5e",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xf2f20f346a61c31d7744105accef0a3cee668528",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x5840aff089b9d38907ebb01fc1b21cd05844aa15",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  }
+ ],
+ "pairs": [
+  {
+   "wallet": "0x6a1637683f11e0bcb14fbad60c651c7e96fc3b5e",
+   "recipient": "0x47d3394c7234714e4b9e9b74827c12be847f9dda",
+   "tx": "0xe00bf7d27e6b83a580af9e697e1ffed124052ee3efc7065f783ace8ed494596f",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0x0dcc5264\u2026e5f5, which sends all of them to 0x6fa5b6d9\u20265a1d, an exchange-type account that is the only funder of the paying wallets (method.md, changes after the pull, entry 11)"
+  },
+  {
+   "wallet": "0xf2f20f346a61c31d7744105accef0a3cee668528",
+   "recipient": "0x47d3394c7234714e4b9e9b74827c12be847f9dda",
+   "tx": "0xc3cb00c8a9ae82aa18d6c6a3ad30ecbd4c851d4dd0784443715d3546ffb84753",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0x0dcc5264\u2026e5f5, which sends all of them to 0x6fa5b6d9\u20265a1d, an exchange-type account that is the only funder of the paying wallets (method.md, changes after the pull, entry 11)"
+  },
+  {
+   "wallet": "0x5840aff089b9d38907ebb01fc1b21cd05844aa15",
+   "recipient": "0x47d3394c7234714e4b9e9b74827c12be847f9dda",
+   "tx": "0xac063e95d03008d29a45f38d6aaf8396785f9b28fc33b928c38e847a694ee53f",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0x0dcc5264\u2026e5f5, which sends all of them to 0x6fa5b6d9\u20265a1d, an exchange-type account that is the only funder of the paying wallets (method.md, changes after the pull, entry 11)"
+  }
+ ]
+}

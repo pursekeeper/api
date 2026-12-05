@@ -506,3 +506,13 @@ knowledge changes my own count. It says nothing about the dollar side.
    $1,857.29 by one of six wallets that pay each other (step 7); single payments of $1,395.38 and $671.38
    to unlisted recipients; $1,370.00 in 21 payments to one unlisted recipient by a wallet that a
    listed seller's account funds.
+
+12. **2026-12-05, 13:04 UTC. Fourth run, with the second path of entry 11 (committed at 13:04:11 UTC; the run
+   was written at 13:04:30).** Three sampled wallets move from "nothing found against it" to "unresolved", the
+   three of entry 11 (b), and nothing else changes: no sampled payment, no other wallet, and the second reading
+   gives the same classes. Sampled wallets (400): ruled out 198, nothing found 125, unresolved 77. Of the 100
+   largest: 76 unresolved ($363,882.53 of the week), 7 nothing found ($62,839.13), 17 ruled out ($17,336.02).
+   Of the 300 drawn from the rest: 181 ruled out, 118 nothing found, 1 unresolved. Sampled payments are as
+   after the third run. Moved rows: `hand-tables/moved-run3-to-run4.json`. The third run's output is kept as
+   `classified-run3/`. No share is a result yet; the wallet estimate with its interval is the next step, then
+   the seven wallets of entry 11 (c).

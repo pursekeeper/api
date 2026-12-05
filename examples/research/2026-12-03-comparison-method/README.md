@@ -56,3 +56,12 @@ recipient's own nine transfers to it (,700) decide the row. 65 sampled wallets m
 unresolved by the path table. Nothing else changes class. Every moved row is in
 `hand-tables/moved-run2-to-run3.json`; the tenth entry under "Changes after the pull" in `method.md` has the
 counts. No share is a result yet.
+
+## Hand reading of the largest wallets where nothing was found, and a fourth run (2026-12-05 13:04 UTC)
+
+The largest such wallet (9 percent of the week's dollars on Base) pays the same six payees the same sums once a
+month, each time just after drawing the total from an exchange: pay or fixed fees, not a service bought call by
+call. Its class does not change. A listed service's 25 steady buyers are each filled from one exchange-type account
+and from nobody else, and the service's receipts end in that same account; by the definition that is unresolved,
+and the three of them that are in the sample move there in the fourth run. Entries 11 and 12 under "Changes after
+the pull" in `method.md`; rows in `hand-tables/acc7/` and `hand-tables/dtelecom/`. No share is a result yet.
