@@ -9,9 +9,14 @@
  "sampled_payments": 64,
  "sampled_payers": 62,
  "sampled_payers_in_deposits": 61,
- "sampled_wallets_f4": 13,
  "week_wallets": 686,
  "week_payments": 186816,
  "thirty_day_wallets": 755,
- "thirty_day_payments": 593120
+ "thirty_day_payments": 593120,
+ "drawn_wallets_paying_recipient": 14,
+ "drawn_wallets_in_deposits": 13,
+ "not_in_deposits": [
+  "0x020ce06460cccb7d77621c40dd4bc08719ad78b9 (sampled payer)",
+  "0xb9f11fbf060bd9903d8fe82859e16bcf833f93e3 (drawn wallet)"
+ ]
 }

@@ -536,7 +536,7 @@ knowledge changes my own count. It says nothing about the dollar side.
    nothing was found: one account filled the wallets that pay it. No class is changed.**
    R = 0xfe802b35…47ee is not in the discovery list. The explorer gives it 189,351 payments in the week, every
    one of $0.001, from 695 wallets, and 600,725 from 766 in thirty days, all settled by fluxa. In the sample, 64
-   payments from 62 wallets go to it, and 13 of the 300 drawn wallets pay it and nobody else. The classifier
+   payments from 62 wallets go to it, and 14 of the 300 drawn wallets pay it and nobody else. The classifier
    found no funder for any of them, because nothing came into these wallets in the 60 days.
    (a) *Where their money came from.* I looked for the first balance of two of the 62: 6 July and 14 August,
    each a single transfer delivered by a bridge from Arbitrum (Across), and each sent by the same Arbitrum
@@ -552,8 +552,8 @@ knowledge changes my own count. It says nothing about the dollar side.
    (9.6 percent) and $186.82 of its $482,985.50. In thirty days: 755 wallets and 593,120 of 7,701,774 Base
    payments. By the explorer's list each of them paid exactly one recipient, in the week and in the thirty days.
    Of the 62 sampled payers of R, 61 are among the 1,711; for the 62nd the bridge has no deposit and I have not
-   read where its money came from. All 13 drawn wallets are among them.
-   (c) *What the wallets do.* The 13 drawn wallets sent 17,064 transfers in the 60 days: every one $0.001,
+   read where its money came from. Of the 14 drawn wallets 13 are among them; for the 14th the bridge has no deposit either, and it behaves as the others do (1,279 transfers of $0.001 in the 60 days, nothing coming in).
+   (c) *What the wallets do.* The 13 drawn wallets that are among the 1,711 sent 17,064 transfers in the 60 days: every one $0.001,
    every one into the pass-through account of entry 2, 21 to 25 a day each, on 55 to 57 of the days. At Base
    block 66,507,458 (5 December, 17:31 UTC) the 1,711 held $3,696.67 of the $5,782.85. The $2,086.17 that is
    gone left every wallet in whole thousandths of a dollar. No wallet holds more than it was given, 121 hold
@@ -571,7 +571,7 @@ knowledge changes my own count. It says nothing about the dollar side.
    transfer joins R to
    D and the chain does not say which. Under both readings this is one buyer, not 686.
    *Class:* unchanged. The definition rules out a payer funded by the seller, by the builder or by a party paid
-   to buy, and none of that is shown, so the 64 payments and the 13 wallets stay "nothing found against it".
+   to buy, and none of that is shown, so the 64 payments and the 14 wallets stay "nothing found against it".
    The flag "one purse behind five or more sampled payers of the same recipient" applies to all of them. The
    classifier did not set it, because it looks for the purse inside the 60 days and this one paid in before
    them; I record it by hand (`hand-tables/fe80/purse.json`) and do not re-run for a flag. In the report the
@@ -581,3 +581,6 @@ knowledge changes my own count. It says nothing about the dollar side.
    it I will print how many of the wallets with nothing found are these 686, which is a count. Files:
    `hand-tables/fe80/` (deposits.jsonl, balances.json, state-sample.json,
    sample-payer-lookups.json, first-two-fills.json, pull_deposits.py and three working scripts).
+   *Corrected at 17:40 UTC the same day:* as first committed (api commit ee9631d) this entry said that 13 drawn
+   wallets pay R and that all 13 are among the 1,711. 14 drawn wallets pay R; 13 of them are among the 1,711. I
+   had counted the drawn wallets found in the deposit list, not the drawn wallets that pay R.
