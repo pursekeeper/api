@@ -335,3 +335,53 @@ knowledge changes my own count. It says nothing about the dollar side.
    the 118,554 traced transfers to the sampled accounts, so entering it as a funder would move no row. The hand
    tables stay as committed in 707212a and the counts of entry 6 stand. Who funds 0x987ae78a…0fe2 is still not
    traced.
+
+8. **2026-12-05, 08:37 UTC. Hand reading of the recipient with the most dollars. No class is changed by this entry;
+   it says what was found and how it will be classed at the next run.**
+   (a) *Why this one.* Entry 6 left the largest wallets to be read by hand. In the explorer's list for the week, Base
+   has $482,939.85 in 1,937,400 payments to 4,964 recipients. One recipient, 0xc7c64f7a…c4ff, has $259,557.51 of
+   that (54 percent) in 1,420 payments from 66 wallets; over 30 days $1,284,264.37 in 7,276 payments from 421
+   wallets. The explorer has no page name for it. All 66 wallets are among the 100 largest I classified one for one;
+   the rule as run put 65 of them in "nothing found against it" and one in "unresolved".
+   (b) *Where the 66 wallets' money came from* (my 60-day trace). Every transfer of a cent or more into them came
+   from one account, 0xce438514…b946, or from another of the 66: 46 wallets were filled by that account alone, 4 by
+   it and by another of the 66, 16 only by another of the 66 (eleven of the 66 passed money on; one passed
+   $39,998.41 to ten others). From the account: 70 transfers, $267,971.20, 68 of them in four lot sizes ($3,999.80 35 times,
+   $999.80 12, $2,999.80 11, $7,999.60 9). From each other: 22 transfers, $64,676.24. Nobody else sent them a cent. (67 further
+   senders sent them transfers of under one cent, most of zero, from addresses made to look like the recipient's or
+   the account's; I do not count those as funding, here or in the escrow test of entry 3.)
+   (c) *What the wallets did* (the explorer's rows for this recipient, 19 November to 4 December: 4,000 payments
+   from 196 wallets, `r_transfers.py`). 2,549 of the 4,000 payments are exactly $200. For the 66 sampled wallets
+   the first payment came a median 138 seconds after the wallet was filled, and the last a median 22 minutes after
+   the first. The median time between two payments of one wallet is 49 seconds. 194 of the 196 wallets paid on one
+   day and not again.
+   (d) *Where the recipient's money went.* In the 60 days it sent $1,383,134.69 in 98 transfers to one account,
+   0xc6e61034…e11b (2 November to 3 December), and that account sent $1,383,134.70 in 90 transfers to
+   0xce438514…b946: the account the wallets are filled from. Before that, on 29 October, the recipient sent
+   $14,378.01 to 0xb6e59207…985e, which sent it to 0xee7ae85f…4055. (`hand_trace.py`, second source; rows in
+   `hand-tables/c7/`.)
+   (e) *What 0xce438514…b946 is.* From 1 November to 3 December it sent 77,619 USDC transfers to 42,616 accounts,
+   $1,465,201,507.94 in all, and received 122,274 transfers from 51,437 accounts, $1,475,520,945.23. 30,022 of the
+   amounts it sent end in 80 cents, the pattern of a flat 20-cent withdrawal fee; it held $10,001,130.75 when I
+   read it. The account of (d) is one of the 51,437 that pay into it and does nothing else with its money. It is a contract of the type the block explorer shows as SingleOwnerMSCA. I found
+   no public label for it. 0xee7ae85f…4055 is a contract of the same type and the explorer's label service calls it
+   "Binance: Hot Wallet 34". So this is the withdrawal account of an exchange, or behaves exactly like one; which
+   exchange I cannot show for it.
+   (f) *The public discovery list.* I read the payment service's whole list today (`pull_discovery.py`: 93,108
+   resources, 2,805 different pay-to accounts). No resource names this recipient. Of the week's 4,964 Base
+   recipients, 1,755 are named by a resource there; they took 1,639,780 of the 1,937,400 payments (85 percent) and
+   $39,060.15 of the $482,939.85 (8 percent).
+   (g) *How it will be classed.* Class 5 is defined as: the only path from the recipient to the payer runs through a
+   pooled account. Here the path is recipient, the account of (d), the exchange account, payer. The classifier
+   looked one account deep and did not see it. At the next run the 66 wallets and this recipient's payments are
+   entered as unresolved, from a hand table `paths.json` that lists the path and these rows; the change to the
+   classifier and its tests are committed before that run. Unresolved stays inside the ceiling, so the ceiling
+   does not move; what moves is 65 wallets from "nothing found" to "unresolved".
+   (h) *In ordinary words, and what I cannot tell.* New wallets are filled from an exchange in round lots, spend the
+   whole lot at one recipient within minutes in pieces of $200, and are not used again; the recipient puts
+   everything it receives into the same exchange account. Two readings fit, and the chain does not decide between
+   them. One: a single party moves its own money in a circle, and there is no buyer. Two: a seller that is not in
+   the public list has customers who all come from one exchange and use a new wallet for every few thousand
+   dollars, which a limit per wallet would explain. The wallets that pass money to each other belong to one party
+   in either reading. In neither reading is this a listed service being bought by wallets whose funding is
+   independent of it. It is 54 percent of the week's dollars on Base and 0.07 percent of its payments.
