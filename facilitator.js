@@ -11,8 +11,8 @@
 //   GET  /stats      counters since start, settled blocks
 //   GET  /           this documentation
 //
-// Verification follows the nine checks of the scheme proposal (x402-foundation/x402#3432,
-// specs/schemes/exact/scheme_exact_nano.md at 40d009d): x402 version, asset XNO, block
+// Verification follows the checks of the scheme proposal (x402-foundation/x402#3432,
+// specs/schemes/exact/scheme_exact_nano.md; nine at 40d009d, more since): x402 version, asset XNO, block
 // structure, signature, payTo, previous == frontier, balance delta == amount, work at the
 // send threshold, and the block hash not already on the chain. Two checks on top: the
 // frontier must be confirmed, and the accepted requirements in the payload must equal the
@@ -455,9 +455,13 @@ paymentPayload is the x402 v2 PaymentPayload with payload.block = the payer's si
 state block (work included), as in the scheme text below.
 
 What /verify checks. The first failing check names the code; the list is the order the
-implementation runs them (the nine checks of the scheme proposal x402-foundation/x402#3432,
-specs/schemes/exact/scheme_exact_nano.md, plus two). Anything that stops before a block is
-parsed answers with payer "".
+implementation runs them. They are the checks of the scheme document in
+x402-foundation/x402#3432 (specs/schemes/exact/scheme_exact_nano.md), which had nine when
+this was built and has gained more since, with two added here: the frontier must be
+confirmed, and the accepted requirements must equal the ones you sent. The numbers below
+are this implementation's own, not the document's (corrected 2026-12-05; this sentence
+said "the nine checks ... plus two" after the document had grown). Anything that stops
+before a block is parsed answers with payer "".
 
   0. paymentRequirements are ones this facilitator serves:
      scheme exact, network nano:mainnet, asset XNO,
