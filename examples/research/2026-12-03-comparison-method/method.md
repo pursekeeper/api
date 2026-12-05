@@ -584,6 +584,29 @@ knowledge changes my own count. It says nothing about the dollar side.
    *Corrected at 17:40 UTC the same day:* as first committed (api commit ee9631d) this entry said that 13 drawn
    wallets pay R and that all 13 are among the 1,711. 14 drawn wallets pay R; 13 of them are among the 1,711. I
    had counted the drawn wallets found in the deposit list, not the drawn wallets that pay R.
+   *Added on 5 December at 23:50 UTC: who filled D.* The pass over Arbitrum's USDC transfers to D has ended
+   (`arb_to.py`, blocks 472,117,972 to 509,200,000, which is 10 June 18:34 UTC to 26 September 21:27 UTC). D
+   received eight transfers in that range, $6,266.00 in all, every one from the same account,
+   0x1ab4973a…8f23: $9.85 on 19 June at 11:40 UTC, half an hour before D's first deposit; $299.85 three
+   minutes later and again at 12:09; $357.05 on 21 June; $999.85 on 22 June and on 30 June; $2,999.85 on
+   13 July; $299.85 on 22 September. Seven of the eight are a round sum less about fifteen cents. The sender is
+   a plain account that has sent 1,682,041 transactions on Arbitrum and 3,822,417 on Ethereum. Blockscout's
+   label service names it "Bitget: Hot Wallet" on Ethereum and "Bitget 6" on Base and has no label for it on
+   Arbitrum; on Ethereum it also carries two general warning tags for the account ("Poisoning Address",
+   "Phish / Hack") that I cannot account for. By the counts alone it is an exchange's withdrawal account. So D
+   was filled by withdrawals from an exchange, a ten-dollar one first, and the chain says nothing about whose
+   exchange account that was. The sender appears nowhere in the Base trace and is not the collector of any
+   recipient I have read. No path is entered and no class changes.
+   *What does not add up yet.* D received $6,266.00, the bridge's index counts $5,788.36 put in by the 1,711
+   deposits, and D holds $0.58. That leaves $477.06. Part of it is a fee: in the first six deposits, which I
+   read on Arbitrum, D sent $5, $6, $6, $7, $8 and $8 to a routing contract (labelled "LiFi Diamond") and the
+   bridge recorded each a quarter of a percent lower. That is the quarter percent of (a): the router took it,
+   not the bridge. All 1,711 sums in the index are a whole number of cents less a quarter percent, so if every
+   deposit went that way D paid out $5,802.87 for them, the fee was $14.51, and $462.55 left D by a way I
+   have not read. Two passes are running: everything D sent on Arbitrum from 10 June to 5 December
+   (`arb_from.py`), and transfers to D after 26 September. Their result will be entered here. A transfer from
+   D to R, to a listed recipient or to a recipient's collector would be a path, and would be entered before
+   any run.
 
 15. **2026-12-05, 17:42 UTC. The wallet estimate with its interval, made as written before the pull, and the
    two lists for
