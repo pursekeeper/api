@@ -39,3 +39,11 @@ follow from that (`hand-tables/builders.json`, `hand-tables/rewards.json`) were 
 the classifier was run with them. The fifth entry under "Changes after the pull" in `method.md` has the counts, the
 evidence and what is not changed. No share is a result yet: the wallets, the largest remaining sellers and the Nano
 side are still to be read, and the write-up is due 14 December.
+
+## Two classifier changes, committed before the run that uses them (2026-12-05 12:48 UTC)
+
+`classify.py` now leaves transfers of under one cent out of the count of a wallet's funders (the escrow test and the
+flags; the evidence for a ruled-out row is unchanged), and reads a hand table `paths.json` for one recipient whose
+path back to its paying wallets runs through two accounts, not one. `test_classify.py` has 44 cases, 14 of them new.
+Nothing has been run with the changes at this commit. The ninth entry under "Changes after the pull" in `method.md`
+says what changes, what does not, and why.

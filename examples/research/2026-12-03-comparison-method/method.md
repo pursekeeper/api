@@ -386,3 +386,35 @@ knowledge changes my own count. It says nothing about the dollar side.
    dollars, which a limit per wallet would explain. The wallets that pass money to each other belong to one party
    in either reading. In neither reading is this a listed service being bought by wallets whose funding is
    independent of it. It is 54 percent of the week's dollars on Base and 0.07 percent of its payments.
+
+9. **2026-12-05, 12:47 UTC. Two changes to the classifier, written and tested before the run that uses them. No
+   row has been run with them when this is committed.**
+   (a) *Transfers of under one cent are not funding.* Entry 8 (b) found 292 transfers of under a cent each sent to
+   66 wallets by 67 senders, 214 of them from 37 addresses whose first and last characters copy the recipient's or
+   one of the wallets'. The classifier counted every sender of any amount above zero as a funder. From the next run, a sender counts as a funder only
+   if one of its transfers is a cent or more, in two places: the escrow test of entry 3 (20 distinct funders in the
+   window), and the flags (funded straight from a pooled account, one purse behind five or more sampled payers,
+   no funding found inside the 60 days). Entry 8 named only the escrow test; the flags are added here, before the
+   run, because they use the same list of funders. *What does not change:* the evidence for classes 2, 3 and 4
+   still counts every transfer above zero. Payments in this data are often a tenth of a cent, so half a cent from
+   a seller to a wallet is real funding for five of them, and a rule that threw it away would move rows towards
+   "nothing found". In the second run the 20-funder test classed 3 sampled payments (from 2 payers) and 7 pairs
+   (from 2 sampled wallets) as escrow payers. I have not looked at which of them have fewer than 20 funders of a cent or
+   more; the run will say, and every row that moves is listed.
+   (b) *A hand table of longer paths, `paths.json`.* The classifier looks through one account between recipient and
+   payer. Entry 8 found a path through two. The table names a recipient, the path, the pooled account on it, the
+   paying wallets it was read for, and the files with the rows. It has one entry: the recipient of entry 8 and its
+   66 wallets. A listed wallet's payment to that recipient becomes unresolved, with the path as the reason. The
+   table is read after the tests for classes 2, 3 and 4, in the order fixed in entry 4, so it cannot turn a
+   ruled-out row into an unresolved one; it can only move a row from "nothing found against it" to "unresolved",
+   or change the stated reason of a row that was unresolved already. The classifier refuses a table entry of any
+   class but unresolved. A wallet that is not listed is not touched, and neither is a listed wallet's payment to
+   another recipient.
+   (c) *Tests.* `test_classify.py`, invented accounts only: 30 cases before, 44 now. One old case changed its
+   amounts (its 19 extra funders sent a tenth of a cent each; they now send one cent, so it still tests what it
+   tested). Of the 14 new cases, 6 fail against the classifier of the second run and 8 pin behaviour that must
+   not change (the three "never overrides" cases, the two untouched cases, the one-cent boundary, and the two
+   that keep sub-cent transfers from a seller as class 2 evidence).
+   (d) *What is kept.* The second run's output stays as `classified-run2/` beside the first run's
+   `classified-as-run/`. `moved.py` now compares any two runs; the list of rows that differ between the second and
+   the third run is published with the third.

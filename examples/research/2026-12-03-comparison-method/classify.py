@@ -12,6 +12,12 @@ payment's block but another transaction is "same block": it never decides class 
 unresolved until the order inside the block is read by hand. The payment service's pass-through account is never a
 funder, an account in between, or a seller.
 
+Two changes after the second run, both written in method.md (Changes after the pull, entry 9) before the run that uses
+them. (a) A transfer of under one cent is not counted as funding in the escrow test (20 distinct funders) or in the
+flags; address-poisoning dust was being counted as funders. Evidence for classes 2, 3 and 4 still counts every transfer
+above zero. (b) PULL_DIR/paths.json is a hand table: for a recipient it lists paying wallets that a path longer than
+one account ties to a pooled account; those rows become unresolved (class 5), tested after classes 2, 3 and 4.
+
 Nothing here prints a share. Counts per class go to OUT/summary.json for the audit step; they are not for use before it.
 """
 import collections
@@ -28,6 +34,9 @@ POOLED_TXS = 1000        # transactions sent
 CAP = 20000              # the tracer's cap; an account over it is a service
 SHARED_PURSE = 5         # one purse behind this many sampled payers of the same recipient
 MANY_RECIPIENTS = 20
+DUST = 10_000            # one cent in 1e-6 USDC. A smaller transfer is not counted as funding in the escrow test or in the
+                         # flags (method.md, Changes after the pull, entry 9). Evidence for classes 2, 3 and 4 is unchanged:
+                         # every transfer above zero still counts there.
 SEED = 20261203
 
 
@@ -47,6 +56,9 @@ class Ctx:
         self.unique_sellers = {}                    # payer -> recipients paid in the week (explorer's count)
         self.builders = {}                          # recipient -> {funder: citation}   (hand table, class 3)
         self.rewards = {}                           # recipient -> {'every_payment': bool, 'from': iso, 'to': iso, 'cite': url}
+        self.paths = {}                             # recipient -> {'wallets': [payers], 'reason': text, 'evidence': [files]}
+                                                    # (hand table paths.json: a path through a pooled account that is
+                                                    #  longer than the one account the classifier looks through)
         self.sampled_payers = collections.defaultdict(set)   # recipient -> sampled payers (F3 and F4 pairs)
         self._fset = {}
         self.deleg_is_contract = True   # the rule as fixed before the pull; False = the second reading (method.md, entry 4 f)
@@ -77,7 +89,7 @@ class Ctx:
     def funder_set(self, p):
         fs = self._fset.get(p)
         if fs is None:
-            fs = self._fset[p] = {frm for b, frm, v, tx in self.inn.get(p, ()) if frm not in PASS_THROUGH and frm != p and v > 0}
+            fs = self._fset[p] = {frm for b, frm, v, tx in self.inn.get(p, ()) if frm not in PASS_THROUGH and frm != p and v >= DUST}
         return fs
 
     def distinct_funders(self, p):
@@ -122,18 +134,21 @@ def classify_payment(c, P, R, tx, amount, when_iso=None):
     if nf >= ESCROW_FUNDERS:
         return done(5, 'payer is an escrow or batch contract (%d distinct funders in the window)' % nf)
 
-    # ---- flags about funders
+    # ---- flags about funders (a funder here sent a cent or more in one transfer; entry 9)
     pooled_unknown = [f for f in before if c.pooled(f) is None]
     if pooled_unknown:
         res['notes'].append('pooled test not read for %d funder(s)' % len(pooled_unknown))
-    if any(c.pooled(f) for f in before):
+    funded = [f for f, evs in before.items() if any(v >= DUST for _, v, _ in evs)]
+    if any(c.pooled(f) for f in funded):
         res['flags'].append('funded straight from a pooled account')
     others = [q for q in c.sampled_payers.get(R, ()) if q != P]
-    for f in before:
+    for f in funded:
         if 1 + sum(1 for q in others if f in c.funder_set(q)) >= SHARED_PURSE:
             res['flags'].append('one purse behind five or more sampled payers of the same recipient'); break
-    if not before:
+    if not funded:
         res['flags'].append('no funding found inside the 60 days')
+        if before:
+            res['notes'].append('only transfers of under one cent reached the payer before the payment')
 
     # ---- visible earlier payments P -> R (for the refund test)
     paid_to_R = [(b, v) for b, to, v, t in c.out.get(P, ()) if to == R] + [(block, amount)]
@@ -211,6 +226,11 @@ def classify_payment(c, P, R, tx, amount, when_iso=None):
             return done(4, 'the origin\'s own page says every payment earns a reward: ' + rw['cite'])
         unresolved.append(('a reward program exists at the origin; nothing shows this buyer\'s part in it: ' + rw['cite'], []))
 
+    # ---- hand table of longer paths (entry 9): tested after classes 2, 3 and 4, so it never overrides one of them
+    hp = c.paths.get(R)
+    if hp and P in hp['wallets']:
+        unresolved.insert(0, (hp['reason'], list(hp.get('evidence', ()))))
+
     # ---- 5 / 6
     if unresolved:
         res['notes'] += [u[0] for u in unresolved[1:]]
@@ -284,6 +304,12 @@ def load(D, need_complete=True):
         p = os.path.join(D, fn)
         if os.path.exists(p):
             setattr(c, attr, json.load(open(p)))
+    p = os.path.join(D, 'paths.json')
+    if os.path.exists(p):
+        for rcp, e in json.load(open(p)).items():
+            if e.get('class') != 5:
+                raise SystemExit('paths.json: only class 5 (unresolved) can be entered by path; got %r for %s' % (e.get('class'), rcp))
+            c.paths[rcp.lower()] = {'wallets': {w.lower() for w in e['wallets']}, 'reason': e['reason'], 'evidence': list(e.get('evidence', ()))}
     return c, parts
 
 

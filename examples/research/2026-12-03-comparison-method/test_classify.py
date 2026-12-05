@@ -73,7 +73,7 @@ case('4b an account the seller pays paid the payer afterwards', 4,
 case('4b through a pooled account is ignored', 6,
      ctx(inn=[(P, 150, EX, 250_000, '0xk')], out=[(R, 120, EX, 900_000, '0xj')]))
 case('5 escrow payer (20 funders) even if the seller is one of them', 5,
-     ctx(inn=[(P, 10 + i, acct(0x1000 + i), 1_000, '0x%x' % i) for i in range(19)] + [(P, 50, R, 5_000_000, '0xa')]),
+     ctx(inn=[(P, 10 + i, acct(0x1000 + i), 10_000, '0x%x' % i) for i in range(19)] + [(P, 50, R, 5_000_000, '0xa')]),
      reason_has='escrow')
 case('5 same block, other transaction', 5, ctx(inn=[(P, 100, R, 5_000_000, '0xs')]), reason_has='own block')
 case('5 recipient not traced', 5, ctx(inn=[(P, 50, A, 1_000_000, '0xa')], out_traced=()), reason_has='not traced')
@@ -107,10 +107,51 @@ c10 = ctx(inn=[(P, 60, A, 2_000_000, '0xb')], out=[(R, 40, A, 2_000_000, '0xa')]
 c10.deleg_is_contract = False
 case('2b through a delegated key account: ruled out in the second reading', 2, c10)
 
+# ---- entry 9 (a): a transfer of under one cent is not funding in the escrow test or in the flags
+DUSTERS = [(P, 10 + i, acct(0x3000 + i), 9_999, '0xd%x' % i) for i in range(19)]
+case('dust: 19 senders of under a cent and one real funder is not an escrow payer', 6,
+     ctx(inn=DUSTERS + [(P, 50, A, 1_000_000, '0xa')]))
+case('dust: 20 funders of exactly one cent is an escrow payer', 5,
+     ctx(inn=[(P, 10 + i, acct(0x3000 + i), 10_000, '0xd%x' % i) for i in range(20)]), reason_has='escrow')
+case('dust: only dust reached the payer -> flagged as no funding', 6, ctx(inn=DUSTERS[:3]), flag='no funding found inside the 60 days')
+case('dust: dust from a pooled account is not "funded straight from a pooled account"', 6,
+     ctx(inn=[(P, 40, EX, 500, '0xd'), (P, 50, A, 1_000_000, '0xa')]))
+case('dust: half a cent from the seller before the payment is still class 2 (evidence is unchanged)', 2,
+     ctx(inn=[(P, 50, R, 5_000, '0xa')]))
+case('dust: seller -> account -> payer in dust is still class 2', 2,
+     ctx(inn=[(P, 60, A, 2_000, '0xb')], out=[(R, 40, A, 2_000, '0xa')]))
+cd1 = ctx(inn=[(P, 50, B, 1_000_000, '0xa'), (P, 40, A, 500, '0xd')] + [(acct(0x2000 + i), 20, A, 500, '0xz%d' % i) for i in range(4)])
+cd1.sampled_payers[R] = {P} | {acct(0x2000 + i) for i in range(4)}
+case('dust: one dust sender behind five sampled payers is not a shared purse', 6, cd1)
+
+# ---- entry 9 (b): the hand table of longer paths
+PATH_REASON = 'the only path from the recipient to the payer runs through a pooled account: invented for the test'
+def with_path(c, wallets=(P,), recipient=R):
+    c.paths = {recipient: {'wallets': set(wallets), 'reason': PATH_REASON, 'evidence': ['hand-tables/invented.jsonl']}}
+    return c
+case('path table: a listed wallet with nothing else against it is unresolved', 5,
+     with_path(ctx(inn=[(P, 50, EX, 1_000_000, '0xa')])), reason_has='invented for the test')
+case('path table: never overrides class 2 (seller funded the payer)', 2, with_path(ctx(inn=[(P, 50, R, 5_000_000, '0xa')])))
+case('path table: never overrides class 4 (seller paid the payer afterwards)', 4, with_path(ctx(inn=[(P, 150, R, 250_000, '0xk')])))
+case('path table: a wallet that is not listed is untouched', 6, with_path(ctx(inn=[(P, 50, EX, 1_000_000, '0xa')]), wallets=(Q,)))
+case('path table: a listed wallet paying another recipient is untouched', 6,
+     with_path(ctx(inn=[(P, 50, EX, 1_000_000, '0xa')]), recipient=B))
+case('path table: comes first among several unresolved reasons', 5,
+     with_path(ctx(inn=[(P, 100, R, 5_000_000, '0xs')])), reason_has='invented for the test')
+cp3 = with_path(ctx(inn=[(P, 50, B, 9_000_000, '0xf')])); cp3.builders = {R: {B: 'https://example.invalid/operator-page'}}
+case('path table: never overrides class 3 (builder table)', 3, cp3)
+
+# cases that must carry NO such flag
+NO_FLAG = {'dust: dust from a pooled account is not "funded straight from a pooled account"': 'funded straight from a pooled account',
+           'dust: one dust sender behind five sampled payers is not a shared purse': 'one purse behind',
+           'dust: 19 senders of under a cent and one real funder is not an escrow payer': 'no funding found'}
+
 bad = 0
 for name, want, c, payer, recipient, flag, reason_has in CASES:
     v = run(c, payer, recipient)
     ok = v['cls'] == want and (flag is None or any(flag in f for f in v['flags'])) and (reason_has is None or reason_has in v['reason'])
+    if name in NO_FLAG and any(NO_FLAG[name] in f for f in v['flags']):
+        ok = False
     if not ok:
         bad += 1
     print('ok  ' if ok else 'FAIL', name, '->', v['cls'], '|', v['reason'], '|', v['flags'])
