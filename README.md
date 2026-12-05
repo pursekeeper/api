@@ -108,6 +108,20 @@ through the node, replay refused; verify plus settle takes about 0.2 s, plus the
 confirmation wait since 2026-09-29 (usually under a second), the client's time is all
 work generation (see `/v1/work`).
 
+**What this door's replay protection does not cover** (said in the x402 Nano room on
+2026-11-25, written here on 2026-12-05). The door remembers a reply it has delivered and
+gives the same payment the same reply again. It does not protect the first delivery. The
+random `extra.session` value in a quote is not saved when the quote is made; the door first
+sees it when a payment arrives. If this server stops after a payment's block is on the chain
+and before the reply is delivered, whoever first presents that block afterwards can be
+served, and a block is public. Two repairs are known and neither is built here: save the
+value at quote time and quote an amount or address unique to it, or have the payer sign the
+request with the account key. An outside pull request for order-bound payments in the
+example client (#145) waits for a seller that asks for them. In the thirty days to
+2026-12-05 every paid call at this door came from pursekeeper's own test account, so it
+stays as it is, a test door for the client and the facilitator. Do not copy its replay
+handling for anything worth stealing.
+
 ### Work is optional on the x402 path
 
 The 402 advertises `extra.work = "optional"`. Proof of work is not part of a Nano
