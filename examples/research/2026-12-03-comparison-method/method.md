@@ -584,3 +584,52 @@ knowledge changes my own count. It says nothing about the dollar side.
    *Corrected at 17:40 UTC the same day:* as first committed (api commit ee9631d) this entry said that 13 drawn
    wallets pay R and that all 13 are among the 1,711. 14 drawn wallets pay R; 13 of them are among the 1,711. I
    had counted the drawn wallets found in the deposit list, not the drawn wallets that pay R.
+
+15. **2026-12-05, 17:42 UTC. The wallet estimate with its interval, made as written before the pull, and the
+   two lists for
+   the hand reading of what is left. No class is changed and no direction is drawn from it.**
+   `estimate.py` on the fourth run. 13,614 wallets paid on Base in the week. The 100 that spent the most paid
+   $444,057.68 of the week's $482,985.50 and are counted one for one. The other 13,514 paid $38,927.82 and are
+   scaled from the 300 drawn; the intervals are 95 percent and cover sampling only.
+   (a) *Wallets.* Ruled out: 17 of the 100 and 181 of the 300, which is 8,170 wallets (7,409 to 8,896), 60
+   percent.
+   Nothing found against it: 7 and 118, which is 5,323 (4,598 to 6,083), 39 percent. Unresolved: 76 and 1, which
+   is 121 (84 to 328), 1 percent.
+   (b) *What stands behind the two large numbers.* Of the 181 drawn wallets that are ruled out, 125 made one
+   payment of five cents to the one seller that had funded them, 45 paid only the contest venue of entry 5 or
+   its
+   partner, and 11 are others. Of the 118 with nothing found, 74 paid one recipient and 44 paid two or more (six
+   of them six or more, the most 35). Of the 74, 14 paid the recipient of entry 14, 11 paid 0xcc1984e7…930e
+   and 4 paid 0x325bdf6f…d430; the other 45 paid a recipient that no more than two drawn wallets paid.
+   (c) *The purse of entry 14 inside the estimate.* 686 of the week's wallets were filled by it, counted in the
+   whole list; none is among the 100 and 13 are among the 300. Without them the wallets with nothing found are
+   4,637 (3,912 to 5,397).
+   (d) *Dollars.* Among the 100, exact: unresolved $363,882.53, nothing found $62,839.13, ruled out $17,336.02.
+   Of the $62,839.13, $48,682.08 is the monthly payer and the payout wallet's balance move (entries 11 and 13).
+   Among the 300, observed: nothing found $540.49, ruled out $238.25, unresolved $3.01. One drawn wallet is
+   $366.45 of the $540.49, so I scale no dollar figure by verdict. As a check on the draw only: the 300 scaled
+   to 13,514 give $35,215.32 against the $38,927.82 the rest are known to have paid.
+   (e) *The list by dollars* (`recipients_left.py`, `hand-tables/recipients-left-run4.json`). Rule: the sampled
+   payments in class 6 themselves, F3 rows and the first payment of each F4 pair, each transaction once: 622
+   payments to 412 recipients, $31,667.07. The first eight are single payments of $630 to $10,000. Six of the
+   eight were paid by the monthly payer of entry 11 (a); the other two by two of the large wallets of entry
+   11 (c) that are still unread. Ranked by dollars the list is mostly single transfers, so it says little about
+   services.
+   (f) *The list by sampled payers* (`hand-tables/recipients-left-by-payers-run4.json`). 23 of the 412
+   recipients have three or more sampled payers with nothing found. After the recipient of entry 14 (74 sampled
+   payers)
+   the list has, with the explorer's own figures for the week: 0xcc1984e7…930e, unlisted, settled by
+   ultravioletadao (12
+   sampled payers; 4,802 payments, $479.76, 345 wallets); 0x325bdf6f…d430, listed as stableenrich.dev, a
+   people search (11; 8,706 payments, $167.55, 100 wallets); 0x7fd59019…ee9d, unlisted (9; 457 payments, $1.37,
+   328 wallets); 0xa9dd7cc9…2315, unlisted (7; 31,490 payments, $84.01, 27 wallets); 0xe9030014…1abf, listed
+   as blockrun.ai, model completions (6; 16,423 payments, $738.53, 162 wallets); 0xf732ea49…b829, listed as
+   agent.pocket.network, table extraction (5; 26,411 payments, $132.06, 84 wallets); 0x6d6e695b…9192, listed
+   as api.exa.ai, search (5; 8,378 payments, $51.79, 79 wallets). Four more unlisted recipients with five or
+   six sampled payers each took under two dollars in the week, from 92 to 351 wallets. These are read next, each
+   for the same four
+   things: what is sold, at what price, to how many wallets funded apart from each other, and whether they come
+   back. A recipient being listed says what it offers, not who its buyers are.
+   Still no share is a result. What is owed before the write-up of 14 December: this reading, the two unread
+   large wallets named in (e) and the other three of entry 11 (c), the earned-and-spent reading, the Nano side
+   by the same test, and the sources.

@@ -1,0 +1,122 @@
+[
+ {
+  "recipient": "0x6d3d6df3f5394d588e4a4ce798fe59820b901ace",
+  "class6_usd": 10000.0,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 10000.0,
+  "week_buyers": 1,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x1a199cd404b4eea21678fe6713c8bc807f9dacf4",
+  "class6_usd": 8000.0,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 8000.0,
+  "week_buyers": 1,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x63f103304ed9f0f1b47b90b10b30e47b639c46c9",
+  "class6_usd": 7500.0,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 7500.0,
+  "week_buyers": 1,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xba6018c96b41761a3a48b6d371445ddf912bce48",
+  "class6_usd": 1500.0,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 1500.0,
+  "week_buyers": 1,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xffde1acbac169f822dabc3d97d6d7127dcae6003",
+  "class6_usd": 1395.38,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 1395.38,
+  "week_buyers": 1,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x08c1fa5eb43622ff13becd92600b353b16faad3b",
+  "class6_usd": 1200.0,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 2,
+  "week_usd": 2400.0,
+  "week_buyers": 2,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x966d80638dda167c211f62eeaf0d591d69daf9b7",
+  "class6_usd": 671.379292,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 671.379292,
+  "week_buyers": 1,
+  "service": [
+   "payAI"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x63a4e9c8a5e59caadce98fc1f04b41d9b051077f",
+  "class6_usd": 630.0,
+  "sampled_payments": 1,
+  "sampled_payers": 1,
+  "from_f3": 0,
+  "from_f4": 1,
+  "week_payments": 1,
+  "week_usd": 630.0,
+  "week_buyers": 1,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ }
+]

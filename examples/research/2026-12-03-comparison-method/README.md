@@ -75,3 +75,15 @@ Base payments in sums of a tenth of a cent. The receiving account holds more tha
 is one buyer, whoever owns the receiving account. Nothing joins the two on the chain, so no class changes; the
 ceiling will be printed with these rows and without them. Entry 14 under "Changes after the pull" in `method.md`;
 rows in `hand-tables/fe80/`. No share is a result yet.
+
+## The wallet estimate, and the lists for the next reading (2026-12-05 17:42 UTC)
+
+Of the 13,614 wallets that paid on Base in the week, an estimated 8,170 (7,409 to 8,896) are ruled out, 5,323
+(4,598 to 6,083) have nothing found against them and 121 (84 to 328) are unresolved; 686 of the 5,323 are the
+wallets one account filled (the section above), counted. The 100 largest paid 92 percent of the week's dollars
+and are counted one for one: $363,882.53 unresolved, $62,839.13 nothing found, $17,336.02 ruled out. Two lists
+say what is read next: recipients by sampled dollars left (mostly single large transfers) and by number of
+sampled payers left (listed services among them: a model door, a search, a people search, a table extractor).
+Entry 15 under "Changes after the pull" in `method.md`; `estimate.py`, `recipients_left.py`, and
+`hand-tables/estimate-run4.json`, `recipients-left-run4.json`, `recipients-left-by-payers-run4.json`. No share is
+a result yet.

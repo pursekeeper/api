@@ -1,0 +1,255 @@
+[
+ {
+  "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+  "sampled_payers": 74,
+  "week_payments": 189351,
+  "week_usd": 189.351,
+  "week_buyers": 695,
+  "service": [
+   "fluxa"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+  "sampled_payers": 12,
+  "week_payments": 4802,
+  "week_usd": 479.76,
+  "week_buyers": 345,
+  "service": [
+   "ultravioletadao"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+  "sampled_payers": 11,
+  "week_payments": 8706,
+  "week_usd": 167.5468,
+  "week_buyers": 100,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://stableenrich.dev/api/fullenrich/people-search"
+ },
+ {
+  "recipient": "0x7fd590191d67c804128329ab998aa365b8a2ee9d",
+  "sampled_payers": 9,
+  "week_payments": 457,
+  "week_usd": 1.371,
+  "week_buyers": 328,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xa9dd7cc9cbf0e05551332209289f04be36bc2315",
+  "sampled_payers": 7,
+  "week_payments": 31490,
+  "week_usd": 84.01122,
+  "week_buyers": 27,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xc353262eebc4f14f7d474a0c822b7a3296b9d0ec",
+  "sampled_payers": 6,
+  "week_payments": 129,
+  "week_usd": 0.387,
+  "week_buyers": 117,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+  "sampled_payers": 6,
+  "week_payments": 16423,
+  "week_usd": 738.533771,
+  "week_buyers": 162,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://blockrun.ai/api/v1/chat/completions"
+ },
+ {
+  "recipient": "0x0e8370637d78d93f0781a62fa3e0b78a8dcc0fd9",
+  "sampled_payers": 5,
+  "week_payments": 490,
+  "week_usd": 1.47,
+  "week_buyers": 351,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x28c376ca9e4ec9a7494ae1d5e473679cd0b8748f",
+  "sampled_payers": 5,
+  "week_payments": 178,
+  "week_usd": 0.534,
+  "week_buyers": 154,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x50263f10e7df90650017dee3befb7056dd139128",
+  "sampled_payers": 5,
+  "week_payments": 94,
+  "week_usd": 0.282,
+  "week_buyers": 92,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+  "sampled_payers": 5,
+  "week_payments": 8378,
+  "week_usd": 51.786,
+  "week_buyers": 79,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://api.exa.ai/search"
+ },
+ {
+  "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+  "sampled_payers": 5,
+  "week_payments": 26411,
+  "week_usd": 132.055,
+  "week_buyers": 84,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://agent.pocket.network/v1/table-extraction"
+ },
+ {
+  "recipient": "0x238d5cd86aa3e5215dc6ccfa5f8607d5748f4711",
+  "sampled_payers": 4,
+  "week_payments": 210,
+  "week_usd": 1.05,
+  "week_buyers": 179,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984",
+  "sampled_payers": 4,
+  "week_payments": 8037,
+  "week_usd": 8.037,
+  "week_buyers": 46,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://api.vapinetwork.ai/shim/lifi/chains"
+ },
+ {
+  "recipient": "0x2e8cde5d05f796b25168f568017a6cfb214bc45b",
+  "sampled_payers": 4,
+  "week_payments": 319,
+  "week_usd": 0.957,
+  "week_buyers": 254,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0",
+  "sampled_payers": 4,
+  "week_payments": 1650,
+  "week_usd": 33.675154,
+  "week_buyers": 77,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://agent402.tools/api/demand-radar"
+ },
+ {
+  "recipient": "0x2670b922ef37c7df47158725c0cc407b5382293f",
+  "sampled_payers": 3,
+  "week_payments": 369,
+  "week_usd": 2510.977099,
+  "week_buyers": 34,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x4df66b6c140778fe0717880a7c6dde5ea53acdea",
+  "sampled_payers": 3,
+  "week_payments": 2899,
+  "week_usd": 77.01,
+  "week_buyers": 41,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://api.kadec0.xyz/v1/token-price"
+ },
+ {
+  "recipient": "0x69fb317c26f431b49b558756c827e3c528830819",
+  "sampled_payers": 3,
+  "week_payments": 38,
+  "week_usd": 0.304,
+  "week_buyers": 38,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0x93053f1e7a5efeda532fe69cbbe43cbec3a0f13f",
+  "sampled_payers": 3,
+  "week_payments": 1643,
+  "week_usd": 38.15,
+  "week_buyers": 50,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://api.nansen.ai/api/v1/profiler/address/current-balance"
+ },
+ {
+  "recipient": "0xcf6c6972cd34af4f77d89319a93c96db47229e74",
+  "sampled_payers": 3,
+  "week_payments": 47,
+  "week_usd": 0.141,
+  "week_buyers": 44,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xd28f28aa4748631f86861a57c701617af44dec34",
+  "sampled_payers": 3,
+  "week_payments": 33,
+  "week_usd": 0.264,
+  "week_buyers": 32,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": null
+ },
+ {
+  "recipient": "0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9",
+  "sampled_payers": 3,
+  "week_payments": 139,
+  "week_usd": 1.538,
+  "week_buyers": 23,
+  "service": [
+   "coinbase"
+  ],
+  "listed_as": "https://websearch.use.x402atlas.com/search"
+ }
+]

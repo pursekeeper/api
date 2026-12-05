@@ -1,0 +1,457 @@
+{
+ "N": 13614,
+ "top": 100,
+ "rest": 13514,
+ "drawn": 300,
+ "wallets": {
+  "ruled out": {
+   "top": 17,
+   "drawn": 181,
+   "rest_est": 8153,
+   "rest_lo": 7392,
+   "rest_hi": 8879,
+   "all_est": 8170,
+   "all_lo": 7409,
+   "all_hi": 8896
+  },
+  "nothing found against it": {
+   "top": 7,
+   "drawn": 118,
+   "rest_est": 5316,
+   "rest_lo": 4591,
+   "rest_hi": 6076,
+   "all_est": 5323,
+   "all_lo": 4598,
+   "all_hi": 6083
+  },
+  "unresolved": {
+   "top": 76,
+   "drawn": 1,
+   "rest_est": 45,
+   "rest_lo": 8,
+   "rest_hi": 252,
+   "all_est": 121,
+   "all_lo": 84,
+   "all_hi": 328
+  }
+ },
+ "dollars": {
+  "ruled out": {
+   "top": 17336.02,
+   "drawn": 238.25,
+   "rest_scaled": 10732.4
+  },
+  "nothing found against it": {
+   "top": 62839.13,
+   "drawn": 540.49,
+   "rest_scaled": 24347.33
+  },
+  "unresolved": {
+   "top": 363882.53,
+   "drawn": 3.01,
+   "rest_scaled": 135.59
+  },
+  "rest_known": 38927.822453,
+  "rest_scaled_total": 35215.32
+ },
+ "drawn_by_recipient": [
+  {
+   "verdict": "ruled out",
+   "recipient": "0x17cd53c04d707ef0dd615ef56c633f02915a7905",
+   "wallets": 125,
+   "dollars": 6.25
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "wallets": 31,
+   "dollars": 111.7535
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "2 recipients",
+   "wallets": 15,
+   "dollars": 117.08
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0xf6c6e2e530bb311c14a49c1a07c720fc232c07c5",
+   "wallets": 3,
+   "dollars": 0.058
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0xb3c2776ce3f99cb3366520c27b4ac5d436942ab6",
+   "wallets": 1,
+   "dollars": 0.129
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0x068603fc6578fe88e00b52786a3b5b3888ecc1d9",
+   "wallets": 1,
+   "dollars": 0.1
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0x788b4ca11950879550353d8ae82d1c0af6018454",
+   "wallets": 1,
+   "dollars": 0.01
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0xeec135bde3c69e48ce6cf5b9e4520d65baf90fc3",
+   "wallets": 1,
+   "dollars": 0.649299
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0x40505da32d7ecbf67cfc7f2f7cbf7d33eabe223e",
+   "wallets": 1,
+   "dollars": 0.03
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0xd5f96558fcb1f127c77c7d95eea067f526d08618",
+   "wallets": 1,
+   "dollars": 2.153
+  },
+  {
+   "verdict": "ruled out",
+   "recipient": "0xc33408e28563274955c4dae91483d78f8fcb3f2e",
+   "wallets": 1,
+   "dollars": 0.038
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "wallets": 14,
+   "dollars": 3.905
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "wallets": 11,
+   "dollars": 5.4
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "3 recipients",
+   "wallets": 11,
+   "dollars": 0.425
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "2 recipients",
+   "wallets": 11,
+   "dollars": 11.823017
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "4 recipients",
+   "wallets": 8,
+   "dollars": 1.27769
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "5 recipients",
+   "wallets": 8,
+   "dollars": 1.236414
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+   "wallets": 4,
+   "dollars": 0.852
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x93053f1e7a5efeda532fe69cbbe43cbec3a0f13f",
+   "wallets": 2,
+   "dollars": 0.27
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x3c0820e2dabd5feae1fd03b78079dee15c7f83d8",
+   "wallets": 2,
+   "dollars": 0.006
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x2588c78ddb0015f033fba8485beeae8e9a05db63",
+   "wallets": 2,
+   "dollars": 80.955
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x2e8cde5d05f796b25168f568017a6cfb214bc45b",
+   "wallets": 2,
+   "dollars": 0.006
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "10 recipients",
+   "wallets": 2,
+   "dollars": 0.092
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x058d0cc5cc97e61e8a9f38d6d6365bce525921b2",
+   "wallets": 1,
+   "dollars": 0.006
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x3da40a9ad36640a2c0f533bac368490095574664",
+   "wallets": 1,
+   "dollars": 0.002
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xbaf52b0fc548a93f04e97914abb4391b2dce6e87",
+   "wallets": 1,
+   "dollars": 6.76
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x1b2d21409c397e8c4e3c4ade63ef3d93e1e698b6",
+   "wallets": 1,
+   "dollars": 2.0
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x6e007731870ede419cfb31889cd5c4493cecb04c",
+   "wallets": 1,
+   "dollars": 0.0085
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x45b53a7050825e42c4023520519400c3e9ccc8df",
+   "wallets": 1,
+   "dollars": 0.008
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xc353262eebc4f14f7d474a0c822b7a3296b9d0ec",
+   "wallets": 1,
+   "dollars": 0.003
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x7fd590191d67c804128329ab998aa365b8a2ee9d",
+   "wallets": 1,
+   "dollars": 0.003
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xa9dd7cc9cbf0e05551332209289f04be36bc2315",
+   "wallets": 1,
+   "dollars": 14.258
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xb3ff4e7358c5d3286f6f26cbcc38f08cb9df8c7d",
+   "wallets": 1,
+   "dollars": 1.148
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xd778023ab210803a4854ee39c9d03d859ecaf89a",
+   "wallets": 1,
+   "dollars": 0.1
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xdece8e839414e4a99213c658abbd2294d5bd42b0",
+   "wallets": 1,
+   "dollars": 0.086
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "8 recipients",
+   "wallets": 1,
+   "dollars": 0.036
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x29322ea7ecb34aa6164cb2ddeb9ce650902e4f60",
+   "wallets": 1,
+   "dollars": 0.005
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x4dd8ff24d586b105b26d7f6f853d6fa75f029e4b",
+   "wallets": 1,
+   "dollars": 0.002
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "20 recipients",
+   "wallets": 1,
+   "dollars": 3.0704
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x0915f7fb647b1d9576c24a3cabfbae34644951d8",
+   "wallets": 1,
+   "dollars": 0.002
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x577ac4a1ab0a88d3e0a6c423f8115da75f62e020",
+   "wallets": 1,
+   "dollars": 0.1
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "35 recipients",
+   "wallets": 1,
+   "dollars": 17.1
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x4f4beb658084d7bd7ea0b6f74dbf6e99f93d422d",
+   "wallets": 1,
+   "dollars": 0.001
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x6b7b3cb62a2d7d232bf5e0d030676bfb4f9ba4e5",
+   "wallets": 1,
+   "dollars": 1.0
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x238d5cd86aa3e5215dc6ccfa5f8607d5748f4711",
+   "wallets": 1,
+   "dollars": 0.005
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xf46a9859b3fdd30b56a822f7aaf4a9b4dc6cfabf",
+   "wallets": 1,
+   "dollars": 0.005
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x85c48b56216d23f3fd06b380378b975ddab15ea0",
+   "wallets": 1,
+   "dollars": 0.1
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x876567f9b7a4bf1ccfce8c851cf6f172fafbc325",
+   "wallets": 1,
+   "dollars": 0.00017
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xc7d2dd296379aa701ef67ce2a1c3398865a74fe7",
+   "wallets": 1,
+   "dollars": 0.23
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x3fba5c17be93713714ca8038ed44ea4cbe47b5b7",
+   "wallets": 1,
+   "dollars": 0.5
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "6 recipients",
+   "wallets": 1,
+   "dollars": 0.039
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x3dcbef58b30fac60a897cd4ed1daed5de33b32e1",
+   "wallets": 1,
+   "dollars": 0.005
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xea8b7221507d1a0549e1ab96000a54401a7fdac1",
+   "wallets": 1,
+   "dollars": 8.36
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xb4fcf8ef52b5dc275924aed2bae94fe6cb7fc844",
+   "wallets": 1,
+   "dollars": 0.27
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xb5bd83040dc3f1509491908bb70b3928405a7f36",
+   "wallets": 1,
+   "dollars": 1.286
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x93fb99a4ea2134d2d66ea4821df435ccd500fc42",
+   "wallets": 1,
+   "dollars": 1.808
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x2a420981ab208d1f19549e2c9b2442c206d0cf14",
+   "wallets": 1,
+   "dollars": 0.002
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37",
+   "wallets": 1,
+   "dollars": 5.23
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+   "wallets": 1,
+   "dollars": 3.245
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x4f9c6acd0dcb1d889582724b2ae6e04301671875",
+   "wallets": 1,
+   "dollars": 0.00405
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x7ac68611b41aa306c9126b22eb570ddef21a5d87",
+   "wallets": 1,
+   "dollars": 0.002
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x32bc36ac43ac5545d0eb29960290b85f8f219008",
+   "wallets": 1,
+   "dollars": 366.45
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x99f2f791fa72804a3f60cd4f4d255747b48178eb",
+   "wallets": 1,
+   "dollars": 1.0
+  },
+  {
+   "verdict": "nothing found against it",
+   "recipient": "0x40718bd8b74628c4c2144ca1cdf7ab1523b4d85a",
+   "wallets": 1,
+   "dollars": 0.003
+  },
+  {
+   "verdict": "unresolved",
+   "recipient": "0x4dfbc274fd84b67dfcb4b01a188c37ad28177a95",
+   "wallets": 1,
+   "dollars": 3.01
+  }
+ ],
+ "purse": {
+  "filled": 1711,
+  "week_wallets": 686,
+  "week_payments": 186816,
+  "week_dollars": 186.82,
+  "in_top": 0,
+  "in_drawn": 13
+ }
+}
