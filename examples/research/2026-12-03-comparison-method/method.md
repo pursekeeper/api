@@ -322,3 +322,16 @@ knowledge changes my own count. It says nothing about the dollar side.
    Still to be read before any share is a result: the wallet estimate with its interval, the 20 recipients with
    the most class-6 dollars, the largest "earned and spent" accounts, the Nano side by the same test, and what
    others have published with their filters.
+
+7. **2026-12-05, 08:14 UTC. The first eight days of the hand trace of entry 5 (d) ended complete. No new funder, no
+   change to the hand tables, nothing is run again.** Entry 5 (d) read the venue's two accounts from the second
+   source, which serves blocks from 52,520,000 on, and said the eight days before could only add funders. The first
+   source has now served them (blocks 52,164,078 to 52,519,999, 4 to 12 October; both logs end `complete True`).
+   In those eight days one account sent USDC to the weekly account or to the $0.10 account, the same
+   0xf79b27ed…4078: $5,500 to the weekly account in two transfers and $651.30 to the $0.10 account in one. It
+   received $13,100.00 in five transfers from 0x22fa745c…3797, as it did in the later 52 days. Over the 60 days
+   that makes $118,525.00 from 0x22fa745c…3797 to 0xf79b27ed…4078 in 22 transfers, $30,080 from there to the
+   weekly account in seven and $2,151.30 to the $0.10 account in two. 0xf79b27ed…4078 itself appears in none of
+   the 118,554 traced transfers to the sampled accounts, so entering it as a funder would move no row. The hand
+   tables stay as committed in 707212a and the counts of entry 6 stand. Who funds 0x987ae78a…0fe2 is still not
+   traced.
