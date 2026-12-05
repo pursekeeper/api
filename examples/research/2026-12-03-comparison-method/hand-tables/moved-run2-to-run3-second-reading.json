@@ -1,0 +1,881 @@
+{
+ "payments": [
+  {
+   "id": "43d23da7-755a-4cc1-88bc-28fba8aa029e",
+   "recipient": "0x9fb365e4e9385e2a39febad70368267e6f571d9a",
+   "payer": "0x8000dce4a82e68053326c1f2853d00081084efeb",
+   "tx": "0x43e17e5773ed191fcbacb1ecd4f49e58d1e270fa87a7d2fa8f77f104ae1b3da7",
+   "was": 5,
+   "now": 2,
+   "reason": "the recipient sent USDC to the payer before the payment",
+   "evidence": [
+    "0x2a40fda8e22db9b7b17ce6c1cb65930b65eb909156c78ecc881f34fc36827ca1",
+    "0xde34e7325985941e6f3ca932a8234ecd012dcdd973e90faba09acb44db7780fe",
+    "0xdc4c287f64f39b443368ef699d8b818334b95233307dd87c410c47d5c5ed4ec4"
+   ]
+  },
+  {
+   "id": "567c6726-74ee-4594-890a-738bdf426dbf",
+   "recipient": "0x9fb365e4e9385e2a39febad70368267e6f571d9a",
+   "payer": "0x8000dce4a82e68053326c1f2853d00081084efeb",
+   "tx": "0x0ddfb6a3f563e7ca6a81906cca3b35332d9da33633a34d75989a953907cb2c28",
+   "was": 5,
+   "now": 2,
+   "reason": "the recipient sent USDC to the payer before the payment",
+   "evidence": [
+    "0x2a40fda8e22db9b7b17ce6c1cb65930b65eb909156c78ecc881f34fc36827ca1",
+    "0xde34e7325985941e6f3ca932a8234ecd012dcdd973e90faba09acb44db7780fe",
+    "0xdc4c287f64f39b443368ef699d8b818334b95233307dd87c410c47d5c5ed4ec4"
+   ]
+  }
+ ],
+ "wallets": [
+  {
+   "wallet": "0x345aac8c7ccb575278fe673cc70aa20816d40728",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x381cbe034ddfc3921019855283ead39e043fa984",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x1f17aef5f81ce4498c8f928e63a5f386b0bb46c0",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x58c4447786af63e677673fae86d750a7bf791806",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xa63361342ccf67a922db3b6c1f2196fcd3c46f2e",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xb8d98c87d3e96bc8a1b217aab04e156eb90c1045",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x15a24fdb66059155768925a30f1b940792ea966b",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x2157afe9ac1415deb7662b7dbe84ba37001c5aa2",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x539a249dc3f9657df9134fbd9478f1dcb18ef12a",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x8275597963f5d37ba66b9c91d5a82c0aa944b774",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xac79e07637704cac3287feb7a05802d5d18dda62",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xb6e8f4f883898c16fface9d6378fa4c48836a497",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe67e53402facbdc3edfd7a16fb0d54fb1f869c54",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xec013cd7ad9df0e67dcf5e3f0b12bd078a85d47c",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xf9c4fe7e9cb2486da96d4deab8ac7e77a1697cbc",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x55587adfb161d0e0311d05e653f8aa8be04bbc8b",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x5539ba8aba4cc6f0c16178d2c159cc3e639a5dcb",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xa5b6624a106fea90afbdbd1d15ed2d503e6aaa7a",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x2d606a481e7ae667b5398ac8ad49ca155c39c8bd",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xcec1ccef3a21e143109fbff12e79cb6ac9faa9a4",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x5b1b9aa256d17623236da55d2b97d057e7d26c0d",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x5fc2cc2b76860421a952c8d17cf229db0adb5f12",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe17bd5259ae9c88f584f2a0b97b752d263ce86e5",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x3467537160ce8f33313c358b58de0ff23f2751a7",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe1b97c3b4982bdab40cbc73a766e94651a0d868d",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xc688de9b23803d995caaf4e8bc3deac7da3445de",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x3219151017d858e05d2124056549113acf8fa59a",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe09f28284c0dd11b9b34bc4f2462d39abb65d9ec",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x943eba1e244f31ca4f712878b93b32aa1395c5ba",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xf849a6c26eb40c722ffde755c365c40b89aa5d1a",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x790ccea125f73f56965d5dd57af2531314dfaefa",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x0c34f539a961301127762455464ae7d51f12351c",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe9600c55f01a30e728a239dc7621cb08801b1ecd",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x06bb113caa8b94d4a8026eebd7f7ee196d8f83f6",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x4df2c1bf7ff8587abcf732b8336dd0650f2433bc",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x840284e546eb0de7cc141e7b2d33594c758567c9",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x6fd48bf543d79e3e16a00422eb3732d882a08135",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xad80f086bef77181bbffad11f8ba478774876dee",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe4f1d1ead52d9c123bb1aa72124271246d6a30cc",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xb2c94059c859676197b2db57fce2f6ee453ad2e4",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xf329f27067c5324edbd7fc0b29f324ec97c1b8c7",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe4e2053b427c973fd0278aab0be3b72cc5c5c7a0",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe2426396d74c66d1a536251ed655bd6cbca479f7",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xe2eb707278e763c7d19895dde3b5ab4009d70b36",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xcded1eca7849e648523910e09dc257009efee249",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x47948ba7ade4e2f82793dadf83f1479456eeca2b",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xfdf44485d3faf76e0a69d1d94386f979db33bfc1",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x2ee8f29c7c0f7acdd3416b82634e080280fc357c",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x3e71ffea86f55e60b2876ed491309eec976b23ef",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xd0aa5ad45c8880c49569cd0364f667e91fd8acf2",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x25c13783cbf6929ca1625a7ea00ce54057405e6d",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xb722bab1b05ea4b1d5e7f10877fd3c00442a9428",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x1ea59b879a9ed5267d359e00c413d41c67153f9e",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x22eccc62064b4dbfa4b5e270e5b67f7255fd49ac",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x831056c98b16423b3b91c0ee772635161b46a75b",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x4be348dfd34b384e667bd74339dcd398715460ee",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x8280ea7f3efcefd97849d49aecca3871b5e33c82",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x99c437054bfa20564437b839059692931c4cc68f",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xdaf215f5dd0f96f91d036ae92f3453696b10161c",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x7b2e15b833c1692fc15aeb411ee135a5c4075a5d",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xb5c7d55f67bf011d6e63cb08b10a54a5335974bd",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x5dd2609de2628cef839bb9c038197cae7258a374",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x90a7fd2a96de9545cacfd4b46070271f850a2b44",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0xd08535d7769d04066e7f5e36493a3751a41695fe",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x5863d9628c6a1d3d430e7e00a0a141ac0a3c1de8",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  }
+ ],
+ "pairs": [
+  {
+   "wallet": "0x345aac8c7ccb575278fe673cc70aa20816d40728",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xa5541063ce56c3a42b8a7bcb154bf9e4585cc0a1f120799981e99758042f751d",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x381cbe034ddfc3921019855283ead39e043fa984",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x279334f949876ffee5de079a6c641aea6efe10876ad37d7c22773646d0a2d488",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x1f17aef5f81ce4498c8f928e63a5f386b0bb46c0",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x056eb71b83958bf79a9e6a92f0b160d620ebed60384b6d0aab5553547edea820",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x58c4447786af63e677673fae86d750a7bf791806",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x56f2d4ffe77ea2ed6341e73d425cbf4176cdd8e2e0f33da6435fdb9464015703",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xa63361342ccf67a922db3b6c1f2196fcd3c46f2e",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x2f2e92de50c27da08440a31500772a39da80e0acb767f6427636bb47c9ac3d0b",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xb8d98c87d3e96bc8a1b217aab04e156eb90c1045",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x344eb67ed36b2282cebcf049a3da480e480f618eda7174947680d8a89f7dd18e",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x15a24fdb66059155768925a30f1b940792ea966b",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x1af4bfdb1a757487c74cac4489dbb0754135bfb4850af15c0b9e9d79bd426e07",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x2157afe9ac1415deb7662b7dbe84ba37001c5aa2",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x96042d3a789ad93f474ba61d9b5ccda3b996e63e1da1ea6c927f7297983a44a6",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x539a249dc3f9657df9134fbd9478f1dcb18ef12a",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x4cdcdd296413769b4c79cd416248a59fdc38ba5bde56835aad87c3511bfbd90b",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x8275597963f5d37ba66b9c91d5a82c0aa944b774",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x12fbe3c77e27ee9d4d234a6fd6c8ebfb637fe5fb3e68e73c2f3b7650bd65928c",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xac79e07637704cac3287feb7a05802d5d18dda62",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x28694cb89608c573f1c3d6045450a26a992fdfeb987df4d415d5d5187715cafb",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xb6e8f4f883898c16fface9d6378fa4c48836a497",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x6741e29f776573720caa7bad4f0e98a4c60c04db9644a7d4e8ad001dd2601716",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe67e53402facbdc3edfd7a16fb0d54fb1f869c54",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x229a3f3cfb8bff63ae8f16b65766abc33b9c75519550541b18e7b5d5ea3623be",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xec013cd7ad9df0e67dcf5e3f0b12bd078a85d47c",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x47595409015ecc443a96f5a5c28023a6afb2cdb68e098036788018064672a1fa",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xf9c4fe7e9cb2486da96d4deab8ac7e77a1697cbc",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xd67a655e8490483ef8b006100fbfe41cc95cd6b78e1e4bbc5a542bf13121b4e5",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x55587adfb161d0e0311d05e653f8aa8be04bbc8b",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xd57893bbbdb858948d3a35ae1074fb1663b85712dd47d8e570257a716f6f8e1b",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x5539ba8aba4cc6f0c16178d2c159cc3e639a5dcb",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xa13932a69c7d2bf45861764b075b3c472fdbf248331fa79ad46adb636b7511c7",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xa5b6624a106fea90afbdbd1d15ed2d503e6aaa7a",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xac5ff8864b36f93bd9d365f728d09daf4872eed8f9503c255cbd30ccc9a297ff",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x2d606a481e7ae667b5398ac8ad49ca155c39c8bd",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xb1ea39f7bc7a52b1baa50d0f0697baccdc9bce408590d7dda92072b4e7c198b4",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xcec1ccef3a21e143109fbff12e79cb6ac9faa9a4",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x66616b2c1f34c74c619b3b0e5e3b8dfa483d1525a2e8ee367cb0c87a92be0fb1",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x5b1b9aa256d17623236da55d2b97d057e7d26c0d",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x522ca217b91a5a5d2c14a8da02f743f3a93ff0afbd6ded770a46f6703a79f557",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x5fc2cc2b76860421a952c8d17cf229db0adb5f12",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x74bfb2af4b42637844612bfa2f78db4eadfe1c9ad223cff003625d5b1f201aad",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe17bd5259ae9c88f584f2a0b97b752d263ce86e5",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x1c4ba8490228b4a747e4fa1af532ab74eb06702121b36edc4dcf5d80381f9af2",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x3467537160ce8f33313c358b58de0ff23f2751a7",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xff47b0b2d7f6b1416bbb7735b8c8d3ac445e412c592bd01cacfae4eb10c1ba11",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe1b97c3b4982bdab40cbc73a766e94651a0d868d",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xccab5522020c48f71497d10f42edfc9812f1b133d2a493ad38300399e54951ad",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xc688de9b23803d995caaf4e8bc3deac7da3445de",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x317494a9d195e2a6246afbb7101fbfa3a2f75a4fefd379fdc8a6e0aad7d34b51",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x3219151017d858e05d2124056549113acf8fa59a",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xe75f8b918767007b1e61a27d5c0af2a1ab6908a024c69814e74d1a8af581a626",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe09f28284c0dd11b9b34bc4f2462d39abb65d9ec",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x5cad01f111c3fff268abe07daa08dc012d6a996800c7ae0b90120ee19192b8f4",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x943eba1e244f31ca4f712878b93b32aa1395c5ba",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x7813701b3f27d7ab7341235b9c81633aba6f830027ae510d4ad97d5b99907a1c",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xf849a6c26eb40c722ffde755c365c40b89aa5d1a",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xd2595bd89c081ebb77162bef63f299547359ce722e3bb001a45b28064c218632",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x790ccea125f73f56965d5dd57af2531314dfaefa",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xe9375d471156e2ab7b9fd186a2ecd1c33f419ec69b397789a19f45d24eb961ac",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x0c34f539a961301127762455464ae7d51f12351c",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xe57917a9a1b658d90b703509fde6ad6a44456b461469a31476375ac1c0ee1056",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe9600c55f01a30e728a239dc7621cb08801b1ecd",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x8126e0573b3a18837d0dd8cee22c0dd587c756afcd52dd286e04f9c14d17e0e2",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x06bb113caa8b94d4a8026eebd7f7ee196d8f83f6",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xe1b9a8e7ab5d77844189615e8ccbaef0697773db261b8401094060a948cc4ec1",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x4df2c1bf7ff8587abcf732b8336dd0650f2433bc",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xe65242dca1cedbd70430bfcb664fe1c85ba17ff955688761453ed047f72096a0",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x840284e546eb0de7cc141e7b2d33594c758567c9",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x96568afa6974bee7a802a7704496bb6ef4293cde92fc493b539f4c67da98fdb2",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x6fd48bf543d79e3e16a00422eb3732d882a08135",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x86b1ea558504323a0ce61e3636dcb1b07807fe1761c106d6420e64ee025fbc20",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xad80f086bef77181bbffad11f8ba478774876dee",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xf0a8b759615aacbb6ed8be1ab9c698d526faa1c3d340545077cea7a47d2503e0",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe4f1d1ead52d9c123bb1aa72124271246d6a30cc",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x30c50c1243e5fc9cbd3dfddfc48a62a9dddc9005c269afd745058e3d32879b69",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xb2c94059c859676197b2db57fce2f6ee453ad2e4",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x4d8a1ee757afd502b84feefd995ebcbb8efdf53398a90d6aa1447e7742bb476d",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xf329f27067c5324edbd7fc0b29f324ec97c1b8c7",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x76f49fc77924681aad0074b1a9ac106c1430d8c94503d56968a2c3dd6da95b39",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe4e2053b427c973fd0278aab0be3b72cc5c5c7a0",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xd1ef6dc83a0f6b59968903b2c295837b8614b359ba164ca661b7aff5b0166c3e",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe2426396d74c66d1a536251ed655bd6cbca479f7",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xde4366a57cc7a5b422ca82f3aeb9ed2ed757df08701e7c47ff361e041d9bdefa",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xe2eb707278e763c7d19895dde3b5ab4009d70b36",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x16c375d73e28ae7241d689c640e99e37f3d73a3a9d8f4ac6e118e524d97fa975",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xcded1eca7849e648523910e09dc257009efee249",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x41b842a0600600b57f6f93af2d7cb46065ef0f41b0cc561b4d5568a39ed41d6a",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x47948ba7ade4e2f82793dadf83f1479456eeca2b",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x87c52c2adbf65aed79da7d2445f1fc53dd66f5af2175ed08acd8093254626697",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xfdf44485d3faf76e0a69d1d94386f979db33bfc1",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x11ce847b5c3e77b33550f933f7cc7b67dfec309cce599ad71cbb719f8819f349",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x2ee8f29c7c0f7acdd3416b82634e080280fc357c",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xaf06d8e9bb6d2cdfd2677b19d3e082c0d6351f8973dce3435df5d5ad2502b42e",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x3e71ffea86f55e60b2876ed491309eec976b23ef",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x9c3957f28e72523674718aab2144cf0a11fa0b9899aa6b3ce0839e50f3d3abdc",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xd0aa5ad45c8880c49569cd0364f667e91fd8acf2",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xece6e6db9a1f258e0d6c0ccfb147360d24e89b55f50e507177bc8cd23585210c",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x25c13783cbf6929ca1625a7ea00ce54057405e6d",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x5ee90085c928a98e7c10c60da7ac3c5751cd3cd0414a0487793f3411565de805",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xb722bab1b05ea4b1d5e7f10877fd3c00442a9428",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x6a648c506ca1d2d41cfd89f51a6ef176b39b5c1b0bb7285b5db359a916aa4c76",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x1ea59b879a9ed5267d359e00c413d41c67153f9e",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xbc94c8f5c21cbaa40cd412abfd047f365ba2013b58f1748add52554b4ea8c2a3",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x22eccc62064b4dbfa4b5e270e5b67f7255fd49ac",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x4c4394e8bb8cf58493e9d78fb60d3102c8a47f80205bbaf7fe12cdac0fc09803",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x831056c98b16423b3b91c0ee772635161b46a75b",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x11e4916b01952f5f0e2dcc7f1634058699f045c484108fff794841b2c217e8ad",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x4be348dfd34b384e667bd74339dcd398715460ee",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xf35b20072130b2303d1b4df46757a90029a8ce6eb34c7a47823e1c1227892205",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x8280ea7f3efcefd97849d49aecca3871b5e33c82",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xc258f6beb511154857542134e8d1edfb6d544bf4059f719dca296e4d4076784d",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x99c437054bfa20564437b839059692931c4cc68f",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x0a37eefeaac47c4a01bd1f393604f5de084afc062c012d360468919cb6dde8c4",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xdaf215f5dd0f96f91d036ae92f3453696b10161c",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x4f2185aab38aa9d52627a789cd5970de4d31f769ddc86f62487bbb69c9fedc26",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x7b2e15b833c1692fc15aeb411ee135a5c4075a5d",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x68037643600e273d9ffad4c34798ae6ec3d889ac122468d4a9dd694466b5c5a9",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xb5c7d55f67bf011d6e63cb08b10a54a5335974bd",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xc4bd63d403b6ff1d20c977a246ae0520d94658baa2655b48c54f34a62c825a76",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x5dd2609de2628cef839bb9c038197cae7258a374",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x6c91fd817c60af7d1d493823ad2e6a7817fe9e25d503b1cdccff3321562fb0ac",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x90a7fd2a96de9545cacfd4b46070271f850a2b44",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x7b5b3ac7e834f5129b72d74cd7f416625696cfed22f12a6a2581216fec01cf87",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0xd08535d7769d04066e7f5e36493a3751a41695fe",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0x8261d02dd92fafa2ab4848be38026bf5097d0cefbd3574b60c25a1699cc8b1f5",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  },
+  {
+   "wallet": "0x5863d9628c6a1d3d430e7e00a0a141ac0a3c1de8",
+   "recipient": "0xc7c64f7a5d6bdd0e777fd7c8b07befc0d57fc4ff",
+   "tx": "0xd707bf1553bf57a745cfaaaf22bf6f88a3879c6a8c99d95f751b91046bce9d3a",
+   "was": 6,
+   "now": 5,
+   "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0xc6e61034\u2026e11b, which sends all of them to 0xce438514\u2026b946, an exchange-type withdrawal account that fills the paying wallets (method.md, changes after the pull, entry 8)"
+  }
+ ]
+}

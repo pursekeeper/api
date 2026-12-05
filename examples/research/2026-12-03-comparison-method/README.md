@@ -47,3 +47,12 @@ flags; the evidence for a ruled-out row is unchanged), and reads a hand table `p
 path back to its paying wallets runs through two accounts, not one. `test_classify.py` has 44 cases, 14 of them new.
 Nothing has been run with the changes at this commit. The ninth entry under "Changes after the pull" in `method.md`
 says what changes, what does not, and why.
+
+## Third run (2026-12-05 12:50 UTC)
+
+Run with the two changes above. Two sampled payments move from unresolved to funded by the seller: their payer had
+been called an escrow because 22 accounts had sent it USDC, 17 of them only dust, and with the dust left out the
+recipient's own nine transfers to it (,700) decide the row. 65 sampled wallets move from "nothing found" to
+unresolved by the path table. Nothing else changes class. Every moved row is in
+`hand-tables/moved-run2-to-run3.json`; the tenth entry under "Changes after the pull" in `method.md` has the
+counts. No share is a result yet.

@@ -418,3 +418,31 @@ knowledge changes my own count. It says nothing about the dollar side.
    (d) *What is kept.* The second run's output stays as `classified-run2/` beside the first run's
    `classified-as-run/`. `moved.py` now compares any two runs; the list of rows that differ between the second and
    the third run is published with the third.
+
+10. **2026-12-05, 12:49 UTC. Third run, with the two changes of entry 9 (committed at 12:48 UTC, before the run).**
+   (a) *Sampled payments (F3, 544 Base rows).* Funded by the seller 107 to 109; funded by the builder 298,
+   unchanged; unresolved 8 to 6; nothing found against it 131, unchanged; not traced (other chains) 56.
+   Two rows moved, both from unresolved to funded by the seller, both payments of $0.002 on 2 December by one
+   payer, 0x8000dce4…efeb, to one recipient, 0x9fb365e4…1d9a. The second run called this payer an escrow because
+   22 accounts had sent it USDC. Seventeen of the 22 sent it nothing but dust: 38 transfers, none over a
+   thousandth of a cent. Five sent a cent or more, and one of the five is the recipient itself: nine transfers of
+   $200 to $400, $2,700 in all, every one before the two payments. So the rule of entry 3 had put a wallet the
+   seller funds outside "ruled out" because other accounts had sent it dust. One more row keeps its class and changes its
+   count: a payer with 24 senders has 21 of a cent or more and is still an escrow by the test.
+   (b) *Sampled wallets (F4, 400).* Ruled out 198, unchanged; nothing found against it 193 to 128;
+   unresolved 9 to 74. The 65 wallets that moved are the 65 of entry 8, by the path table. The 66th wallet
+   of that table was unresolved already, as an "escrow" with 28 senders; with dust left out it is unresolved by
+   the path. One wallet with six pairs stays an escrow: 35 senders before, 25 of a cent or more. No wallet's
+   verdict changed for any other reason.
+   (c) *Flags.* Among rows where nothing is found, no sampled payment changes a flag. Five pairs of sampled
+   wallets are now flagged "no funding found inside the 60 days": only dust had reached them before the payment, and for two of
+   the five the dust came from a pooled account, so they lose the flag "funded straight from a pooled account".
+   (d) *Second reading* (delegated key accounts not pooled, entry 4 f): the same class for every row and the
+   same verdict for every wallet as the reading by the fixed rule, in this run as in the second.
+   (e) *Files.* Every row that differs in class between the second and third run: `hand-tables/moved-run2-to-run3.json`
+   (2 payments, 65 wallets, 65 pairs); the same list for the second reading is identical in content and is in
+   `hand-tables/moved-run2-to-run3-second-reading.json`.
+   (f) *What this is not.* No share is a result yet. The ceiling ("nothing found" plus "unresolved") did not
+   grow: two sampled payments left it, and the 65 wallets moved inside it. Still to do before the write-up of
+   14 December: the remaining large recipients read by hand, the wallet estimate with its interval, the hand
+   reading of step 7, the Nano side by the same test, and the list of sources.
