@@ -524,7 +524,8 @@ knowledge changes my own count. It says nothing about the dollar side.
    payments come to $36.16 for 191 recipients; 190 of the 192 first payments are under a dollar, the median ten
    cents. In the 60 days the wallet sent 6,417 transfers to 2,832 accounts, 6,344 of them under a dollar, and
    1,240 of those accounts got exactly one. For 157 of the week's 192 recipients this wallet is the only payer
-   the explorer has. The account that got the $6,339.54 has since sent sums of $6 to $9.90 to others.
+   the explorer has. The account that got the $6,339.54 had sent nothing before it in the 60 days; from then to
+   3 December it sent 481 transfers to 439 accounts, $451.09 in all, none over $9.90.
    *What it looks like:* a wallet that pays out cents to thousands of accounts, and that moved its balance to a
    successor after a $5 test. In the explorer the move is one x402 payment of $6,339.54. *Class:* unchanged,
    nothing found against it; neither the small payouts nor the move is a service being bought. With entry
