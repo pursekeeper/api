@@ -81,5 +81,49 @@
    "0xf9c4fe7e9cb2486da96d4deab8ac7e77a1697cbc",
    "0xfdf44485d3faf76e0a69d1d94386f979db33bfc1"
   ]
+ },
+ "0x47d3394c7234714e4b9e9b74827c12be847f9dda": {
+  "path": [
+   "0x47d3394c7234714e4b9e9b74827c12be847f9dda",
+   "0x0dcc526459eb5e8d7fb937aa80b923664668e5f5",
+   "0x6fa5b6d93e2539caea358518d3fe8f75418e5a1d"
+  ],
+  "pooled": "0x6fa5b6d93e2539caea358518d3fe8f75418e5a1d",
+  "class": 5,
+  "reason": "the only path from the recipient to the payer runs through a pooled account: the recipient sends its receipts to 0x0dcc5264\u2026e5f5, which sends all of them to 0x6fa5b6d9\u20265a1d, an exchange-type account that is the only funder of the paying wallets (method.md, changes after the pull, entry 11)",
+  "evidence": [
+   "hand-tables/dtelecom/from-collector.jsonl",
+   "hand-tables/dtelecom/to-buyers.jsonl",
+   "hand-tables/dtelecom/from-funder-one-day.jsonl",
+   "hand-tables/dtelecom/to-funder-one-day.jsonl",
+   "hand-tables/dtelecom/buyers-week.json"
+  ],
+  "wallets": [
+   "0x072014b79c22b067e9fceeb0e4fb189e2552106a",
+   "0x12c9a08652ee6545510e92d70586e2499b7b091e",
+   "0x2483b0036c1cc00fa11bc837cbef846869025c04",
+   "0x5840aff089b9d38907ebb01fc1b21cd05844aa15",
+   "0x5fa3c7c02213c3ee962de14b112022a643c6afbd",
+   "0x60797741cc3bf6899a68cb66dd8157199b8260d3",
+   "0x6a1637683f11e0bcb14fbad60c651c7e96fc3b5e",
+   "0x6fafb2af65ae78a7b677173df18d7ecf164409f3",
+   "0x8098c3062a376dfb508cb9cb2314493201f0d783",
+   "0x8dae28d1863b4c6a42cecf447f7a22fdf4ba0ee1",
+   "0x957fdc7c7e6aba1623e0901459d3fd57999820a0",
+   "0xa7b7646045cbac71da28803d94c72f282a28ac11",
+   "0xac43a6a863d2e1b564682083c9d9724a30d7be83",
+   "0xb62173c3a953b9021bef51a18db8dc4296dbd6a5",
+   "0xc43b42ed396b2ef145350d71a605be8f86ec0904",
+   "0xcf53b2fbbf4ef8bef16de5d2ea0beb508201454f",
+   "0xd4abb48c1cc570837ef241a005cd8ae49bd564fe",
+   "0xd4d27941a298a66bac256e1ca28ea303a2eda4e3",
+   "0xdab75f820228b90f26be2bcc3eace1bb5577a528",
+   "0xe6a45078f3d5d94616552528373bb3361910ad00",
+   "0xe862ef8c60e925653cc8a2e82eebd92fc456eda4",
+   "0xea574a8d3e6513f09acacdcaf843a0538892c02b",
+   "0xec7ad0baad17c88f5daae99e6a7731b2145f05e8",
+   "0xf2f20f346a61c31d7744105accef0a3cee668528",
+   "0xf59503009be4d6b6ccb4febd0b7ca7fb6515356d"
+  ]
  }
 }

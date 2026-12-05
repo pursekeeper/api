@@ -1,0 +1,268 @@
+{
+ "source": "x402scan public.transfers.list, recipient 0x47d3394c7234714e4b9e9b74827c12be847f9dda, timeframe 30, newest 4,000 rows (the route gives no more), read 2026-12-05 12:55 UTC",
+ "rows": 4000,
+ "oldest": "2026-11-28T07:28:08.000Z",
+ "newest": "2026-12-05T12:49:48.000Z",
+ "buyers": [
+  {
+   "wallet": "0x6a1637683f11e0bcb14fbad60c651c7e96fc3b5e",
+   "payments": 158,
+   "dollars": 790.0,
+   "first": "2026-11-28T07:32:08.000Z",
+   "last": "2026-12-05T12:04:16.000Z",
+   "amounts": {
+    "5.0": 158
+   }
+  },
+  {
+   "wallet": "0x5840aff089b9d38907ebb01fc1b21cd05844aa15",
+   "payments": 85,
+   "dollars": 680.0,
+   "first": "2026-11-28T08:48:11.000Z",
+   "last": "2026-12-05T11:25:14.000Z",
+   "amounts": {
+    "8.0": 85
+   }
+  },
+  {
+   "wallet": "0xf2f20f346a61c31d7744105accef0a3cee668528",
+   "payments": 56,
+   "dollars": 672.0,
+   "first": "2026-11-28T09:24:41.000Z",
+   "last": "2026-12-05T09:28:11.000Z",
+   "amounts": {
+    "12.0": 56
+   }
+  },
+  {
+   "wallet": "0x072014b79c22b067e9fceeb0e4fb189e2552106a",
+   "payments": 42,
+   "dollars": 630.0,
+   "first": "2026-11-28T11:30:17.000Z",
+   "last": "2026-12-05T12:43:47.000Z",
+   "amounts": {
+    "15.0": 42
+   }
+  },
+  {
+   "wallet": "0xcf53b2fbbf4ef8bef16de5d2ea0beb508201454f",
+   "payments": 179,
+   "dollars": 447.5,
+   "first": "2026-11-28T07:28:08.000Z",
+   "last": "2026-12-05T08:49:40.000Z",
+   "amounts": {
+    "2.5": 179
+   }
+  },
+  {
+   "wallet": "0x8098c3062a376dfb508cb9cb2314493201f0d783",
+   "payments": 171,
+   "dollars": 427.5,
+   "first": "2026-11-28T14:01:53.000Z",
+   "last": "2026-12-05T01:44:27.000Z",
+   "amounts": {
+    "2.5": 171
+   }
+  },
+  {
+   "wallet": "0x957fdc7c7e6aba1623e0901459d3fd57999820a0",
+   "payments": 42,
+   "dollars": 420.0,
+   "first": "2026-11-28T10:41:14.000Z",
+   "last": "2026-12-05T08:59:40.000Z",
+   "amounts": {
+    "10.0": 42
+   }
+  },
+  {
+   "wallet": "0x5fa3c7c02213c3ee962de14b112022a643c6afbd",
+   "payments": 200,
+   "dollars": 400.0,
+   "first": "2026-11-28T09:00:40.000Z",
+   "last": "2026-12-05T12:49:47.000Z",
+   "amounts": {
+    "2.0": 200
+   }
+  },
+  {
+   "wallet": "0x12c9a08652ee6545510e92d70586e2499b7b091e",
+   "payments": 62,
+   "dollars": 372.0,
+   "first": "2026-11-28T09:05:10.000Z",
+   "last": "2026-12-05T12:11:17.000Z",
+   "amounts": {
+    "6.0": 62
+   }
+  },
+  {
+   "wallet": "0xa7b7646045cbac71da28803d94c72f282a28ac11",
+   "payments": 81,
+   "dollars": 364.5,
+   "first": "2026-11-29T00:04:11.000Z",
+   "last": "2026-12-05T03:53:59.000Z",
+   "amounts": {
+    "4.5": 81
+   }
+  },
+  {
+   "wallet": "0xd4abb48c1cc570837ef241a005cd8ae49bd564fe",
+   "payments": 101,
+   "dollars": 353.5,
+   "first": "2026-11-28T11:03:15.000Z",
+   "last": "2026-12-05T12:49:48.000Z",
+   "amounts": {
+    "3.5": 101
+   }
+  },
+  {
+   "wallet": "0xec7ad0baad17c88f5daae99e6a7731b2145f05e8",
+   "payments": 353,
+   "dollars": 353.0,
+   "first": "2026-11-28T07:30:08.000Z",
+   "last": "2026-12-05T11:57:15.000Z",
+   "amounts": {
+    "1.0": 353
+   }
+  },
+  {
+   "wallet": "0x8dae28d1863b4c6a42cecf447f7a22fdf4ba0ee1",
+   "payments": 333,
+   "dollars": 333.0,
+   "first": "2026-11-28T12:01:48.000Z",
+   "last": "2026-12-05T12:48:17.000Z",
+   "amounts": {
+    "1.0": 333
+   }
+  },
+  {
+   "wallet": "0x2483b0036c1cc00fa11bc837cbef846869025c04",
+   "payments": 44,
+   "dollars": 308.0,
+   "first": "2026-11-28T07:49:08.000Z",
+   "last": "2026-12-05T09:03:10.000Z",
+   "amounts": {
+    "7.0": 44
+   }
+  },
+  {
+   "wallet": "0xc43b42ed396b2ef145350d71a605be8f86ec0904",
+   "payments": 97,
+   "dollars": 291.0,
+   "first": "2026-11-28T13:03:22.000Z",
+   "last": "2026-12-04T22:50:22.000Z",
+   "amounts": {
+    "3.0": 97
+   }
+  },
+  {
+   "wallet": "0x60797741cc3bf6899a68cb66dd8157199b8260d3",
+   "payments": 60,
+   "dollars": 240.0,
+   "first": "2026-11-28T08:27:09.000Z",
+   "last": "2026-12-05T11:42:15.000Z",
+   "amounts": {
+    "4.0": 60
+   }
+  },
+  {
+   "wallet": "0xdab75f820228b90f26be2bcc3eace1bb5577a528",
+   "payments": 150,
+   "dollars": 225.0,
+   "first": "2026-11-28T07:41:08.000Z",
+   "last": "2026-12-05T12:41:16.000Z",
+   "amounts": {
+    "1.5": 150
+   }
+  },
+  {
+   "wallet": "0xd4d27941a298a66bac256e1ca28ea303a2eda4e3",
+   "payments": 281,
+   "dollars": 224.8,
+   "first": "2026-11-28T10:03:43.000Z",
+   "last": "2026-12-05T12:38:16.000Z",
+   "amounts": {
+    "0.8": 281
+   }
+  },
+  {
+   "wallet": "0xac43a6a863d2e1b564682083c9d9724a30d7be83",
+   "payments": 221,
+   "dollars": 221.0,
+   "first": "2026-11-28T16:01:27.000Z",
+   "last": "2026-12-04T23:48:53.000Z",
+   "amounts": {
+    "1.0": 221
+   }
+  },
+  {
+   "wallet": "0xe862ef8c60e925653cc8a2e82eebd92fc456eda4",
+   "payments": 431,
+   "dollars": 215.5,
+   "first": "2026-11-28T08:03:08.000Z",
+   "last": "2026-12-05T12:47:47.000Z",
+   "amounts": {
+    "0.5": 431
+   }
+  },
+  {
+   "wallet": "0x6fafb2af65ae78a7b677173df18d7ecf164409f3",
+   "payments": 310,
+   "dollars": 186.0,
+   "first": "2026-11-28T20:00:33.000Z",
+   "last": "2026-12-05T01:59:57.000Z",
+   "amounts": {
+    "0.6": 310
+   }
+  },
+  {
+   "wallet": "0xe6a45078f3d5d94616552528373bb3361910ad00",
+   "payments": 179,
+   "dollars": 179.0,
+   "first": "2026-11-28T07:52:38.000Z",
+   "last": "2026-12-05T11:58:48.000Z",
+   "amounts": {
+    "1.0": 179
+   }
+  },
+  {
+   "wallet": "0xb62173c3a953b9021bef51a18db8dc4296dbd6a5",
+   "payments": 170,
+   "dollars": 170.0,
+   "first": "2026-11-28T08:14:39.000Z",
+   "last": "2026-12-05T12:27:47.000Z",
+   "amounts": {
+    "1.0": 170
+   }
+  },
+  {
+   "wallet": "0xf59503009be4d6b6ccb4febd0b7ca7fb6515356d",
+   "payments": 45,
+   "dollars": 112.5,
+   "first": "2026-11-28T09:05:40.000Z",
+   "last": "2026-12-05T11:09:17.000Z",
+   "amounts": {
+    "2.5": 45
+   }
+  },
+  {
+   "wallet": "0xea574a8d3e6513f09acacdcaf843a0538892c02b",
+   "payments": 148,
+   "dollars": 74.0,
+   "first": "2026-11-28T07:45:08.000Z",
+   "last": "2026-12-05T12:23:46.000Z",
+   "amounts": {
+    "0.5": 148
+   }
+  },
+  {
+   "wallet": "0x4d115fdb0dd722e750b5117d1467b893f3c2ab1c",
+   "payments": 1,
+   "dollars": 1.0,
+   "first": "2026-11-30T12:15:11.000Z",
+   "last": "2026-11-30T12:15:11.000Z",
+   "amounts": {
+    "1.0": 1
+   }
+  }
+ ]
+}

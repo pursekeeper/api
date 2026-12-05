@@ -446,3 +446,63 @@ knowledge changes my own count. It says nothing about the dollar side.
    grow: two sampled payments left it, and the 65 wallets moved inside it. Still to do before the write-up of
    14 December: the remaining large recipients read by hand, the wallet estimate with its interval, the hand
    reading of step 7, the Nano side by the same test, and the list of sources.
+
+11. **2026-12-05, 13:03 UTC. Hand reading of the ten largest wallets where nothing was found. One more path is
+   entered in the hand table; it is committed with this entry and no row has been run with it.**
+   After the third run, 10 of the 100 largest wallets are "nothing found against it", $65,020.13 of the
+   $444,057.68 those 100 paid in the week. Two things are read in full here; the rest are listed at the end.
+   (a) *The largest, 0xacc7aebf…b406: $42,306.38 in 18 payments to 13 recipients, 9 percent of the week's
+   dollars on Base.* The 18 are every USDC transfer the wallet sent that week; all were settled by the service the
+   explorer calls fluxa, and none of the 17 accounts it paid in 60 days is named in the discovery list. In the
+   60 days it received $103,599.40 in seven transfers: four from the exchange-type account of entry 8
+   ($94,599.40), two from the account labelled as a Binance wallet ($8,000) and one of $1,000 from a third; and it
+   sent $103,297.53 in 90 transfers. Six of its recipients were paid twice. On 2 November at 04:58 UTC, in one
+   block: $8,000, $7,500, $10,000, $1,500, $6,700 and $1,000, after $39,999.80 had arrived from the exchange
+   account at 00:14. On 30 November at 13:30 UTC, within one second: $8,000, $7,500, $10,000, $1,500, $6,700 and
+   $5,000, which is $38,700.00, eight minutes after exactly $38,700.00 arrived from the exchange account. Five of
+   the six sums are the same in both months. Those twelve payments are $73,400 of what the wallet sent; the six
+   on 30 November are 91 percent of its week. Apart from two of $100 to one of the six, the other 76 transfers
+   are smaller amounts, in batches on 18 days, to 11 accounts; 28 of them ($4,909.50) went to an account the
+   explorer lists as one of fluxa's own. Two of the six sent everything they got into the exchange account; the
+   other four sent about what they got, or more, on to accounts I have no label for.
+   (`hand-tables/acc7/events.json`, `wallet_dossier.py`.)
+   *What it looks like:* somebody draws the month's total from an exchange and pays the same six payees the
+   same sums, monthly. Pay for six people, or six suppliers on fixed monthly fees; the chain does not say which.
+   The wallet product behind fluxa documents a payout tool that sends USDC to any Base address after an
+   approval in a browser (its README, `request_payout`); I cannot see which tool made these payments. The
+   explorer counts a payment by who submitted the transaction, and that cannot tell a payout from a purchase.
+   *Class:* unchanged. The rule asks whether the recipient funds the payer, and for ten of the 13 pairs nothing
+   shows that; three were unresolved already (their recipients pay into the exchange account). It stays inside
+   the ceiling. In neither reading is it a listed service being bought call by call.
+   (b) *Three wallets that buy from a listed service, and the 22 others that do.* The recipient 0x47d3394c…9dda
+   is named by a resource in the discovery list (`https://x402.dtelecom.org/v1/credits/purchase`, "Purchase
+   microcredits for gateway services"). The explorer's week for it: 3,916 payments, $8,593.40, 26 payers; 30 days:
+   16,441 payments, $35,919.10, 29 payers. Three payers are among the 100 largest ($845, $672, $664 in the week),
+   all "nothing found". I read the explorer's newest 4,000 payments to it (28 November 07:28 to 5 December 12:49
+   UTC): 26 payers. One paid once, $1.00, and was funded $1.00 by the recipient itself. Each of the other 25 paid
+   one amount only, the same every time (from $0.50 to $15.00 depending on the wallet), from the first or
+   second day of those rows to the last or the day before.
+   Where the 25 wallets' money came from (2 November 03:15 to 3 December 12:38 UTC, `hand_trace.py`): 152
+   transfers, every one a whole number of dollars, $38,223.00 in all, from one account, 0x6fa5b6d9…5a1d. Nobody
+   else sent any of them a cent. (Two addresses that begin like the recipient's sent them 494 transfers of dust.)
+   Where the recipient's money went, same days: $38,161.70 in 41 transfers to 0x0dcc5264…e5f5, which sent
+   $38,161.70 in 41 transfers to 0x6fa5b6d9…5a1d. The account that fills the buyers is the account the seller's
+   receipts end in.
+   What 0x6fa5b6d9…5a1d is: in one day (29 November 22:12 to 30 November 22:12 UTC) it sent 470 transfers to
+   392 accounts, $1,951,169.57, and received 661 from 531 accounts, $1,283,720.35. It is a contract account
+   with no public label that I found. It is a pooled account by the rule and by its behaviour. In my sample it
+   funds 3 of the 400 wallets, these three, and 4 of the 260 payers of the sampled payments.
+   *Two readings, and the chain does not decide.* One: one party sends its own money round, through 25 wallets
+   on a schedule. Two: the service has customers, and customers and seller use the same exchange or the same
+   card on-ramp; whole-dollar lots would fit an on-ramp. That the sums in and out are nearly equal says nothing
+   either way: buyers who spend what they are sent and a seller that banks what it earns give the same figures.
+   *Class:* by the definition this is the unresolved case of entry 8 again, a path through two accounts ending
+   in a pooled one. `paths.json` gets a second entry: this recipient, the path, and the 25 wallets. At the next
+   run the three sampled wallets move from "nothing found" to "unresolved"; no sampled payment has this
+   recipient. (`hand-tables/dtelecom/`.)
+   (c) *Seen, not yet read* (the other seven of the ten; one line each from `wallet_dossier.py`, no class
+   changed): $8,863.00 in 91 payments to one unlisted recipient that passes the money on to 21 accounts;
+   $6,375.70 in 243 payments to 192 recipients through fluxa, by a wallet that sent to 2,832 accounts in 60 days;
+   $1,857.29 by one of six wallets that pay each other (step 7); single payments of $1,395.38 and $671.38
+   to unlisted recipients; $1,370.00 in 21 payments to one unlisted recipient by a wallet that a
+   listed seller's account funds.
