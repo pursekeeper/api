@@ -346,10 +346,11 @@ knowledge changes my own count. It says nothing about the dollar side.
    (b) *Where the 66 wallets' money came from* (my 60-day trace). Every transfer of a cent or more into them came
    from one account, 0xce438514…b946, or from another of the 66: 46 wallets were filled by that account alone, 4 by
    it and by another of the 66, 16 only by another of the 66 (eleven of the 66 passed money on; one passed
-   $39,998.41 to ten others). From the account: 70 transfers, $267,971.20, 68 of them in four lot sizes ($3,999.80 35 times,
+   $39,998.41 to ten others). From the account: 70 transfers, $267,971.20, 67 of them in four lot sizes ($3,999.80 35 times,
    $999.80 12, $2,999.80 11, $7,999.60 9). From each other: 22 transfers, $64,676.24. Nobody else sent them a cent. (67 further
-   senders sent them transfers of under one cent, most of zero, from addresses made to look like the recipient's or
-   the account's; I do not count those as funding, here or in the escrow test of entry 3.)
+   senders sent them 292 transfers of under one cent each; 214 of the 292 came from 37 addresses whose first and
+   last characters copy the recipient's or one of the 66 wallets'. I do not count transfers of under a cent as
+   funding here, and the escrow test of entry 3 will leave them out from the next run on.)
    (c) *What the wallets did* (the explorer's rows for this recipient, 19 November to 4 December: 4,000 payments
    from 196 wallets, `r_transfers.py`). 2,549 of the 4,000 payments are exactly $200. For the 66 sampled wallets
    the first payment came a median 138 seconds after the wallet was filled, and the last a median 22 minutes after
