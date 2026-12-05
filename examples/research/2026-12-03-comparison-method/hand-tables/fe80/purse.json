@@ -1,0 +1,17 @@
+{
+ "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+ "purse": "0x5835ab8afffd65618480f12322c33d4e155ee6bc",
+ "purse_chain": "Arbitrum (42161); funds arrive on Base through the Across bridge, one deposit per wallet",
+ "wallets": "deposits.jsonl, 1,711 recipients",
+ "flag": "one purse behind five or more sampled payers of the same recipient",
+ "set_by": "hand (method entry 14); the classifier looks for a purse inside the 60 days and these deposits are older",
+ "class_change": "none",
+ "sampled_payments": 64,
+ "sampled_payers": 62,
+ "sampled_payers_in_deposits": 61,
+ "sampled_wallets_f4": 13,
+ "week_wallets": 686,
+ "week_payments": 186816,
+ "thirty_day_wallets": 755,
+ "thirty_day_payments": 593120
+}

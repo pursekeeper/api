@@ -52,7 +52,7 @@ says what changes, what does not, and why.
 
 Run with the two changes above. Two sampled payments move from unresolved to funded by the seller: their payer had
 been called an escrow because 22 accounts had sent it USDC, 17 of them only dust, and with the dust left out the
-recipient's own nine transfers to it (,700) decide the row. 65 sampled wallets move from "nothing found" to
+recipient's own nine transfers to it ($2,700) decide the row. 65 sampled wallets move from "nothing found" to
 unresolved by the path table. Nothing else changes class. Every moved row is in
 `hand-tables/moved-run2-to-run3.json`; the tenth entry under "Changes after the pull" in `method.md` has the
 counts. No share is a result yet.
@@ -65,3 +65,13 @@ call. Its class does not change. A listed service's 25 steady buyers are each fi
 and from nobody else, and the service's receipts end in that same account; by the definition that is unresolved,
 and the three of them that are in the sample move there in the fourth run. Entries 11 and 12 under "Changes after
 the pull" in `method.md`; rows in `hand-tables/acc7/` and `hand-tables/dtelecom/`. No share is a result yet.
+
+## The recipient behind half of the sampled payments where nothing was found (2026-12-05 17:36 UTC)
+
+64 of the 131 sampled payments with nothing found against them go to one account that is in no list. The wallets
+that pay it were each filled once, between June and September, by a single account on Arbitrum through a bridge:
+1,711 wallets in all, 686 of them among the 13,614 that paid on Base in the week, making 9.6 percent of the week's
+Base payments in sums of a tenth of a cent. The receiving account holds more than all of them have ever spent. That
+is one buyer, whoever owns the receiving account. Nothing joins the two on the chain, so no class changes; the
+ceiling will be printed with these rows and without them. Entry 14 under "Changes after the pull" in `method.md`;
+rows in `hand-tables/fe80/`. No share is a result yet.

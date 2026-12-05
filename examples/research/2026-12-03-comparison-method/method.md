@@ -531,3 +531,53 @@ knowledge changes my own count. It says nothing about the dollar side.
    nothing found against it; neither the small payouts nor the move is a service being bought. With entry
    11 (a) that is $48,682.08 of the $62,839.13 that the seven remaining "nothing found" wallets among the 100
    largest paid in the week.
+
+14. **2026-12-05, 17:36 UTC. Hand reading of the recipient behind 64 of the 131 sampled payments where
+   nothing was found: one account filled the wallets that pay it. No class is changed.**
+   R = 0xfe802b35…47ee is not in the discovery list. The explorer gives it 189,351 payments in the week, every
+   one of $0.001, from 695 wallets, and 600,725 from 766 in thirty days, all settled by fluxa. In the sample, 64
+   payments from 62 wallets go to it, and 13 of the 300 drawn wallets pay it and nobody else. The classifier
+   found no funder for any of them, because nothing came into these wallets in the 60 days.
+   (a) *Where their money came from.* I looked for the first balance of two of the 62: 6 July and 14 August,
+   each a single transfer delivered by a bridge from Arbitrum (Across), and each sent by the same Arbitrum
+   account, D = 0x5835ab8a…e6bc. The bridge's public index lists every deposit D has made: 1,711, from 19 June
+   12:10 UTC to 26 September 13:41 UTC, on 54 days, all of them USDC from Arbitrum to Base, each to a different
+   account, 1,561 of them between 13:00 and 23:00 UTC. Each sum sent is a whole number of cents from $1.00 to
+   $8.00 with a quarter of a percent taken off. $5,782.85 arrived in all; the median wallet got $2.99. D is a
+   plain account that has sent 1,764 transactions on Arbitrum, holds $0.58 there, and has sent none on Base,
+   Ethereum, Optimism or Polygon. Who filled D I have not read; a pass over Arbitrum's logs is running and its
+   result will be entered here.
+   (b) *How many of the week's wallets these are.* 686 of the 13,614 wallets that paid on Base in the week are
+   among the 1,711. That is a count, not an estimate. They made 186,816 of the week's 1,939,629 Base payments
+   (9.6 percent) and $186.82 of its $482,985.50. In thirty days: 755 wallets and 593,120 of 7,701,774 Base
+   payments. By the explorer's list each of them paid exactly one recipient, in the week and in the thirty days.
+   Of the 62 sampled payers of R, 61 are among the 1,711; for the 62nd the bridge has no deposit and I have not
+   read where its money came from. All 13 drawn wallets are among them.
+   (c) *What the wallets do.* The 13 drawn wallets sent 17,064 transfers in the 60 days: every one $0.001,
+   every one into the pass-through account of entry 2, 21 to 25 a day each, on 55 to 57 of the days. At Base
+   block 66,507,458 (5 December, 17:31 UTC) the 1,711 held $3,696.67 of the $5,782.85. The $2,086.17 that is
+   gone left every wallet in whole thousandths of a dollar. No wallet holds more than it was given, 121 hold
+   exactly what they were given, 106 are under a cent. Thirty drawn from the 1,711 (15 that paid in the week, 15
+   that paid nothing in thirty days) are plain accounts that have never sent a transaction: the payment service
+   submits their signed transfers and pays the gas.
+   (d) *The recipient.* R is a plain account with no ETH and no transaction sent on any of five chains. A signed
+   transfer can move USDC without one, so that alone would not show the money stayed. The trace shows it for the
+   60 days: R sent no USDC. And R holds $2,199.28, which is $113.10 more than the 1,711 wallets have spent
+   since they were filled.
+   *What it looks like:* one party's money, paid in thousandths of a dollar by wallets it filled, to an account
+   that holds more than all they have ever spent. Either that party owns the receiving account as well and pays
+   itself, at the cost of the bridge's fee, while the payment service pays the gas; or it is one customer
+   running 1,711 wallets against a seller I cannot name, who has left the takings where they arrived. No
+   transfer joins R to
+   D and the chain does not say which. Under both readings this is one buyer, not 686.
+   *Class:* unchanged. The definition rules out a payer funded by the seller, by the builder or by a party paid
+   to buy, and none of that is shown, so the 64 payments and the 13 wallets stay "nothing found against it".
+   The flag "one purse behind five or more sampled payers of the same recipient" applies to all of them. The
+   classifier did not set it, because it looks for the purse inside the 60 days and this one paid in before
+   them; I record it by hand (`hand-tables/fe80/purse.json`) and do not re-run for a flag. In the report the
+   ceiling will be printed twice, with these rows and without them: 137 of the 544 sampled Base payments are in
+   classes 5 and 6, 73 without the 64. The wallet estimate will be made as it was written before the pull;
+   beside
+   it I will print how many of the wallets with nothing found are these 686, which is a count. Files:
+   `hand-tables/fe80/` (deposits.jsonl, balances.json, state-sample.json,
+   sample-payer-lookups.json, first-two-fills.json, pull_deposits.py and three working scripts).

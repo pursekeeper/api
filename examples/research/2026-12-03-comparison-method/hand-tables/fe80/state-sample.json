@@ -1,0 +1,246 @@
+{
+ "idle": [
+  {
+   "wallet": "0x03ab22a5809871f07bd9433d0fa2fd1b543aad3e",
+   "funded": 3.209084,
+   "funded_on": "2026-07-18",
+   "usdc_now": 3.093084,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xc88f7b7e585da6f07ca011b7ddc3b69476e97bce",
+   "funded": 1.382624,
+   "funded_on": "2026-09-24",
+   "usdc_now": 1.361624,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x72a9761e1c6c984c9913a134fd3e5c411137a424",
+   "funded": 4.984485,
+   "funded_on": "2026-06-22",
+   "usdc_now": 3.884485,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xb0fc072b00a66c373aebb845041d2a4c785a9369",
+   "funded": 1.533399,
+   "funded_on": "2026-08-06",
+   "usdc_now": 0.000399,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x06f590f11b3a9fb65d4a99a05618895cd14f9529",
+   "funded": 1.173251,
+   "funded_on": "2026-09-24",
+   "usdc_now": 1.173251,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x069d9b6f86adac8772938389421f342b27aa8180",
+   "funded": 0.99363,
+   "funded_on": "2026-09-22",
+   "usdc_now": 0.98963,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xb5c03e8d491507c6a7b47137621fdb03b3638808",
+   "funded": 1.233065,
+   "funded_on": "2026-09-24",
+   "usdc_now": 1.233065,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xe2df7119f0361a8a2db715d381569eaeec3beb33",
+   "funded": 7.766812,
+   "funded_on": "2026-07-27",
+   "usdc_now": 7.763812,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x6eecee5062c0041c269bf6fd86dfbea84bb2cd2f",
+   "funded": 3.568135,
+   "funded_on": "2026-08-10",
+   "usdc_now": 2.149135,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x7a0feef4f81f481f44ae97c4f0e3c0dd15e62d05",
+   "funded": 0.993717,
+   "funded_on": "2026-09-25",
+   "usdc_now": 0.967717,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xfc71056c9146d1c393a853d7dba7335ba24127d2",
+   "funded": 1.493481,
+   "funded_on": "2026-08-09",
+   "usdc_now": 1.189481,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x9e8e4b6da0575e6469844e8ffbb38bca234433fb",
+   "funded": 1.043585,
+   "funded_on": "2026-09-24",
+   "usdc_now": 1.043585,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x314e7df9c1e3050a31d7f20f7a3bd8635a20ad3a",
+   "funded": 1.543372,
+   "funded_on": "2026-08-06",
+   "usdc_now": 1.168372,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x1bc8c71a49c63dbbebea356a232dc60348699745",
+   "funded": 2.061197,
+   "funded_on": "2026-09-08",
+   "usdc_now": 2.022197,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x8fd41e3c19aa1671ed138edcdb6c664f9d4c7a97",
+   "funded": 3.139391,
+   "funded_on": "2026-07-02",
+   "usdc_now": 2.932391,
+   "nonce": 0,
+   "code_bytes": 0
+  }
+ ],
+ "active": [
+  {
+   "wallet": "0xd2c781dfc792690847fe1be8f964f2000dbb498a",
+   "funded": 3.538203,
+   "funded_on": "2026-08-14",
+   "usdc_now": 1.349203,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xfaf7d6190b8de7047a06d3f6aed005645e49e792",
+   "funded": 2.830059,
+   "funded_on": "2026-08-05",
+   "usdc_now": 0.916059,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x1e6c9eac0669cd3bc6de7b722e78db00db8372d1",
+   "funded": 2.630576,
+   "funded_on": "2026-08-10",
+   "usdc_now": 0.235576,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xef193dd185cae557bf0429d3eeacaa2775ce12b2",
+   "funded": 4.974487,
+   "funded_on": "2026-07-18",
+   "usdc_now": 3.190487,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x6531feae8adc04dfa873ec02a9ea56c58c3ee40e",
+   "funded": 3.807539,
+   "funded_on": "2026-07-13",
+   "usdc_now": 2.002539,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x369982ee2a7e737f2bb87cd215f89e771a6e3e3e",
+   "funded": 2.560747,
+   "funded_on": "2026-08-15",
+   "usdc_now": 0.000747,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xd285ed3096bebd325595dfd2e69b04d70e1fd7b2",
+   "funded": 5.982063,
+   "funded_on": "2026-06-30",
+   "usdc_now": 3.734063,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x0825e2544ad1868377b95f7d02ce76d9b753b533",
+   "funded": 3.987317,
+   "funded_on": "2026-06-30",
+   "usdc_now": 1.806317,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x9962a9c5d5b819b73fa7bcce2dfaeb54642d1fdd",
+   "funded": 3.338627,
+   "funded_on": "2026-07-16",
+   "usdc_now": 1.702627,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xa772bdd9dd15b6a8653c98b0f5b80d1247bc9431",
+   "funded": 3.468382,
+   "funded_on": "2026-08-16",
+   "usdc_now": 1.722382,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x96101d6f3936b30ef554ed08279850e88c2b6a35",
+   "funded": 5.981825,
+   "funded_on": "2026-06-21",
+   "usdc_now": 3.245825,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0xa1fac59f35b290df134eab78866bb58c67e73a35",
+   "funded": 3.906407,
+   "funded_on": "2026-09-06",
+   "usdc_now": 2.402407,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x7e281e374fa643555e19c83e31acffdc32213ce5",
+   "funded": 4.395984,
+   "funded_on": "2026-07-13",
+   "usdc_now": 2.331984,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x578131f45afedb65cc982c1ae2e61981a6a89c43",
+   "funded": 5.981837,
+   "funded_on": "2026-06-21",
+   "usdc_now": 3.219837,
+   "nonce": 0,
+   "code_bytes": 0
+  },
+  {
+   "wallet": "0x80d2fe0915c5e6b769c02a62bf4c2cb726eee4b8",
+   "funded": 1.782753,
+   "funded_on": "2026-08-18",
+   "usdc_now": 0.000753,
+   "nonce": 0,
+   "code_bytes": 0
+  }
+ ]
+}
