@@ -516,3 +516,17 @@ knowledge changes my own count. It says nothing about the dollar side.
    after the third run. Moved rows: `hand-tables/moved-run3-to-run4.json`. The third run's output is kept as
    `classified-run3/`. No share is a result yet; the wallet estimate with its interval is the next step, then
    the seven wallets of entry 11 (c).
+
+13. **2026-12-05, 13:08 UTC. One more of the seven wallets of entry 11 (c), read from the trace. No class is
+   changed.** 0xe88d1359…9221: $6,375.70 in the week in 243 payments to 192 recipients, all settled by fluxa,
+   none of the recipients in the discovery list. One of the 243 is $6,339.54, sent on 30 November at 09:37 UTC
+   to 0xb9956087…4d5b, four minutes after a first transfer of $5.00 to the same account. The other 242
+   payments come to $36.16 for 191 recipients; 190 of the 192 first payments are under a dollar, the median ten
+   cents. In the 60 days the wallet sent 6,417 transfers to 2,832 accounts, 6,344 of them under a dollar, and
+   1,240 of those accounts got exactly one. For 157 of the week's 192 recipients this wallet is the only payer
+   the explorer has. The account that got the $6,339.54 has since sent sums of $6 to $9.90 to others.
+   *What it looks like:* a wallet that pays out cents to thousands of accounts, and that moved its balance to a
+   successor after a $5 test. In the explorer the move is one x402 payment of $6,339.54. *Class:* unchanged,
+   nothing found against it; neither the small payouts nor the move is a service being bought. With entry
+   11 (a) that is $48,682.08 of the $62,839.13 that the seven remaining "nothing found" wallets among the 100
+   largest paid in the week.
