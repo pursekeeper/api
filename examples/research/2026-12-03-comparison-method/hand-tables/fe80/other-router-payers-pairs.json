@@ -1,0 +1,62 @@
+{
+ "0x9e3ef7aecbdb22069f90c3d8ea76905e5dfa90fc": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:37:51.000Z"
+  }
+ },
+ "0xdb7f5bf027890b14b32cd5502ea7cdda5e48893f": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:23:24.000Z"
+  }
+ },
+ "0x7b0e152abd0f3c8e797427d7f186a0fc9ba6b3e5": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:29:10.000Z"
+  }
+ },
+ "0x9aa7a78b1d7c16fb6444e1d03eb85e385174091c": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:24:09.000Z"
+  }
+ },
+ "0xf87934ce721ef24902a911c3e1a66f65ed18fff7": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:51:31.000Z"
+  }
+ },
+ "0x5b7a1712cdcd627d409567c8e616ca86658dec61": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:36:00.000Z"
+  }
+ },
+ "0xb9f11fbf060bd9903d8fe82859e16bcf833f93e3": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:31:22.000Z"
+  }
+ },
+ "0x020ce06460cccb7d77621c40dd4bc08719ad78b9": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:52:13.000Z"
+  }
+ },
+ "0x422200c30750829325f36e335c38ebb8e1c58965": {
+  "period": 30,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-03T13:45:09.000Z"
+  }
+ },
+ "0xa91ce7d3d3689ae04c951633dc1ebfb160c2c53f": {
+  "period": 7,
+  "recipients": {
+   "0xfe802b35182f49778eec14db3153fcb8b92a47ee": "2026-11-26T21:41:25.000Z"
+  }
+ }
+}

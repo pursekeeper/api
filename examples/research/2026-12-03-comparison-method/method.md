@@ -632,6 +632,12 @@ knowledge changes my own count. It says nothing about the dollar side.
    *What this leaves open.* What the first account has paid for since June, and whom the eight other week
    payers among the 45 pay. If all nine pay R, the group is 695 of the week's wallets and not 686; the estimate
    keeps 686 until that is read, and the write-up will say which.
+   *Read at 04:52 UTC the same morning.* The explorer's rows for the ten (`hand-tables/fe80/other-router-payers-pairs.json`,
+   the same query as the pairs of entry 2): each of the ten pays R and no other recipient, nine of them in the week
+   and one earlier in the thirty days. So the group is 695 of the week's 13,614 wallets, not 686, and 765 of the
+   thirty days', not 755. The class of every one of them stays "nothing found against it", for the reason given
+   above; the figure printed "without this group" in the estimate becomes nine wallets smaller, and the write-up
+   uses 695. `purse.json` carries both counts.
 
 15. **2026-12-05, 17:42 UTC. The wallet estimate with its interval, made as written before the pull, and the
    two lists for

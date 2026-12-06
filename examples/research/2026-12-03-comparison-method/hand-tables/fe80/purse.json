@@ -18,5 +18,15 @@
  "not_in_deposits": [
   "0x020ce06460cccb7d77621c40dd4bc08719ad78b9 (sampled payer)",
   "0xb9f11fbf060bd9903d8fe82859e16bcf833f93e3 (drawn wallet)"
- ]
+ ],
+ "added_2026-12-06": {
+  "other_bridge_fills": 45,
+  "wallets_filled_in_all": 1756,
+  "week_wallets_among_the_45": 9,
+  "thirty_day_wallets_among_the_45": 10,
+  "week_wallets_in_all": 695,
+  "thirty_day_wallets_in_all": 765,
+  "not_in_deposits_resolved": "both are among the 45 (other-router-decoded.json); all ten read pay only this recipient (other-router-payers-pairs.json)",
+  "first_call": "$309.70 to 0x4d2e8199c36fee1fba9120c8c1b8294ad9368cac on 19 June 11:44 UTC, not read past its first hours"
+ }
 }
