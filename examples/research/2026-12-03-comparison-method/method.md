@@ -769,3 +769,24 @@ knowledge changes my own count. It says nothing about the dollar side.
    the builder at the next run where the transfer from one of the eighteen precedes the payment.
    (e) *Not done here.* The five large wallets of entry 11 (c), the earned-and-spent reading, the Nano side and
    the sources are still owed. No share is a result.
+
+18. **2026-12-06, 00:26 UTC. Fifth run, with the two table entries of entry 17 (api commit 6d6a60f) and no change
+   to the classifier. Three sampled payments and twelve sampled wallets move, all at the two recipients named
+   there.**
+   (a) *Sampled payments (544 Base rows).* Funded by the seller 109, as before. Funded by the builder 298 to 299:
+   the one sampled payment to 0xcc1984e7…930e. Unresolved 6 to 8: two sampled payments to agent.pocket.network
+   from wallets on the path of entry 17 (c). Nothing found against it 131 to 128. Classes 5 and 6 together: 136
+   of 544; 72 without the 64 payments of entry 14; 69 without those and the three of entry 16.
+   (b) *Sampled wallets (400).* Ruled out 198 to 209: the eleven drawn wallets that pay 0xcc1984e7…930e. Unresolved
+   77 to 78: one drawn wallet that pays agent.pocket.network. Nothing found 125 to 113. The second reading
+   (delegated key accounts not pooled) gives the same.
+   (c) *The wallet estimate again* (`estimate.py`, as written before the pull; 13,614 wallets, the 100 largest
+   counted, the rest scaled from 300, intervals 95 percent for sampling only). Ruled out: 17 and 192, which is
+   8,666 (7,912 to 9,372), 64 percent. Nothing found against it: 7 and 106, which is 4,782 (4,080 to 5,534),
+   35 percent. Unresolved: 76 and 2, which is 166 (101 to 400), 1 percent. Of the wallets with nothing found, 686
+   are the one account's of entry 14 and 1,608 the ten accounts' of entry 16, both counted, not estimated;
+   taking the two counts off the estimate leaves 2,488. The sample says about the same by another road: of the
+   106 drawn wallets with nothing found, 14 pay the recipient of entry 14 and 35 are filled by the ten, which
+   leaves 57, and 57 of 300 with the 7 of the largest hundred is about 2,575 wallets.
+   Every moved row is in `hand-tables/moved-run4-to-run5.json` (and `-second-reading`); the run before is kept.
+   No direction is drawn from this and no share is a result. What is owed before 14 December is in entry 17 (e).

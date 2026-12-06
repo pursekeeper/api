@@ -1,0 +1,204 @@
+{
+ "payments": [
+  {
+   "id": "584bcf80-4b04-4037-92b4-63a6f39e7c85",
+   "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+   "payer": "0x036d2335e207d72011ce38c911bed20b3b88dff0",
+   "tx": "0x7d4c57872c835b0b71b16e83935621ddedc6347605eb73d18113990e6b1c2b4c",
+   "was": 6,
+   "now": 5,
+   "reason": "the recipient itself sent $500.00 on 1 December 2026 (02:33 UTC, block 64,510,164) to 0xc4fa13ab\u20266a3c, the account that fills these paying wallets; that account has sent more than 1,000 transactions and so counts as pooled under the rule fixed before the pull, although in 33 days it sent USDC to only 33 accounts; by the rule the rows are unresolved, not ruled out (method.md, changes after the pull, entry 17)",
+   "evidence": [
+    "hand-tables/pocket/from-funder.jsonl",
+    "hand-tables/pocket/to-funder.jsonl",
+    "hand-tables/pocket/fed-payers.json"
+   ]
+  },
+  {
+   "id": "39285660-bd08-4359-bb56-52177f8a1e2e",
+   "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+   "payer": "0x3ea5266669ed8623af76e98304b5e7f8222641ec",
+   "tx": "0x6689348e89c0bbcd10f23782ae271d4d80cc309a6898a0ab77bb4837442aefd2",
+   "was": 6,
+   "now": 5,
+   "reason": "the recipient itself sent $500.00 on 1 December 2026 (02:33 UTC, block 64,510,164) to 0xc4fa13ab\u20266a3c, the account that fills these paying wallets; that account has sent more than 1,000 transactions and so counts as pooled under the rule fixed before the pull, although in 33 days it sent USDC to only 33 accounts; by the rule the rows are unresolved, not ruled out (method.md, changes after the pull, entry 17)",
+   "evidence": [
+    "hand-tables/pocket/from-funder.jsonl",
+    "hand-tables/pocket/to-funder.jsonl",
+    "hand-tables/pocket/fed-payers.json"
+   ]
+  },
+  {
+   "id": "79764815-a6f7-4739-9197-80e75c169663",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "payer": "0xfdba42e17800c2104e0c42c8e03aa3b19dfd9115",
+   "tx": "0x8fc10e16b551d1a9888f2279694ba3f3b3334e61d59ffc260d287ffd0301b1e0",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)",
+   "evidence": [
+    "0x85aed0b9bdd313e841cd424469a811b9e31310588385a330dc859dee6a3c811d"
+   ]
+  }
+ ],
+ "wallets": [
+  {
+   "wallet": "0x0d98aa3cf75ab20e2cfdf7779efccf10790edd22",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0x5c0bb4c697233465489fd25371ce426854401b17",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0x80d5e9ef67e12090d80b065447f5249d75d37e85",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0xeb14c909de1da41edef66f57082cccd0bfbd5c29",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0x56d3f8bebd12f763d15791b9d6284d93d4f7a5a7",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0xcbe830c84e9e52f2688a4b860b61e591eb30ae37",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0x9bd626851964c57b762c845147e2c0bc7f64f155",
+   "was": "nothing found against it",
+   "now": "unresolved"
+  },
+  {
+   "wallet": "0x9d9b41cb2bf692c5d5d8e841b60b47bdc7157179",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0x10214faf05fbc1b229d236f4e3855e21ab052a50",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0xbdb0230dbe22ab287207d936b0d4310fceaa5de5",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0x48f12fef96684338a44eb3ce31954ab469a2633a",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  },
+  {
+   "wallet": "0xe770dc692dabdac89756af9d50d5db9985054ac7",
+   "was": "nothing found against it",
+   "now": "ruled out"
+  }
+ ],
+ "pairs": [
+  {
+   "wallet": "0x0d98aa3cf75ab20e2cfdf7779efccf10790edd22",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0x76862842ce421ecc93cd5bf7bcc862f8897474b73f46a31b41a2022d813005fc",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0x5c0bb4c697233465489fd25371ce426854401b17",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0x1c987c64d89c4eaf13c44bb6a4af1a9198ea2572a7c7aeeeb7e0ee41faad4838",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0x80d5e9ef67e12090d80b065447f5249d75d37e85",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0xb62b429b2c206b5d02321d19dfe9eec9972fcf8df317bd4971ba3d8624090a0d",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0xeb14c909de1da41edef66f57082cccd0bfbd5c29",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0x964eb9d454be85fe0e919135836ef87277b2865c462b50948de92be5cb9a184c",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0x56d3f8bebd12f763d15791b9d6284d93d4f7a5a7",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0xc53e9dbe5a469bdf57448da5f9627fd6b5162adbd5e414680e48b63e46fc8a6a",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0xcbe830c84e9e52f2688a4b860b61e591eb30ae37",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0x9ec251f57c61ca260c993f1254aaebdfce5684fe54b549628c10f28b94fc3c2b",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0x9bd626851964c57b762c845147e2c0bc7f64f155",
+   "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+   "tx": "0x45fdbc565edb68a149e95a039f10c9b37c544551b45fc825de514b695f0c4311",
+   "was": 6,
+   "now": 5,
+   "reason": "the recipient itself sent $500.00 on 1 December 2026 (02:33 UTC, block 64,510,164) to 0xc4fa13ab\u20266a3c, the account that fills these paying wallets; that account has sent more than 1,000 transactions and so counts as pooled under the rule fixed before the pull, although in 33 days it sent USDC to only 33 accounts; by the rule the rows are unresolved, not ruled out (method.md, changes after the pull, entry 17)"
+  },
+  {
+   "wallet": "0x9d9b41cb2bf692c5d5d8e841b60b47bdc7157179",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0xcd54e2d654b8670de8d4c5af5a6f67c112b6703642febf39f9c7bd1342f2b3c1",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0x10214faf05fbc1b229d236f4e3855e21ab052a50",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0x4105ee73b0cfb6e3524c664b510b9fd232d0489a99f32b90c09cee8749c19e63",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0xbdb0230dbe22ab287207d936b0d4310fceaa5de5",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0xf90a8868ca9053fba1cda9dd8bd836cb05427630bea5ac5cf12d44edca00e4f1",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0x48f12fef96684338a44eb3ce31954ab469a2633a",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0x51e0999c030dcc78e1e0de9cc5d7412263b839b9736e9f38302b27ce7fbfbb1b",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  },
+  {
+   "wallet": "0xe770dc692dabdac89756af9d50d5db9985054ac7",
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "tx": "0xfb474fc2ff4ee98227f0b8f032b87d780ee763b09d5f0d652e71ddca4652f743",
+   "was": 6,
+   "now": 3,
+   "reason": "a funder of the payer is tied to the operator of the recipient's venue: fills the paying wallets ten cents at a time and is itself filled by one of six accounts (0x7c828cdd\u2026, 0x2c519f13\u2026, 0xb13b783a\u2026, 0x037b2f95\u2026, 0xb2dfb659\u2026, 0x5467fc26\u2026) whose money comes from 0x8736ae11\u20262aab, the account the recipient 0xcc1984e7\u2026930e sends its receipts to; in the 33 days from 31 October the recipient sent that account $2,364.30 in 74 transfers and nobody else sent it anything, it sent the six $2,361.30, and the six sent $2,361.30 to these eighteen accounts and to no other; chain evidence only, no page of the venue is cited (method.md, changes after the pull, entry 17; hand-tables/uvd/)"
+  }
+ ]
+}
