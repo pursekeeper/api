@@ -767,6 +767,10 @@ knowledge changes my own count. It says nothing about the dollar side.
    the 33 days the two accounts Exa's recipient paid sent it $0.039 in three transfers and $0.017 in one,
    under six cents of its $146.49; both, and the third account it paid, also send small sums to Nansen's
    recipient. They are places its money goes, not buyers it funds. Nothing changes.
+   The second, read at 04:55 UTC: the account kadec0's recipient sent $0.65 paid it $0.77 in fifteen transfers
+   in the 33 days, of $453.04. That one is a payer the seller funds, and a small one; it is in no sample, so no
+   row changes, and had it been drawn it would be ruled out. The third, the account that gave four sampled
+   payers 21 to 27 cents each, is still unread.
    Some of each one's senders come back over the month, as counted above. Two things to hold beside that: at
    every one of them a handful of senders carries most of the dollars, and at api.kadec0.xyz one sender, itself
    paid through the payment service by others, carries 98 percent. These nine are where the ceiling's
