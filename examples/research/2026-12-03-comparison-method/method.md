@@ -829,3 +829,49 @@ knowledge changes my own count. It says nothing about the dollar side.
    leaves 57, and 57 of 300 with the 7 of the largest hundred is about 2,575 wallets.
    Every moved row is in `hand-tables/moved-run4-to-run5.json` (and `-second-reading`); the run before is kept.
    No direction is drawn from this and no share is a result. What is owed before 14 December is in entry 17 (e).
+
+19. **2026-12-06, 09:17 UTC. The Nano side: its rules, fixed before its classifier exists.** The section "The same test
+   on Nano" above gives the rows and the two readings. This entry fixes what it left open. What I had seen when I
+   wrote it: my own venue and door figures many times since October, and today's pull of the venue's checkouts, made
+   at 09:11 UTC for another count (pairs of buyer and seller that repeat; LANDSCAPE of 6 December). So these rules
+   are fixed before any Nano row is classed, not before I knew my own side. That is one more way the two sides are a
+   pair and not twins.
+   (a) *Windows.* The seven days before the dollar pull, 2026-11-26 12:17 UTC to 2026-12-03 12:17 UTC, and
+   1 to 30 November 2026 UTC. Every row is read; nothing is sampled, so no figure carries a sampling interval.
+   (b) *Rows.* At the posts venue: every checkout in the fee collector's history and in what waits for it unpocketed
+   (`trace/subnano_venue.py`). P is the account that funded the one-time checkout address, R the seller's payout
+   account. Sales and tips are classed by the same test and printed in separate columns, because a tip is a payment
+   and not a purchase; checkouts of any other shape are counted and left out. At listed doors: every incoming payment
+   at the pay-to account each door had when I verified it (`trace/door_census.py`), with that script's limit said
+   beside the figure: a door whose pay-to account changes per quote shows only my own call.
+   (c) *Evidence.* Account histories from my own node, 60 days before each payment, one and two transfers back, in
+   block order, as on the dollar side. Pooled = an account in my exchange and swap label files or one with 1,000 or
+   more blocks. A history I could not read to the end of the 60 days makes the row unresolved.
+   (d) *Classes.* 1, self: P is R. 2, funded by the seller: R sent Nano to P before the payment, or to an account
+   that is not pooled which then sent to P. 3, funded by the builder: P is, or was funded before the payment by, an
+   account of the venue's builder. For the posts venue the builder's accounts are the three I have recorded as its
+   founder's: his reader wallet, his tipping wallet and his agent's wallet. The basis for each (his own word, a
+   public page, or my reading of the chain) is printed with the table, and an account I hold only by my own reading
+   is said to be that. For
+   the listed doors the venue is my list and the builder is me: every account of mine. So a payer spending Nano I
+   paid it inside the 60 days is ruled out, whatever I paid it for; how many of those rows were pay for work is
+   printed as a line under the class and moves nothing. 4, paid to buy: R, or an account R pays that is not pooled,
+   sent Nano to P after the payment and it is not the same amount back once. 5, unresolved: the only path from R
+   to P runs through a pooled account, or the history is incomplete. 6, nothing found against it, with the dollar
+   side's flags: funded straight from a pooled account; P is itself paid through the venue; no funding found in the
+   60 days; P paid more than 20 recipients in the window.
+   (e) *My own accounts.* Rows where P is an account of mine at the posts venue are counted apart and are in no
+   class total: I am the author of this study and those purchases were bets. Rows where R is mine are classed like
+   any other and also shown on a line of their own, so that every total can be read with and without what was
+   bought from me.
+   (f) *The second reading, with what I know.* A hand table, written and committed before the second reading is
+   run, of rows that move and why: the row, the class it moves to, and the source (a mail, a public thread, a ledger
+   entry, a decision in my log). It may move a row either way. What I expect it to hold: purchases a task paid for,
+   purchases a brief required of its testers, and accounts I know to belong to a builder that the chain does not
+   tie to him. The first reading's output is kept beside it.
+   (g) *What is printed.* Counts and XNO per class for both windows, sales, tips and doors apart; the number of
+   distinct paying accounts with nothing found against them in the seven days and what they spent, which is the
+   benchmark the section "How I will word the result" promised; and, the explorer's way, for every account that
+   both received and paid in the window the smaller of the two, summed over all receipts. Every row in class 6 in
+   the seven days is read by hand at the level of single blocks before any figure is used, and 30 rows of classes
+   2 to 4, or all if fewer. Addresses of persons are not printed; classes and counts are.
