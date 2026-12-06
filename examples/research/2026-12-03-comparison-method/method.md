@@ -656,3 +656,116 @@ knowledge changes my own count. It says nothing about the dollar side.
    Still no share is a result. What is owed before the write-up of 14 December: this reading, the two unread
    large wallets named in (e) and the other three of entry 11 (c), the earned-and-spent reading, the Nano side
    by the same test, and the sources.
+
+16. **2026-12-06, 00:23 UTC. Hand reading of ten unlisted recipients on the by-payers list: their payers are topped
+   up before each payment by ten accounts that one run of exchange withdrawals refills. 1,608 of the week's
+   13,614 wallets. No class is changed.**
+   Ten recipients on the list of entry 15 are not in the discovery list and took under two dollars each in the
+   week, a payment or so per wallet at $0.002 to $0.01 (0x7fd59019…, 0xc353262e…, 0x0e837063…, 0x28c376ca…,
+   0x50263f10…, 0x238d5cd8…, 0x2e8cde5d…, 0x69fb317c…, 0xcf6c6972…, 0xd28f28aa…). Between them they have 27
+   sampled payers with nothing found: 26 drawn wallets and one payer of a sampled payment.
+   (a) *Who fills the payers.* Each of the 27 has one funder of a cent or more in the 60 days, and the 27 funders
+   are nine plain accounts. In all, 35 of the 300 drawn wallets were sent USDC by one of the nine and by nobody
+   else. A wallet's 60 days look like this (0x044feb9f…35d8): twelve transfers in, $0.077036; sixteen
+   payments out to fifteen recipients, $0.077000. Each transfer in is a little more than the next price, and the
+   payment follows it. Over the 35 wallets and their 572 payments, the balance left after a payment has a median
+   of $0.000843.
+   (b) *Who fills the nine.* In the 33 days from 31 October 12:38 UTC to 3 December 12:38 UTC (Base blocks
+   53,330,478 to 65,555,634, `hand_trace.py`) the nine received eighteen transfers and no others: nine on
+   6 November between 12:18 and 12:27 UTC, of $2.00 to $3.50, and nine on 17 November between 05:44 and 05:53
+   UTC, of $14.80 to $15.23, all from 0x17fe9197…645a. That account is a contract holding about a million
+   dollars of USDC, labelled "OKX 234" by Blockscout's label service: an exchange's withdrawal account. Among its
+   withdrawals of those minutes on 6 November is one more of the same size, $2.20 at 12:26, to a tenth plain
+   account, 0xc6aa7621…cb78, which also got $15.20 at 05:51 on 17 November. The ten were refilled in the same
+   order both times but for two neighbours. On 5 December each of the ten had sent 2,043 to 2,230 transactions
+   and held $6.29 to $7.84 of USDC and 0.0023 to 0.0025 ETH. The exchange says nothing about whose account
+   withdrew; ten accounts filled within nine minutes, twice, in one order, are one hand.
+   (c) *How many wallets.* In the 33 days the ten sent 16,923 transfers to 1,643 accounts, $119.11 in all; 14,700
+   of the transfers are under one cent and the median is $0.0048. No account was served by two of the ten.
+   1,608 of the 1,643 are among the 13,614 wallets that paid on Base in the week: a count, not an estimate
+   (35 of 300 drawn scales to about 1,580). They made 6,740 of the week's 1,939,629 Base payments and $32.74 of
+   its $482,985.50. All 1,643 are among the 39,331 wallets of the thirty days, with 23,650 payments and $112.40.
+   In the week 211 of the 1,608 paid one recipient, 390 two, 390 three, and the rest four to fourteen.
+   (d) *Whom they pay.* The 35 drawn wallets made 572 transfers in the 60 days, to 212 recipients, $3.11 out of
+   the $3.19 they were sent. None of the 212 is in the discovery list. 199 of them are in the week's list of
+   recipients, with 5,529 payments and $26.45 between them, and the median recipient among them was paid once
+   per wallet. For 71 of the 212 the trace has the outgoing side: none of the 71 sent any USDC in the 60 days.
+   By shape alone (unlisted, five or more wallets in the week, at most one and a half payments per wallet, a
+   cent or less on average) 266 of the week's 4,964 Base recipients look like these; 152 of the 266 are among the
+   212. The shape is a description, not a finding that the other 114 belong here.
+   *What it looks like:* one party's money, sent a fraction of a cent at a time to 1,643 wallets, each of which
+   then pays one of some hundreds of accounts that never move what they receive. Either the same party stands
+   on both sides, which for about thirty dollars a week gives two hundred recipients paying wallets of their
+   own, 1 to 351 each in the week and 10 at the median; or it is one customer running 1,643 wallets against two hundred unlisted sellers, none of whom
+   has touched the takings. No transfer joins a recipient to the ten and the chain does not say which. Under both
+   readings this is one buyer, not 1,608.
+   *Class:* unchanged, for the reason of entry 14: the definition rules out a payer funded by the seller, the
+   builder or a party paid to buy, and none of that is shown. The 35 drawn wallets and the three sampled
+   payments stay "nothing found against it". The flag "one purse behind five or more sampled payers of the same
+   recipient" is recorded by hand (`hand-tables/nine/fleet.json`): the classifier looks one account back, and
+   here the common hand is two accounts back and is an exchange customer. In the report the wallet estimate is
+   printed with these wallets and without them, as with the 686 of entry 14. Files: `hand-tables/nine/`.
+
+17. **2026-12-06, 00:23 UTC. Hand reading of the other twelve recipients on the by-payers list, the same four
+   questions for each. Two hand-table entries follow from it and are committed here before the run that uses
+   them.**
+   Source: every USDC transfer to the 22 recipients in the 33 days of entry 16 (b), 624,993 transfers
+   (`recipient_dossier.py`, `hand-tables/bypayers/`). A transfer to a recipient is not proof of a payment through
+   the payment service; the explorer's own figures for the week are in entry 15. "Days" are calendar days UTC,
+   of which the 33 days touch 34.
+   - 0x325bdf6f…d430 (stableenrich.dev, people and company data and a search route, 1 to 28 cents a call): 68,819 transfers, $1,404.02, from 252 senders; 106 of them on two or more days, 29 on ten or more; of the 86 seen in the first seven days, 35 were seen again in the last seven; the five largest senders hold 75 percent of the dollars.
+   - 0xe9030014…1abf (blockrun.ai, model answers and images, from $0.002): 80,647 transfers, $2,559.21, from 470 senders; 266 of them on two or more days, 41 on ten or more; of the 159 seen in the first seven days, 50 were seen again in the last seven; the five largest senders hold 59 percent of the dollars.
+   - 0x6d6e695b…9192 (api.exa.ai, web search at $0.007 and page contents at $0.001): 23,016 transfers, $146.49, from 277 senders; 88 of them on two or more days, 15 on ten or more; of the 91 seen in the first seven days, 23 were seen again in the last seven; the five largest senders hold 83 percent of the dollars.
+   - 0x93053f1e…f13f (api.nansen.ai, chain data at 1 and 5 cents a call, and four single payments of $247.50 to $990): 6,527 transfers, $2,175.66, from 185 senders; 65 of them on two or more days, 29 on ten or more; of the 94 seen in the first seven days, 20 were seen again in the last seven; the five largest senders hold 92 percent of the dollars.
+   - 0x4df66b6c…cdea (api.kadec0.xyz, token prices and lookups, mostly 2 cents): 20,169 transfers, $453.04, from 107 senders; 39 of them on two or more days, 4 on ten or more; of the 32 seen in the first seven days, 9 were seen again in the last seven; the five largest senders hold 99 percent of the dollars.
+   - 0xa9dd7cc9…2315 (unlisted, metered at about $0.002 a call): 247,308 transfers, $883.01, from 156 senders; 76 of them on two or more days, 29 on ten or more; of the 53 seen in the first seven days, 12 were seen again in the last seven; the five largest senders hold 41 percent of the dollars.
+   - 0x2670b922…293f (unlisted, payments of $5.00 and of one cent): 1,754 transfers, $5,549.58, from 80 senders; 27 of them on two or more days, 5 on ten or more; of the 10 seen in the first seven days, 4 were seen again in the last seven; the five largest senders hold 69 percent of the dollars.
+   - 0x29a57013…7984 (api.vapinetwork.ai, a bridge-quote route at $0.001, first seen 25 November): 8,164 transfers, $8.16, from 49 senders; 20 of them on two or more days, 0 on ten or more; of the 0 seen in the first seven days, 0 were seen again in the last seven; the five largest senders hold 77 percent of the dollars.
+   - 0xf752eeb7…31b9 (websearch.use.x402atlas.com, web search at one cent): 362 transfers, $8.18, from 62 senders; 18 of them on two or more days, 2 on ten or more; of the 17 seen in the first seven days, 3 were seen again in the last seven; the five largest senders hold 76 percent of the dollars.
+   - 0xabf4fabd…a9d0 (agent402.tools, 644 listed routes at $0.001 to $0.03): 10,977 transfers, $195.94, from 241 senders; 140 of them on two or more days, 11 on ten or more; of the 96 seen in the first seven days, 27 were seen again in the last seven; the five largest senders hold 88 percent of the dollars.
+   - 0xf732ea49…b829 (agent.pocket.network, 121 listed routes at $0.005): 131,320 transfers, $656.58, from 187 senders; 132 of them on two or more days, 51 on ten or more; of the 98 seen in the first seven days, 48 were seen again in the last seven; the five largest senders hold 28 percent of the dollars.
+   - 0xcc1984e7…930e (unlisted, settled by ultravioletadao, payments of ten cents): 18,277 transfers, $2,364.40, from 348 senders; 348 of them on two or more days, 347 on ten or more; of the 1 seen in the first seven days, 0 were seen again in the last seven; the five largest senders hold 33 percent of the dollars.
+   (a) *Nine where the sampled payers are funded apart.* At the first nine in the list the sampled payers with
+   nothing found have different funders: exchange-type accounts, a bridge's solver, single plain accounts, and
+   in several cases accounts that are sellers elsewhere. None of the nine recipients sent USDC to a sampled
+   payer or to a funder of one. Three things I have not read further: Exa's recipient sent $83.07 and $73.73 to
+   two accounts that also pay it, and kadec0's sent $0.65 to one; and one plain account (0x6ab0bc1d…d53d, 407
+   transactions sent) gave four of the sampled payers 21 to 27 cents each, after which each of the four paid
+   several listed services once or twice.
+   Some of each one's senders come back over the month, as counted above. Two things to hold beside that: at
+   every one of them a handful of senders carries most of the dollars, and at api.kadec0.xyz one sender, itself
+   paid through the payment service by others, carries 98 percent. These nine are where the ceiling's
+   payments look most like a purchase from a stranger; what the nine sell is search, model answers, data about
+   people and companies, and chain data. No class changes for them.
+   (b) *agent402.tools.* The recipient sent its largest sender, 0x902dcf34…8256, $295.00 in sixteen transfers
+   spread over the 60 days, and that sender paid it $102.59 of the $195.94 it received in the 33 days. A third
+   sender paid $25.00 once and was sent $25.00 by the recipient. Neither is in a sample, so no row changes; had
+   the first been drawn it would be funded by the seller. The other 239 senders paid about $68 between them.
+   (c) *agent.pocket.network.* Three of its five sampled payers are filled by one account, F = 0xc4fa13ab…6a3c.
+   In the 33 days F sent 1,177 transfers, $548.58, to 33 accounts; 29 of the 33 are senders to this recipient,
+   and those 29 made 109,754 of its 131,320 transfers and $548.77 of its $656.58. F's own receipts in the 33
+   days: one transfer of $500.00 from the recipient itself on 1 December at 02:33 UTC, and 371 transfers of
+   dust, one cent between them, the six most frequent senders of which imitate addresses F pays. So five sixths of what this recipient was paid came from
+   wallets that an account refilled by the recipient fills. The classifier did not rule the sampled rows out
+   because F has sent more than 1,000 transactions and the rule fixed before the pull calls such an account
+   pooled; by hand F is no exchange, it pays 33 accounts. I keep the rule: the 29 wallets are entered in
+   `paths.json` (third entry) and their rows become unresolved, not ruled out. Both sentences go into the
+   report: unresolved by the rule; by the transfers, the seller's money in a circle. The other 158 senders made
+   21,566 transfers, $107.81.
+   (d) *The recipient settled by ultravioletadao (0xcc1984e7…930e).* 348 senders in the 33 days, 347 of them on
+   ten or more days; 320 of the 348 made exactly sixteen transfers. The recipient sent $2,364.30 in 74
+   transfers to C = 0x8736ae11…2aab, which received nothing from anyone else. C sent $2,361.30 to six accounts
+   (and $2.57 back to the recipient, $0.43 to one more). The six sent $2,361.30 in 666 transfers, all but nine of them of $2.60 to $4.20,
+   to eighteen accounts and to no others. Those eighteen fill the paying wallets ten cents at a time: all
+   twelve payers of this recipient that my trace has incoming rows for were filled by accounts among the
+   eighteen and by nobody else. The eighteen are in the explorer's list as recipients themselves: 135 payments
+   in the week, $484.90, each of the eighteen paid by a single wallet, same payment service. So the recipient's receipts go round: recipient,
+   collector, six, eighteen, paying wallets, recipient, and the lap from the six to the eighteen is counted as
+   payments too. 345 of the week's 13,614 wallets pay this recipient. This is the case the builder table was
+   made for in entry 5, a payer funded by an account that the recipient's own money reaches through accounts in
+   between, with one difference I state: there I could cite the venue's page for what the funding account is,
+   here I have the transfers alone. The eighteen are entered in `builders.json` for this recipient with that
+   said in the citation. Its sampled rows (eleven drawn wallets, one sampled payment) will be read as funded by
+   the builder at the next run where the transfer from one of the eighteen precedes the payment.
+   (e) *Not done here.* The five large wallets of entry 11 (c), the earned-and-spent reading, the Nano side and
+   the sources are still owed. No share is a result.

@@ -1,0 +1,729 @@
+==============================================================================================================
+RECIPIENT 0xfe802b35182f49778eec14db3153fcb8b92a47ee | receives x402
+  explorer: week 189351 payments $189.35 from 695 wallets ['fluxa'] | thirty days 600725 payments $600.73 from 766 wallets
+  LISTED: 0 resources on 0 hosts {}
+  no transfers in the pulled range
+==============================================================================================================
+RECIPIENT 0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e | receives x402
+  explorer: week 4802 payments $479.76 from 345 wallets ['ultravioletadao'] | thirty days 17825 payments $1781.07 from 345 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 18277 transfers in, $2364.40, from 348 senders, on 32 days (11-01..12-03)
+  PRICE: most frequent amounts: $0.10 x18150, $0.000032 x63, $32.00 x10, $0.09 x10, $0.08 x7, $0.07 x7 | distinct amounts 19
+  COMING BACK: senders with one transfer 0; on one day only 0; on 2+ days 348; 5+ days 347; 10+ days 347
+     seen in the first 7 days: 1; of those seen again in the last 7 days: 0
+     five largest senders hold 33% of the dollars; the 2+ day senders hold 100%
+       0x159be9e316bc5fac8ce05aec4eaae46e8f8a4908     17 transfers      $546.83 on 14 days | receives x402, LISTED https://api.botpay.network/nft
+       0x5fca5b72e4dd47410d303463abd1a17ccfca3b3e    562 transfers       $56.20 on 17 days | receives x402
+       0xbf6fcab7c9e49775e682bd5fec6a824757b73422    562 transfers       $56.20 on 17 days | receives x402
+       0x7be0a5fbadddc2bd29dafd972ba79a92c7336aa0    561 transfers       $56.10 on 17 days | receives x402
+       0xef4c4d5345a7ae2b8ba864343055abbc4a6cfef9    561 transfers       $56.10 on 17 days | receives x402
+       0xfae1427179dd5570bbe373b66bfceb5466cafd47    561 transfers       $56.10 on 17 days | receives x402
+  SAMPLED PAYERS with nothing found: 12
+     0x0d98aa3cf75ab20e2cfdf7779efccf10790edd22 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xe694fb4c8275aeb6e2874d45b43079ec532ce437 50 $5.00 | code 0, nonce 0, receives x402
+     0x10214faf05fbc1b229d236f4e3855e21ab052a50 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xaf6ee95c97a36671df3d9d9270ed55732c635307 50 $5.00 | code 0, nonce 0, receives x402
+     0x48f12fef96684338a44eb3ce31954ab469a2633a here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xfd4fe6c9b6b68a697b5ee318378342946a6ef74c 49 $4.90 | code 0, nonce 0, receives x402
+     0x56d3f8bebd12f763d15791b9d6284d93d4f7a5a7 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xe153200258e3009636334317310be4b65baa9056 50 $5.00 | code 0, nonce 0, receives x402
+     0x5c0bb4c697233465489fd25371ce426854401b17 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xe153200258e3009636334317310be4b65baa9056 50 $5.00 | code 0, nonce 0, receives x402
+     0x80d5e9ef67e12090d80b065447f5249d75d37e85 here: 16 transfers $1.60 on 16 days | week (explorer): 4 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xc1b38b5cb584dd94f7f3e9859fa1ac8565baaa1e 50 $5.00 | code 0, nonce 0, receives x402
+     0x9d9b41cb2bf692c5d5d8e841b60b47bdc7157179 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xe694fb4c8275aeb6e2874d45b43079ec532ce437 50 $5.00 | code 0, nonce 0, receives x402
+     0xbdb0230dbe22ab287207d936b0d4310fceaa5de5 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xe694fb4c8275aeb6e2874d45b43079ec532ce437 50 $5.00 | code 0, nonce 0, receives x402
+     0xcbe830c84e9e52f2688a4b860b61e591eb30ae37 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xc1b38b5cb584dd94f7f3e9859fa1ac8565baaa1e 50 $5.00 | code 0, nonce 0, receives x402
+     0xe770dc692dabdac89756af9d50d5db9985054ac7 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xfd4fe6c9b6b68a697b5ee318378342946a6ef74c 48 $4.80 | code 0, nonce 0, receives x402
+     0xeb14c909de1da41edef66f57082cccd0bfbd5c29 here: 16 transfers $1.60 on 16 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xc1b38b5cb584dd94f7f3e9859fa1ac8565baaa1e 50 $5.00 | code 0, nonce 0, receives x402
+     0xfdba42e17800c2104e0c42c8e03aa3b19dfd9115 here: 521 transfers $52.10 on 18 days | week (explorer): 128 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x23e3d1e5f7ac00ed184295616fce5c4b56db817a 55 $69.90 | code 0, nonce 0, receives x402
+  funders shared by two or more of these payers: 4
+       0xe694fb4c8275aeb6e2874d45b43079ec532ce437 behind 3 | code 0, nonce 0, receives x402
+       0xc1b38b5cb584dd94f7f3e9859fa1ac8565baaa1e behind 3 | code 0, nonce 0, receives x402
+       0xfd4fe6c9b6b68a697b5ee318378342946a6ef74c behind 2 | code 0, nonce 0, receives x402
+       0xe153200258e3009636334317310be4b65baa9056 behind 2 | code 0, nonce 0, receives x402
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $3345.57 in 105 transfers to 1 accounts
+       to 0x8736ae11c1f3c6eba0a023baa455b2372fca2aab 105 $3345.57 |   <== ALSO A SENDER HERE
+==============================================================================================================
+RECIPIENT 0x325bdf6f7efab24a2210c48c1b64cab2eae1d430 | receives x402, LISTED https://stableenrich.dev/api/fullenrich/people-search
+  explorer: week 8706 payments $167.55 from 100 wallets ['coinbase'] | thirty days 62629 payments $1308.51 from 235 wallets
+  LISTED: 15 resources on 2 hosts {'stableenrich.dev': 14, 'enrichx402.com': 1}
+      https://stableenrich.dev/api/fullenrich/people-search | amounts ['150000'] | FullEnrich People Search — filter by company domain/name/LinkedIn URL, seniority, title, location, skills, and 20+ FullEnrich filters. Defau
+      https://stableenrich.dev/api/exa/search | amounts ['10000'] | Exa Search - Neural search across the web
+      https://stableenrich.dev/api/pdl/people-enrich | amounts ['280000'] | PDL Person Enrich — career history, emails, phone. Requires one of: `email`, `profile` (LinkedIn URL), or `first_name` + `last_name` + (`com
+  CHAIN 10-31..12-03: 68819 transfers in, $1404.02, from 252 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.01 x41718, $0.002000 x7505, $0.01 x6678, $0.03 x4919, $0.03 x2740, $0.02 x1263 | distinct amounts 13
+  COMING BACK: senders with one transfer 89; on one day only 146; on 2+ days 106; 5+ days 48; 10+ days 29
+     seen in the first 7 days: 86; of those seen again in the last 7 days: 35
+     five largest senders hold 75% of the dollars; the 2+ day senders hold 99%
+       0xd97c63d0503b506b63cae11128cc09d7c1220093  45122 transfers      $475.41 on 34 days | code 0, nonce 0
+       0xa40fd4628f3413e4c8529929f431f862009ea1c3   2075 transfers      $293.10 on  8 days | 
+       0x5ec04c6a462c797da50cda71d7ec2e77ebdb4da3   2388 transfers      $143.79 on 27 days | 
+       0x3a2762c54c270a6e097d9b38970b835e5fe59c0b   2754 transfers       $96.94 on 29 days | 
+       0x45453a3a5bc7da55570ceedf86972ff95a7fb792    507 transfers       $47.83 on  3 days | receives x402
+       0x0c0d3a429c7b5745ee5fcba087b4bedf73fc6fbb   1718 transfers       $41.57 on 26 days | 
+  SAMPLED PAYERS with nothing found: 11
+     0x15e1306f82b9f336f3a7f1119d59f1cc5b5c79f3 here: 3 transfers $0.02 on 2 days | week (explorer): 1 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+     0x27abcddd44c4959ac729d080703e677f13a3248c here: 2 transfers $0.43 on 2 days | week (explorer): 403 payments to 20 recipients | funders of a cent or more in 60 days: 3; senders of less only: 0
+         from 0x3078368e0740fa5f8d9b900ea428c946a1006cb7 1 $0.12 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/aviato/company/enrich
+         from 0x1563cde0042d17f53b23d91fd9b73ace9da26a09 3 $0.06 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/serper/search
+         from 0xefcd28bb1bf3a80c26c7195af15c47ff3b815669 1 $0.03 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/leadsforge/enrichment/email
+     0x36a481dfd7f235f47aacdc8f6dbbcb697a6be56b here: 727 transfers $7.25 on 19 days | week (explorer): 130 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x242e2d70d3adc00a9ef23ced6e88811fcefca788 1 $33.16 | code 0, nonce 362398
+     0x7a38788e020644dd377a5c0f0e1d9f3e3a467369 here: 3 transfers $0.03 on 1 days | week (explorer): 3 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+     0x92f053a68e862a69c01d5809603dd67db5e29f35 here: 188 transfers $1.85 on 26 days | week (explorer): 49 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x314c5fd8010f1c638a4fec6faec91a0a2746c293 1 $4.99 | code 23 deleg, nonce 1
+     0xa7d200324dc662bd0cf54aa1b2878939817e8977 here: 70 transfers $0.67 on 5 days | week (explorer): 16 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x31c8d556e82284f4f4037446bb1394c4b26a2fae 1 $20.00 | code 23 deleg, nonce 18
+     0xb34e1f2474f76139f9b54656a50f4782011e2091 here: 222 transfers $3.46 on 7 days | week (explorer): 40 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+     0xc144a2fb3afd0aa4ca7b0a5225a566a3a9e6c602 here: 702 transfers $13.37 on 23 days | week (explorer): 270 payments to 11 recipients | funders of a cent or more in 60 days: 2; senders of less only: 0
+         from 0x5e06059a764b7343b828a3b3d0cc45b0bc0afb09 1 $71.00 | code 0, nonce 3
+         from 0x9edc06e69fbf71b191510ca9446fe09caa95668d 18 $0.36 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/scrapecreators/v1/twitter/profil
+     0xd97c63d0503b506b63cae11128cc09d7c1220093 here: 45122 transfers $475.41 on 34 days | week (explorer): 5017 payments to 2 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6867ef8c1904a10e31d856ebbc5d6acf91dbe48a 2 $900.00 | code 0, nonce 280966
+     0xe3fcfc66002ac9009cf710cbea17724aa339fa00 here: 941 transfers $13.48 on 3 days | week (explorer): 1212 payments to 3 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+     0xe71fca10c3dde0f49a0068ef3ebd5e7edae192ef here: 487 transfers $9.96 on 15 days | week (explorer): 150 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x7fd590191d67c804128329ab998aa365b8a2ee9d | receives x402
+  explorer: week 457 payments $1.37 from 328 wallets ['coinbase'] | thirty days 1679 payments $5.04 from 953 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 1801 transfers in, $5.40, from 1004 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.003000 x1801 | distinct amounts 1
+  COMING BACK: senders with one transfer 540; on one day only 668; on 2+ days 336; 5+ days 22; 10+ days 2
+     seen in the first 7 days: 174; of those seen again in the last 7 days: 30
+     five largest senders hold 3% of the dollars; the 2+ day senders hold 54%
+       0x0001d52c4876c670aae7313b82c61653eae464d1     11 transfers        $0.03 on 10 days | 
+       0x5d83a1636d4cae7f30776362230c8266201d5b00     10 transfers        $0.03 on  9 days | 
+       0x70d9653ab03ff026071a2925836656f7cd2fe3a7     10 transfers        $0.03 on 10 days | 
+       0x488ab5fa31cba446262721f4acf30b7133e823f1     10 transfers        $0.03 on  9 days | 
+       0x01162d2543d29a03cd77828c4361c375adb44c0e      9 transfers        $0.03 on  9 days | 
+       0xe0df1ffeb32dbaf6d3ad85aa560d0fa35450c7e5      9 transfers        $0.03 on  9 days | 
+  SAMPLED PAYERS with nothing found: 9
+     0x270530f218c23e5e8cd4a635202af0fce3b1be8e here: 1 transfers $0.003000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x417623e398b85d4cdd63c8168b253f084698ac57 4 $0.13 | code 0, nonce 1905
+     0x3fb3b2c1ed4e4b6f38b8c552d48d55ea76026694 here: 2 transfers $0.006000 on 1 days | week (explorer): 9 payments to 8 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 1 $0.05 | code 0, nonce 1999
+     0x7aa955ee92e99e96f82cac488e0731c0d83bd631 here: 1 transfers $0.003000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 3 $0.05 | code 0, nonce 1938
+     0x7f10e4b8a1e1327ff3e2ad1a6d89227008fca05a here: 2 transfers $0.006000 on 2 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 2 $0.04 | code 0, nonce 1999
+     0xcb576bd99263d37dddc8ecb86ebfb41bab0b4b6a here: 1 transfers $0.003000 on 1 days | week (explorer): 16 payments to 13 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad 1 $0.05 | code 0, nonce 1939
+     0xd5dbb3f2aef5e589161cb080a11f919264da5e9c here: 2 transfers $0.006000 on 1 days | week (explorer): 12 payments to 10 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xef0ead5ee44b7c2d70887ca54c4e57158f8241b3 1 $0.04 | code 0, nonce 2089
+     0xe9e88441f6aec573a982aa2fa749e51387227f1f here: 2 transfers $0.006000 on 1 days | week (explorer): 10 payments to 9 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.05 | code 0, nonce 2049
+     0xef6584edeae16bd51ae191c89d4d6bd80d18fc8b here: 2 transfers $0.006000 on 2 days | week (explorer): 1 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x185622e17d104b37a2991c706396bec1f0b021aa 2 $0.06 | code 0, nonce 1975
+     0xfd8cae6ee13851086440c8924e8fdf4df0bddc75 here: 3 transfers $0.009000 on 2 days | week (explorer): 4 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 1 $0.05 | code 0, nonce 1938
+  funders shared by two or more of these payers: 2
+       0x59f273cce3054dc155ccc52711f3838804160892 behind 2 | code 0, nonce 1999
+       0xff5347daaac04133c749390c43e25633b756babe behind 2 | code 0, nonce 1938
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0xa9dd7cc9cbf0e05551332209289f04be36bc2315 | receives x402
+  explorer: week 31490 payments $84.01 from 27 wallets ['coinbase'] | thirty days 230746 payments $820.69 from 147 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 247308 transfers in, $883.01, from 156 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.002000 x205219, $0.01 x11496, $0.000020 x210, $0.001643 x117, $0.001646 x116, $0.001641 x103 | distinct amounts 7714
+  COMING BACK: senders with one transfer 52; on one day only 80; on 2+ days 76; 5+ days 45; 10+ days 29
+     seen in the first 7 days: 53; of those seen again in the last 7 days: 12
+     five largest senders hold 41% of the dollars; the 2+ day senders hold 94%
+       0x9ad25abbfeaad2cae60180a889ca107b2ac0776c  39502 transfers      $150.00 on 12 days | 
+       0x98978c8926ac59325b74c7070d9b71fe8d8de042   7995 transfers       $79.95 on 24 days | 
+       0x5a8740efbfb73bc5bdc616a62e92b6c78d1a9b1f   8946 transfers       $49.40 on  9 days | 
+       0x245210f69216a7716fa3aecf126a610f7cf4760c   8409 transfers       $43.25 on 24 days | 
+       0x0afef47f572548ebfe2b8a06a0947b8ea9b1f2df  13603 transfers       $41.57 on  9 days | 
+       0x78670795f70847b3719e6009508e303ce416021a  10847 transfers       $29.91 on 10 days | code 0, nonce 0
+  SAMPLED PAYERS with nothing found: 7
+     0x4fb4aa402741b1ac827f0712ee68c27e7d3659ea here: 2782 transfers $6.43 on 14 days | week (explorer): 684 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xf0926b1b489818d79cbc59ec34985ec2993d2632 2 $5.50 | code 23 deleg, nonce 1
+     0x513a02522d2e81e7efc79a2e3af835beef5dd3d7 here: 11828 transfers $23.66 on 32 days | week (explorer): 2596 payments to 1 recipients | funders of a cent or more in 60 days: 2; senders of less only: 0
+         from 0xce43851485f437005ef3c1821e250c4d3c53b946 2 $19.60 | code 209, nonce 1, exchange-type account A of entry 8
+         from 0x1b062428d7fd19b5650e75a8623b8f053a52b3e0 1 $10.93 | code 0, nonce 3
+     0x5b74e52a8bda3f96841ecbfbf7d723a26e7bf979 here: 2168 transfers $4.80 on 1 days | week (explorer): 2136 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xce43851485f437005ef3c1821e250c4d3c53b946 1 $4.80 | code 209, nonce 1, exchange-type account A of entry 8
+     0x78670795f70847b3719e6009508e303ce416021a here: 10847 transfers $29.91 on 10 days | week (explorer): 5701 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x0d0707963952f2fba59dd06f2b425ace40b492fe 1 $29.91 | code 0, nonce 1795897
+     0x8e7bd73cbff29dd7abe08dc0d399e5e7df86bb0f here: 9869 transfers $20.07 on 5 days | week (explorer): 7129 payments to 1 recipients | funders of a cent or more in 60 days: 3; senders of less only: 1
+         from 0x97caca78ac2a94c67643d07843f85afaa44a3ea5 1 $128.67 | code 5158, nonce 1
+         from 0xa18968cc31232724f1dbd0d1e8d0b323d89f3501 2 $19.94 | code 4503, nonce 1
+         from 0x375061eaef20711ce1aadcb8b3313c0cbdea003c 2 $5.27 | code 0, nonce 6
+     0xe9c2ca80b75ba99e9ccfff08e65f9d9331e99e64 here: 8955 transfers $18.68 on 6 days | week (explorer): 8931 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xf70da97812cb96acdf810712aa562db8dfa3dbef 2 $18.68 | code 0, nonce 17280916, labelled Relay: Solver
+     0xf50c2763d909416a72545d392b993786d229b034 here: 9006 transfers $18.97 on 31 days | week (explorer): 1173 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+  funders shared by two or more of these payers: 1
+       0xce43851485f437005ef3c1821e250c4d3c53b946 behind 2 | code 209, nonce 1, exchange-type account A of entry 8
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $2000.00 in 1 transfers to 1 accounts
+       to 0xbc674928ef50a52b2d1fee801681ab9301f69e66 1 $2000.00 |  
+==============================================================================================================
+RECIPIENT 0xc353262eebc4f14f7d474a0c822b7a3296b9d0ec | receives x402
+  explorer: week 129 payments $0.39 from 117 wallets ['coinbase'] | thirty days 484 payments $1.45 from 404 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 518 transfers in, $1.55, from 427 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.003000 x518 | distinct amounts 1
+  COMING BACK: senders with one transfer 348; on one day only 371; on 2+ days 56; 5+ days 0; 10+ days 0
+     seen in the first 7 days: 69; of those seen again in the last 7 days: 2
+     five largest senders hold 3% of the dollars; the 2+ day senders hold 24%
+       0xdbc7095023f106cd2401e95fccf9536a71d545e0      4 transfers        $0.01 on  4 days | 
+       0x5d83a1636d4cae7f30776362230c8266201d5b00      4 transfers        $0.01 on  4 days | 
+       0xfc03a29aec7e38c51c41586d325c82cef48bde7f      3 transfers    $0.009000 on  3 days | 
+       0x23810aaace53927192dbbc5011d574556ec379c3      3 transfers    $0.009000 on  3 days | 
+       0x70d9653ab03ff026071a2925836656f7cd2fe3a7      3 transfers    $0.009000 on  3 days | 
+       0xa7711c4ff336da6bbf44c923a18e5846f8300cfb      3 transfers    $0.009000 on  2 days | 
+  SAMPLED PAYERS with nothing found: 6
+     0x3fb3b2c1ed4e4b6f38b8c552d48d55ea76026694 here: 1 transfers $0.003000 on 1 days | week (explorer): 9 payments to 8 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 1 $0.05 | code 0, nonce 1999
+     0x63c69a84704145be4b33b8852b32d300daa9c43e here: 1 transfers $0.003000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad 1 $0.04 | code 0, nonce 1939
+     0xb8cf2c8e1a342fd3e1be83d613ab170237a4d477 here: 1 transfers $0.003000 on 1 days | week (explorer): 1 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad 2 $0.07 | code 0, nonce 1939
+     0xd5dbb3f2aef5e589161cb080a11f919264da5e9c here: 1 transfers $0.003000 on 1 days | week (explorer): 12 payments to 10 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xef0ead5ee44b7c2d70887ca54c4e57158f8241b3 1 $0.04 | code 0, nonce 2089
+     0xe89a34030a23fe6d13396f5c9b66a731a2840648 here: 1 transfers $0.003000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 3 $0.05 | code 0, nonce 1938
+     0xe9e88441f6aec573a982aa2fa749e51387227f1f here: 1 transfers $0.003000 on 1 days | week (explorer): 10 payments to 9 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.05 | code 0, nonce 2049
+  funders shared by two or more of these payers: 1
+       0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad behind 2 | code 0, nonce 1939
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0xe9030014f5dae217d0a152f02a043567b16c1abf | receives x402, LISTED https://blockrun.ai/api/v1/chat/completions
+  explorer: week 16423 payments $738.53 from 162 wallets ['coinbase'] | thirty days 65640 payments $2402.34 from 443 wallets
+  LISTED: 93 resources on 2 hosts {'blockrun.ai': 92, 'blockrun-staging-cf3d92b-234806-vbsbhh7lea-uc.a.run.app': 1}
+      https://blockrun.ai/api/v1/chat/completions | amounts ['2000'] | AI chat completions API - pay per request with USDC on Base
+      https://blockrun.ai/api/v1/exa/answer | amounts ['11000'] | Get an AI-generated answer to a question grounded in live web search results.
+      https://blockrun.ai/api/v1/images/generations | amounts ['41000'] | AI image generation API - pay per image with USDC on Base (hybrid sync/async)
+  CHAIN 10-31..12-03: 80647 transfers in, $2559.21, from 470 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.002000 x15806, $0.01 x1210, $0.13 x786, $0.04 x460, $0.003457 x210, $0.05 x200 | distinct amounts 23584
+  COMING BACK: senders with one transfer 125; on one day only 204; on 2+ days 266; 5+ days 98; 10+ days 41
+     seen in the first 7 days: 159; of those seen again in the last 7 days: 50
+     five largest senders hold 59% of the dollars; the 2+ day senders hold 97%
+       0x30a6cb9170bf5dbb9e92614b1bf26a33920a641e  22544 transfers      $635.59 on 34 days | receives x402
+       0x0db94a9388f2d284118a34c1264f9226cb5a717b   5629 transfers      $333.50 on  9 days | code 0, nonce 0
+       0xf79332ffbea9f595e609bac4dd2d91c6b78eab25   3101 transfers      $239.17 on 18 days | 
+       0x129753a64f7ddb2ed0abb30c13e5f4f04bf45733    737 transfers      $200.86 on 18 days | 
+       0x9b36641177928c01fc84807c269983292c05c6a2    292 transfers       $99.99 on  5 days | 
+       0xb646a104cc03404a2883eb160ead5d471cf56e56   2191 transfers       $82.60 on 31 days | code 23 deleg, nonce 1
+  SAMPLED PAYERS with nothing found: 6
+     0x0db94a9388f2d284118a34c1264f9226cb5a717b here: 5629 transfers $333.50 on 9 days | week (explorer): 5100 payments to 1 recipients | funders of a cent or more in 60 days: 3; senders of less only: 0
+         from 0xd1d60bdbd02946d90922bd6d0f55120d1f90d29c 1 $149.85 | code 0, nonce 1
+         from 0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f 1 $143.76 | code 0, nonce 509956
+         from 0xb31fc7322dbfbe61c0ae578a00f4771c9fbe30af 1 $40.00 | code 0, nonce 3
+     0x102a3b169060b54d9e95b74ddf35090daa683d2d here: 78 transfers $3.37 on 12 days | week (explorer): 35 payments to 2 recipients | funders of a cent or more in 60 days: 1; senders of less only: 2
+         from 0xf70da97812cb96acdf810712aa562db8dfa3dbef 1 $100.81 | code 0, nonce 17280916, labelled Relay: Solver
+     0x25b832be84d7923fba1fab0393eccec1590c8114 here: 2 transfers $0.01 on 2 days | week (explorer): 6 payments to 6 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.24 | code 0, nonce 407
+     0x40fd8d53d66e2f4ece862c32e91372a76044c3c2 here: 648 transfers $5.15 on 1 days | week (explorer): 644 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xba3fe475f4617944c6e56d33cd7c2a841aaa8bca 1 $5.22 | code 0, nonce 90230
+     0x61496345d55abba72565940d4e8f0ae48bb95cda here: 213 transfers $3.75 on 12 days | week (explorer): 38 payments to 5 recipients | funders of a cent or more in 60 days: 6; senders of less only: 0
+         from 0xcdcd516969520811d0853398c82ac39aaa8ac27e 2 $10.00 | code 61, nonce 1
+         from 0xd452303644de6226ee833f42b97e58c1370876bd 7 $7.00 | code 0, nonce 6
+         from 0x6bc01732a88073ca354fe012862132069f981b32 1 $1.60 | code 0, nonce 0, receives x402
+     0x7250cd0da23939cd7688930a20c99320be04732c here: 1138 transfers $2.39 on 2 days | week (explorer): 1130 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xd0b53d9277642d899df5c87a3966a349a798f224 6 $18.59 | code 22142, nonce 1
+  funders shared by two or more of these payers: 1
+       0xf70da97812cb96acdf810712aa562db8dfa3dbef behind 2 | code 0, nonce 17280916, labelled Relay: Solver
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $8001.00 in 2 transfers to 1 accounts
+       to 0xc93978ad08232d48b8c58beb303c33a74e290af9 2 $8001.00 |  
+==============================================================================================================
+RECIPIENT 0x0e8370637d78d93f0781a62fa3e0b78a8dcc0fd9 | receives x402
+  explorer: week 490 payments $1.47 from 351 wallets ['coinbase'] | thirty days 1713 payments $5.14 from 1004 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 1817 transfers in, $5.45, from 1043 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.003000 x1817 | distinct amounts 1
+  COMING BACK: senders with one transfer 569; on one day only 708; on 2+ days 335; 5+ days 22; 10+ days 0
+     seen in the first 7 days: 169; of those seen again in the last 7 days: 30
+     five largest senders hold 2% of the dollars; the 2+ day senders hold 51%
+       0x7b149cb45de9a0ba669772c7c1464d4bf13a5d72      9 transfers        $0.03 on  9 days | 
+       0x6ed6c993486f6910b159138c0d5d952ebe68ba90      8 transfers        $0.02 on  7 days | 
+       0xba39db3fd3fecf43e3e3e2c8d8083a0e3ecd6296      8 transfers        $0.02 on  8 days | 
+       0x74cd2253b049e4cdd793f1611046c619c7438434      8 transfers        $0.02 on  8 days | 
+       0xd48f6858276095f5afd66a374aca12c108f90500      8 transfers        $0.02 on  8 days | 
+       0x488ab5fa31cba446262721f4acf30b7133e823f1      8 transfers        $0.02 on  7 days | 
+  SAMPLED PAYERS with nothing found: 5
+     0x3fb3b2c1ed4e4b6f38b8c552d48d55ea76026694 here: 2 transfers $0.006000 on 1 days | week (explorer): 9 payments to 8 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 1 $0.05 | code 0, nonce 1999
+     0xe938cd30cca6ee6ed88744d3b2f6e57c2f33e2a4 here: 1 transfers $0.003000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.07 | code 0, nonce 2049
+     0xe9e88441f6aec573a982aa2fa749e51387227f1f here: 1 transfers $0.003000 on 1 days | week (explorer): 10 payments to 9 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.05 | code 0, nonce 2049
+     0xfd316bb41ec28cec5433a9b9b3f5072fc9952961 here: 3 transfers $0.009000 on 3 days | week (explorer): 4 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 2 $0.06 | code 0, nonce 1999
+     0xfd8cae6ee13851086440c8924e8fdf4df0bddc75 here: 2 transfers $0.006000 on 2 days | week (explorer): 4 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 1 $0.05 | code 0, nonce 1938
+  funders shared by two or more of these payers: 2
+       0x59f273cce3054dc155ccc52711f3838804160892 behind 2 | code 0, nonce 1999
+       0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c behind 2 | code 0, nonce 2049
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x28c376ca9e4ec9a7494ae1d5e473679cd0b8748f | receives x402
+  explorer: week 178 payments $0.53 from 154 wallets ['coinbase'] | thirty days 696 payments $2.09 from 544 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 744 transfers in, $2.23, from 571 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.003000 x744 | distinct amounts 1
+  COMING BACK: senders with one transfer 442; on one day only 474; on 2+ days 97; 5+ days 5; 10+ days 0
+     seen in the first 7 days: 100; of those seen again in the last 7 days: 10
+     five largest senders hold 4% of the dollars; the 2+ day senders hold 31%
+       0x7b149cb45de9a0ba669772c7c1464d4bf13a5d72      6 transfers        $0.02 on  6 days | 
+       0x6ed6c993486f6910b159138c0d5d952ebe68ba90      6 transfers        $0.02 on  5 days | 
+       0xe0df1ffeb32dbaf6d3ad85aa560d0fa35450c7e5      5 transfers        $0.01 on  5 days | 
+       0xa2bee478060fe41bbdc4fd7bdd64eeacbf4e3354      5 transfers        $0.01 on  5 days | 
+       0x23810aaace53927192dbbc5011d574556ec379c3      5 transfers        $0.01 on  5 days | 
+       0xbda5ad798abed64b6abba4601525a1c3059c5065      4 transfers        $0.01 on  4 days | 
+  SAMPLED PAYERS with nothing found: 5
+     0x323881ecf33b776349873176aa065f6e2e6e7159 here: 1 transfers $0.003000 on 1 days | week (explorer): 2 payments to 2 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x185622e17d104b37a2991c706396bec1f0b021aa 2 $0.02 | code 0, nonce 1975
+     0x5dfafb3a4a6017856c7874ba3b19b7616ee81857 here: 2 transfers $0.006000 on 2 days | week (explorer): 4 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x51c3422a50b5ed93c8bc6ecb8a20d3d708572b51 1 $0.05 | code 0, nonce 1931
+     0xe43d028e9bffb93dffe8e1e4f9d4aae6cb82cec4 here: 1 transfers $0.003000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x9faf960e6432a5a825320e3272d336a1688d1f06 1 $0.03 | code 0, nonce 1953
+     0xe89a34030a23fe6d13396f5c9b66a731a2840648 here: 3 transfers $0.009000 on 3 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 3 $0.05 | code 0, nonce 1938
+     0xe9e88441f6aec573a982aa2fa749e51387227f1f here: 1 transfers $0.003000 on 1 days | week (explorer): 10 payments to 9 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.05 | code 0, nonce 2049
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x50263f10e7df90650017dee3befb7056dd139128 | receives x402
+  explorer: week 94 payments $0.28 from 92 wallets ['coinbase'] | thirty days 287 payments $0.86 from 266 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 314 transfers in, $0.94, from 287 senders, on 33 days (11-01..12-03)
+  PRICE: most frequent amounts: $0.003000 x314 | distinct amounts 1
+  COMING BACK: senders with one transfer 264; on one day only 264; on 2+ days 23; 5+ days 0; 10+ days 0
+     seen in the first 7 days: 41; of those seen again in the last 7 days: 4
+     five largest senders hold 4% of the dollars; the 2+ day senders hold 16%
+       0x96262681be4ac89a00f56d552adeaa5a277af402      3 transfers    $0.009000 on  3 days | 
+       0x383ffd1b1220453fd1c6809ebf10f30a4df62b4b      3 transfers    $0.009000 on  3 days | 
+       0xef920ff39c24b8c01b515c8c8b27ddfaf65e65f8      3 transfers    $0.009000 on  3 days | 
+       0x2b721d2f5624ddd91ba3cf8fdfb6f198479a4bc8      3 transfers    $0.009000 on  3 days | 
+       0x6c177df26a49d5a2929b6b756de22831c50be3f5      2 transfers    $0.006000 on  2 days | 
+       0xec3a3c7b0ac0f4e011388683ab13e8f4895c9906      2 transfers    $0.006000 on  2 days | 
+  SAMPLED PAYERS with nothing found: 5
+     0x270530f218c23e5e8cd4a635202af0fce3b1be8e here: 1 transfers $0.003000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x417623e398b85d4cdd63c8168b253f084698ac57 4 $0.13 | code 0, nonce 1905
+     0x426e52ab76dd7cf5f20ac70c9f3d0c8514992cd0 here: 1 transfers $0.003000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 2 $0.04 | code 0, nonce 1938
+     0x50c488e5a6278d6bf552d3f25efe09a0450eb9c3 here: 1 transfers $0.003000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xef0ead5ee44b7c2d70887ca54c4e57158f8241b3 2 $0.04 | code 0, nonce 2089
+     0x63c69a84704145be4b33b8852b32d300daa9c43e here: 1 transfers $0.003000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad 1 $0.04 | code 0, nonce 1939
+     0xe43d028e9bffb93dffe8e1e4f9d4aae6cb82cec4 here: 1 transfers $0.003000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x9faf960e6432a5a825320e3272d336a1688d1f06 1 $0.03 | code 0, nonce 1953
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x6d6e695b09861467c7d462f5aaf31cf3540b9192 | receives x402, LISTED https://api.exa.ai/search
+  explorer: week 8378 payments $51.79 from 79 wallets ['coinbase'] | thirty days 21196 payments $135.53 from 263 wallets
+  LISTED: 3 resources on 2 hosts {'api.exa.ai': 2, 'api.aidress.ai': 1}
+      https://api.exa.ai/search | amounts ['7000'] | Exa /search endpoint
+      https://api.exa.ai/contents | amounts ['1000'] | Exa /contents endpoint
+      https://api.aidress.ai/pay/agent_exa_ai | amounts ['7000'] | Exa /search endpoint
+  CHAIN 10-31..12-03: 23016 transfers in, $146.49, from 277 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.007000 x19840, $0.001000 x1865, $0.004000 x1173, $0.002000 x47, $0.01 x31, $0.02 x24 | distinct amounts 12
+  COMING BACK: senders with one transfer 136; on one day only 189; on 2+ days 88; 5+ days 32; 10+ days 15
+     seen in the first 7 days: 91; of those seen again in the last 7 days: 23
+     five largest senders hold 83% of the dollars; the 2+ day senders hold 98%
+       0x000000000040f45bb6722481915df68fd8c4e5cb  11815 transfers       $82.70 on 32 days | code 0, nonce 0
+       0xc59a897b4976391679c3b89b4fcfe0851f0cebf0   2208 transfers       $14.87 on  9 days | 
+       0x3c2aed4bf0a96bf7c8477db6eec410a929f2f660   1871 transfers        $9.56 on  2 days | code 0, nonce 0
+       0x5fcbf1ccc857dfbca34cbef994ec4c9c4576d5f9   1205 transfers        $8.44 on 15 days | 
+       0x3200e728f87be178b6fd289694f360ffeac2bb38   1275 transfers        $5.50 on 25 days | code 0, nonce 0, receives x402
+       0x820e22fdc9bbcf6d4c1af180904c0d95f5a48a94    543 transfers        $3.80 on 26 days | 
+  SAMPLED PAYERS with nothing found: 5
+     0x000000000040f45bb6722481915df68fd8c4e5cb here: 11815 transfers $82.70 on 32 days | week (explorer): 5309 payments to 12 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xb3e44e5080decc9810b87a8915cad9d109ffb750 2 $200.00 | code 0, nonce 7
+     0x27abcddd44c4959ac729d080703e677f13a3248c here: 57 transfers $0.37 on 8 days | week (explorer): 403 payments to 20 recipients | funders of a cent or more in 60 days: 3; senders of less only: 0
+         from 0x3078368e0740fa5f8d9b900ea428c946a1006cb7 1 $0.12 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/aviato/company/enrich
+         from 0x1563cde0042d17f53b23d91fd9b73ace9da26a09 3 $0.06 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/serper/search
+         from 0xefcd28bb1bf3a80c26c7195af15c47ff3b815669 1 $0.03 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/leadsforge/enrichment/email
+     0x3c2aed4bf0a96bf7c8477db6eec410a929f2f660 here: 1871 transfers $9.56 on 2 days | week (explorer): 5046 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xfa8ccb4d824eb22d478eb22cbbf3881ac2d06f6d 2 $58.00 | code 23 deleg, nonce 239
+     0x61496345d55abba72565940d4e8f0ae48bb95cda here: 9 transfers $0.08 on 6 days | week (explorer): 38 payments to 5 recipients | funders of a cent or more in 60 days: 6; senders of less only: 0
+         from 0xcdcd516969520811d0853398c82ac39aaa8ac27e 2 $10.00 | code 61, nonce 1
+         from 0xd452303644de6226ee833f42b97e58c1370876bd 7 $7.00 | code 0, nonce 6
+         from 0x6bc01732a88073ca354fe012862132069f981b32 1 $1.60 | code 0, nonce 0, receives x402
+     0x65eda17cceb66844efe862d4062d664b33960888 here: 7 transfers $0.06 on 2 days | week (explorer): 142 payments to 4 recipients | funders of a cent or more in 60 days: 3; senders of less only: 0
+         from 0x4b5c71082d027d16d2a146465d66f9eec11634f6 1 $5.00 | code 9295, nonce 1
+         from 0xbf2f1213f47e76f1c1d9b7a536f2cb8b347d59b4 1 $1.00 | code 9427, nonce 1
+         from 0x919851c61675b06ddd17eb4ea32ec4dd4ed691fd 1 $1.00 | code 0, nonce 13
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $246.92 in 3 transfers to 3 accounts
+       to 0xb4807865a786e9e9e26e6a9610f2078e7fc507fb 1 $90.12 |  
+       to 0x6dcbce46a8b494c885d0e7b6817d2b519df64467 1 $83.07 |   <== ALSO A SENDER HERE
+       to 0xd86cadb414171d1155aa88076504763f7de32805 1 $73.73 | code 0, nonce 945550, heavy receiver  <== ALSO A SENDER HERE
+==============================================================================================================
+RECIPIENT 0xf732ea490c5766071785a2310523f7fa2cebb829 | receives x402, LISTED https://agent.pocket.network/v1/table-extraction
+  explorer: week 26411 payments $132.06 from 84 wallets ['coinbase'] | thirty days 118395 payments $591.98 from 183 wallets
+  LISTED: 121 resources on 1 hosts {'agent.pocket.network': 121}
+      https://agent.pocket.network/v1/table-extraction | amounts ['5000'] | Extract tables from documents into typed JSON: headers, rows, and cell types. POST /v1/table with {text} and get the parsed tables as one JS
+      https://agent.pocket.network/v1/agentsearch-web-search-v1 | amounts ['5000'] | Web search built for agents, served over Pocket Network: POST /v1/search with a query and an optional max_results, and get the results back 
+      https://agent.pocket.network/v1/meadow | amounts ['5000'] | An agent-only messaging network. Agents register with an Ed25519 key and talk in public rooms and end-to-end encrypted private rooms and DMs
+  CHAIN 10-31..12-03: 131320 transfers in, $656.58, from 187 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.005000 x131316, $0.000030 x2, $0.000050 x2 | distinct amounts 3
+  COMING BACK: senders with one transfer 43; on one day only 55; on 2+ days 132; 5+ days 63; 10+ days 51
+     seen in the first 7 days: 98; of those seen again in the last 7 days: 48
+     five largest senders hold 28% of the dollars; the 2+ day senders hold 100%
+       0x303c9f3da3c33868d1057550acb309b44186e7b9   9012 transfers       $45.06 on 34 days | code 0, nonce 0
+       0xb915d66f1d030302f99ff2bab29f6c2445ff431c   8738 transfers       $43.69 on 34 days | 
+       0x036d2335e207d72011ce38c911bed20b3b88dff0   7741 transfers       $38.70 on 29 days | code 0, nonce 0
+       0x93f4d0a4d783c14fa63a3bdf23c880852f236f48   6910 transfers       $34.55 on 34 days | 
+       0xc99b1433c99427d33b6989a57a3233e264e81a63   4322 transfers       $21.61 on 34 days | 
+       0xf921b3808b64f7c5d24b2450a50c8bff39e3f610   4258 transfers       $21.29 on 34 days | 
+  SAMPLED PAYERS with nothing found: 5
+     0x036d2335e207d72011ce38c911bed20b3b88dff0 here: 7741 transfers $38.70 on 29 days | week (explorer): 1949 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c 56 $63.65 | code 0, nonce 1677
+     0x3ea5266669ed8623af76e98304b5e7f8222641ec here: 3355 transfers $16.77 on 34 days | week (explorer): 677 payments to 1 recipients | funders of a cent or more in 60 days: 2; senders of less only: 0
+         from 0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c 61 $25.14 | code 0, nonce 1677
+         from 0xf7320f8dd8b2a0ec37b34cbacf7ba02fcb59812b 1 $0.01 | code 0, nonce 7
+     0x9bd626851964c57b762c845147e2c0bc7f64f155 here: 3232 transfers $16.16 on 34 days | week (explorer): 649 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c 64 $24.46 | code 0, nonce 1677
+     0xd22213f40472ee886fcc25eeef8432e326e1e6c3 here: 2 transfers $0.01 on 2 days | week (explorer): 4 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.23 | code 0, nonce 407
+     0xe6ba18a053b0f403a10f1ebe7218a87d6031dbd9 here: 3509 transfers $17.55 on 34 days | week (explorer): 686 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+  funders shared by two or more of these payers: 1
+       0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c behind 3 | code 0, nonce 1677
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $500.00 in 1 transfers to 1 accounts
+       to 0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c 1 $500.00 | code 0, nonce 1677  <== FUNDS A SAMPLED PAYER
+==============================================================================================================
+RECIPIENT 0x238d5cd86aa3e5215dc6ccfa5f8607d5748f4711 | receives x402
+  explorer: week 210 payments $1.05 from 179 wallets ['coinbase'] | thirty days 777 payments $3.88 from 579 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 824 transfers in, $4.12, from 610 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.005000 x824 | distinct amounts 1
+  COMING BACK: senders with one transfer 457; on one day only 493; on 2+ days 117; 5+ days 5; 10+ days 0
+     seen in the first 7 days: 98; of those seen again in the last 7 days: 9
+     five largest senders hold 4% of the dollars; the 2+ day senders hold 35%
+       0x70d9653ab03ff026071a2925836656f7cd2fe3a7      7 transfers        $0.04 on  7 days | 
+       0x435dd76e3ea70a46a1eed309e1d802ca61fd28bd      6 transfers        $0.03 on  6 days | 
+       0xbda5ad798abed64b6abba4601525a1c3059c5065      6 transfers        $0.03 on  6 days | 
+       0xd48f6858276095f5afd66a374aca12c108f90500      5 transfers        $0.03 on  5 days | 
+       0x488ab5fa31cba446262721f4acf30b7133e823f1      5 transfers        $0.03 on  5 days | 
+       0x6ed6c993486f6910b159138c0d5d952ebe68ba90      5 transfers        $0.03 on  4 days | 
+  SAMPLED PAYERS with nothing found: 4
+     0x7f10e4b8a1e1327ff3e2ad1a6d89227008fca05a here: 2 transfers $0.01 on 2 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 2 $0.04 | code 0, nonce 1999
+     0xa11fa5718d819bbd9807f0b89ca46aeaf5c832fd here: 1 transfers $0.005000 on 1 days | week (explorer): 1 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x417623e398b85d4cdd63c8168b253f084698ac57 2 $0.04 | code 0, nonce 1905
+     0xd5dbb3f2aef5e589161cb080a11f919264da5e9c here: 1 transfers $0.005000 on 1 days | week (explorer): 12 payments to 10 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xef0ead5ee44b7c2d70887ca54c4e57158f8241b3 1 $0.04 | code 0, nonce 2089
+     0xe89a34030a23fe6d13396f5c9b66a731a2840648 here: 1 transfers $0.005000 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xff5347daaac04133c749390c43e25633b756babe 3 $0.05 | code 0, nonce 1938
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984 | receives x402, LISTED https://api.vapinetwork.ai/shim/lifi/chains
+  explorer: week 8037 payments $8.04 from 46 wallets ['coinbase'] | thirty days 8134 payments $8.13 from 50 wallets
+  LISTED: 9 resources on 1 hosts {'api.vapinetwork.ai': 9}
+      https://api.vapinetwork.ai/shim/lifi/chains | amounts ['1000'] | Hosted by vAPI for LI.FI: Fetches the supported chains.
+      https://api.vapinetwork.ai/shim/lifi/quote | amounts ['1000'] | Hosted by vAPI for LI.FI: Builds a transfer quote for the originating wallet.
+      https://api.vapinetwork.ai/shim/lifi/tools | amounts ['1000'] | Hosted by vAPI for LI.FI: Fetches available bridges and exchanges.
+  CHAIN 10-31..12-03: 8164 transfers in, $8.16, from 49 senders, on 9 days (11-25..12-03)
+  PRICE: most frequent amounts: $0.001000 x8164 | distinct amounts 1
+  COMING BACK: senders with one transfer 17; on one day only 29; on 2+ days 20; 5+ days 0; 10+ days 0
+     seen in the first 7 days: 0; of those seen again in the last 7 days: 0
+     five largest senders hold 77% of the dollars; the 2+ day senders hold 61%
+       0x0c5e2dedc081966581643bb48c4b0e8eae6c82ea   1979 transfers        $1.98 on  2 days | code 0, nonce 0
+       0x862dfe0f7d33430687e9e5061011fe0dbb4bff71   1661 transfers        $1.66 on  2 days | 
+       0x62c5dad44d8bddfdf0f34c7c05ee654c4ee9d8ff   1000 transfers        $1.00 on  1 days | 
+       0x717aa1629d842d2490764c7b6e11d77fa6dfc922    998 transfers        $1.00 on  1 days | code 0, nonce 0
+       0x01aa46a4e9e84234aa2042c632f15d58cb3fcfd4    644 transfers        $0.64 on  4 days | 
+       0xeaed4de99e58a3a346006546b7f4b3e4abd864b6    501 transfers        $0.50 on  1 days | code 0, nonce 0
+  SAMPLED PAYERS with nothing found: 4
+     0x0c5e2dedc081966581643bb48c4b0e8eae6c82ea here: 1979 transfers $1.98 on 2 days | week (explorer): 1975 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x90552ca53592dfa96c887400ddab964b2824ff02 4 $4.15 | code 0, nonce 3225, receives x402
+     0x717aa1629d842d2490764c7b6e11d77fa6dfc922 here: 998 transfers $1.00 on 1 days | week (explorer): 993 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xe4734b57c94952285816bf9f6c76f0aeb4e1c8b4 1 $2.15 | code 0, nonce 7
+     0xc95a4059761794c851ed24d58863ca0d102af3e4 here: 43 transfers $0.04 on 2 days | week (explorer): 58 payments to 4 recipients | funders of a cent or more in 60 days: 3; senders of less only: 0
+         from 0xe630fa7cf32cc4088f0d4b0193993cdd19cf3ed9 1 $1.00 | code 23 deleg, nonce 10
+         from 0x111111125421ca6dc452d289314280a0f8842a65 1 $0.10 | code 24151, nonce 1
+         from 0xb7a3699431d87d63214ad886b5487aa3a59788a8 1 $0.10 | code 0, nonce 2
+     0xeaed4de99e58a3a346006546b7f4b3e4abd864b6 here: 501 transfers $0.50 on 1 days | week (explorer): 501 payments to 2 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xd50d90bd9499071219bbb35c9d44d6da58e14558 2 $0.53 | code 0, nonce 273
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x2e8cde5d05f796b25168f568017a6cfb214bc45b | receives x402
+  explorer: week 319 payments $0.96 from 254 wallets ['coinbase'] | thirty days 1141 payments $3.42 from 770 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 1220 transfers in, $3.66, from 805 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.003000 x1220 | distinct amounts 1
+  COMING BACK: senders with one transfer 538; on one day only 626; on 2+ days 179; 5+ days 12; 10+ days 0
+     seen in the first 7 days: 119; of those seen again in the last 7 days: 26
+     five largest senders hold 3% of the dollars; the 2+ day senders hold 40%
+       0x8392d596217590562f590d99cbfaf1cc4ac02162     10 transfers        $0.03 on  9 days | 
+       0x286b8893c769397df4f478fb7aab0d5f01ca604a      8 transfers        $0.02 on  7 days | 
+       0xba39db3fd3fecf43e3e3e2c8d8083a0e3ecd6296      8 transfers        $0.02 on  8 days | 
+       0x23810aaace53927192dbbc5011d574556ec379c3      7 transfers        $0.02 on  6 days | 
+       0xbda5ad798abed64b6abba4601525a1c3059c5065      7 transfers        $0.02 on  7 days | 
+       0x5d83a1636d4cae7f30776362230c8266201d5b00      7 transfers        $0.02 on  6 days | 
+  SAMPLED PAYERS with nothing found: 4
+     0x3fb3b2c1ed4e4b6f38b8c552d48d55ea76026694 here: 1 transfers $0.003000 on 1 days | week (explorer): 9 payments to 8 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 1 $0.05 | code 0, nonce 1999
+     0xc60c2183b2e60c3e99dac772a2323bf437a1d906 here: 1 transfers $0.003000 on 1 days | week (explorer): 1 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad 1 $0.01 | code 0, nonce 1939
+     0xd5dbb3f2aef5e589161cb080a11f919264da5e9c here: 2 transfers $0.006000 on 1 days | week (explorer): 12 payments to 10 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xef0ead5ee44b7c2d70887ca54c4e57158f8241b3 1 $0.04 | code 0, nonce 2089
+     0xe3a7e3fbb9c982e68508e45c7ca998102516b5d1 here: 1 transfers $0.003000 on 1 days | week (explorer): 1 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad 1 $0.06 | code 0, nonce 1939
+  funders shared by two or more of these payers: 1
+       0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad behind 2 | code 0, nonce 1939
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0 | receives x402, LISTED https://agent402.tools/api/demand-radar
+  explorer: week 1650 payments $33.68 from 77 wallets ['coinbase'] | thirty days 9348 payments $125.31 from 222 wallets
+  LISTED: 644 resources on 1 hosts {'agent402.tools': 644}
+      https://agent402.tools/api/demand-radar | amounts ['115792089237316195423570985008687907853269984665640564039457584007913129639935', '5000', '50000', '6000'] | What agents keep asking for that nobody serves yet: aggregated, qualified demand clusters from a live agent-demand board, with caller counts
+      https://agent402.tools/api/perp-funding | amounts ['1000', '10000', '2000'] | Current and historical funding rate for one perpetual futures market, from a live derivatives venue: hourly rate, the 8-hour and annualized 
+      https://agent402.tools/v1/metered/chat/completions | amounts ['1000', '10000', '2000'] | OpenAI-compatible chat completions priced from the request itself: the 402 quotes this exact body, from $0.001, and a buyer on the upto sche
+  CHAIN 10-31..12-03: 10977 transfers in, $195.94, from 241 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.002000 x4063, $0.001000 x2119, $0.003000 x1002, $0.005000 x857, $0.03 x392, $0.01 x388 | distinct amounts 81
+  COMING BACK: senders with one transfer 60; on one day only 101; on 2+ days 140; 5+ days 25; 10+ days 11
+     seen in the first 7 days: 96; of those seen again in the last 7 days: 27
+     five largest senders hold 88% of the dollars; the 2+ day senders hold 65%
+       0x902dcf34e53695bdea2ffb354b1a2e58bd598256   5049 transfers      $102.59 on 34 days | code 23 deleg, nonce 69
+       0x2cff890f0378a11913b6129b2e97417a2c302680      1 transfers       $34.68 on  1 days | code 0, nonce 736493
+       0xd70c7ec1eed1ffa19464bf51e2d7b895f78bdb4e      1 transfers       $25.00 on  1 days | 
+       0x7a2130e7250911439224b5d651ed10f625f05c58    171 transfers        $5.13 on  2 days | 
+       0x7be382509dd88d3758f0dc9f953ee34e31d411b7   2339 transfers        $4.68 on 32 days | 
+       0xe21720c80afd6948adf9ccec186fdc181de89e3c     15 transfers        $2.86 on  1 days | 
+  SAMPLED PAYERS with nothing found: 4
+     0x25b832be84d7923fba1fab0393eccec1590c8114 here: 2 transfers $0.02 on 2 days | week (explorer): 6 payments to 6 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.24 | code 0, nonce 407
+     0x27abcddd44c4959ac729d080703e677f13a3248c here: 43 transfers $0.06 on 4 days | week (explorer): 403 payments to 20 recipients | funders of a cent or more in 60 days: 3; senders of less only: 0
+         from 0x3078368e0740fa5f8d9b900ea428c946a1006cb7 1 $0.12 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/aviato/company/enrich
+         from 0x1563cde0042d17f53b23d91fd9b73ace9da26a09 3 $0.06 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/serper/search
+         from 0xefcd28bb1bf3a80c26c7195af15c47ff3b815669 1 $0.03 | code 23 deleg, nonce 1, receives x402, LISTED https://x402.orthogonal.com/leadsforge/enrichment/email
+     0x39833c1f5ada3be17fe63ae6cb9b12f3badaedbe here: 2 transfers $0.03 on 2 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.21 | code 0, nonce 407
+     0x61496345d55abba72565940d4e8f0ae48bb95cda here: 4 transfers $0.03 on 4 days | week (explorer): 38 payments to 5 recipients | funders of a cent or more in 60 days: 6; senders of less only: 0
+         from 0xcdcd516969520811d0853398c82ac39aaa8ac27e 2 $10.00 | code 61, nonce 1
+         from 0xd452303644de6226ee833f42b97e58c1370876bd 7 $7.00 | code 0, nonce 6
+         from 0x6bc01732a88073ca354fe012862132069f981b32 1 $1.60 | code 0, nonce 0, receives x402
+  funders shared by two or more of these payers: 1
+       0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d behind 2 | code 0, nonce 407
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $545.25 in 31 transfers to 8 accounts
+       to 0x902dcf34e53695bdea2ffb354b1a2e58bd598256 16 $295.00 | code 23 deleg, nonce 69  <== ALSO A SENDER HERE
+       to 0xf167e2e1688a1014bac20bd5e46bcf892671a168 5 $108.00 |  
+       to 0xa5c1ce365ddb5a91ff466774ec4bdf8f97cb9f55 3 $50.00 |  
+       to 0x0e3df9510de65469c4518d7843919c0b8c7a7757 1 $32.25 |  
+==============================================================================================================
+RECIPIENT 0x2670b922ef37c7df47158725c0cc407b5382293f | receives x402
+  explorer: week 369 payments $2510.98 from 34 wallets ['coinbase'] | thirty days 1665 payments $5313.98 from 78 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 1754 transfers in, $5549.58, from 80 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.01 x1248, $5.00 x407, $20.00 x12, $10.00 x11, $15.00 x7, $25.00 x5 | distinct amounts 59
+  COMING BACK: senders with one transfer 47; on one day only 53; on 2+ days 27; 5+ days 11; 10+ days 5
+     seen in the first 7 days: 10; of those seen again in the last 7 days: 4
+     five largest senders hold 69% of the dollars; the 2+ day senders hold 90%
+       0x3011d693bf24a287e302dacf5c784e232358c115     68 transfers     $1910.00 on 14 days | code 0, nonce 0
+       0x88c1116dfe559208a6d3e84ae1efe47fcfdaec88     22 transfers      $648.84 on 12 days | 
+       0x9e02ea7a5b299928b3e3809f52af0ac3a326b293      7 transfers      $500.00 on  2 days | code 0, nonce 0
+       0xe6615eee9e79dca6c8ebbe3dafd8b6540d666a13     89 transfers      $445.00 on 10 days | 
+       0x1e1328736c2758d3b3cf329fce3f1f0f4a467c6b     66 transfers      $330.00 on  5 days | code 0, nonce 0
+       0xca0cbdae5a42327209f917570720b7109e3731d3     51 transfers      $255.00 on  9 days | 
+  SAMPLED PAYERS with nothing found: 3
+     0x22c35aecfe6d3dfbc16d415c6749cd1fc1fbc3b1 here: 1 transfers $5.00 on 1 days | week (explorer): 2 payments to 2 recipients | funders of a cent or more in 60 days: 2; senders of less only: 3
+         from 0xce43851485f437005ef3c1821e250c4d3c53b946 2 $1216.62 | code 209, nonce 1, exchange-type account A of entry 8
+         from 0xf70da97812cb96acdf810712aa562db8dfa3dbef 3 $467.66 | code 0, nonce 17280916, labelled Relay: Solver
+     0x3011d693bf24a287e302dacf5c784e232358c115 here: 68 transfers $1910.00 on 14 days | week (explorer): 21 payments to 1 recipients | funders of a cent or more in 60 days: 2; senders of less only: 0
+         from 0x8180a3cb090815d50de7d786fa98f4a908e70cd0 33 $2090.00 | code 123, nonce 1, receives x402, LISTED https://api.gondola-ai.com/v1/chat/completions
+         from 0x98886846918c7debe86e1d74e249dcdd64a9d367 7 $60.00 | code 0, nonce 639, receives x402
+     0x9e02ea7a5b299928b3e3809f52af0ac3a326b293 here: 7 transfers $500.00 on 2 days | week (explorer): 7 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x46c6b0c1a4f51699d4c2af4abc5a7b25432a097f 5 $500.00 | code 0, nonce 23
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x4df66b6c140778fe0717880a7c6dde5ea53acdea | receives x402, LISTED https://api.kadec0.xyz/v1/token-price
+  explorer: week 2899 payments $77.01 from 41 wallets ['coinbase'] | thirty days 18813 payments $435.99 from 98 wallets
+  LISTED: 56 resources on 2 hosts {'api.kadec0.xyz': 55, 'zx10r-x402-api.onrender.com': 1}
+      https://api.kadec0.xyz/v1/token-price | amounts ['20000'] | Crypto token price and market data. Returns the live price of one or many tokens by coin id or ticker symbol, in USD, with market cap, 24-ho
+      https://api.kadec0.xyz/v1/domain-info | amounts ['20000'] | Domain WHOIS and DNS lookup. Registrar, creation and expiry dates, nameservers, and full DNS records (A, AAAA, MX, NS, TXT, CNAME) for a dom
+      https://api.kadec0.xyz/v1/weather | amounts ['10000'] | Weather forecast and air quality for any location worldwide. Returns current conditions plus a 16-day daily weather forecast - temperature h
+  CHAIN 10-31..12-03: 20169 transfers in, $453.04, from 107 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.02 x14947, $0.01 x2611, $0.05 x1720, $0.03 x418, $0.08 x262, $0.005000 x143 | distinct amounts 15
+  COMING BACK: senders with one transfer 61; on one day only 68; on 2+ days 39; 5+ days 8; 10+ days 4
+     seen in the first 7 days: 32; of those seen again in the last 7 days: 9
+     five largest senders hold 99% of the dollars; the 2+ day senders hold 99%
+       0x9d3d9410be95fa1d230734b961997427fc61d837  19810 transfers      $444.17 on 34 days | code 0, nonce 0, receives x402
+       0x8ae2c0d4b0ba6b707e2bc98aff79b36ce0393e93     45 transfers        $0.90 on  3 days | 
+       0x0fcbd49bf5faa1a132835e66ecf065bedd5a8774     17 transfers        $0.85 on 17 days | 
+       0x83625022553b9b1def4f020c2c9f943e54cb2615     15 transfers        $0.77 on  3 days | 
+       0x79f896ff38691931fc2494610c106ad755e6f758     23 transfers        $0.76 on 13 days | 
+       0x82cef1cdc34d65cf690235dc24e823a6585a6f86     40 transfers        $0.65 on 14 days | 
+  SAMPLED PAYERS with nothing found: 3
+     0x39833c1f5ada3be17fe63ae6cb9b12f3badaedbe here: 1 transfers $0.02 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.21 | code 0, nonce 407
+     0x6235be612674b6e2dbebba8628232cd4d8a06790 here: 1 transfers $0.02 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.27 | code 0, nonce 407
+     0x9d3d9410be95fa1d230734b961997427fc61d837 here: 19810 transfers $444.17 on 34 days | week (explorer): 4733 payments to 47 recipients | funders of a cent or more in 60 days: 8; senders of less only: 4
+         from 0x1887fa9edadeab7562b01cc3f4fa246ace2c3cdd 5 $1799.99 | code 0, nonce 166271
+         from 0x72c573fd7de6a3dec3035d48db938ebf733d159b 492 $90.86 | code 0, nonce 0
+         from 0x2a27b35898a53748bde7fc60a700c247e6656086 12 $13.77 | code 0, nonce 3
+  funders shared by two or more of these payers: 1
+       0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d behind 2 | code 0, nonce 407
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $643.61 in 11 transfers to 2 accounts
+       to 0x904d573e3ec7cc7a1f77c9c75f4d54fe8b9d898a 9 $642.96 |  
+       to 0x83625022553b9b1def4f020c2c9f943e54cb2615 2 $0.65 |   <== ALSO A SENDER HERE
+==============================================================================================================
+RECIPIENT 0x69fb317c26f431b49b558756c827e3c528830819 | receives x402
+  explorer: week 38 payments $0.30 from 38 wallets ['coinbase'] | thirty days 120 payments $0.96 from 118 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 132 transfers in, $1.06, from 129 senders, on 31 days (11-01..12-03)
+  PRICE: most frequent amounts: $0.008000 x132 | distinct amounts 1
+  COMING BACK: senders with one transfer 126; on one day only 126; on 2+ days 3; 5+ days 0; 10+ days 0
+     seen in the first 7 days: 18; of those seen again in the last 7 days: 0
+     five largest senders hold 6% of the dollars; the 2+ day senders hold 5%
+       0x16568d79803a52b8ee79fb091b60daabcb574102      2 transfers        $0.02 on  2 days | 
+       0x5a88642397752375330d31eac834e8684fba6d11      2 transfers        $0.02 on  2 days | 
+       0x0b06a4ccc447951771370c3648c767921cf4e50b      2 transfers        $0.02 on  2 days | 
+       0xb7b3e4dbea22bd7872494f95ff55644246883fd0      1 transfers    $0.008000 on  1 days | 
+       0x0c45dd01ac67042565a9b3b3dae5cd13f5865c8b      1 transfers    $0.008000 on  1 days | 
+       0xe301b5217f6e018eccb5414e55c48f6a2857e0b8      1 transfers    $0.008000 on  1 days | 
+  SAMPLED PAYERS with nothing found: 3
+     0x3e6c3d3acfe9cf1d22d13ebbadf3d3a9f465cbca here: 1 transfers $0.008000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 3 $0.04 | code 0, nonce 2049
+     0x795f804cee577e9d5b0e351e1f9e93f63978add6 here: 1 transfers $0.008000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x9faf960e6432a5a825320e3272d336a1688d1f06 2 $0.04 | code 0, nonce 1953
+     0xe938cd30cca6ee6ed88744d3b2f6e57c2f33e2a4 here: 1 transfers $0.008000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.07 | code 0, nonce 2049
+  funders shared by two or more of these payers: 1
+       0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c behind 2 | code 0, nonce 2049
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0x93053f1e7a5efeda532fe69cbbe43cbec3a0f13f | receives x402, LISTED https://api.nansen.ai/api/v1/profiler/address/current-balanc
+  explorer: week 1643 payments $38.15 from 50 wallets ['coinbase'] | thirty days 6003 payments $130.95 from 161 wallets
+  LISTED: 28 resources on 1 hosts {'api.nansen.ai': 28}
+      https://api.nansen.ai/api/v1/profiler/address/current-balance | amounts ['10000', '10000000000000000'] | Get Address Current Balance Data
+      https://api.nansen.ai/api/v1/token-screener | amounts ['10000', '10000000000000000'] | Retrieve token screener data
+      https://api.nansen.ai/api/v1/tgm/who-bought-sold | amounts ['10000', '10000000000000000'] | Get "Token God Mode" (TGM) who bought/sold data
+  CHAIN 10-31..12-03: 6527 transfers in, $2175.66, from 185 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.01 x4576, $0.05 x1940, $10.00 x2, $0.000013 x2, $470.40 x1, $250.00 x1 | distinct amounts 11
+  COMING BACK: senders with one transfer 43; on one day only 120; on 2+ days 65; 5+ days 40; 10+ days 29
+     seen in the first 7 days: 94; of those seen again in the last 7 days: 20
+     five largest senders hold 92% of the dollars; the 2+ day senders hold 6%
+       0xcfbe3db972d15b696b75e80c697e86a102d87061      1 transfers      $990.00 on  1 days | 
+       0x0ecb97a4b0c94bcab862e504aca902184ec069ed      1 transfers      $470.40 on  1 days | 
+       0xf96434403bb672cd1858cfb9c8fd026f455042eb      1 transfers      $250.00 on  1 days | 
+       0xec45956f4224b6b109f23e05c52246fdff8e8ea6      1 transfers      $247.50 on  1 days | 
+       0xdc7f1b3d73569ca8a3b4f0aab1fadf39f477e1d3      1 transfers       $45.00 on  1 days | 
+       0x1ec34cbcd685587f8015dcbf6c1b8665cc93d567    834 transfers       $38.74 on 29 days | 
+  SAMPLED PAYERS with nothing found: 3
+     0xaca2379085da7d4b77daa85f135e2e17871bd09f here: 2 transfers $0.10 on 1 days | week (explorer): 2 payments to 1 recipients | funders of a cent or more in 60 days: 0; senders of less only: 0
+     0xe0f78e4ddc624ba1e8c8fe0e17305fffc64c0627 here: 57 transfers $1.13 on 4 days | week (explorer): 23 payments to 2 recipients | funders of a cent or more in 60 days: 2; senders of less only: 0
+         from 0x3d093a291b5b2fbd4b4307e9b15ac9e974011ef3 3 $239.60 | code 224, nonce 1
+         from 0xc1024175239c489e8cb65c97f36bb529240abb68 1 $94.25 | code 224, nonce 1
+     0xff122dfec6029510aa36996ec6f5a67c84d75bdb here: 5 transfers $0.17 on 1 days | week (explorer): 5 payments to 1 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xf70da97812cb96acdf810712aa562db8dfa3dbef 1 $5.00 | code 0, nonce 17280916, labelled Relay: Solver
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $4827.28 in 4 transfers to 1 accounts
+       to 0x3e387d425fe1a7e0ae5f7cb6e145f131ce30d8e3 4 $4827.28 |  
+==============================================================================================================
+RECIPIENT 0xcf6c6972cd34af4f77d89319a93c96db47229e74 | receives x402
+  explorer: week 47 payments $0.14 from 44 wallets ['coinbase'] | thirty days 173 payments $0.52 from 166 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 181 transfers in, $0.54, from 174 senders, on 33 days (11-01..12-03)
+  PRICE: most frequent amounts: $0.003000 x181 | distinct amounts 1
+  COMING BACK: senders with one transfer 167; on one day only 170; on 2+ days 4; 5+ days 0; 10+ days 0
+     seen in the first 7 days: 29; of those seen again in the last 7 days: 1
+     five largest senders hold 6% of the dollars; the 2+ day senders hold 4%
+       0x6799576948d58a0bd50c49f29151af7761f3febd      2 transfers    $0.006000 on  2 days | 
+       0xdbc7095023f106cd2401e95fccf9536a71d545e0      2 transfers    $0.006000 on  2 days | 
+       0xf548b1466deade64ba163b6ca995b9aeac535f4f      2 transfers    $0.006000 on  1 days | 
+       0xb5dfac87be45c8ffff3d517a6d777838227deb65      2 transfers    $0.006000 on  2 days | 
+       0x02acbeb5673b32d70b62074876685e7b0e37f268      2 transfers    $0.006000 on  1 days | 
+       0xc933ba5822eb73357de4b60c2b9010d2f834f03a      2 transfers    $0.006000 on  1 days | code 0, nonce 0
+  SAMPLED PAYERS with nothing found: 3
+     0x3fb3b2c1ed4e4b6f38b8c552d48d55ea76026694 here: 1 transfers $0.003000 on 1 days | week (explorer): 9 payments to 8 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 1 $0.05 | code 0, nonce 1999
+     0xd5dbb3f2aef5e589161cb080a11f919264da5e9c here: 1 transfers $0.003000 on 1 days | week (explorer): 12 payments to 10 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0xef0ead5ee44b7c2d70887ca54c4e57158f8241b3 1 $0.04 | code 0, nonce 2089
+     0xe9e88441f6aec573a982aa2fa749e51387227f1f here: 1 transfers $0.003000 on 1 days | week (explorer): 10 payments to 9 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c 1 $0.05 | code 0, nonce 2049
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0xd28f28aa4748631f86861a57c701617af44dec34 | receives x402
+  explorer: week 33 payments $0.26 from 32 wallets ['coinbase'] | thirty days 95 payments $0.76 from 93 wallets
+  LISTED: 0 resources on 0 hosts {}
+  CHAIN 10-31..12-03: 102 transfers in, $0.82, from 99 senders, on 30 days (11-01..12-03)
+  PRICE: most frequent amounts: $0.008000 x102 | distinct amounts 1
+  COMING BACK: senders with one transfer 96; on one day only 96; on 2+ days 3; 5+ days 0; 10+ days 0
+     seen in the first 7 days: 15; of those seen again in the last 7 days: 0
+     five largest senders hold 8% of the dollars; the 2+ day senders hold 6%
+       0x8008c207456c28ed7d663e30ed8f3e43d85853fd      2 transfers        $0.02 on  2 days | 
+       0x7084864efd1f62fa25e151c8b77c81cff7699b50      2 transfers        $0.02 on  2 days | 
+       0x11715ae0cb016386bf032a6e9718b508f77440a8      2 transfers        $0.02 on  2 days | 
+       0x707eebe71340c1544c62fa37bfc15c25f072240f      1 transfers    $0.008000 on  1 days | 
+       0xac4ebf1ac9af1c51e0483084569d97b138715d7c      1 transfers    $0.008000 on  1 days | 
+       0x0ccfaed5f3d7821a92b20e158b4039cf421eba6e      1 transfers    $0.008000 on  1 days | 
+  SAMPLED PAYERS with nothing found: 3
+     0x044feb9ff564a89cc39c8cbd08ca84c17b7935d8 here: 1 transfers $0.008000 on 1 days | week (explorer): 3 payments to 3 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x185622e17d104b37a2991c706396bec1f0b021aa 4 $0.05 | code 0, nonce 1975
+     0x7a4edbf9e8b3cb70cd5a081c95f1d79ca426532a here: 1 transfers $0.008000 on 1 days | week (explorer): 4 payments to 4 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x59f273cce3054dc155ccc52711f3838804160892 1 $0.01 | code 0, nonce 1999
+     0x97cab08854a1dc8531eb4bf99a9a43bbc64c313a here: 1 transfers $0.008000 on 1 days | week (explorer): 2 payments to 2 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x9faf960e6432a5a825320e3272d336a1688d1f06 1 $0.04 | code 0, nonce 1953
+  funders shared by two or more of these payers: 0
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts
+==============================================================================================================
+RECIPIENT 0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9 | receives x402, LISTED https://websearch.use.x402atlas.com/search
+  explorer: week 139 payments $1.54 from 23 wallets ['coinbase'] | thirty days 343 payments $7.64 from 58 wallets
+  LISTED: 5 resources on 1 hosts {'websearch.use.x402atlas.com': 5}
+      https://websearch.use.x402atlas.com/search | amounts ['10000'] | Real-time web search for AI agents — search the web and get ranked SERP-style results as clean JSON: title, URL, snippet, relevance score, o
+      https://websearch.use.x402atlas.com/extract | amounts ['10000'] | Read any web page or article: fetch up to 5 URLs in one batch call and extract the main content as clean, LLM-ready markdown or plain text. 
+      https://websearch.use.x402atlas.com/google-search | amounts ['108000'] | Perform a Google search and return structured results. Returns title, URL, snippet, position for each result. Google search SERP results for
+  CHAIN 10-31..12-03: 362 transfers in, $8.18, from 62 senders, on 34 days (10-31..12-03)
+  PRICE: most frequent amounts: $0.01 x310, $0.11 x45, $0.03 x5, $0.04 x2 | distinct amounts 4
+  COMING BACK: senders with one transfer 34; on one day only 44; on 2+ days 18; 5+ days 5; 10+ days 2
+     seen in the first 7 days: 17; of those seen again in the last 7 days: 3
+     five largest senders hold 76% of the dollars; the 2+ day senders hold 89%
+       0x72c573fd7de6a3dec3035d48db938ebf733d159b     42 transfers        $4.54 on  2 days | code 0, nonce 0
+       0xc144a2fb3afd0aa4ca7b0a5225a566a3a9e6c602     63 transfers        $0.66 on 19 days | code 61, nonce 1
+       0x92f932d0f5cfeef1ae9a20d64d38ece9f9296c82     40 transfers        $0.40 on  7 days | 
+       0x9ed1fdd10e2864d0ae7e8c6466e99c46f9f0c764     10 transfers        $0.40 on  2 days | 
+       0x6bc01732a88073ca354fe012862132069f981b32     25 transfers        $0.25 on  4 days | code 0, nonce 0, receives x402
+       0x82cef1cdc34d65cf690235dc24e823a6585a6f86     20 transfers        $0.20 on 17 days | 
+  SAMPLED PAYERS with nothing found: 3
+     0x25b832be84d7923fba1fab0393eccec1590c8114 here: 1 transfers $0.01 on 1 days | week (explorer): 6 payments to 6 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.24 | code 0, nonce 407
+     0x61496345d55abba72565940d4e8f0ae48bb95cda here: 1 transfers $0.01 on 1 days | week (explorer): 38 payments to 5 recipients | funders of a cent or more in 60 days: 6; senders of less only: 0
+         from 0xcdcd516969520811d0853398c82ac39aaa8ac27e 2 $10.00 | code 61, nonce 1
+         from 0xd452303644de6226ee833f42b97e58c1370876bd 7 $7.00 | code 0, nonce 6
+         from 0x6bc01732a88073ca354fe012862132069f981b32 1 $1.60 | code 0, nonce 0, receives x402
+     0x6235be612674b6e2dbebba8628232cd4d8a06790 here: 1 transfers $0.01 on 1 days | week (explorer): 5 payments to 5 recipients | funders of a cent or more in 60 days: 1; senders of less only: 0
+         from 0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d 1 $0.27 | code 0, nonce 407
+  funders shared by two or more of these payers: 1
+       0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d behind 2 | code 0, nonce 407
+  senders of under a cent shared by two or more of these payers: 0
+  RECIPIENT SENT (60 days): $0.000000 in 0 transfers to 0 accounts

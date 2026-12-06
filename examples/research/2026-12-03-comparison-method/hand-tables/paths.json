@@ -125,5 +125,50 @@
    "0xf2f20f346a61c31d7744105accef0a3cee668528",
    "0xf59503009be4d6b6ccb4febd0b7ca7fb6515356d"
   ]
+ },
+ "0xf732ea490c5766071785a2310523f7fa2cebb829": {
+  "path": [
+   "0xf732ea490c5766071785a2310523f7fa2cebb829",
+   "0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c"
+  ],
+  "pooled": "0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c",
+  "class": 5,
+  "reason": "the recipient itself sent $500.00 on 1 December 2026 (02:33 UTC, block 64,510,164) to 0xc4fa13ab\u20266a3c, the account that fills these paying wallets; that account has sent more than 1,000 transactions and so counts as pooled under the rule fixed before the pull, although in 33 days it sent USDC to only 33 accounts; by the rule the rows are unresolved, not ruled out (method.md, changes after the pull, entry 17)",
+  "evidence": [
+   "hand-tables/pocket/from-funder.jsonl",
+   "hand-tables/pocket/to-funder.jsonl",
+   "hand-tables/pocket/fed-payers.json"
+  ],
+  "wallets": [
+   "0x01e58af1dd85b548f9852aa7ad7584f4853bc8d2",
+   "0x036d2335e207d72011ce38c911bed20b3b88dff0",
+   "0x08ff47937b787ef6a5060c365b32fcc966e020a4",
+   "0x0cbac4ddc807d186949f0603785fb478e3b6fe9a",
+   "0x18054860da09082e472d737cd4b93a95547f2771",
+   "0x182f94012710f9bd5cf924532fa0f16a7425f1ed",
+   "0x1defd84df763069b0ab710eae9d7b0e44c8322c0",
+   "0x24b47433ad47d6367ffc38dec4cbc808ac1e1289",
+   "0x26d014dda0421919c253fffe12523e1ef898bb0b",
+   "0x303c9f3da3c33868d1057550acb309b44186e7b9",
+   "0x39617305c3ccc1a2670793d16a48609ec6de44e0",
+   "0x3ea5266669ed8623af76e98304b5e7f8222641ec",
+   "0x5b6b0db77555ceeb995ce4d1c3e4685fb1a4362f",
+   "0x7059070e635987df25e2934c87407505b5662f73",
+   "0x7fbd092ffbb28bba1ff9f46c273069229b9752b2",
+   "0x800dc0ca43d18455be6f14f82278f61d01403ffb",
+   "0x87f818fc54214522349270dd7b5c37550724d5be",
+   "0x934d126a0c542697b6cff198658cbc39642c811a",
+   "0x93f4d0a4d783c14fa63a3bdf23c880852f236f48",
+   "0x9bd626851964c57b762c845147e2c0bc7f64f155",
+   "0xa0181f549f2c09021d1187fdc1b4143938ca18d4",
+   "0xb915d66f1d030302f99ff2bab29f6c2445ff431c",
+   "0xc1f7700aea4b5e991bc799ae6144a87ee64614c7",
+   "0xc99b1433c99427d33b6989a57a3233e264e81a63",
+   "0xcfe3a37bdc7e56af6f90634f211b8b6487839a04",
+   "0xe0e4f2a4ea4c2ea186492421820abe4f5bed42ad",
+   "0xe92378a12273cc179bed4c23a88a553a021bae8d",
+   "0xed65aa9439f793e561603ed11e8808fff38fefa2",
+   "0xf921b3808b64f7c5d24b2450a50c8bff39e3f610"
+  ]
  }
 }

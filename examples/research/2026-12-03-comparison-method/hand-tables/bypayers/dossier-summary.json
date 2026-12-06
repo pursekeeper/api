@@ -1,0 +1,781 @@
+[
+ {
+  "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 18277,
+  "chain_usd": 2364.402227,
+  "senders": 348,
+  "one_transfer": 0,
+  "one_day": 0,
+  "two_plus_days": 348,
+  "five_plus_days": 347,
+  "ten_plus_days": 347,
+  "first_week_senders": 1,
+  "first_week_back_in_last_week": 0,
+  "top5_share": 0.3263,
+  "top_amounts": [
+   [
+    100000,
+    18150
+   ],
+   [
+    32,
+    63
+   ],
+   [
+    32000000,
+    10
+   ],
+   [
+    90000,
+    10
+   ],
+   [
+    80000,
+    7
+   ],
+   [
+    70000,
+    7
+   ]
+  ],
+  "sampled_payers": 12,
+  "shared_funders": {
+   "0xe694fb4c8275aeb6e2874d45b43079ec532ce437": 3,
+   "0xfd4fe6c9b6b68a697b5ee318378342946a6ef74c": 2,
+   "0xe153200258e3009636334317310be4b65baa9056": 2,
+   "0xc1b38b5cb584dd94f7f3e9859fa1ac8565baaa1e": 3
+  }
+ },
+ {
+  "recipient": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+  "listed_resources": 15,
+  "hosts": [
+   "stableenrich.dev",
+   "enrichx402.com"
+  ],
+  "chain_transfers": 68819,
+  "chain_usd": 1404.0208,
+  "senders": 252,
+  "one_transfer": 89,
+  "one_day": 146,
+  "two_plus_days": 106,
+  "five_plus_days": 48,
+  "ten_plus_days": 29,
+  "first_week_senders": 86,
+  "first_week_back_in_last_week": 35,
+  "top5_share": 0.7529,
+  "top_amounts": [
+   [
+    10000,
+    41718
+   ],
+   [
+    2000,
+    7505
+   ],
+   [
+    12600,
+    6678
+   ],
+   [
+    30000,
+    4919
+   ],
+   [
+    25200,
+    2740
+   ],
+   [
+    20000,
+    1263
+   ]
+  ],
+  "sampled_payers": 11,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0x7fd590191d67c804128329ab998aa365b8a2ee9d",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 1801,
+  "chain_usd": 5.403,
+  "senders": 1004,
+  "one_transfer": 540,
+  "one_day": 668,
+  "two_plus_days": 336,
+  "five_plus_days": 22,
+  "ten_plus_days": 2,
+  "first_week_senders": 174,
+  "first_week_back_in_last_week": 30,
+  "top5_share": 0.0278,
+  "top_amounts": [
+   [
+    3000,
+    1801
+   ]
+  ],
+  "sampled_payers": 9,
+  "shared_funders": {
+   "0x59f273cce3054dc155ccc52711f3838804160892": 2,
+   "0xff5347daaac04133c749390c43e25633b756babe": 2
+  }
+ },
+ {
+  "recipient": "0xa9dd7cc9cbf0e05551332209289f04be36bc2315",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 247308,
+  "chain_usd": 883.005346,
+  "senders": 156,
+  "one_transfer": 52,
+  "one_day": 80,
+  "two_plus_days": 76,
+  "five_plus_days": 45,
+  "ten_plus_days": 29,
+  "first_week_senders": 53,
+  "first_week_back_in_last_week": 12,
+  "top5_share": 0.4124,
+  "top_amounts": [
+   [
+    2000,
+    205219
+   ],
+   [
+    10000,
+    11496
+   ],
+   [
+    20,
+    210
+   ],
+   [
+    1643,
+    117
+   ],
+   [
+    1646,
+    116
+   ],
+   [
+    1641,
+    103
+   ]
+  ],
+  "sampled_payers": 7,
+  "shared_funders": {
+   "0xce43851485f437005ef3c1821e250c4d3c53b946": 2
+  }
+ },
+ {
+  "recipient": "0xc353262eebc4f14f7d474a0c822b7a3296b9d0ec",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 518,
+  "chain_usd": 1.554,
+  "senders": 427,
+  "one_transfer": 348,
+  "one_day": 371,
+  "two_plus_days": 56,
+  "five_plus_days": 0,
+  "ten_plus_days": 0,
+  "first_week_senders": 69,
+  "first_week_back_in_last_week": 2,
+  "top5_share": 0.0328,
+  "top_amounts": [
+   [
+    3000,
+    518
+   ]
+  ],
+  "sampled_payers": 6,
+  "shared_funders": {
+   "0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad": 2
+  }
+ },
+ {
+  "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+  "listed_resources": 93,
+  "hosts": [
+   "blockrun.ai",
+   "blockrun-staging-cf3d92b-234806-vbsbhh7lea-uc.a.run.app"
+  ],
+  "chain_transfers": 80647,
+  "chain_usd": 2559.205699,
+  "senders": 470,
+  "one_transfer": 125,
+  "one_day": 204,
+  "two_plus_days": 266,
+  "five_plus_days": 98,
+  "ten_plus_days": 41,
+  "first_week_senders": 159,
+  "first_week_back_in_last_week": 50,
+  "top5_share": 0.5897,
+  "top_amounts": [
+   [
+    2000,
+    15806
+   ],
+   [
+    11000,
+    1210
+   ],
+   [
+    127000,
+    786
+   ],
+   [
+    43000,
+    460
+   ],
+   [
+    3457,
+    210
+   ],
+   [
+    53500,
+    200
+   ]
+  ],
+  "sampled_payers": 6,
+  "shared_funders": {
+   "0xf70da97812cb96acdf810712aa562db8dfa3dbef": 2
+  }
+ },
+ {
+  "recipient": "0x0e8370637d78d93f0781a62fa3e0b78a8dcc0fd9",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 1817,
+  "chain_usd": 5.451,
+  "senders": 1043,
+  "one_transfer": 569,
+  "one_day": 708,
+  "two_plus_days": 335,
+  "five_plus_days": 22,
+  "ten_plus_days": 0,
+  "first_week_senders": 169,
+  "first_week_back_in_last_week": 30,
+  "top5_share": 0.0226,
+  "top_amounts": [
+   [
+    3000,
+    1817
+   ]
+  ],
+  "sampled_payers": 5,
+  "shared_funders": {
+   "0x59f273cce3054dc155ccc52711f3838804160892": 2,
+   "0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c": 2
+  }
+ },
+ {
+  "recipient": "0x28c376ca9e4ec9a7494ae1d5e473679cd0b8748f",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 744,
+  "chain_usd": 2.232,
+  "senders": 571,
+  "one_transfer": 442,
+  "one_day": 474,
+  "two_plus_days": 97,
+  "five_plus_days": 5,
+  "ten_plus_days": 0,
+  "first_week_senders": 100,
+  "first_week_back_in_last_week": 10,
+  "top5_share": 0.0363,
+  "top_amounts": [
+   [
+    3000,
+    744
+   ]
+  ],
+  "sampled_payers": 5,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0x50263f10e7df90650017dee3befb7056dd139128",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 314,
+  "chain_usd": 0.942,
+  "senders": 287,
+  "one_transfer": 264,
+  "one_day": 264,
+  "two_plus_days": 23,
+  "five_plus_days": 0,
+  "ten_plus_days": 0,
+  "first_week_senders": 41,
+  "first_week_back_in_last_week": 4,
+  "top5_share": 0.0446,
+  "top_amounts": [
+   [
+    3000,
+    314
+   ]
+  ],
+  "sampled_payers": 5,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+  "listed_resources": 3,
+  "hosts": [
+   "api.exa.ai",
+   "api.aidress.ai"
+  ],
+  "chain_transfers": 23016,
+  "chain_usd": 146.488146,
+  "senders": 277,
+  "one_transfer": 136,
+  "one_day": 189,
+  "two_plus_days": 88,
+  "five_plus_days": 32,
+  "ten_plus_days": 15,
+  "first_week_senders": 91,
+  "first_week_back_in_last_week": 23,
+  "top5_share": 0.8265,
+  "top_amounts": [
+   [
+    7000,
+    19840
+   ],
+   [
+    1000,
+    1865
+   ],
+   [
+    4000,
+    1173
+   ],
+   [
+    2000,
+    47
+   ],
+   [
+    12000,
+    31
+   ],
+   [
+    17000,
+    24
+   ]
+  ],
+  "sampled_payers": 5,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+  "listed_resources": 121,
+  "hosts": [
+   "agent.pocket.network"
+  ],
+  "chain_transfers": 131320,
+  "chain_usd": 656.58016,
+  "senders": 187,
+  "one_transfer": 43,
+  "one_day": 55,
+  "two_plus_days": 132,
+  "five_plus_days": 63,
+  "ten_plus_days": 51,
+  "first_week_senders": 98,
+  "first_week_back_in_last_week": 48,
+  "top5_share": 0.2797,
+  "top_amounts": [
+   [
+    5000,
+    131316
+   ],
+   [
+    30,
+    2
+   ],
+   [
+    50,
+    2
+   ]
+  ],
+  "sampled_payers": 5,
+  "shared_funders": {
+   "0xc4fa13abd72e205b5dcaa606eac2d59d6ebe6a3c": 3
+  }
+ },
+ {
+  "recipient": "0x238d5cd86aa3e5215dc6ccfa5f8607d5748f4711",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 824,
+  "chain_usd": 4.12,
+  "senders": 610,
+  "one_transfer": 457,
+  "one_day": 493,
+  "two_plus_days": 117,
+  "five_plus_days": 5,
+  "ten_plus_days": 0,
+  "first_week_senders": 98,
+  "first_week_back_in_last_week": 9,
+  "top5_share": 0.0352,
+  "top_amounts": [
+   [
+    5000,
+    824
+   ]
+  ],
+  "sampled_payers": 4,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984",
+  "listed_resources": 9,
+  "hosts": [
+   "api.vapinetwork.ai"
+  ],
+  "chain_transfers": 8164,
+  "chain_usd": 8.164,
+  "senders": 49,
+  "one_transfer": 17,
+  "one_day": 29,
+  "two_plus_days": 20,
+  "five_plus_days": 0,
+  "ten_plus_days": 0,
+  "first_week_senders": 0,
+  "first_week_back_in_last_week": 0,
+  "top5_share": 0.7695,
+  "top_amounts": [
+   [
+    1000,
+    8164
+   ]
+  ],
+  "sampled_payers": 4,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0x2e8cde5d05f796b25168f568017a6cfb214bc45b",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 1220,
+  "chain_usd": 3.66,
+  "senders": 805,
+  "one_transfer": 538,
+  "one_day": 626,
+  "two_plus_days": 179,
+  "five_plus_days": 12,
+  "ten_plus_days": 0,
+  "first_week_senders": 119,
+  "first_week_back_in_last_week": 26,
+  "top5_share": 0.0328,
+  "top_amounts": [
+   [
+    3000,
+    1220
+   ]
+  ],
+  "sampled_payers": 4,
+  "shared_funders": {
+   "0xdb37cc70359fdab97cf1fff3be4d62b9ac36abad": 2
+  }
+ },
+ {
+  "recipient": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0",
+  "listed_resources": 644,
+  "hosts": [
+   "agent402.tools"
+  ],
+  "chain_transfers": 10977,
+  "chain_usd": 195.937918,
+  "senders": 241,
+  "one_transfer": 60,
+  "one_day": 101,
+  "two_plus_days": 140,
+  "five_plus_days": 25,
+  "ten_plus_days": 11,
+  "first_week_senders": 96,
+  "first_week_back_in_last_week": 27,
+  "top5_share": 0.8782,
+  "top_amounts": [
+   [
+    2000,
+    4063
+   ],
+   [
+    1000,
+    2119
+   ],
+   [
+    3000,
+    1002
+   ],
+   [
+    5000,
+    857
+   ],
+   [
+    30000,
+    392
+   ],
+   [
+    10000,
+    388
+   ]
+  ],
+  "sampled_payers": 4,
+  "shared_funders": {
+   "0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d": 2
+  }
+ },
+ {
+  "recipient": "0x2670b922ef37c7df47158725c0cc407b5382293f",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 1754,
+  "chain_usd": 5549.577099,
+  "senders": 80,
+  "one_transfer": 47,
+  "one_day": 53,
+  "two_plus_days": 27,
+  "five_plus_days": 11,
+  "ten_plus_days": 5,
+  "first_week_senders": 10,
+  "first_week_back_in_last_week": 4,
+  "top5_share": 0.6908,
+  "top_amounts": [
+   [
+    10000,
+    1248
+   ],
+   [
+    5000000,
+    407
+   ],
+   [
+    20000000,
+    12
+   ],
+   [
+    10000000,
+    11
+   ],
+   [
+    15000000,
+    7
+   ],
+   [
+    25000000,
+    5
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0x4df66b6c140778fe0717880a7c6dde5ea53acdea",
+  "listed_resources": 56,
+  "hosts": [
+   "api.kadec0.xyz",
+   "zx10r-x402-api.onrender.com"
+  ],
+  "chain_transfers": 20169,
+  "chain_usd": 453.035182,
+  "senders": 107,
+  "one_transfer": 61,
+  "one_day": 68,
+  "two_plus_days": 39,
+  "five_plus_days": 8,
+  "ten_plus_days": 4,
+  "first_week_senders": 32,
+  "first_week_back_in_last_week": 9,
+  "top5_share": 0.9877,
+  "top_amounts": [
+   [
+    20000,
+    14947
+   ],
+   [
+    10000,
+    2611
+   ],
+   [
+    50000,
+    1720
+   ],
+   [
+    30000,
+    418
+   ],
+   [
+    80000,
+    262
+   ],
+   [
+    5000,
+    143
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {
+   "0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d": 2
+  }
+ },
+ {
+  "recipient": "0x69fb317c26f431b49b558756c827e3c528830819",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 132,
+  "chain_usd": 1.056,
+  "senders": 129,
+  "one_transfer": 126,
+  "one_day": 126,
+  "two_plus_days": 3,
+  "five_plus_days": 0,
+  "ten_plus_days": 0,
+  "first_week_senders": 18,
+  "first_week_back_in_last_week": 0,
+  "top5_share": 0.0606,
+  "top_amounts": [
+   [
+    8000,
+    132
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {
+   "0x8d3e98baf80bfda2aa73fc3da9a1a1817fa2ea6c": 2
+  }
+ },
+ {
+  "recipient": "0x93053f1e7a5efeda532fe69cbbe43cbec3a0f13f",
+  "listed_resources": 28,
+  "hosts": [
+   "api.nansen.ai"
+  ],
+  "chain_transfers": 6527,
+  "chain_usd": 2175.660026,
+  "senders": 185,
+  "one_transfer": 43,
+  "one_day": 120,
+  "two_plus_days": 65,
+  "five_plus_days": 40,
+  "ten_plus_days": 29,
+  "first_week_senders": 94,
+  "first_week_back_in_last_week": 20,
+  "top5_share": 0.9206,
+  "top_amounts": [
+   [
+    10000,
+    4576
+   ],
+   [
+    50000,
+    1940
+   ],
+   [
+    10000000,
+    2
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    470400000,
+    1
+   ],
+   [
+    250000000,
+    1
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0xcf6c6972cd34af4f77d89319a93c96db47229e74",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 181,
+  "chain_usd": 0.543,
+  "senders": 174,
+  "one_transfer": 167,
+  "one_day": 170,
+  "two_plus_days": 4,
+  "five_plus_days": 0,
+  "ten_plus_days": 0,
+  "first_week_senders": 29,
+  "first_week_back_in_last_week": 1,
+  "top5_share": 0.0552,
+  "top_amounts": [
+   [
+    3000,
+    181
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0xd28f28aa4748631f86861a57c701617af44dec34",
+  "listed_resources": 0,
+  "hosts": [],
+  "chain_transfers": 102,
+  "chain_usd": 0.816,
+  "senders": 99,
+  "one_transfer": 96,
+  "one_day": 96,
+  "two_plus_days": 3,
+  "five_plus_days": 0,
+  "ten_plus_days": 0,
+  "first_week_senders": 15,
+  "first_week_back_in_last_week": 0,
+  "top5_share": 0.0784,
+  "top_amounts": [
+   [
+    8000,
+    102
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {}
+ },
+ {
+  "recipient": "0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9",
+  "listed_resources": 5,
+  "hosts": [
+   "websearch.use.x402atlas.com"
+  ],
+  "chain_transfers": 362,
+  "chain_usd": 8.175,
+  "senders": 62,
+  "one_transfer": 34,
+  "one_day": 44,
+  "two_plus_days": 18,
+  "five_plus_days": 5,
+  "ten_plus_days": 2,
+  "first_week_senders": 17,
+  "first_week_back_in_last_week": 3,
+  "top5_share": 0.7635,
+  "top_amounts": [
+   [
+    10000,
+    310
+   ],
+   [
+    108000,
+    45
+   ],
+   [
+    25000,
+    5
+   ],
+   [
+    45000,
+    2
+   ]
+  ],
+  "sampled_payers": 3,
+  "shared_funders": {
+   "0x6ab0bc1d16a9d59504cfa858def210f9ddadd53d": 2
+  }
+ }
+]

@@ -87,3 +87,20 @@ sampled payers left (listed services among them: a model door, a search, a peopl
 Entry 15 under "Changes after the pull" in `method.md`; `estimate.py`, `recipients_left.py`, and
 `hand-tables/estimate-run4.json`, `recipients-left-run4.json`, `recipients-left-by-payers-run4.json`. No share is
 a result yet.
+
+## Two more groups of wallets behind one hand each, and the listed services read (2026-12-06)
+
+Entries 16 and 17 under "Changes after the pull" in `method.md`. Ten accounts, refilled twice from one exchange
+account within nine minutes each time, top up 1,643 wallets a fraction of a cent before each payment; 1,608 of those
+wallets are among the 13,614 that paid on Base in the sampled week, and the accounts they pay never move the money.
+No class changes for them: nothing ties the recipients to the ten by a transfer, and the estimate will be printed
+with these wallets and without. The other twelve recipients with three or more sampled payers were then read for the
+same four things. At nine of them (search, model answers, data on people and companies, chain data) the sampled
+payers are funded apart and some come back over the month. At one, the largest sender is paid by the recipient. At
+one, five sixths of the transfers come from wallets filled by an account the recipient itself refilled. At one, the
+recipient's receipts go round through a collector, six accounts and eighteen accounts back into the 348 wallets that
+pay it. The last two are entered in the hand tables (`hand-tables/paths.json`, `hand-tables/builders.json`) at this
+commit, before the classifier is run with them. Evidence: `hand-tables/nine/`, `hand-tables/pocket/`,
+`hand-tables/uvd/`, `hand-tables/bypayers/` (the 624,993 transfers behind the last are 125 MB and are not in the
+repository; `hand_trace.py to` with the block range in entry 16 rebuilds them). No share is a result yet.
+
