@@ -607,6 +607,31 @@ knowledge changes my own count. It says nothing about the dollar side.
    (`arb_from.py`), and transfers to D after 26 September. Their result will be entered here. A transfer from
    D to R, to a listed recipient or to a recipient's collector would be a path, and would be entered before
    any run.
+   *Added on 6 December at 04:50 UTC: both passes have ended and the sums close.* No USDC reached D on Arbitrum
+   after 26 September (`arb_to.py`, blocks 509,200,001 to 530,600,000, none found). Everything D sent from 10 June
+   to 5 December (`arb_from.py`): 1,757 USDC transfers, $6,265.42, every one of them to the routing contract.
+   With the $0.58 D still holds that is the $6,266.00 it received, to the cent. 1,711 of the 1,757 are the
+   deposits already counted, $5,802.87, the sum worked out above. The other 46, $462.55, are calls to the same
+   router that it passed to six other bridges. I read the 46 receipts on Arbitrum
+   (`hand-tables/fe80/other-router-decoded.json`, the router's own "transfer started" record in each): every
+   one names Base as the destination and a different receiving address. 45 of them are fills of $1.00 to $7.00,
+   $152.85 in all, between 24 June and 25 September: the same act as a deposit, by another road. Ten of those
+   45 addresses are in the explorer's week or thirty-day payer lists (nine in the week), each paying one
+   recipient a tenth of a cent at a time, 200 to 400 times in its window. Two of the ten are the sampled payer
+   and the drawn wallet of R that the deposit list did not hold (`purse.json`, "not_in_deposits"); for the
+   sampled one the explorer's pair is R. So the hand behind D filled 1,756 wallets, not 1,711, and the two
+   wallets that looked like outsiders at R are its own. The first of the 46, at 11:44 UTC on 19 June, 26
+   minutes before the first deposit, sent $309.70 to one Base account, 0x4d2e8199…8cac. That account has never
+   sent a transaction of its own and holds $21.10 today. It was already sending a tenth of a cent at a time to
+   a contract, 0x9c955c40…e299 (a proxy, in none of the explorer's seller lists), before D's money arrived: 89
+   such transfers between 11:00 and 13:33 UTC on 19 June, which is as far as I read
+   (`hand-tables/fe80/base-from-first-receiver.jsonl`); one account over nineteen million Base blocks is too
+   slow by the routes I have, and the public node I used for shorter ranges refuses blocks that old. It sent
+   nothing to R or to any of the 22 recipients of entry 17 in the 33 days. D sent nothing to R, to a listed
+   recipient or to a collector. No path is entered and no class changes.
+   *What this leaves open.* What the first account has paid for since June, and whom the eight other week
+   payers among the 45 pay. If all nine pay R, the group is 695 of the week's wallets and not 686; the estimate
+   keeps 686 until that is read, and the write-up will say which.
 
 15. **2026-12-05, 17:42 UTC. The wallet estimate with its interval, made as written before the pull, and the
    two lists for
@@ -732,6 +757,10 @@ knowledge changes my own count. It says nothing about the dollar side.
    two accounts that also pay it, and kadec0's sent $0.65 to one; and one plain account (0x6ab0bc1d…d53d, 407
    transactions sent) gave four of the sampled payers 21 to 27 cents each, after which each of the four paid
    several listed services once or twice.
+   *Added on 6 December at 04:50 UTC, before I wrote to the seller:* the first of those three is read. In
+   the 33 days the two accounts Exa's recipient paid sent it $0.039 in three transfers and $0.017 in one,
+   under six cents of its $146.49; both, and the third account it paid, also send small sums to Nansen's
+   recipient. They are places its money goes, not buyers it funds. Nothing changes.
    Some of each one's senders come back over the month, as counted above. Two things to hold beside that: at
    every one of them a handful of senders carries most of the dollars, and at api.kadec0.xyz one sender, itself
    paid through the payment service by others, carries 98 percent. These nine are where the ceiling's
