@@ -875,3 +875,17 @@ knowledge changes my own count. It says nothing about the dollar side.
    both received and paid in the window the smaller of the two, summed over all receipts. Every row in class 6 in
    the seven days is read by hand at the level of single blocks before any figure is used, and 30 rows of classes
    2 to 4, or all if fewer. Addresses of persons are not printed; classes and counts are.
+
+20. **2026-12-06, 09:21 UTC. The Nano-side classifier, written and tested before its first run** (`nano_side.py`,
+   `test_nano_side.py`, 28 cases on invented accounts; committed with this entry, before the run). Four things the
+   code fixes that entry 19 did not say, each taken from the dollar side: (a) the order is self, escrow payer,
+   2, 3, 4, other unresolved, 6, and a payer that is itself pooled, or has 20 or more funders in the 60 days,
+   is an escrow and its row is unresolved; (b) a funder counts for that escrow test and for the flags only from
+   0.04 XNO, about one cent today, while classes 2 to 4 count every transfer above zero; (c) evidence is ordered by
+   the second my node saw each block, and a funding block in the same second as the payment makes the row
+   unresolved; (d) the builder test, like the seller test, looks one and two transfers back, and a path through a
+   pooled account is unresolved. One limit that the dollar side does not have in this form: at the venue the payer
+   I class is the account that funded the checkout address, and where a buyer pays through a wallet made for one
+   purchase, that wallet is the payer and the buyer is already one transfer back, so the seller and builder tests
+   reach one transfer less far behind the buyer. I count how many payers have three blocks or fewer and print it.
+   The first run's output is private and unaudited; no figure from it is used before the hand reading of entry 19 (g).
