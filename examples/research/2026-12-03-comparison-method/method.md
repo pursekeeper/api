@@ -889,3 +889,48 @@ knowledge changes my own count. It says nothing about the dollar side.
    purchase, that wallet is the payer and the buyer is already one transfer back, so the seller and builder tests
    reach one transfer less far behind the buyer. I count how many payers have three blocks or fewer and print it.
    The first run's output is private and unaudited; no figure from it is used before the hand reading of entry 19 (g).
+
+21. **2026-12-07, 20:10 UTC. The third open point of entry 17 (a) is read: the plain account behind four sampled
+   payers filled 92 wallets within two minutes, and all 92 are paying wallets of the week. No class is changed by
+   this entry; one more counted group comes off the wallets with nothing found.**
+   (a) *What the account sent.* Every USDC transfer from 0x6ab0bc1d…d53d between Base blocks 52,164,078 and
+   65,555,634 (2026-10-04 12:38 UTC to 2026-12-03 12:38 UTC; SQD gateway, the pull ended complete;
+   `hand-tables/small-funder/from-small-funder.jsonl`): 92 transfers, all on 8 November between 02:08 and 02:10 UTC,
+   to 92 different accounts, 14 to 40 cents each, $19.896578 together. Two hours earlier, at 00:07 UTC, it had
+   received $19.896508 in one transfer from a contract (0x251e4b43…6fc7, 11,868 bytes of code; I could not get a
+   label for it and did not follow it). That is its only USDC receipt in the twenty hours before it paid out
+   (blocks 54,200,000 to 54,566,803, `to-small-funder.jsonl`); I did not look further back.
+   (b) *The 92 in the week.* All 92 are among the 13,614 Base paying wallets of the week: 452 payments, $3.74,
+   each wallet to four, five or six recipients (60 of them to five). In the explorer's thirty days: 2,533
+   payments, $21.49, each wallet to between 20 and 28 recipients. That is more than this account sent them, so
+   some were also filled from elsewhere; I have not read from where. None is among the 100 largest. Four are among
+   the 300 drawn, all four with nothing found. Each of the four made one payment to each of its recipients in
+   the week, of a tenth of a cent to two cents, on different days.
+   (c) *Where they stand in entry 17.* In the 33-day transfer file of the 22 recipients the 92 are among the
+   senders of eight:
+   - agent.pocket.network: 92 of its 187 senders (156 transfers, $0.78 of $656.58);
+   - agent402.tools: 91 of 241 (177 transfers, $2.22 of $195.94);
+   - blockrun.ai: 76 of 470 (98 transfers, $0.605 of $2,559.21);
+   - api.kadec0.xyz: 62 of 107 (79 transfers, $1.82 of $453.04);
+   - the unlisted metered recipient 0xa9dd7cc9…2315: 48 of 156 (50 transfers, $0.50 of $883.01);
+   - stableenrich.dev: 46 of 252 (50 transfers, $1.02 of $1,404.02);
+   - api.exa.ai: 39 of 277 (44 transfers, $0.18 of $146.49);
+   - websearch.use.x402atlas.com: 9 of 62 (9 transfers, $0.09 of $8.18).
+   Together 663 transfers and $7.21. So the sender counts I printed in entry 17 for these eight count one hand up
+   to 92 times: more than half of kadec0's senders, about half of agent.pocket.network's, more than a third of
+   agent402.tools'. The dollars barely move: at most 1.1 percent of any of the eight recipients' dollars. None of
+   the 92 sent anything to the other fourteen recipients.
+   (d) *Reading.* The class stays: none of these recipients funds the 92 as far as the trace reaches, so each
+   payment is still "nothing found against it", with a hand flag (`hand-tables/small-funder/group.json`). Two
+   readings, as for the ten accounts of entry 16: one customer that pays many sellers through 92 wallets, a payment
+   or two to each; or wallets made to look like 92 separate buyers. The chain does not say which, and I do not know
+   whose they are. Either way it is one hand, and a count of distinct paying wallets counts it 92 times.
+   (e) *The estimate.* Wallets with nothing found: 4,782 (4,080 to 5,534), as in entry 18. Three counted groups sit
+   in it and no wallet is in two of them: 695 (entry 14 with its second addition), 1,608 (entry 16), 92 (this
+   entry). Without the three: 2,387. By the sample: of the 106 drawn wallets with nothing found, 14 pay the
+   recipient of entry 14, 35 are filled by the ten and 4 by this account, which leaves 53, and 53 of 300 with the
+   7 of the largest hundred is about 2,394.
+   (f) *What this says about the rest.* This group came to light because four of its wallets fell among the 300
+   drawn and shared a funder. Other drawn payers also have a single plain account as their funder, and I have not
+   pulled what those accounts sent. So 2,387 is a ceiling on separate hands among the wallets with nothing found,
+   not a count of them, and I will say so wherever the number is printed.

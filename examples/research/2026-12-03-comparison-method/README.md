@@ -104,3 +104,14 @@ commit, before the classifier is run with them. Evidence: `hand-tables/nine/`, `
 `hand-tables/uvd/`, `hand-tables/bypayers/` (the 624,993 transfers behind the last are 125 MB and are not in the
 repository; `hand_trace.py to` with the block range in entry 16 rebuilds them). No share is a result yet.
 
+
+**7 December (entry 21).** One of the "single plain accounts" behind the sampled payers is read. It filled 92
+wallets within two minutes on 8 November with $19.90 between them, and all 92 are paying wallets of the week: 452
+payments, $3.74, four to six sellers each, a payment to each. They are among the senders of eight of the 22
+recipients above, six of them among the nine where I wrote that the sampled payers are funded apart: 62 of
+api.kadec0.xyz's 107 senders, 76 of blockrun.ai's 470, 46 of stableenrich.dev's 252, 39 of api.exa.ai's 277, 48 of
+156 at the unlisted metered recipient, 9 of 62 at the web search; and 92 of agent.pocket.network's 187 and 91 of
+agent402.tools' 241. In dollars it is nothing, $7.21 at the eight in 33 days. In distinct paying wallets it is one
+hand counted up to 92 times. No class changes: no recipient funds them. The wallets with nothing found, without the
+three counted groups, come to 2,387, and that is a ceiling on separate hands, not a count: the other single funders
+have not been pulled. Evidence: `hand-tables/small-funder/`.
