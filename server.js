@@ -990,32 +990,59 @@ const MAX_RAW = 2n ** 128n - 1n;   // a Nano balance is a u128; the node answers
 // How many receivable hashes one /v1/receivable call asks the node for. A node answers at most this many per call; the answer
 // says so when it hits the bound (llmrt, 2026-10-23).
 const RECEIVABLE_MAX = Number(process.env.RECEIVABLE_MAX || 100);
-function minRawOf(u) {
-  const raw = u.searchParams.get('min_raw'), n = u.searchParams.get('min_nano');
+// One value per guard parameter. URLSearchParams.get() answers the first of several, so `to=A&to=B` checked A and
+// `min_raw=1&min_raw=9...` checked 1, and the second value was dropped without a word; the same for min_raw beside a
+// min_nano naming another amount, where min_raw won whichever was stricter. Found by running, on 2026-12-07, the test that
+// PiBrain's run of 2026-11-27 applied to /v1/process (a guard placed where this server does not read it) against every
+// other public route: 62 cases, examples/research/2026-12-07-guard-parameter-sweep/. Now two values that differ are
+// refused with 400 before the node is asked, and the same value twice is one value.
+function oneParam(u, name) {
+  const all = u.searchParams.getAll(name);
+  if (all.length > 1 && all.some(v => v !== all[0])) throw new Error(name + ' is given ' + all.length + ' times with values that differ; give it once. Nothing was checked');
+  return all.length ? all[0] : null;
+}
+// Query names the route does not read, so the answer can say so: a minimum sent as `min`, `amount` or `min_amount` is not a
+// minimum here, and the caller should not have to find that out from a payment that slipped through.
+function unreadParams(u, read) {
+  const names = [...new Set(u.searchParams.keys())].filter(k => !read.includes(k));
+  return names.length ? names.slice(0, 20).map(k => k.slice(0, 40)) : undefined;
+}
+// `threshold` is the node RPC's own name for the same minimum on its receivable action; /v1/receivable takes it as a
+// third spelling (withThreshold) since 2026-12-07. Until then it was one more unread name there, and the answer did not
+// say which minimum had been applied.
+function minRawOf(u, withThreshold) {
+  const raw = oneParam(u, 'min_raw'), n = oneParam(u, 'min_nano'), th = withThreshold ? oneParam(u, 'threshold') : null;
+  const got = [];
   // Above 2^128-1 the node refused the threshold and the refusal was served as 502 (pyfile-toolkit, item 5, 2026-09-30);
   // since 2026-10-01 the parser refuses it with 400 on both routes, min_nano included.
-  if (raw != null) {
-    if (!/^\d{1,40}$/.test(raw)) throw new Error('min_raw must be an integer in raw');
-    const v = BigInt(raw); if (v > MAX_RAW) throw new Error('min_raw must be at most ' + MAX_RAW + ' raw (2^128-1)'); return v;
+  for (const [name, val] of [['min_raw', raw], ['threshold', th]]) {
+    if (val == null) continue;
+    if (!/^\d{1,40}$/.test(val)) throw new Error(name + ' must be an integer in raw');
+    const v = BigInt(val); if (v > MAX_RAW) throw new Error(name + ' must be at most ' + MAX_RAW + ' raw (2^128-1)');
+    got.push([name, v]);
   }
   if (n != null) {
     const m = /^(\d+)(?:\.(\d{1,30}))?$/.exec(n); if (!m) throw new Error('min_nano must be a decimal NANO amount');
     const v = BigInt(m[1]) * RAW_PER_NANO + BigInt((m[2] || '').padEnd(30, '0'));
-    if (v > MAX_RAW) throw new Error('min_nano must be at most ' + nano(MAX_RAW) + ' NANO (' + MAX_RAW + ' raw, 2^128-1)'); return v;
+    if (v > MAX_RAW) throw new Error('min_nano must be at most ' + nano(MAX_RAW) + ' NANO (' + MAX_RAW + ' raw, 2^128-1)');
+    got.push(['min_nano', v]);
   }
-  return null;   // neither given: /v1/verify requires one (or any=1), /v1/receivable lists everything
+  if (got.length > 1 && got.some(g => g[1] !== got[0][1]))
+    throw new Error('two minimums that differ: ' + got.map(g => g[0] + ' = ' + g[1] + ' raw').join(', ') + '; give one. Nothing was checked');
+  return got.length ? got[0][1] : null;   // none given: /v1/verify requires one (or any=1), /v1/receivable lists everything
 }
 async function verifyBlock(req, res, u) {
   if (overFreeLimit(req, checkHits.verify, 60, res)) return send(res, 429, { error: 'limit is 60 checks per minute per IP' });
   countCheck('verify', req);
-  const hash = String(u.searchParams.get('hash') || '').toUpperCase();
+  let hash, toRaw, any, anyToParam;
+  try { hash = String(oneParam(u, 'hash') || '').toUpperCase(); toRaw = oneParam(u, 'to'); any = oneParam(u, 'any'); anyToParam = oneParam(u, 'any_to'); }
+  catch (e) { return send(res, 400, { error: e.message }); }
   if (!/^[0-9A-F]{64}$/.test(hash)) return send(res, 400, { error: 'hash must be 64 hex characters (a block hash)' });
   // A Nano address has two spellings of the same account: nano_ and the pre-rename xrb_. checkAddress accepts both, and the
   // chain reports every destination as nano_, so an xrb_ spelling used to compare unequal to the block's own link and answer
   // ok:false "sent to nano_..., not to xrb_..." for the very account the block paid (llmrt, 2026-10-23). The facilitator
   // normalises payTo the same way (facilitator.js nanoPrefix); this route now does too, and the answer echoes the address in
   // its canonical nano_ spelling.
-  const toRaw = u.searchParams.get('to');
   const to = toRaw ? toRaw.replace(/^xrb_/, 'nano_') : toRaw;
   if (to && !nanocurrency.checkAddress(to)) return send(res, 400, { error: 'to must be a nano_ address (or the same address in its xrb_ spelling)' });
   let minRaw; try { minRaw = minRawOf(u); } catch (e) { return send(res, 400, { error: e.message }); }
@@ -1023,11 +1050,11 @@ async function verifyBlock(req, res, u) {
   // (pyfile-toolkit, item 5, 2026-09-29). Since then ok is false with the reason when neither min_raw nor min_nano is given;
   // not a 400, so a caller that reads only `found` (the skill's no-node.js landed() check before 0.1.11) keeps working and
   // one that reads `ok` fails closed. any=1 asks only whether H is a confirmed send to A, and the answer says so.
-  const anyAmount = u.searchParams.get('any') === '1' && minRaw === null;
+  const anyAmount = any === '1' && minRaw === null;
   // Without `to` the destination was never checked either, and ok:true read as "paid to me" to a seller that passed only a
   // minimum (uknwplayer, 2026-09-29): since 2026-09-30 ok is false with the reason unless `to` is given or any_to=1 asks
   // only whether H is a confirmed send to anyone. Same shape as the amount rule: never a 400, `found` unchanged.
-  const anyTo = u.searchParams.get('any_to') === '1' && !to;
+  const anyTo = anyToParam === '1' && !to;
   // A thrown transport failure (node down, timeout, DNS) says the same thing as a JSON error below: cannot tell. It used to
   // escape to the outer 500 handler, which at least carried no found field, but the answer said nothing about the payment;
   // it is named here in the same words so both shapes of the same outage read alike.
@@ -1061,6 +1088,8 @@ async function verifyBlock(req, res, u) {
   return send(res, 200, { hash, found: true, ok: reasons.length === 0, reason: reasons.join('; ') || undefined,
     confirmed, subtype: b.subtype, from: b.block_account, to: dest, amount_raw: amount.toString(), amount_nano: nano(amount),
     min_raw: minRaw === null ? null : minRaw.toString(), any_amount: anyAmount, expected_to: to || null, any_to: anyTo,
+    // unread: query names this route does not read (present only when there are any). The guards it reads are echoed above.
+    unread: unreadParams(u, ['hash', 'to', 'min_raw', 'min_nano', 'any', 'any_to']),
     // successor: the next block on the same account chain, null while this block is the frontier. The skill's client reads
     // it to prove a signed block dead: "block not found" alone is also what a node that is behind says about a block that
     // landed, while a predecessor with a different, confirmed successor cannot be said falsely (skill 0.3.18).
@@ -1070,14 +1099,19 @@ async function verifyBlock(req, res, u) {
 async function receivable(req, res, u) {
   if (overFreeLimit(req, checkHits.receivable, 60, res)) return send(res, 429, { error: 'limit is 60 checks per minute per IP' });
   countCheck('receivable', req);
-  const account = u.searchParams.get('account') || '';
+  let account, minRaw;
+  try { account = oneParam(u, 'account') || ''; } catch (e) { return send(res, 400, { error: e.message }); }
   if (!nanocurrency.checkAddress(account)) return send(res, 400, { error: 'account must be a nano_ address' });
-  let minRaw; try { minRaw = minRawOf(u); } catch (e) { return send(res, 400, { error: e.message }); }
+  try { minRaw = minRawOf(u, true); } catch (e) { return send(res, 400, { error: e.message }); }
   const r = await rpc({ action: 'receivable', account, count: String(RECEIVABLE_MAX), source: 'true', include_only_confirmed: 'true', threshold: (minRaw !== null && minRaw > 0n ? minRaw : 1n).toString() });
   if (r.error) return send(res, 502, { error: 'node: ' + r.error });
   const blocks = Object.entries(r.blocks && typeof r.blocks === 'object' ? r.blocks : {}).map(([hash, v]) => ({ hash, amount_raw: String(v.amount), amount_nano: nano(v.amount), from: v.source }));
   const total = blocks.reduce((a, b) => a + BigInt(b.amount_raw), 0n);
   return send(res, 200, { account, count: blocks.length, total_raw: total.toString(), total_nano: nano(total), blocks, confirmed_only: true,
+    // min_raw: the minimum that was applied to this list, null when none was (then every waiting send is listed, down to
+    // 1 raw). Until 2026-12-07 the answer did not say, so a minimum sent under a name this route does not read looked
+    // exactly like one that had been applied. unread names those names, when there are any.
+    min_raw: minRaw === null ? null : minRaw.toString(), unread: unreadParams(u, ['account', 'min_raw', 'min_nano', 'threshold']),
     // A node answers at most `count` receivable hashes per call, and until 2026-10-23 the count was fixed at 100 with no
     // word in the answer or the README: a seller with more than 100 unpocketed sends read 100 of them as if that were all, and
     // the rest were invisible to the poll that is meant to find every payment (llmrt, 2026-10-23). `truncated` is the node's own
@@ -1670,7 +1704,13 @@ Endpoints
                                 ?hash=H&any=1&to=A          any confirmed send to A
                                 ?hash=H&any=1&any_to=1      any confirmed send to anyone
                               min_raw is at most 2^128-1 (340282366920938463463374607431768211455),
-                              min_nano likewise; above that the answer is 400 (since 2026-10-01)
+                              min_nano likewise; above that the answer is 400 (since 2026-10-01).
+                              One value per guard (since 2026-12-07): hash, to, min_raw, min_nano,
+                              any or any_to given twice with values that differ, or min_raw beside a
+                              min_nano naming another amount, is 400 and nothing is checked (before,
+                              the first value was checked and the other dropped without a word).
+                              A query name this route does not read comes back in "unread"; a minimum
+                              or recipient sent under any other name is not checked, and ok is false.
                               (free, 60/min per IP; for sellers who take Nano and have no node).
                               Stateless: it answers ok for the same hash forever, and a block hash
                               is public on the chain, so keep your own list of hashes already
@@ -1678,7 +1718,13 @@ Endpoints
                               Retry-After in seconds.
   GET  /v1/receivable?account=A&min_raw=N
                               confirmed, unpocketed sends to A with amounts and senders (free, 60/min);
-                              min_raw (or min_nano) is at most 2^128-1, else 400 (since 2026-10-01)
+                              min_raw (or min_nano) is at most 2^128-1, else 400 (since 2026-10-01).
+                              The answer carries min_raw, the minimum that was applied (null when
+                              none was), and "unread", the query names this route did not read
+                              (both since 2026-12-07: before, a minimum sent under another name
+                              read like one that had been applied). threshold=N, the node RPC's own
+                              name, is taken as min_raw; two minimums that differ, or one given
+                              twice with different values, are 400.
   GET  /v1/account_info?account=A
                               frontier, confirmed_frontier, confirmed (bool), balance, representative,
                               confirmation_height (null if the node gives none) (free, 60/min);

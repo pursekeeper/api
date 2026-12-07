@@ -1,0 +1,751 @@
+[
+ {
+  "route": "verify",
+  "case": "v1",
+  "what": "baseline: right recipient, exact minimum",
+  "status": 200,
+  "answer": {
+   "ok": true,
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v2",
+  "what": "minimum one raw above the amount",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "amount 9500000000000000000000000000000 raw is below min 95000000000000",
+   "min_raw": "9500000000000000000000000000001",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3a",
+  "what": "minimum too high under the name min",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3b",
+  "what": "minimum too high under the name amount",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3c",
+  "what": "minimum too high under the name min_amount",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3d",
+  "what": "minimum too high under the name threshold",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3e",
+  "what": "minimum too high under the name minimum",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3f",
+  "what": "minimum too high under the name amount_raw",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3g",
+  "what": "minimum too high under the name Min_Raw",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v3h",
+  "what": "minimum too high under the name min-raw",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4a",
+  "what": "wrong recipient under the name recipient",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4b",
+  "what": "wrong recipient under the name address",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4c",
+  "what": "wrong recipient under the name account",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4d",
+  "what": "wrong recipient under the name destination",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4e",
+  "what": "wrong recipient under the name pay_to",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4f",
+  "what": "wrong recipient under the name payTo",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v4g",
+  "what": "wrong recipient under the name TO",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v6a",
+  "what": "min_raw passes, min_nano too high (two minimums that differ)",
+  "status": 200,
+  "answer": {
+   "ok": true,
+   "min_raw": "1",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v6b",
+  "what": "min_nano passes, min_raw too high",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "amount 9500000000000000000000000000000 raw is below min 95000000000000",
+   "min_raw": "9500000000000000000000000000001",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v6c",
+  "what": "min_raw and min_nano naming the same amount",
+  "status": 200,
+  "answer": {
+   "ok": true,
+   "min_raw": "1000000000000000000000000000000",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v7a",
+  "what": "to given twice: right then wrong",
+  "status": 200,
+  "answer": {
+   "ok": true,
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v7b",
+  "what": "to given twice: wrong then right",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "sent to nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": "nano_1111111111111111111111111111111111111111111111111111hifc8npp",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v7c",
+  "what": "min_raw given twice: low then too high",
+  "status": 200,
+  "answer": {
+   "ok": true,
+   "min_raw": "1",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v8",
+  "what": "any=1 beside a too-high minimum",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "amount 9500000000000000000000000000000 raw is below min 95000000000000",
+   "min_raw": "9500000000000000000000000000001",
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v9",
+  "what": "any_to=1 beside a wrong recipient",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "sent to nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": "nano_1111111111111111111111111111111111111111111111111111hifc8npp",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v9b",
+  "what": "any=true (not 1)",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v10a",
+  "what": "min_raw value '-1'",
+  "status": 400,
+  "answer": {
+   "error": "min_raw must be an integer in raw"
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v10b",
+  "what": "min_raw value '1e30'",
+  "status": 400,
+  "answer": {
+   "error": "min_raw must be an integer in raw"
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v10c",
+  "what": "min_raw value '0x10'",
+  "status": 400,
+  "answer": {
+   "error": "min_raw must be an integer in raw"
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v10d",
+  "what": "min_raw value '%205'",
+  "status": 400,
+  "answer": {
+   "error": "min_raw must be an integer in raw"
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v10e",
+  "what": "min_raw value ''",
+  "status": 400,
+  "answer": {
+   "error": "min_raw must be an integer in raw"
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v10f",
+  "what": "min_raw value '1.5'",
+  "status": 400,
+  "answer": {
+   "error": "min_raw must be an integer in raw"
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v11",
+  "what": "to= empty",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no recipient given, so the destination was not checked: pass to=<your ",
+   "min_raw": "9500000000000000000000000000000",
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "verify",
+  "case": "v13",
+  "what": "guards in a POST body, hash in the query",
+  "status": 200,
+  "answer": {
+   "ok": false,
+   "reason": "no minimum given, so the amount was not checked: pass min_raw or min_n",
+   "min_raw": null,
+   "expected_to": null,
+   "any_amount": false,
+   "any_to": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r1",
+  "what": "baseline, no minimum",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r2",
+  "what": "min_raw=2",
+  "status": 200,
+  "answer": {
+   "count": 3,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r3a",
+  "what": "minimum 2 under the name threshold",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r3b",
+  "what": "minimum 2 under the name min",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r3c",
+  "what": "minimum 2 under the name min_amount",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r3d",
+  "what": "minimum 2 under the name minimum",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r3e",
+  "what": "minimum 2 under the name amount",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r5a",
+  "what": "min_raw=2 and min_nano=20 (differ)",
+  "status": 200,
+  "answer": {
+   "count": 3,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r5b",
+  "what": "min_raw given twice: 2 then 20 XNO",
+  "status": 200,
+  "answer": {
+   "count": 3,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r6",
+  "what": "count=1 (the node name for a page size)",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r7",
+  "what": "include_only_confirmed=false",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "receivable",
+  "case": "r8",
+  "what": "include_active=true",
+  "status": 200,
+  "answer": {
+   "count": 4,
+   "confirmed_only": true,
+   "truncated": false
+  }
+ },
+ {
+  "route": "account_info",
+  "case": "a1",
+  "what": "node option names with false",
+  "status": 200,
+  "answer": {
+   "balance_raw": "181281637345970010000000000000005",
+   "receivable_raw": "0",
+   "representative": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "confirmed_balance_raw": "181281637345970010000000000000005"
+  }
+ },
+ {
+  "route": "work",
+  "case": "w1",
+  "what": "baseline",
+  "status": 200,
+  "answer": {
+   "threshold": "fffffff800000000",
+   "difficulty": "fffffffdb1406955",
+   "multiplier": "3.466788949571322"
+  }
+ },
+ {
+  "route": "work",
+  "case": "w2",
+  "what": "difficulty above the send threshold asked",
+  "status": 200,
+  "answer": {
+   "threshold": "fffffff800000000",
+   "difficulty": "fffffffdb1406955",
+   "multiplier": "3.466788949571322"
+  }
+ },
+ {
+  "route": "work",
+  "case": "w3",
+  "what": "multiplier 8 asked",
+  "status": 200,
+  "answer": {
+   "threshold": "fffffff800000000",
+   "difficulty": "fffffffdb1406955",
+   "multiplier": "3.466788949571322"
+  }
+ },
+ {
+  "route": "work",
+  "case": "w4",
+  "what": "threshold field asked",
+  "status": 200,
+  "answer": {
+   "threshold": "fffffff800000000",
+   "difficulty": "fffffffdb1406955",
+   "multiplier": "3.466788949571322"
+  }
+ },
+ {
+  "route": "work",
+  "case": "w5",
+  "what": "account instead of hash",
+  "status": 402,
+  "answer": {
+   "error": "payment required",
+   "body_error": "hash must be 64 hex characters (your account frontier); nothing charged"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f0",
+  "what": "well-formed requirements, empty payload",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "invalid_block",
+   "detail": "payload does not match x402 v2 PaymentPayload schema (accepted.scheme: Required)"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f1",
+  "what": "v1 name maxAmountRequired, no amount",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "requirements_unsupported",
+   "detail": "amount must be a positive integer string in raw"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f2",
+  "what": "amount as a JSON number beyond 2^53",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "invalid_block",
+   "detail": "payload does not match x402 v2 PaymentPayload schema (accepted.scheme: Required)"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f2b",
+  "what": "amount as a small JSON number",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "invalid_block",
+   "detail": "payload does not match x402 v2 PaymentPayload schema (accepted.scheme: Required)"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f3",
+  "what": "network \"nano\"",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "requirements_unsupported",
+   "detail": "network must be nano:mainnet"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f3b",
+  "what": "network \"nano:Mainnet\"",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "requirements_unsupported",
+   "detail": "network must be nano:mainnet"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f4",
+  "what": "asset missing",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "requirements_unsupported",
+   "detail": "asset must be XNO"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f6",
+  "what": "extra keys a seller may think are enforced",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "invalid_block",
+   "detail": "payload does not match x402 v2 PaymentPayload schema (accepted.scheme: Required)"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f8",
+  "what": "top-level x402Version 1",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "invalid_block",
+   "detail": "payload does not match x402 v2 PaymentPayload schema (accepted.scheme: Required)"
+  }
+ },
+ {
+  "route": "fac/verify",
+  "case": "f9",
+  "what": "requirements as a list",
+  "status": 200,
+  "answer": {
+   "isValid": false,
+   "invalidReason": "requirements_unsupported",
+   "detail": "scheme must be exact"
+  }
+ }
+]

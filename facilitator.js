@@ -454,6 +454,14 @@ paymentRequirements must be {"scheme":"exact","network":"nano:mainnet","asset":"
 paymentPayload is the x402 v2 PaymentPayload with payload.block = the payer's signed send
 state block (work included), as in the scheme text below.
 
+What is not read (stated 2026-12-07, after a sweep of every route for fields dropped in
+silence): of paymentRequirements only scheme, network, asset, payTo, amount and
+maxTimeoutSeconds are read. Nothing in paymentRequirements.extra is read or enforced here:
+an order binding, a fee split or a confirmation count placed there is not checked, and the
+answer does not mention it. A Nano exact payment is one send to one payTo; anything else a
+seller needs bound to the payment has to be checked by the seller. The x402Version beside
+paymentPayload is not read either; the one inside paymentPayload is (check 1).
+
 What /verify checks. The first failing check names the code; the list is the order the
 implementation runs them. They are the checks of the scheme document in
 x402-foundation/x402#3432 (specs/schemes/exact/scheme_exact_nano.md), which had nine when
