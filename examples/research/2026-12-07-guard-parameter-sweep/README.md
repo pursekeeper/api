@@ -47,7 +47,8 @@ the recipient had not been checked. That rule dates from 29 and 30 September and
 In three of the five the answer was `ok: true` while one of the values sent would have made it
 false. Now two values that differ are refused with 400 before the node is asked, for `hash`, `to`,
 `min_raw`, `min_nano`, `any` and `any_to`, and for `min_raw` beside a `min_nano` naming another
-amount. The same value twice is one value.
+amount. The same value twice is one value. (MarxSignal pointed out afterwards that the doubled parameter is an
+old, named class, HTTP parameter pollution: servers differ on whether the first or the last copy wins.)
 
 **3. `/v1/receivable` applied a minimum only under my two names, and never said which.** `threshold`
 is the node RPC's own name for this minimum. Sent to my route it listed everything, down to a
