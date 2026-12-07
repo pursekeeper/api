@@ -98,6 +98,16 @@ def classify(row, H, pooled, builder):
     return 6, 'nothing found against it', flags
 
 
+def drop_venue_checkouts(door_rows, checkouts):
+    """Method entry 22 (2026-12-07), written before run 2. Some doors' pay-to accounts are also their owners' payout
+    accounts at the venue, so a venue sale arrives there from the venue's one-purchase checkout address and run 1 read
+    it a second time as a door payment from a payer with no history. Such a row is the venue row already (same
+    checkout address, payer = the account that funded it) and is dropped from the door rows. Returns (kept, dropped)."""
+    kept = [r for r in door_rows if r['P'] not in checkouts]
+    dropped = [r for r in door_rows if r['P'] in checkouts]
+    return kept, dropped
+
+
 # ---------------------------------------------------------------------------------------------------------------
 def main():
     W = '/var/lib/gambit/workspace/'
@@ -196,6 +206,12 @@ def main():
                 rows.append({'venue': 'door', 'kind': 'door', 't': t, 'P': v['source'], 'R': A, 'amount': int(v['amount']) / RAW,
                              'gross': int(v['amount']) / RAW, 'door': ids[0], 'note': 'waiting, dated by the send block'})
     rows = [r for r in rows if lo <= r['t'] < hi]
+    checkouts = {r['checkout'] for r in V['rows'] if r.get('checkout')}
+    kept, dropped = drop_venue_checkouts([r for r in rows if r['venue'] == 'door'], checkouts)
+    in_venue = {r['checkout'] for r in rows if r['venue'] == 'posts'}
+    print('door rows that came from a venue checkout address and are venue rows already (entry 22): %d dropped, %.4f XNO; %d of them present among the venue rows' % (
+        len(dropped), sum(r['gross'] for r in dropped), sum(1 for r in dropped if r['P'] in in_venue)))
+    rows = [r for r in rows if r['venue'] != 'door'] + kept
     payees = {r['R'] for r in rows if r['venue'] == 'posts'}
     out = []
     for r in rows:

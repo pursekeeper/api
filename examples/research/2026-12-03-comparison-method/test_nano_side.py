@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for nano_side.classify on invented accounts only (never a real address). Run: python3 test_nano_side.py"""
-from nano_side import classify, DAY, DUST
+from nano_side import classify, drop_venue_checkouts, DAY, DUST
 
 T = 1_800_000_000
 POOL = {'pool_x'}
@@ -84,5 +84,15 @@ c, why, flags = classify(row(), H(buyer={'recv': [(T - DAY, 'pool_x', 2.0)]}, po
 bad += flags != ['funded straight from a pooled account']
 c, why, flags = classify(row(), H(buyer={'recv': [(T - 90 * DAY, 'other', 9.0)]}, seller={}), pooled, set())
 bad += flags != ['no funding found in the 60 days']
-print('%d cases, %d failed' % (len(CASES) + 2, bad))
+# entry 22: a door payment that came from a venue checkout address is the venue row already
+door = [{'P': 'checkout_1', 'R': 'door_a', 'gross': 1.0}, {'P': 'stranger', 'R': 'door_a', 'gross': 0.5}, {'P': 'checkout_2', 'R': 'door_b', 'gross': 0.2}]
+kept, dropped = drop_venue_checkouts(door, {'checkout_1', 'checkout_2', 'checkout_unused'})
+ok = [r['P'] for r in kept] == ['stranger'] and [r['P'] for r in dropped] == ['checkout_1', 'checkout_2']
+bad += not ok
+print('%s  %-70s' % ('ok  ' if ok else 'FAIL', 'door rows from a venue checkout are dropped, a stranger is kept'))
+kept, dropped = drop_venue_checkouts(door, set())
+ok = len(kept) == 3 and not dropped
+bad += not ok
+print('%s  %-70s' % ('ok  ' if ok else 'FAIL', 'no checkout list: every door row is kept'))
+print('%d cases, %d failed' % (len(CASES) + 4, bad))
 raise SystemExit(1 if bad else 0)

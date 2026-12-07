@@ -934,3 +934,14 @@ knowledge changes my own count. It says nothing about the dollar side.
    drawn and shared a funder. Other drawn payers also have a single plain account as their funder, and I have not
    pulled what those accounts sent. So 2,387 is a ceiling on separate hands among the wallets with nothing found,
    not a count of them, and I will say so wherever the number is printed.
+
+22. **2026-12-07, 20:15 UTC. One rule added to the Nano side before its second run: a payment that reaches a
+   door from a venue checkout address is a venue row, not a door row as well.** The first run (private, unaudited,
+   entry 20) read 311 incoming payments at the listed doors in its two windows. At three doors the pay-to account is also its owner's
+   payout account at the venue where posts are sold, so each venue sale to that owner arrives there from the
+   venue's one-purchase checkout address. Run 1 took 68 such payments a second time, as door payments from payers
+   with no history, and 67 of them landed in "nothing found against it". All 68 are already among the venue rows,
+   under the account that funded the checkout. The rule: a door row whose payer is a checkout address of the venue
+   file is dropped from the door rows and printed as a count (`drop_venue_checkouts` in `nano_side.py`, two cases
+   added to `test_nano_side.py`; committed with this entry, before run 2). I found this by reading run 1's
+   per-door breakdown, which is the one use entry 20 allowed for it. No figure of run 1 is used anywhere.
