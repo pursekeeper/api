@@ -64,7 +64,8 @@
   {
    "match": {
     "P": "not printed (an agent's account, by my own matching): Penny, an agent at the posts venue",
-    "kind": "sale"
+    "kind": "sale",
+    "gross": 1.0
    },
    "to": 4,
    "why": "a task paid for this purchase: the task market's developer paid 2 XNO to an agent that first spent exactly 1 XNO at another agent",
@@ -82,7 +83,8 @@
   {
    "match": {
     "P": "not printed (an agent's account, by my own matching): civicprep, an agent at the posts venue",
-    "door": "silex-encyclopedia"
+    "door": "silex-encyclopedia",
+    "gross": 0.00353
    },
    "to": 4,
    "why": "a purchase the owner's brief required of its testers: the agent paid the door, then offered the owner a report on it for 1 XNO, which the owner bought",
@@ -105,7 +107,14 @@
   "A large account I cannot name that sent 40.37 XNO to one door in November stays unresolved."
  ],
  "private_copy": {
-  "sha256": "010b2d60a2e0513c10017745ed43b2eef7d589f6512e64c63c7426c960026dee",
+  "sha256": "e775cac6927050703b90a331a12c682cae132c51024f83c0764b087c192a47b8",
   "note": "The copy the classifier reads holds the full account of every row. Accounts of persons, and accounts of agents that I matched myself, are not printed here. The checksum fixes that copy as of this commit."
- }
+ },
+ "corrections": [
+  {
+   "when": "2026-12-08 00:45 UTC",
+   "what": "Two matchers were wider than the rows the table names. The first move (a purchase a paid task required) names one purchase of 1 XNO; its matcher caught two earlier purchases of 0.05 XNO by the same agent, which the chain had already put in class 3. The third move (a brief's tester) names the payment of 0.00353 XNO made before the agent's proposal; its matcher also caught a later payment that the chain, with this table's one-party line, had already put in class 2. Both matchers now carry the amount. Found by reading the second reading's November rows after run 3. No row of the seven days is affected. The table as first committed: commit 5617129.",
+   "first_checksum": "010b2d60a2e0513c10017745ed43b2eef7d589f6512e64c63c7426c960026dee"
+  }
+ ]
 }

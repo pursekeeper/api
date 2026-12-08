@@ -979,3 +979,11 @@ knowledge changes my own count. It says nothing about the dollar side.
    payments of a ten-thousandth of an XNO from "nothing found" to class 2, the 5 XNO task pay to class 3, and
    one agent's tips out of "unresolved" into whatever the chain says about that wallet. If run 3 shows something
    else, I will print that and not this.
+   (e) *A correction to the table after run 3 (2026-12-08 00:45 UTC).* Two of the table's matchers were wider than the rows
+   the table names. The move for the purchase a paid task required names one purchase of 1 XNO; its matcher also
+   caught two earlier purchases of 0.05 XNO by the same agent, which the chain had already put in class 3. The move
+   for one tester names its payment of 0.00353 XNO before its proposal; its matcher also caught a later payment
+   that the chain, with the table's one-party line, had already put in class 2. Both matchers now carry the amount,
+   the table has a `corrections` field with the first checksum, and the second reading was run again. I found this
+   by reading the November rows of the second reading. No row of the seven days is affected, and the three rows
+   stay in classes that rule them out either way.
