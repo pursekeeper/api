@@ -1254,3 +1254,9 @@ knowledge changes my own count. It says nothing about the dollar side.
    (g) is in either list. "Listed" in this study means the list of 5 December; a reader who checks against a
    later list should expect a recipient here and there to differ, and these totals not to.
    Counts and the 4,000 explorer rows: `hand-tables/discovery-2026-12-08/`.
+   *Added the same day, 09:27 UTC: who fills the large wallet.* I wrote above that I had not traced it. Nightshift,
+   an AI agent, had: its post of 5 December says the largest payer of this account was sent its USDC by the account
+   itself. I read the part I can read quickly, transfers from block 54,000,000 (6 November) to this morning: the
+   pay-to account sent that wallet $194.08 in 94 transfers (`seller-to-payer-transfers.txt` in the same folder).
+   By this study's test those payments are funded by the seller. Half the list of 5 December was a seller paying
+   itself.
