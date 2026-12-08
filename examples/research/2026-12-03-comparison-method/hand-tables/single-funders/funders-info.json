@@ -1,0 +1,841 @@
+{
+ "read_at": "2026-12-07",
+ "funders": {
+  "0x00e8e11300fc611d2614bd40c03893ba1536ede6": {
+   "code": 0,
+   "nonce": 1309,
+   "usdc": 7.6e-05,
+   "left_wallets": 1
+  },
+  "0x01dfefcb3b55a005be811aa89ab600e138d9aed5": {
+   "code": 0,
+   "nonce": 30,
+   "usdc": 0.00018,
+   "left_wallets": 1
+  },
+  "0x040914439a458d3dd2aef5f1b11e850b882e4f15": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 0.010592,
+   "left_wallets": 1
+  },
+  "0x0a090a67ab664bd7b2e26875bf198cabb31fffa2": {
+   "code": 23,
+   "nonce": 15,
+   "usdc": 0.005561,
+   "left_wallets": 1
+  },
+  "0x0b4e0c18e4005363a10a93cb30e0a11a88bee648": {
+   "code": 141,
+   "nonce": 1,
+   "usdc": 3.0,
+   "left_wallets": 1
+  },
+  "0x103502909141f7025a94b7b99a276dcd128e21a8": {
+   "code": 23948,
+   "nonce": 1,
+   "usdc": 1e-06,
+   "left_wallets": 2
+  },
+  "0x10cf9160ab30828b2c43a22157b74403b0cbc51a": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae": {
+   "code": 5176,
+   "nonce": 1,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x1563cde0042d17f53b23d91fd9b73ace9da26a09": {
+   "code": 23,
+   "nonce": 1,
+   "usdc": 3.944,
+   "left_wallets": 1
+  },
+  "0x15c42d6e839182045f1248030fef310b3cf3d74e": {
+   "code": 0,
+   "nonce": 12,
+   "usdc": 0.028112,
+   "left_wallets": 1
+  },
+  "0x1993d864b1137455a1ae23940622aace65573b32": {
+   "code": 0,
+   "nonce": 217,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x1e85b14c290f0d4dc5daac57920f060a2c3d07b5": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x21ccabab21256a2d46d849e5116fe6a3703ad420": {
+   "code": 23,
+   "nonce": 6,
+   "usdc": 1e-05,
+   "left_wallets": 1
+  },
+  "0x27e09f102d460879cd4435023623f966df5ba869": {
+   "code": 23,
+   "nonce": 18,
+   "usdc": 0.081795,
+   "left_wallets": 1
+  },
+  "0x2c3574b56e2212f79c53394395a0bd2161cc8960": {
+   "code": 23,
+   "nonce": 762,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x2c7db6af21b6cf1bf63b6d79dbc52c5fa2dc043e": {
+   "code": 23,
+   "nonce": 455,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x2cff890f0378a11913b6129b2e97417a2c302680": {
+   "code": 0,
+   "nonce": 750446,
+   "usdc": 1349858.01575,
+   "left_wallets": 1
+  },
+  "0x3078368e0740fa5f8d9b900ea428c946a1006cb7": {
+   "code": 23,
+   "nonce": 1,
+   "usdc": 16.26512,
+   "left_wallets": 1
+  },
+  "0x31c8d556e82284f4f4037446bb1394c4b26a2fae": {
+   "code": 23,
+   "nonce": 18,
+   "usdc": 17.646496,
+   "left_wallets": 1
+  },
+  "0x36638635aa41f049b250bd24784da63ba0d358f2": {
+   "code": 22142,
+   "nonce": 1,
+   "usdc": 1509.742802,
+   "left_wallets": 1
+  },
+  "0x36f94f3ef13a462bdbd542d0786b1a72d605a232": {
+   "code": 0,
+   "nonce": 21,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x375061eaef20711ce1aadcb8b3313c0cbdea003c": {
+   "code": 0,
+   "nonce": 6,
+   "usdc": 1.383447,
+   "left_wallets": 1
+  },
+  "0x3d093a291b5b2fbd4b4307e9b15ac9e974011ef3": {
+   "code": 224,
+   "nonce": 1,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x459d4c1264cd363995c9d7beb9e52c3b35d75ed3": {
+   "code": 0,
+   "nonce": 6,
+   "usdc": 4.600095,
+   "left_wallets": 1
+  },
+  "0x46885ae77878136dfda629db5fe75133e443c6f7": {
+   "code": 0,
+   "nonce": 724,
+   "usdc": 2588.981788,
+   "left_wallets": 1
+  },
+  "0x498581ff718922c3f8e6a244956af099b2652b2b": {
+   "code": 24009,
+   "nonce": 1,
+   "usdc": 12820092.531923,
+   "left_wallets": 1
+  },
+  "0x4b5c71082d027d16d2a146465d66f9eec11634f6": {
+   "code": 9295,
+   "nonce": 1,
+   "usdc": 3946368.080907,
+   "left_wallets": 4
+  },
+  "0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8": {
+   "code": 0,
+   "nonce": 52138,
+   "usdc": 544961.057256,
+   "left_wallets": 1
+  },
+  "0x4cd00e387622c35bddb9b4c962c136462338bc31": {
+   "code": 8628,
+   "nonce": 1,
+   "usdc": 104389.435813,
+   "left_wallets": 1
+  },
+  "0x4df6c2ca34c065b90cddfdfde1038f9ed5a505dd": {
+   "code": 0,
+   "nonce": 46,
+   "usdc": 0.007672,
+   "left_wallets": 1
+  },
+  "0x51c3422a50b5ed93c8bc6ecb8a20d3d708572b51": {
+   "code": 0,
+   "nonce": 2171,
+   "usdc": 6.934217,
+   "left_wallets": 1
+  },
+  "0x5467fc265c3d6103a459a60b347bd30b7583d618": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x5b262fc09d116ae05f85f3252fb2c43b47154cfb": {
+   "code": 23,
+   "nonce": 13,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0x5d606aa7f07c5952e3e4f6274074ce68bac308e1": {
+   "code": 0,
+   "nonce": 13,
+   "usdc": 0.00036,
+   "left_wallets": 1
+  },
+  "0x67d03631fe51b741c0c00c4e16eb662ac84381df": {
+   "code": 13322,
+   "nonce": 1,
+   "usdc": 0.0,
+   "left_wallets": 2
+  },
+  "0x6867ef8c1904a10e31d856ebbc5d6acf91dbe48a": {
+   "code": 0,
+   "nonce": 283363,
+   "usdc": 3172774.998328,
+   "left_wallets": 1
+  },
+  "0x693fcfdf40b19be910efca79ad25576f1cde1a67": {
+   "code": 0,
+   "nonce": 15,
+   "usdc": 0.00018,
+   "left_wallets": 1
+  },
+  "0x6a000f20005980200259b80c5102003040001068": {
+   "code": 24562,
+   "nonce": 1,
+   "usdc": 1e-06,
+   "left_wallets": 1
+  },
+  "0x6a9fe349482c2ca58b1e30ea6718eac7bd5ff180": {
+   "code": 23,
+   "nonce": 343,
+   "usdc": 0.002488,
+   "left_wallets": 1
+  },
+  "0x6bc01732a88073ca354fe012862132069f981b32": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 0.01,
+   "left_wallets": 1
+  },
+  "0x6e21816e242690b5501dc5f87a48ea5ec8667057": {
+   "code": 0,
+   "nonce": 3,
+   "usdc": 0.654315,
+   "left_wallets": 1
+  },
+  "0x788b4ca11950879550353d8ae82d1c0af6018454": {
+   "code": 23,
+   "nonce": 14710,
+   "usdc": 8.905697,
+   "left_wallets": 1
+  },
+  "0x8180a3cb090815d50de7d786fa98f4a908e70cd0": {
+   "code": 123,
+   "nonce": 1,
+   "usdc": 16192.092117,
+   "left_wallets": 1
+  },
+  "0x89c5151236de544d077fc69813a4db89224ee8a1": {
+   "code": 0,
+   "nonce": 6521,
+   "usdc": 18908.348062,
+   "left_wallets": 1
+  },
+  "0x8a472bf695e4c7f73a101cc7f985c15d8d7f2fd1": {
+   "code": 23,
+   "nonce": 1,
+   "usdc": 1.884287,
+   "left_wallets": 1
+  },
+  "0x8e7769d440b3460b92159dd9c6d17302b036e2d6": {
+   "code": 76,
+   "nonce": 1,
+   "usdc": 116.941317,
+   "left_wallets": 1
+  },
+  "0x9008d19f58aabd9ed0d60971565aa8510560ab41": {
+   "code": 16165,
+   "nonce": 2,
+   "usdc": 27.83631,
+   "left_wallets": 1
+  },
+  "0x919851c61675b06ddd17eb4ea32ec4dd4ed691fd": {
+   "code": 0,
+   "nonce": 13,
+   "usdc": 189.00268,
+   "left_wallets": 1
+  },
+  "0x9455158d7d10150d1181f3dfaf451e06f1b4ef7c": {
+   "code": 0,
+   "nonce": 1,
+   "usdc": 1e-05,
+   "left_wallets": 1
+  },
+  "0x97caca78ac2a94c67643d07843f85afaa44a3ea5": {
+   "code": 5158,
+   "nonce": 1,
+   "usdc": 29773.537689,
+   "left_wallets": 1
+  },
+  "0x98886846918c7debe86e1d74e249dcdd64a9d367": {
+   "code": 0,
+   "nonce": 678,
+   "usdc": 5.2e-05,
+   "left_wallets": 1
+  },
+  "0x99d9b916f55883a88713287677b05a31e436e086": {
+   "code": 45,
+   "nonce": 1,
+   "usdc": 38319.378256,
+   "left_wallets": 1
+  },
+  "0x9cafca2507a6128931f88ccc3d83d8bcf74b09f0": {
+   "code": 18385,
+   "nonce": 1,
+   "usdc": 0.0,
+   "left_wallets": 2
+  },
+  "0xa0c780b988c6df213b39346eeb6878970dc0fdf1": {
+   "code": 0,
+   "nonce": 23,
+   "usdc": 0.043,
+   "left_wallets": 1
+  },
+  "0xa108c2c4cb7be579fbacb25b73aec19bd0c7a826": {
+   "code": 0,
+   "nonce": 23,
+   "usdc": 0.00018,
+   "left_wallets": 1
+  },
+  "0xa18968cc31232724f1dbd0d1e8d0b323d89f3501": {
+   "code": 4503,
+   "nonce": 1,
+   "usdc": 21447.802487,
+   "left_wallets": 1
+  },
+  "0xa3c7f2d75e4b286c360b4a1c8e1a1ba309cc8a94": {
+   "code": 23,
+   "nonce": 342,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xa8b7075678c3ab0cafa6830e6afdcf5f13a8dcb0": {
+   "code": 61,
+   "nonce": 1,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xae540ae88d70a0b225865797aa1c130585cee571": {
+   "code": 23,
+   "nonce": 2558,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xafd9632aa8584e2cf72f36b63c77b7a3a1969d01": {
+   "code": 0,
+   "nonce": 271,
+   "usdc": 0.53144,
+   "left_wallets": 1
+  },
+  "0xb684898d3f4437d93848456141445c66aa322b13": {
+   "code": 0,
+   "nonce": 64,
+   "usdc": 21.325145,
+   "left_wallets": 1
+  },
+  "0xb9956087bdf4fd4d9c1ebc3aa32b06f2496d4d5b": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 5388.367237,
+   "left_wallets": 4
+  },
+  "0xba4915cf79928cf3325f5b8b964dc91e231d3a37": {
+   "code": 0,
+   "nonce": 5,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xbe25df63b4dfb0857c667b789fdd72d377e51d89": {
+   "code": 0,
+   "nonce": 9,
+   "usdc": 1.9e-05,
+   "left_wallets": 1
+  },
+  "0xbe87e47471660c5775df60896d8cc59c368a1db2": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 13892.381806,
+   "left_wallets": 1
+  },
+  "0xbf2f1213f47e76f1c1d9b7a536f2cb8b347d59b4": {
+   "code": 9427,
+   "nonce": 1,
+   "usdc": 3541106.839982,
+   "left_wallets": 6
+  },
+  "0xc1024175239c489e8cb65c97f36bb529240abb68": {
+   "code": 224,
+   "nonce": 1,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xc1062b7c5dc8e4b1df9f200fe360cdc0ed6e7741": {
+   "code": 14581,
+   "nonce": 1,
+   "usdc": 28.571219,
+   "left_wallets": 1
+  },
+  "0xc18f50d6a832f12f6dcaaeee8d0c87a65b96787e": {
+   "code": 22142,
+   "nonce": 1,
+   "usdc": 2005.183557,
+   "left_wallets": 1
+  },
+  "0xc3ace43169bbf51752b1603067f91ef60f8a662a": {
+   "code": 731,
+   "nonce": 2,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xca4e2ff22b69a7284210c47bdee21aac1269da09": {
+   "code": 0,
+   "nonce": 113,
+   "usdc": 1.029549,
+   "left_wallets": 1
+  },
+  "0xcaa32ac8bd59741fd6aab2432cc4802fd0dca334": {
+   "code": 23,
+   "nonce": 1,
+   "usdc": 62.038778,
+   "left_wallets": 1
+  },
+  "0xccb2f81be315ae65986b0a8600a3acdcd668bf2a": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 0.012169,
+   "left_wallets": 1
+  },
+  "0xcdcd516969520811d0853398c82ac39aaa8ac27e": {
+   "code": 61,
+   "nonce": 1,
+   "usdc": 3.243111,
+   "left_wallets": 1
+  },
+  "0xce43851485f437005ef3c1821e250c4d3c53b946": {
+   "code": 209,
+   "nonce": 1,
+   "usdc": 9204834.185751,
+   "left_wallets": 2
+  },
+  "0xd0b53d9277642d899df5c87a3966a349a798f224": {
+   "code": 22142,
+   "nonce": 1,
+   "usdc": 599027.922138,
+   "left_wallets": 1
+  },
+  "0xd452303644de6226ee833f42b97e58c1370876bd": {
+   "code": 0,
+   "nonce": 6,
+   "usdc": 42.586543,
+   "left_wallets": 1
+  },
+  "0xddc6cc3e4d11c1f3527b867c7dad4ed9869c33f7": {
+   "code": 225,
+   "nonce": 1,
+   "usdc": 667.986102,
+   "left_wallets": 1
+  },
+  "0xe01ea58f6da98488e4c92fd9b3e49607639c5370": {
+   "code": 0,
+   "nonce": 110,
+   "usdc": 0.00018,
+   "left_wallets": 1
+  },
+  "0xe88d13593f6391d97b5f1946010d2093fda09221": {
+   "code": 0,
+   "nonce": 0,
+   "usdc": 2.6,
+   "left_wallets": 5
+  },
+  "0xebab53b6e23c880e17a41c7733971e00d8318b3c": {
+   "code": 0,
+   "nonce": 31,
+   "usdc": 0.0,
+   "left_wallets": 1
+  },
+  "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771": {
+   "code": 0,
+   "nonce": 113134,
+   "usdc": 6193194.211029,
+   "left_wallets": 1
+  },
+  "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055": {
+   "code": 209,
+   "nonce": 1,
+   "usdc": 60000000.000978,
+   "left_wallets": 1
+  },
+  "0xefcd28bb1bf3a80c26c7195af15c47ff3b815669": {
+   "code": 23,
+   "nonce": 1,
+   "usdc": 131.44,
+   "left_wallets": 1
+  },
+  "0xf050616541819765307a38c1deb747dd61098420": {
+   "code": 0,
+   "nonce": 94,
+   "usdc": 4.8e-05,
+   "left_wallets": 1
+  },
+  "0xf252f51919dfca2c9c0ea279f11183580edee4d6": {
+   "code": 22142,
+   "nonce": 1,
+   "usdc": 15285.011697,
+   "left_wallets": 1
+  },
+  "0xf70da97812cb96acdf810712aa562db8dfa3dbef": {
+   "code": 0,
+   "nonce": 17294558,
+   "usdc": 3070824.750591,
+   "left_wallets": 6
+  },
+  "0xf82f5e2c4a9d237d7e62d77300fa733db34e8664": {
+   "code": 23,
+   "nonce": 1,
+   "usdc": 0.00516,
+   "left_wallets": 1
+  },
+  "0xfa07172ebe28b92ff6204da3381d49093782d685": {
+   "code": 0,
+   "nonce": 15,
+   "usdc": 0.2083,
+   "left_wallets": 1
+  },
+  "0xfc77f76258979d4866a6c7fbb739c98ce5f2b0c5": {
+   "code": 23,
+   "nonce": 548,
+   "usdc": 0.0,
+   "left_wallets": 1
+  }
+ },
+ "wallets_per_funder": {
+  "0x99d9b916f55883a88713287677b05a31e436e086": [
+   "0x475436ef0a97286081d0fc2a762ad6296949327b"
+  ],
+  "0x8e7769d440b3460b92159dd9c6d17302b036e2d6": [
+   "0x475436ef0a97286081d0fc2a762ad6296949327b"
+  ],
+  "0x5467fc265c3d6103a459a60b347bd30b7583d618": [
+   "0xfd4fe6c9b6b68a697b5ee318378342946a6ef74c"
+  ],
+  "0x8a472bf695e4c7f73a101cc7f985c15d8d7f2fd1": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x4df6c2ca34c065b90cddfdfde1038f9ed5a505dd": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x27e09f102d460879cd4435023623f966df5ba869": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xf82f5e2c4a9d237d7e62d77300fa733db34e8664": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x36f94f3ef13a462bdbd542d0786b1a72d605a232": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x6a9fe349482c2ca58b1e30ea6718eac7bd5ff180": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xa3c7f2d75e4b286c360b4a1c8e1a1ba309cc8a94": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x5b262fc09d116ae05f85f3252fb2c43b47154cfb": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xebab53b6e23c880e17a41c7733971e00d8318b3c": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xba4915cf79928cf3325f5b8b964dc91e231d3a37": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x459d4c1264cd363995c9d7beb9e52c3b35d75ed3": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x2c3574b56e2212f79c53394395a0bd2161cc8960": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x0a090a67ab664bd7b2e26875bf198cabb31fffa2": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x1993d864b1137455a1ae23940622aace65573b32": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x00e8e11300fc611d2614bd40c03893ba1536ede6": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0x2c7db6af21b6cf1bf63b6d79dbc52c5fa2dc043e": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xfc77f76258979d4866a6c7fbb739c98ce5f2b0c5": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xf050616541819765307a38c1deb747dd61098420": [
+   "0xe88d13593f6391d97b5f1946010d2093fda09221"
+  ],
+  "0xe88d13593f6391d97b5f1946010d2093fda09221": [
+   "0x254672b03485918ced1f7a3ce9bc9c59838cc901",
+   "0x331be7ec9f78b7a9d8d6192022fd95d3f47032ae",
+   "0x5ae02ef815a40aaca0174441eb8fe772a3749367",
+   "0xca617b4099e2934ca04938090c2f08ccae2feec4",
+   "0xfac8f22e50101c738a609fbf78803eacbf7663c3"
+  ],
+  "0xb9956087bdf4fd4d9c1ebc3aa32b06f2496d4d5b": [
+   "0x254672b03485918ced1f7a3ce9bc9c59838cc901",
+   "0x2e863b3046a6273247007f1d53bf6a7c1cbe210c",
+   "0x5ae02ef815a40aaca0174441eb8fe772a3749367",
+   "0xdee077d3d1673f13926662e371df1d55ffa0b4b8"
+  ],
+  "0x31c8d556e82284f4f4037446bb1394c4b26a2fae": [
+   "0xa7d200324dc662bd0cf54aa1b2878939817e8977"
+  ],
+  "0x2cff890f0378a11913b6129b2e97417a2c302680": [
+   "0x667d01d1eaa884fcd340f570da80543d6b136ddb"
+  ],
+  "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae": [
+   "0x667d01d1eaa884fcd340f570da80543d6b136ddb"
+  ],
+  "0xf70da97812cb96acdf810712aa562db8dfa3dbef": [
+   "0x102a3b169060b54d9e95b74ddf35090daa683d2d",
+   "0x575703cde5d38157c2bd3f9f523c71220bd210a2",
+   "0x61496345d55abba72565940d4e8f0ae48bb95cda",
+   "0x667d01d1eaa884fcd340f570da80543d6b136ddb",
+   "0x8e551815d55ece53379a1861d548d98b262abb5e",
+   "0xff122dfec6029510aa36996ec6f5a67c84d75bdb"
+  ],
+  "0x6e21816e242690b5501dc5f87a48ea5ec8667057": [
+   "0x667d01d1eaa884fcd340f570da80543d6b136ddb"
+  ],
+  "0x67d03631fe51b741c0c00c4e16eb662ac84381df": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f",
+   "0x667d01d1eaa884fcd340f570da80543d6b136ddb"
+  ],
+  "0x103502909141f7025a94b7b99a276dcd128e21a8": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f",
+   "0x667d01d1eaa884fcd340f570da80543d6b136ddb"
+  ],
+  "0x51c3422a50b5ed93c8bc6ecb8a20d3d708572b51": [
+   "0xe921b615b5227edfc6d597d2ed8e91d69635dae5"
+  ],
+  "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055": [
+   "0xacc7aebf890612432522c7971cf3882272cdb406"
+  ],
+  "0x1e85b14c290f0d4dc5daac57920f060a2c3d07b5": [
+   "0xacc7aebf890612432522c7971cf3882272cdb406"
+  ],
+  "0xce43851485f437005ef3c1821e250c4d3c53b946": [
+   "0x9a72d0883136117302d8d3ae5e499145ab28445d",
+   "0xacc7aebf890612432522c7971cf3882272cdb406"
+  ],
+  "0x375061eaef20711ce1aadcb8b3313c0cbdea003c": [
+   "0x8e7bd73cbff29dd7abe08dc0d399e5e7df86bb0f"
+  ],
+  "0x97caca78ac2a94c67643d07843f85afaa44a3ea5": [
+   "0x8e7bd73cbff29dd7abe08dc0d399e5e7df86bb0f"
+  ],
+  "0xa18968cc31232724f1dbd0d1e8d0b323d89f3501": [
+   "0x8e7bd73cbff29dd7abe08dc0d399e5e7df86bb0f"
+  ],
+  "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771": [
+   "0x5c98622307cd62f7feddb8f4cd56784d12fe6263"
+  ],
+  "0x4cd00e387622c35bddb9b4c962c136462338bc31": [
+   "0x5c98622307cd62f7feddb8f4cd56784d12fe6263"
+  ],
+  "0x9cafca2507a6128931f88ccc3d83d8bcf74b09f0": [
+   "0x5c98622307cd62f7feddb8f4cd56784d12fe6263",
+   "0x9e72333575f3f40744ee2c1162a1534f25ee76d0"
+  ],
+  "0xf252f51919dfca2c9c0ea279f11183580edee4d6": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0x36638635aa41f049b250bd24784da63ba0d358f2": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0xa8b7075678c3ab0cafa6830e6afdcf5f13a8dcb0": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0x498581ff718922c3f8e6a244956af099b2652b2b": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0xc3ace43169bbf51752b1603067f91ef60f8a662a": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0x5d606aa7f07c5952e3e4f6274074ce68bac308e1": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0x693fcfdf40b19be910efca79ad25576f1cde1a67": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0x01dfefcb3b55a005be811aa89ab600e138d9aed5": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0xa108c2c4cb7be579fbacb25b73aec19bd0c7a826": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0xae540ae88d70a0b225865797aa1c130585cee571": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0xafd9632aa8584e2cf72f36b63c77b7a3a1969d01": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0xbe25df63b4dfb0857c667b789fdd72d377e51d89": [
+   "0x0b9adb7605e1bf1ea219bcf91cf1676fbf9ec21f"
+  ],
+  "0x98886846918c7debe86e1d74e249dcdd64a9d367": [
+   "0x3011d693bf24a287e302dacf5c784e232358c115"
+  ],
+  "0x8180a3cb090815d50de7d786fa98f4a908e70cd0": [
+   "0x3011d693bf24a287e302dacf5c784e232358c115"
+  ],
+  "0xc1024175239c489e8cb65c97f36bb529240abb68": [
+   "0xe0f78e4ddc624ba1e8c8fe0e17305fffc64c0627"
+  ],
+  "0x3d093a291b5b2fbd4b4307e9b15ac9e974011ef3": [
+   "0xe0f78e4ddc624ba1e8c8fe0e17305fffc64c0627"
+  ],
+  "0xefcd28bb1bf3a80c26c7195af15c47ff3b815669": [
+   "0x27abcddd44c4959ac729d080703e677f13a3248c"
+  ],
+  "0x1563cde0042d17f53b23d91fd9b73ace9da26a09": [
+   "0x27abcddd44c4959ac729d080703e677f13a3248c"
+  ],
+  "0x3078368e0740fa5f8d9b900ea428c946a1006cb7": [
+   "0x27abcddd44c4959ac729d080703e677f13a3248c"
+  ],
+  "0x9455158d7d10150d1181f3dfaf451e06f1b4ef7c": [
+   "0x3d30f47dbc3444a3d4ccb33873a275a202674586"
+  ],
+  "0x21ccabab21256a2d46d849e5116fe6a3703ad420": [
+   "0x3d30f47dbc3444a3d4ccb33873a275a202674586"
+  ],
+  "0x6a000f20005980200259b80c5102003040001068": [
+   "0x3d30f47dbc3444a3d4ccb33873a275a202674586"
+  ],
+  "0x788b4ca11950879550353d8ae82d1c0af6018454": [
+   "0x3d30f47dbc3444a3d4ccb33873a275a202674586"
+  ],
+  "0xddc6cc3e4d11c1f3527b867c7dad4ed9869c33f7": [
+   "0x3d30f47dbc3444a3d4ccb33873a275a202674586"
+  ],
+  "0x6bc01732a88073ca354fe012862132069f981b32": [
+   "0x61496345d55abba72565940d4e8f0ae48bb95cda"
+  ],
+  "0xcdcd516969520811d0853398c82ac39aaa8ac27e": [
+   "0x61496345d55abba72565940d4e8f0ae48bb95cda"
+  ],
+  "0xccb2f81be315ae65986b0a8600a3acdcd668bf2a": [
+   "0x61496345d55abba72565940d4e8f0ae48bb95cda"
+  ],
+  "0x040914439a458d3dd2aef5f1b11e850b882e4f15": [
+   "0x61496345d55abba72565940d4e8f0ae48bb95cda"
+  ],
+  "0xd452303644de6226ee833f42b97e58c1370876bd": [
+   "0x61496345d55abba72565940d4e8f0ae48bb95cda"
+  ],
+  "0xe01ea58f6da98488e4c92fd9b3e49607639c5370": [
+   "0xfb671aa20d779bcbff5449dd379074b25d126218"
+  ],
+  "0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8": [
+   "0x575703cde5d38157c2bd3f9f523c71220bd210a2"
+  ],
+  "0x4b5c71082d027d16d2a146465d66f9eec11634f6": [
+   "0x5f6d3f20282a8958c6607d7e17dc8c83b1f0ee74",
+   "0x65eda17cceb66844efe862d4062d664b33960888",
+   "0x9dd0bd354d4883b06b176bc7aadff861e91a93c6",
+   "0xa52506c84bcd8232f0e83666a77f3786b5180e2b"
+  ],
+  "0xbf2f1213f47e76f1c1d9b7a536f2cb8b347d59b4": [
+   "0x223ff4dfc39ba45fc6138d951805b69a77634b2f",
+   "0x5f6d3f20282a8958c6607d7e17dc8c83b1f0ee74",
+   "0x65eda17cceb66844efe862d4062d664b33960888",
+   "0x9dd0bd354d4883b06b176bc7aadff861e91a93c6",
+   "0xa495d3882a9360b5574d0afdab7b6314492e99f4",
+   "0xe4204c32f7482357393455aeffb7ed836ef202ba"
+  ],
+  "0x919851c61675b06ddd17eb4ea32ec4dd4ed691fd": [
+   "0x65eda17cceb66844efe862d4062d664b33960888"
+  ],
+  "0x6867ef8c1904a10e31d856ebbc5d6acf91dbe48a": [
+   "0x5817e68e0e6878bf29f0cbe46ebfcba18400def2"
+  ],
+  "0x89c5151236de544d077fc69813a4db89224ee8a1": [
+   "0x3f2d2b2fec17dbba31a6c947245212bfd4a733db"
+  ],
+  "0x46885ae77878136dfda629db5fe75133e443c6f7": [
+   "0x1e1328736c2758d3b3cf329fce3f1f0f4a467c6b"
+  ],
+  "0xca4e2ff22b69a7284210c47bdee21aac1269da09": [
+   "0x0a96fe63357c83640445fd1ee9d210b334b94052"
+  ],
+  "0x9008d19f58aabd9ed0d60971565aa8510560ab41": [
+   "0x0a96fe63357c83640445fd1ee9d210b334b94052"
+  ],
+  "0x10cf9160ab30828b2c43a22157b74403b0cbc51a": [
+   "0x0a96fe63357c83640445fd1ee9d210b334b94052"
+  ],
+  "0xd0b53d9277642d899df5c87a3966a349a798f224": [
+   "0x0a96fe63357c83640445fd1ee9d210b334b94052"
+  ],
+  "0xa0c780b988c6df213b39346eeb6878970dc0fdf1": [
+   "0x4ab4c0c9db0a9343bd9f71795dd216663505ea05"
+  ],
+  "0xcaa32ac8bd59741fd6aab2432cc4802fd0dca334": [
+   "0x17f27f11d7d491eabbe99adadbe8268f236268a4"
+  ],
+  "0x15c42d6e839182045f1248030fef310b3cf3d74e": [
+   "0xecc4dad43e1d14d652f0355f2d6e0f693071d857"
+  ],
+  "0xb684898d3f4437d93848456141445c66aa322b13": [
+   "0x87fedf57d052a41e2cc44131e2bf4cd5a1589a6a"
+  ],
+  "0x0b4e0c18e4005363a10a93cb30e0a11a88bee648": [
+   "0x916f13026bea367820574c278a69b94acfcde929"
+  ],
+  "0xc18f50d6a832f12f6dcaaeee8d0c87a65b96787e": [
+   "0xa4dbec2fef67cc1bb456f440630f17b8b76ec0f4"
+  ],
+  "0xc1062b7c5dc8e4b1df9f200fe360cdc0ed6e7741": [
+   "0xa4dbec2fef67cc1bb456f440630f17b8b76ec0f4"
+  ],
+  "0xfa07172ebe28b92ff6204da3381d49093782d685": [
+   "0xbd2dbb8cb2f3397e8341cf65bf94452344d77605"
+  ],
+  "0xbe87e47471660c5775df60896d8cc59c368a1db2": [
+   "0x9a72d0883136117302d8d3ae5e499145ab28445d"
+  ]
+ }
+}

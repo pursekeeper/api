@@ -987,3 +987,53 @@ knowledge changes my own count. It says nothing about the dollar side.
    the table has a `corrections` field with the first checksum, and the second reading was run again. I found this
    by reading the November rows of the second reading. No row of the seven days is affected, and the three rows
    stay in classes that rule them out either way.
+
+24. **2026-12-08, 00:50 UTC. Interim: what the plain accounts behind the remaining sampled wallets sent (entry 21 (f)). Eight of
+   the 51 fund five or more of the week's paying wallets. No class is changed. The early part of the pull is still
+   running, so the counts below can only grow.**
+   (a) *A second source for the later blocks.* The gateway served this filter at about 31 blocks a second: 3.4
+   percent of the 60 days in four hours. The public Base RPC of entry 17 answers log queries only from block
+   54,000,000 (6 November, 18:39 UTC). So blocks 54,000,000 to 65,555,634 (to 3 December, 12:38 UTC) were read
+   there with `hand_trace.py`, 232 calls, complete; blocks 52,164,078 to 53,999,999 stay with the gateway
+   (`run_single_funders_early.sh`) and had been read to block 52,704,578 when this was written. Neither file is
+   used inside the other's range. The cap of 20,000 transfers an account was reached by none of the 51.
+   (b) *The count* (`single_funders.py`, `hand-tables/single-funders/per-funder-interim.json`). Of the 51
+   accounts, 8 sent nothing to any paying wallet of the week, 35 sent to between one and four, and 8 sent to
+   five or more: 527 different wallets between them, 12 of them among the 300 drawn. For 13 of the 35 the one
+   paying wallet they sent to is the payout wallet of entry 13: they paid it, about ten cents each.
+   (c) *The payout wallet of entry 13 and its successor* (0xe88d1359…9221 and 0xb9956087…4d5b). Between them
+   they sent USDC to 456 other paying wallets of the week: $424.36 in 1,030 transfers, the median wallet getting
+   57 cents. For what those 456 then did I pulled everything they sent from block 54,000,000 on
+   (`group_payers.py`, `hand-tables/single-funders/group-payers.json`). In the week: 538 payments, $354.43, to 172
+   recipients. 400 of the wallets paid one recipient, 55 paid two, one paid five. 231 of the payments are ten
+   cents and 42 are $1.329. 22 recipients were each paid by five or more of the wallets and took $220.36. 194 of
+   the payments, $25.59, went to other wallets of the same 456. Nothing went back to the two accounts. Of the 310
+   wallets the successor paid, 290 made a payment afterwards, the median one about four and a half hours later,
+   and what the 310 paid in the week ($320.25) is about what the successor had sent them ($315.22).
+   *What it looks like:* money handed out in sums of under a dollar and passed on once, a third of the time to
+   another wallet that was handed money the same way. One scheme: a single hand, or one app with many users. The
+   chain does not say which and I have no label for either account.
+   (d) *The six others,* each from the same two files:
+   - 0xb684898d…2b13 sent $2.00 to each of 28 wallets between 27 and 30 November; each paid it on within about
+     twenty seconds, 25 of them to one recipient (0x1b2d2140…98b6, $56.00).
+   - 0xd4523036…76bd sent $75.24 to 19 wallets; in the week they made 3,478 payments, $65.67, to 41 recipients,
+     and 17 of the 19 sent $22.78 back to the account that funds them.
+   - 0xbe87e474…1db2 sent $3,159.96 to 7 wallets; since 6 November they sent $13,263.19, of which $11,611.38
+     went back to it. It is also a paying wallet of the week, among the hundred largest.
+   - 0x3078368e…6cb7 and 0xefcd28bb…5669 sent cents (45 transfers, $2.16; 9 transfers, $0.14) to 7 and to 6
+     wallets that are heavy payers: 3,408 payments to 999 recipients and 36,873 payments to 894 recipients in the
+     week. The money these wallets spend is not from these two accounts; the shared small sender is what ties
+     each set together.
+   - 0xca4e2ff2…da09 sent $73.00 to 6 wallets that paid $2.17 in the week.
+   (e) *Reading.* The class stays for all of them, with a hand flag, as in entries 14, 16 and 21: none of the
+   recipients funds these wallets as far as I have read. By the line I wrote in entry 21 (f) before pulling, a
+   funder with five or more of the week's paying wallets among its receivers is one more counted group. The two
+   sets of (c) and (d) differ in kind: in (d) one account plainly runs each set; in (c) the wallets may be
+   separate users of one thing. I count both and say which is which.
+   (f) *The estimate, interim.* Entry 21 left 2,387 wallets with nothing found outside the three counted groups,
+   as a ceiling on separate hands. The 527 are not in those three groups. If every one of them is a wallet with
+   nothing found, 1,860 are left. By the sample: 53 drawn wallets were left with nothing found and no group; 12 of
+   them are among the 527; 41 of 300 is about 1,847, and two of the seven large wallets are themselves the
+   funders of (c) and (d). Both figures are interim and are ceilings: the early blocks are not all read, 13 of the
+   53 drawn wallets have no funder in the 60 days, and 29 funders that are contracts and 10 with a thousand or
+   more transactions were not pulled.
