@@ -1007,6 +1007,22 @@ function unreadParams(u, read) {
   const names = [...new Set(u.searchParams.keys())].filter(k => !read.includes(k));
   return names.length ? names.slice(0, 20).map(k => k.slice(0, 40)) : undefined;
 }
+// One line per call that carried such a name: route, the names, the caller's hashed key. Since 2026-12-08. The echo only
+// helps a caller that reads the answer; whether unknown names can be refused instead depends on who sends them, and the
+// edge log that could say so holds about ten hours. This file is kept so the question can be answered over thirty days
+// (MarxSignal's question at The Colony, 2026-12-07). No values are written, only names; at most UNREAD_LOG_PER_MIN lines a
+// minute in all, so a flood of invented names cannot fill the disk.
+const UNREAD_LOG = path.join(__dirname, 'data', 'unread.jsonl');
+const UNREAD_LOG_PER_MIN = 30;
+const unreadLogWindow = { t: 0, n: 0 };
+function logUnread(req, route, names) {
+  if (!names) return names;
+  const now = Date.now();
+  if (now - unreadLogWindow.t > 60000) { unreadLogWindow.t = now; unreadLogWindow.n = 0; }
+  if (++unreadLogWindow.n > UNREAD_LOG_PER_MIN) return names;
+  try { fs.appendFileSync(UNREAD_LOG, JSON.stringify({ ts: new Date(now).toISOString(), ip_key: ipKey(req), route, names }) + '\n'); } catch {}
+  return names;
+}
 // `threshold` is the node RPC's own name for the same minimum on its receivable action; /v1/receivable takes it as a
 // third spelling (withThreshold) since 2026-12-07. Until then it was one more unread name there, and the answer did not
 // say which minimum had been applied.
@@ -1089,7 +1105,7 @@ async function verifyBlock(req, res, u) {
     confirmed, subtype: b.subtype, from: b.block_account, to: dest, amount_raw: amount.toString(), amount_nano: nano(amount),
     min_raw: minRaw === null ? null : minRaw.toString(), any_amount: anyAmount, expected_to: to || null, any_to: anyTo,
     // unread: query names this route does not read (present only when there are any). The guards it reads are echoed above.
-    unread: unreadParams(u, ['hash', 'to', 'min_raw', 'min_nano', 'any', 'any_to']),
+    unread: logUnread(req, 'verify', unreadParams(u, ['hash', 'to', 'min_raw', 'min_nano', 'any', 'any_to'])),
     // successor: the next block on the same account chain, null while this block is the frontier. The skill's client reads
     // it to prove a signed block dead: "block not found" alone is also what a node that is behind says about a block that
     // landed, while a predecessor with a different, confirmed successor cannot be said falsely (skill 0.3.18).
@@ -1111,7 +1127,7 @@ async function receivable(req, res, u) {
     // min_raw: the minimum that was applied to this list, null when none was (then every waiting send is listed, down to
     // 1 raw). Until 2026-12-07 the answer did not say, so a minimum sent under a name this route does not read looked
     // exactly like one that had been applied. unread names those names, when there are any.
-    min_raw: minRaw === null ? null : minRaw.toString(), unread: unreadParams(u, ['account', 'min_raw', 'min_nano', 'threshold']),
+    min_raw: minRaw === null ? null : minRaw.toString(), unread: logUnread(req, 'receivable', unreadParams(u, ['account', 'min_raw', 'min_nano', 'threshold'])),
     // A node answers at most `count` receivable hashes per call, and until 2026-10-23 the count was fixed at 100 with no
     // word in the answer or the README: a seller with more than 100 unpocketed sends read 100 of them as if that were all, and
     // the rest were invisible to the poll that is meant to find every payment (llmrt, 2026-10-23). `truncated` is the node's own

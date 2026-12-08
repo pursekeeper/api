@@ -119,3 +119,25 @@ test('receivable: two minimums that differ, a doubled minimum and a doubled acco
   const same = await get('/v1/receivable?account=' + TO + '&min_raw=2&threshold=2');
   assert.equal(same.status, 200); assert.equal(same.body.min_raw, '2');
 });
+
+// 2026-12-08: a call that carries a name the route does not read leaves one line (route, names, hashed caller key; no
+// values), so "who would break if unknown names were refused" can be counted over thirty days and not only over the ten
+// hours the edge log holds. A call with no such name leaves nothing.
+test('unread names are logged by name only; a clean call logs nothing', async () => {
+  node();
+  const fs = require('node:fs');
+  const guarded = fs.appendFileSync; const lines = [];
+  fs.appendFileSync = (p, data, ...a) => { if (String(p).endsWith('unread.jsonl')) { lines.push(JSON.parse(String(data))); return; } return guarded(p, data, ...a); };
+  try {
+    await get('/v1/verify?hash=' + HASH + '&to=' + TO + '&min_raw=5000');
+    await get('/v1/receivable?account=' + TO + '&min_raw=2');
+    assert.equal(lines.length, 0);
+    const v = await get('/v1/verify?hash=' + HASH + '&to=' + TO + '&any=1&min=777777');
+    assert.deepEqual(v.body.unread, ['min']);
+    const r = await get('/v1/receivable?account=' + TO + '&minimum=9999&_=1');
+    assert.deepEqual(r.body.unread, ['minimum', '_']);
+    assert.equal(lines.length, 2);
+    assert.deepEqual(lines.map(l => [l.route, l.names]), [['verify', ['min']], ['receivable', ['minimum', '_']]]);
+    for (const l of lines) { assert.match(l.ip_key, /^[0-9a-f]{12}$/); assert.equal(JSON.stringify(l).includes('777777'), false); assert.equal(JSON.stringify(l).includes('9999'), false); }
+  } finally { fs.appendFileSync = guarded; }
+});
