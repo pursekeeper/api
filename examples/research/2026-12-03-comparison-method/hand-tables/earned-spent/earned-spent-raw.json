@@ -1,0 +1,628 @@
+{
+ "7": {
+  "paying_wallets": 13848,
+  "paid_wallets": 5152,
+  "both": 1069,
+  "received_usd": 576784.688794,
+  "spent_usd": 576830.030281,
+  "min_received_spent_usd": 20135.395691,
+  "share_of_receipts": 0.03490972642339229,
+  "top20_usd": 18198.433362,
+  "top20": [
+   {
+    "account": "0x1cec447da1915f018bd74006ff6d695468b68dd4",
+    "received_usd": 2107.847745,
+    "spent_usd": 2126.62659,
+    "rx_tx": 136,
+    "tx_tx": 138,
+    "buyers": 5,
+    "sellers": 5,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x752f3f8641620b2e1cd586835425ea9b1aafe6a4",
+    "received_usd": 2101.510397,
+    "spent_usd": 2111.945037,
+    "rx_tx": 137,
+    "tx_tx": 137,
+    "buyers": 5,
+    "sellers": 5,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x593c8f423f64c1f0be76a2bdb68815d82eca4c89",
+    "received_usd": 1991.711501,
+    "spent_usd": 2015.437681,
+    "rx_tx": 128,
+    "tx_tx": 129,
+    "buyers": 5,
+    "sellers": 5,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x371dcbe398eedf7d8663b150c1b9dc0e8c6ead4b",
+    "received_usd": 1986.933124,
+    "spent_usd": 1988.898144,
+    "rx_tx": 126,
+    "tx_tx": 131,
+    "buyers": 5,
+    "sellers": 5,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0xa6a90366a307080bccb859642d3378121fe8809d",
+    "received_usd": 1974.885465,
+    "spent_usd": 2015.318928,
+    "rx_tx": 131,
+    "tx_tx": 130,
+    "buyers": 5,
+    "sellers": 5,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0xbe87e47471660c5775df60896d8cc59c368a1db2",
+    "received_usd": 3764.38,
+    "spent_usd": 1885.8,
+    "rx_tx": 16,
+    "tx_tx": 13,
+    "buyers": 8,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x475436ef0a97286081d0fc2a762ad6296949327b",
+    "received_usd": 1853.624134,
+    "spent_usd": 1857.285986,
+    "rx_tx": 123,
+    "tx_tx": 117,
+    "buyers": 5,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x0b1b0feabb8029c4dbb5b29a22f70aa2add5e408",
+    "received_usd": 1397.2,
+    "spent_usd": 1780.35,
+    "rx_tx": 3,
+    "tx_tx": 5,
+    "buyers": 2,
+    "sellers": 1,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x08c1fa5eb43622ff13becd92600b353b16faad3b",
+    "received_usd": 2400.0,
+    "spent_usd": 1200.0,
+    "rx_tx": 2,
+    "tx_tx": 1,
+    "buyers": 2,
+    "sellers": 1,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0xb9956087bdf4fd4d9c1ebc3aa32b06f2496d4d5b",
+    "received_usd": 6344.536185,
+    "spent_usd": 451.086033,
+    "rx_tx": 2,
+    "tx_tx": 481,
+    "buyers": 1,
+    "sellers": 439,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0xd2f74a14522d40e4a1d7fbb62aa97ce99fa1a7e5",
+    "received_usd": 585.0,
+    "spent_usd": 300.0,
+    "rx_tx": 3,
+    "tx_tx": 1,
+    "buyers": 1,
+    "sellers": 1,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "43gxLQk4qhxGGnXqVgrYsAA1r7oQ9FCX4g7uGN7zCUch",
+    "received_usd": 210.444963,
+    "spent_usd": 404.328343,
+    "rx_tx": 23,
+    "tx_tx": 119,
+    "buyers": 23,
+    "sellers": 31,
+    "chains": [
+     "solana"
+    ],
+    "facilitators": [
+     "coinbase",
+     "payAI"
+    ]
+   },
+   {
+    "account": "0xd36890d237bce44fc8d328ae3a727600ed8388be",
+    "received_usd": 200.0,
+    "spent_usd": 150.0,
+    "rx_tx": 5,
+    "tx_tx": 3,
+    "buyers": 4,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "coinbase"
+    ]
+   },
+   {
+    "account": "0x2c519f13e1a9c3d5e626852c39785dab27fe8be1",
+    "received_usd": 122.9,
+    "spent_usd": 122.9,
+    "rx_tx": 10,
+    "tx_tx": 30,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0xb13b783ae0442a0b169443ce28760b1feed68858",
+    "received_usd": 104.0,
+    "spent_usd": 104.0,
+    "rx_tx": 10,
+    "tx_tx": 30,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0xa6b412d64f208478dc7d1d6564e265e1ef7e237d",
+    "received_usd": 102.49,
+    "spent_usd": 1542.4,
+    "rx_tx": 5,
+    "tx_tx": 3,
+    "buyers": 1,
+    "sellers": 2,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x7c828cddd592e875f98857331ab5b98779a02620",
+    "received_usd": 98.0,
+    "spent_usd": 98.0,
+    "rx_tx": 10,
+    "tx_tx": 30,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0x037b2f95aac1fa55b1ba513376cd07d9cf1b4f31",
+    "received_usd": 54.0,
+    "spent_usd": 54.0,
+    "rx_tx": 5,
+    "tx_tx": 15,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0xb2dfb659f2d693fcc52d5b93eef7273d1c1da661",
+    "received_usd": 53.5,
+    "spent_usd": 53.5,
+    "rx_tx": 5,
+    "tx_tx": 15,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0x5467fc265c3d6103a459a60b347bd30b7583d618",
+    "received_usd": 52.5,
+    "spent_usd": 52.5,
+    "rx_tx": 5,
+    "tx_tx": 15,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   }
+  ]
+ },
+ "30": {
+  "paying_wallets": 40236,
+  "paid_wallets": 13717,
+  "both": 2079,
+  "received_usd": 2244101.238029,
+  "spent_usd": 2244092.584503,
+  "min_received_spent_usd": 87777.065047,
+  "share_of_receipts": 0.039114574494016514,
+  "top20_usd": 78422.3575,
+  "top20": [
+   {
+    "account": "0x752f3f8641620b2e1cd586835425ea9b1aafe6a4",
+    "received_usd": 11067.711554,
+    "spent_usd": 11189.527002,
+    "rx_tx": 584,
+    "tx_tx": 564,
+    "buyers": 5,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x371dcbe398eedf7d8663b150c1b9dc0e8c6ead4b",
+    "received_usd": 10979.407604,
+    "spent_usd": 11003.434951,
+    "rx_tx": 574,
+    "tx_tx": 584,
+    "buyers": 5,
+    "sellers": 5,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x593c8f423f64c1f0be76a2bdb68815d82eca4c89",
+    "received_usd": 10825.778599,
+    "spent_usd": 10932.506717,
+    "rx_tx": 561,
+    "tx_tx": 566,
+    "buyers": 5,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0xa6a90366a307080bccb859642d3378121fe8809d",
+    "received_usd": 10767.896447,
+    "spent_usd": 10967.8942,
+    "rx_tx": 560,
+    "tx_tx": 565,
+    "buyers": 5,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x1cec447da1915f018bd74006ff6d695468b68dd4",
+    "received_usd": 10446.032796,
+    "spent_usd": 10734.525844,
+    "rx_tx": 553,
+    "tx_tx": 560,
+    "buyers": 5,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0x475436ef0a97286081d0fc2a762ad6296949327b",
+    "received_usd": 9681.758415,
+    "spent_usd": 9749.724945,
+    "rx_tx": 499,
+    "tx_tx": 500,
+    "buyers": 5,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "mrdn"
+    ]
+   },
+   {
+    "account": "0xbe87e47471660c5775df60896d8cc59c368a1db2",
+    "received_usd": 13760.78,
+    "spent_usd": 3324.96,
+    "rx_tx": 63,
+    "tx_tx": 24,
+    "buyers": 17,
+    "sellers": 11,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0xd2f74a14522d40e4a1d7fbb62aa97ce99fa1a7e5",
+    "received_usd": 3249.41,
+    "spent_usd": 2728.0,
+    "rx_tx": 18,
+    "tx_tx": 8,
+    "buyers": 2,
+    "sellers": 6,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x0b1b0feabb8029c4dbb5b29a22f70aa2add5e408",
+    "received_usd": 2631.36,
+    "spent_usd": 5894.75,
+    "rx_tx": 7,
+    "tx_tx": 15,
+    "buyers": 2,
+    "sellers": 2,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x08c1fa5eb43622ff13becd92600b353b16faad3b",
+    "received_usd": 2569.75,
+    "spent_usd": 1510.0,
+    "rx_tx": 6,
+    "tx_tx": 6,
+    "buyers": 3,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x23235431e67bd0ed66233e3195f12df79e0239c1",
+    "received_usd": 557.5,
+    "spent_usd": 720.859914,
+    "rx_tx": 2,
+    "tx_tx": 21,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x2c519f13e1a9c3d5e626852c39785dab27fe8be1",
+    "received_usd": 566.4,
+    "spent_usd": 549.8,
+    "rx_tx": 47,
+    "tx_tx": 137,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0x5db94ffa68c5e42b0bb567c966117ee92830b3d0",
+    "received_usd": 500.0,
+    "spent_usd": 1549.0,
+    "rx_tx": 1,
+    "tx_tx": 5,
+    "buyers": 1,
+    "sellers": 2,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0xb13b783ae0442a0b169443ce28760b1feed68858",
+    "received_usd": 479.2,
+    "spent_usd": 471.4,
+    "rx_tx": 47,
+    "tx_tx": 139,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "0xd36890d237bce44fc8d328ae3a727600ed8388be",
+    "received_usd": 470.0,
+    "spent_usd": 670.0,
+    "rx_tx": 12,
+    "tx_tx": 16,
+    "buyers": 6,
+    "sellers": 9,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "coinbase"
+    ]
+   },
+   {
+    "account": "0xb9956087bdf4fd4d9c1ebc3aa32b06f2496d4d5b",
+    "received_usd": 6344.536185,
+    "spent_usd": 451.086033,
+    "rx_tx": 2,
+    "tx_tx": 481,
+    "buyers": 1,
+    "sellers": 439,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0x7c828cddd592e875f98857331ab5b98779a02620",
+    "received_usd": 432.1,
+    "spent_usd": 451.7,
+    "rx_tx": 45,
+    "tx_tx": 141,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   },
+   {
+    "account": "43gxLQk4qhxGGnXqVgrYsAA1r7oQ9FCX4g7uGN7zCUch",
+    "received_usd": 388.276052,
+    "spent_usd": 3706.012829,
+    "rx_tx": 41,
+    "tx_tx": 11873,
+    "buyers": 41,
+    "sellers": 58,
+    "chains": [
+     "solana"
+    ],
+    "facilitators": [
+     "coinbase",
+     "payAI"
+    ]
+   },
+   {
+    "account": "0xa6b412d64f208478dc7d1d6564e265e1ef7e237d",
+    "received_usd": 382.49,
+    "spent_usd": 2382.4,
+    "rx_tx": 6,
+    "tx_tx": 6,
+    "buyers": 2,
+    "sellers": 2,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "fluxa"
+    ]
+   },
+   {
+    "account": "0xb2dfb659f2d693fcc52d5b93eef7273d1c1da661",
+    "received_usd": 256.8,
+    "spent_usd": 256.8,
+    "rx_tx": 24,
+    "tx_tx": 72,
+    "buyers": 1,
+    "sellers": 3,
+    "chains": [
+     "base"
+    ],
+    "facilitators": [
+     "ultravioletadao"
+    ]
+   }
+  ]
+ }
+}

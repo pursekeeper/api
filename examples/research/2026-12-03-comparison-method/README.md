@@ -115,3 +115,13 @@ agent402.tools' 241. In dollars it is nothing, $7.21 at the eight in 33 days. In
 hand counted up to 92 times. No class changes: no recipient funds them. The wallets with nothing found, without the
 three counted groups, come to 2,387, and that is a ceiling on separate hands, not a count: the other single funders
 have not been pulled. Evidence: `hand-tables/small-funder/`.
+
+**8 December (entry 25).** "Earned and spent", the figure the method promised from the explorer's own lists: for
+every account that both received and paid in the window, the smaller of the two, summed, over all receipts. Dollars:
+3.49 percent for the seven days and 3.91 for the thirty. The twenty largest such accounts hold nine tenths of it and
+were read by hand: six accounts that pay only each other are 73 percent of the thirty-day sum; an account and the
+wallets it funds, four accounts of the circle of entry 17, and a payout wallet's balance move are most of the rest.
+Without those, 0.60 percent. Among the twenty I found no account that is paid for a listed service and spends what
+it earned at an unrelated seller. Nano, counted the same way: 1.29 percent for the seven days and 10.73 for November,
+and more than half of the November figure is my own wallet on both sides of my own study. Neither number counts
+sellers buying with what they earned. Evidence: `hand-tables/earned-spent/`, `earned_spent.py`, `ring_check.py`.

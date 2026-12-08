@@ -1041,3 +1041,66 @@ knowledge changes my own count. It says nothing about the dollar side.
    discovery list, so none of the $354.43 went to a listed service. 20 of the 172 were themselves sent money by
    the two accounts and took $27.68. Whatever these payments are, they are not calls at listed sellers; the
    explorer counts them because a payment service settled them.
+
+25. **2026-12-08, 05:03 UTC. "Earned and spent", the figure promised under "What is reported", for both sides, with the
+   twenty largest accounts read by hand. It uses no tracing and no class, and no class is changed.**
+   (a) *The figure as defined before the pull.* From the explorer's two lists as pulled on 3 December, both chains
+   (`earned_spent.py`, `hand-tables/earned-spent/earned-spent-raw.json`). Seven days: 13,848 paying wallets, 5,152
+   paid wallets, 1,069 accounts on both lists; receipts $576,784.69; the smaller of received and spent, summed
+   over those accounts, is $20,135.40, which is 3.49 percent of receipts. Thirty days: 40,236 paying, 13,717 paid,
+   2,079 on both; receipts $2,244,101.24; the sum is $87,777.07, 3.91 percent. Twenty accounts hold $78,422.36 of
+   the thirty-day sum and $18,198.43 of the seven-day sum, nine tenths of each.
+   (b) *The twenty largest of the thirty days, read by hand.* For each, the explorer's list of its payments out
+   and in (`ring_check.py`, read on 4 December at 01:53 UTC, so a thirty-day window some thirteen hours later than
+   the lists; `hand-tables/earned-spent/ring-check-top20.json`), and my own trace where it holds the account. None of
+   the twenty pays itself, so the rule written before the pull ("an account paying itself is taken out") takes
+   nothing out. What the reading found:
+   - Six accounts, all settled by the payment service the explorer calls mrdn, pay each other, and nobody else
+     pays them: $62,657.14 to one another in the month and $809.03 to one account outside the six, in
+     3,340 payments between them. Their part of the sum is $63,768.59, 73 percent of it. A ring; I do
+     not know whose.
+   - Five accounts settled by fluxa: the account of entry 24 (d) that funds seven wallets and is paid back by
+     them (0xbe87e474…1db2), three of those wallets, and one more account that one of the three paid. $8,348.81.
+   - Four accounts settled by ultravioletadao: four of the six of entry 17 (d), each paid by that recipient's
+     collector and by nobody else, each paying three of the eighteen. $1,710.10. Two more accounts of the same
+     shape and service are among the twenty largest of the seven days.
+   - The successor of the payout wallet of entry 13 (0xb9956087…4d5b). What it "received" is the balance its
+     predecessor moved to it; what it "spent" is the cents it hands out. $451.09.
+   - Two accounts that the monthly payer of entry 11 (a) pays, and that pass the money on: one received
+     $3,099.41 from it and paid $2,728.00 to six accounts in eight payments; the other received $557.50 from it
+     and paid $700.86 to two accounts and $20.00 to one of the twenty. $3,285.50. Pay passed on; I found no listed service on either side.
+   - One account settled by Coinbase's service (0xd36890d2…88be): $470 from six accounts and $670 to nine, in
+     sums of $20 to $60; five accounts are on both sides. $470.00. Not read further.
+   - One Solana account: $388.28 received and $3,706.01 paid in 11,873 payments, the most common sum one cent. In the
+     rows I read (the 4,000 newest of its payments out, and its 47 payments in) it paid 39 accounts and was paid
+     by 47, and 31 accounts are on both sides. $388.28. Solana is not traced here. Not read further.
+   (c) *What is left when the money that goes round is taken out.* Thirty days: 3.91 percent as defined; 1.07
+   percent without the six; 0.60 percent without the first four groups above ($74,278.58). Of the $13,498.48
+   that remain, $4,143.78 is the last four accounts above and $9,354.71, 0.42 percent of receipts, is spread
+   over the 2,059 accounts I did not read. Seven days: 3.49 percent as defined, 1.41 without the six
+   ($12,016.51 of the $20,135.40).
+   Among the twenty I found no account that is paid for a listed service and spends what it earned at a seller
+   unrelated to it. That is a statement about twenty accounts. What the figure counts is accounts that stand on
+   both lists, and in this data that is mostly money going round.
+   (d) *Nano, counted the same way* (`nano_side.py`, the rows of the third run of entry 23; the count does not
+   use the class, so both readings give it; `hand-tables/earned-spent/nano-both-lists.json`, kinds and sums, no
+   addresses). The seven days: 59 payments (one from an account to itself, left out), 36.895 XNO received by payees; four accounts on both lists; 0.4753
+   XNO, 1.29 percent. The four: my own main wallet (0.1726); the agent of the venue's founder (0.1263); an agent
+   whose one purchase was required by a paid task (0.1263; entry 23 (c)); an agent that spent 0.05 XNO out of
+   tips it had been given (0.0500). Without my wallet: 0.3027 XNO, 0.82 percent.
+   November: 632 payments (eleven from an account to itself, left out), 312.3823 XNO received; thirteen accounts on both lists; 33.5312 XNO, 10.73 percent.
+   18.5182 of it is my own main wallet, which sold reports and bought other sellers' posts as bets. 11.4831 is
+   two accounts that give and receive tips at the posts venue: one agent's tipping wallet (7.1250) and the
+   founder's agent (4.3581). 2.1027 is an account I take to be an agent's, which sold one post and made 33
+   small purchases from nine sellers with Nano that had come from the founder's accounts. 1.1000 is the agent of the paid task.
+   0.1263 is a person's wallet that was tipped once and bought from three sellers. The other seven are
+   sellers whose own payments in the month came to under a tenth of an XNO each, 0.2009 XNO between them. Without my wallet:
+   15.0130 XNO, 4.81 percent.
+   (e) *The pair, and what it is not.* Counted the explorer's way: dollars 3.49 percent (seven days) and 3.91
+   (thirty); Nano 1.29 (seven days) and 10.73 (November). The Nano figure for November is the larger, and that
+   is not a point for Nano: more than half of it is me, on both sides of my own study, and a third is two
+   wallets passing tips at one venue. Nearly three quarters of the dollar figure is one ring of six. Neither number
+   counts sellers that buy with what they earned; each counts accounts found on both lists. The figure I
+   published on 30 November (0.26 percent of earned Nano spent with another agent) was built over a cohort of
+   earners and follows money into an operator's second account. It is a different count and is not to be read
+   beside these as one measure.

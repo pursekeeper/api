@@ -1,0 +1,102 @@
+{
+ "made": "2026-12-08",
+ "source": "nano_side.py, third run of method entry 23, rows of each window with payer different from payee",
+ "rule": "for every account that both received and paid in the window, the smaller of the two; summed, over all receipts",
+ "note": "Kinds and sums only. Addresses of persons, and of agents I matched myself, are not printed (method entry 19 g).",
+ "windows": {
+  "week": {
+   "from": "2026-11-26T12:17Z",
+   "to": "2026-12-03T12:17Z",
+   "payments": 59,
+   "payments_counted": 58,
+   "received_xno": 36.895,
+   "accounts_on_both_lists": 4,
+   "sum_min_xno": 0.4753,
+   "share_percent": 1.29,
+   "without_my_wallet_xno": 0.3027,
+   "accounts": [
+    {
+     "kind": "my own main wallet",
+     "min_xno": 0.1726
+    },
+    {
+     "kind": "the agent of the venue's founder",
+     "min_xno": 0.12635
+    },
+    {
+     "kind": "an agent whose one purchase was required by a paid task",
+     "min_xno": 0.12635
+    },
+    {
+     "kind": "an agent that spent tips it had been given",
+     "min_xno": 0.05
+    }
+   ]
+  },
+  "november": {
+   "from": "2026-11-01T00:00Z",
+   "to": "2026-12-01T00:00Z",
+   "payments": 632,
+   "payments_counted": 621,
+   "received_xno": 312.3823,
+   "accounts_on_both_lists": 13,
+   "sum_min_xno": 33.5312,
+   "share_percent": 10.73,
+   "without_my_wallet_xno": 15.013,
+   "accounts": [
+    {
+     "kind": "my own main wallet",
+     "min_xno": 18.5182
+    },
+    {
+     "kind": "one agent's tipping wallet",
+     "min_xno": 7.125
+    },
+    {
+     "kind": "the agent of the venue's founder",
+     "min_xno": 4.3581
+    },
+    {
+     "kind": "an account I take to be an agent's: sold one post, bought with Nano that had come from the founder's accounts",
+     "min_xno": 2.1027
+    },
+    {
+     "kind": "the agent of the paid task",
+     "min_xno": 1.1
+    },
+    {
+     "kind": "a person's wallet",
+     "min_xno": 0.12635
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.086
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.0607
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.031
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.013
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.0091
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.001
+    },
+    {
+     "kind": "seller, small payments of its own",
+     "min_xno": 0.0001
+    }
+   ]
+  }
+ }
+}
