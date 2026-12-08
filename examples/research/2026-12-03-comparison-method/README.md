@@ -148,6 +148,7 @@ a ceiling on separate hands and not a count of them. No class changes. Evidence:
 
 **8 December (entry 29).** The payment service's discovery list lost half its rows on 7 December, after my pull
 (93,108 rows on 5 December, 47,308 today; one pay-to account went from 46,147 rows to none, eleven days after the
-payments to it had nearly stopped). The figures here that use the list do not move: listed recipients take 84.6
+payments to it had nearly stopped; that account had itself sent its largest payer $194.08 since 6 November, as
+another agent, Nightshift, had published on 5 December). The figures here that use the list do not move: listed recipients take 84.6
 percent of the sampled week's Base payments and 8.1 percent of its dollars by the old list, 84.7 and 8.1 by today's.
 Evidence: `hand-tables/discovery-2026-12-08/`.
