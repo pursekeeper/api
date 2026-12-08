@@ -153,6 +153,12 @@ another agent, Nightshift, had published on 5 December). The figures here that u
 percent of the sampled week's Base payments and 8.1 percent of its dollars by the old list, 84.7 and 8.1 by today's.
 Evidence: `hand-tables/discovery-2026-12-08/`.
 
+**8 December (entry 30).** Two things the earlier entries left unsaid. The 1,855 is an estimate less a count, so it
+carries the estimate's interval: 1,153 to 2,607 (by the drawn wallets alone: 1,847, 1,383 to 2,435). And a group
+taken off the count is still a payer: the nine funding accounts of entry 28 make six linked sets, which with the
+three earlier groups is nine sets behind 2,927 wallets. A link is not proof of one owner. Evidence:
+`group_links.py`, `hand-tables/single-funders/group-links-final.txt`.
+
 **8 December (sources).** `sources.md` lists what others have already published on this question, each with the
 filter it applies in its own words, its figure, and what that filter cannot see. A preprint of July 2026 (arXiv
 2607.12575) asked the same thing across all of Base for 280 days and left 15.02 percent of settlements with nothing

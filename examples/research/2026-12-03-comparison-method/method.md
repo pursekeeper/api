@@ -1260,3 +1260,32 @@ knowledge changes my own count. It says nothing about the dollar side.
    pay-to account sent that wallet $194.08 in 94 transfers (`seller-to-payer-transfers.txt` in the same folder).
    By this study's test those payments are funded by the seller. Half the list of 5 December was a seller paying
    itself.
+
+30. **2026-12-08, 17:56 UTC. Two things the entries above left unsaid about the 1,855: its interval, and the
+   payers behind the groups. No class is changed and nothing is classified again.**
+   (a) *The interval.* Entries 21, 24 and 28 print 2,387, 1,860 and 1,855 as "at most" with no interval. Each is
+   an estimate less a count. The estimate is the 4,782 wallets with nothing found of entry 15 (4,080 to 5,534: a
+   95 percent Wilson interval on 106 of 300 drawn wallets, sampling only). The count is the 2,927 wallets in
+   counted groups (695 + 1,608 + 92 + 532). So 1,855 carries the estimate's interval: 1,153 to 2,607. The other
+   road of entry 28 (e) has its own. 41 of the 300 drawn wallets are left, and by the same formula that is 1,847
+   of the 13,514 wallets outside the hundred largest, 1,383 to 2,435. The two roads agree. The second interval is
+   narrower because it does not carry the sampling error of wallets that were afterwards counted. The write-up
+   prints the first and names the second. "At most" in those entries meant that every wallet left is taken as a
+   separate payer, the most it can be. It did not mean the figure is free of sampling error, and the interval
+   should have stood beside it each time.
+   (b) *What is in the 1,855.* Seven of them are the wallets among the hundred largest with nothing found, read
+   one by one in entries 11, 13 and 26. None of the seven is in a counted group. One is the payout wallet of
+   entry 13 itself, which is a funding account and not a buyer. The other 1,848 are the estimate from the draw
+   (4,775 less 2,927).
+   (c) *A group is a payer, not nothing.* Taking a group's wallets off the count does not take its owner off.
+   `group_links.py` (new; run on `hand-tables/single-funders/per-funder-final.json`, output
+   `group-links-final.txt` beside it) puts two funding accounts in one set when they fund a wallet in common, or
+   when one of them is itself a paying wallet the other funded. The nine accounts of entry 28 make six sets: the
+   payout wallet with its successor (457 wallets: the 456 of entry 28 (c) and the successor itself; 234 funded by
+   both); 0xb684898d…2b13 (29); 0xd4523036…76bd with 0x6bc01732…1b32 (20; four funded by both, and the second is
+   a wallet of the first); 0x3078368e…6cb7 with 0xefcd28bb…5669 (12; three funded by both); 0xbe87e474…1db2 (8);
+   0xca4e2ff2…da09 (6). 457 + 29 + 20 + 12 + 8 + 6 = 532. With the three groups of entries 14, 16 and 21 that is
+   nine sets behind 2,927 wallets, so nine payers if each set has one owner. The chain does not show that. A link
+   is not proof of one owner, and two sets with no link may still be one. So among the week's wallets with
+   nothing found, the candidates for separate payers are about 1,855 wallets and nine sets, and the write-up says
+   it in those words.

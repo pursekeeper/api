@@ -1,0 +1,12 @@
+funding accounts with five or more of the week's paying wallets: 9; wallets, counted once: 532; summed per account: 773
+  link 0x3078368e.. (8) and 0xefcd28bb.. (7): 3 wallets funded by both
+  link 0x6bc01732.. (5) and 0xd4523036.. (19): 4 wallets funded by both; one is a paying wallet funded by the other
+  link 0xb9956087.. (310) and 0xe88d1359.. (381): 234 wallets funded by both; one is a paying wallet funded by the other
+linked sets: 6
+   457 wallets | accounts: 0xb9956087.., 0xe88d1359..
+    29 wallets | accounts: 0xb684898d..
+    20 wallets | accounts: 0x6bc01732.., 0xd4523036..
+    12 wallets | accounts: 0x3078368e.., 0xefcd28bb..
+     8 wallets | accounts: 0xbe87e474..
+     6 wallets | accounts: 0xca4e2ff2..
+wallets over the sets: 532 (must equal 532)
