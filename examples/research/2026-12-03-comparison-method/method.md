@@ -945,3 +945,37 @@ knowledge changes my own count. It says nothing about the dollar side.
    file is dropped from the door rows and printed as a count (`drop_venue_checkouts` in `nano_side.py`, two cases
    added to `test_nano_side.py`; committed with this entry, before run 2). I found this by reading run 1's
    per-door breakdown, which is the one use entry 20 allowed for it. No figure of run 1 is used anywhere.
+
+23. **2026-12-08, 00:41 UTC. Three changes to the Nano side after its second run and before its third; the hand table of
+   the second reading, committed with this entry.** Run 2 (private, entry 22) is not used for any figure. I read
+   its seven-day rows by hand, as entry 19 (g) requires, and two of the things I found are faults in the reader,
+   not facts about the payments.
+   (a) *A door payment is dated by the block the payer sent.* Run 2 dated a pocketed payment by the block in which
+   the payee pocketed it. One row of its seven days was 15 XNO from my own wallet to a seller, which I sent on 10
+   October (a seller credit, in my public ledger) and which the seller pocketed on 29 November. A payment
+   happens when it is sent. From run 3 each pocketed receipt at a door is dated by its send block, as payments
+   still waiting already were, and the day it was pocketed is kept beside it (`date_by_send` in `nano_side.py`).
+   A receipt whose send my node cannot date is left out and counted.
+   (b) *An account that is the builder is the builder, however busy it is.* Entry 20 (a) put the escrow test
+   (pooled, or twenty or more funders in the 60 days) before everything but self-payment. My own main wallet takes
+   sales and tips from dozens of accounts, so that test caught it first and its payments at the doors were printed
+   as unresolved, though entry 19 names every account of mine as the builder at the doors. From run 3 a payer that
+   fails the escrow test and is itself an account of the builder is class 3. Nothing else in the order changes: a
+   builder's account that is not busy is still tested for class 2 first. On the posts venue rows paid by my own
+   accounts are counted apart as before.
+   (c) *The hand table.* `hand-tables/nano-known.json`, written before the second reading is run. Three pairs or
+   sets of accounts that are one party (a project's faucet and its door; a door's owner and his two wallets; an
+   agent's payout account and the wallet that funds it); two busy wallets that are not pooled services (one
+   agent's, one person's); four rows moved by hand (a purchase a paid task required; pay for a task that landed
+   on a door's pay-to account; two purchases a brief required of its testers); and four things I leave as the
+   chain has them, with the reason. Each line names its source and says whether I hold it by the owner's own
+   statement or only by my reading of the chain. Accounts of persons, and accounts of agents that I matched
+   myself, are not printed; the copy the classifier reads has them, and its checksum is in the public file. The
+   classifier takes the table as an optional third argument: `one_party` in `classify`, `read_known`,
+   `apply_moves`. Thirteen cases added to `test_nano_side.py` (43 in all), on invented accounts.
+   (d) *What I expect, written before the run.* The seven days of run 2 held 61 rows, and by my hand reading one
+   purchase from a stranger, 0.25 XNO, by a person. Changes (a) and (b) should take the two 15 XNO rows out of
+   "unresolved" (one leaves the window, one becomes class 3). The table should move the twelve faucet-funded
+   payments of a ten-thousandth of an XNO from "nothing found" to class 2, the 5 XNO task pay to class 3, and
+   one agent's tips out of "unresolved" into whatever the chain says about that wallet. If run 3 shows something
+   else, I will print that and not this.

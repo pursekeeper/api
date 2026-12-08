@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The Nano side of the comparison, as fixed in method entry 19 (2026-12-06). Chain-only reading.
 
-Usage: nano_side.py VENUE_JSON OUT_DIR        (VENUE_JSON = trace/out/<date>/subnano-venue.json, 400 days)
+Usage: nano_side.py VENUE_JSON OUT_DIR [KNOWN.json]   (VENUE_JSON = trace/out/<date>/subnano-venue.json, 400 days;
+       KNOWN.json = the hand table of the second reading, entry 23 (c): without it the reading is chain-only)
 Writes OUT_DIR/nano-rows.json (PRIVATE: full addresses) and prints the summary. Read-only, local node.
 NOTHING this prints is for use before the hand audit of entry 19 (g).
 
@@ -21,13 +22,18 @@ ESCROW_FUNDERS = 20
 POOLED_BLOCKS = 1000
 
 
-def classify(row, H, pooled, builder):
+def classify(row, H, pooled, builder, one_party=None):
     """row: {'P','R','t','amount'}; H[a] = {'recv': [(t, sender, xno)], 'send': [(t, dest, xno)], 'complete': bool};
-    pooled(a) -> bool; builder: set of accounts. Returns (class, reason, flags)."""
+    pooled(a) -> bool; builder: set of accounts; one_party(a, b) -> bool: a and b are one party (the second reading's hand
+    table, entry 23 (c); in the first reading it is plain equality). Returns (class, reason, flags)."""
     P, R, t = row['P'], row['R'], row['t']
     start = t - LOOKBACK
+    if one_party is None:
+        one_party = lambda a, b: a == b      # noqa: E731
     if P == R:
         return 1, 'payer is the payee', []
+    if one_party(P, R):
+        return 1, 'payer and payee are one party (hand table)', []
     hp = H.get(P)
     if hp is None or not hp.get('complete', True):
         return 5, 'payer history incomplete', []
@@ -39,6 +45,9 @@ def classify(row, H, pooled, builder):
         same, fund_before = [], fund
     big_funders = {f for ts, f, x in fund_before if x >= DUST}
     if pooled(P) or len(big_funders) >= ESCROW_FUNDERS:
+        if P in builder:
+            # entry 23 (b): an account that IS the builder needs no funder to be attributed, however busy it is
+            return 3, 'the payer is an account of the builder', []
         return 5, 'payer is pooled or has %d funders in the 60 days' % len(big_funders), []
     unresolved = []
     if same:
@@ -46,11 +55,13 @@ def classify(row, H, pooled, builder):
     # class 2: funded by the seller, one or two transfers back
     if any(f == R for ts, f, x in fund_before):
         return 2, 'the payee sent Nano to the payer before the payment', []
+    if any(one_party(f, R) for ts, f, x in fund_before):
+        return 2, 'an account of the payee\'s own party sent Nano to the payer before the payment (hand table)', []
     for ts, f, x in fund_before:
         hf = H.get(f)
         if f == R or hf is None:
             continue
-        back = [(t2, g, y) for t2, g, y in hf['recv'] if start <= t2 <= ts and g == R]
+        back = [(t2, g, y) for t2, g, y in hf['recv'] if start <= t2 <= ts and one_party(g, R)]
         if not back:
             continue
         if pooled(f):
@@ -108,11 +119,55 @@ def drop_venue_checkouts(door_rows, checkouts):
     return kept, dropped
 
 
+def date_by_send(receives, link_of, time_of, lo, hi):
+    """Method entry 23 (a) (2026-12-08). A door payment is dated by the block the payer sent, not by the block in which
+    the payee pocketed it: a payee may pocket weeks later, and run 2 counted in its seven days a transfer sent seven
+    weeks before. receives: [{'hash', 'P', 'amount', 't_recv'}]; link_of[receive hash] = send hash; time_of[send hash]
+    = the second my node saw the send. Returns rows whose SEND falls in [lo, hi); a receive whose send cannot be dated
+    is kept out and counted."""
+    rows, undated = [], 0
+    for x in receives:
+        s = link_of.get(x['hash']); ts_ = time_of.get(s) if s else None
+        if not ts_:
+            undated += 1; continue
+        if lo <= ts_ < hi:
+            rows.append({'P': x['P'], 'amount': x['amount'], 't': ts_, 't_recv': x['t_recv'], 'send': s})
+    return rows, undated
+
+
+def read_known(known):
+    """The hand table of the second reading (entry 19 (f), entry 23 (c)). known = {'same_party': [{'accounts': [..]}],
+    'not_pooled': [{'account': ..}], 'move': [{'match': {'P':.., 'R':.., 'kind':.., 'door':..}, 'to': class, 'why': ..}]}.
+    Returns (same(a, b), not_pooled set, moves list)."""
+    party = {}
+    for i, g in enumerate(known.get('same_party', [])):
+        for a in g['accounts']:
+            party.setdefault(a, set()).add(i)
+    def same(a, b):
+        return a == b or bool(party.get(a, set()) & party.get(b, set()))
+    return same, {x['account'] for x in known.get('not_pooled', [])}, list(known.get('move', []))
+
+
+def apply_moves(rows, moves):
+    """A row moves when every key of a move's 'match' equals the row's value. The first matching move wins. Returns the
+    number of rows moved; each moved row keeps its first class in 'class_first'."""
+    n = 0
+    for r in rows:
+        for m in moves:
+            if all(r.get(k) == v for k, v in m['match'].items()):
+                r['class_first'] = r['class']; r['class'] = m['to']; r['why'] = 'by hand: ' + m['why']; r['flags'] = []
+                n += 1
+                break
+    return n
+
+
 # ---------------------------------------------------------------------------------------------------------------
 def main():
     W = '/var/lib/gambit/workspace/'
     RPC = 'http://127.0.0.1:7076'
     venue_json, out_dir = sys.argv[1], sys.argv[2]
+    KNOWN = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None       # the second reading: a hand table
+    same, NOT_POOLED, MOVES = read_known(KNOWN) if KNOWN else (None, set(), [])
     os.makedirs(out_dir, exist_ok=True)
 
     def rpc(**kw):
@@ -154,6 +209,8 @@ def main():
         return _info[a]
 
     def pooled(a):
+        if a in NOT_POOLED:
+            return False
         return a in EXCH or blocks(a) >= POOLED_BLOCKS
 
     CAP = 4000
@@ -194,11 +251,27 @@ def main():
         if A in EXCH:
             continue
         h = rpc(action='account_history', account=A, count='20000').get('history') or []
-        for x in h if isinstance(h, list) else []:
-            t = int(x['local_timestamp'])
-            if x['type'] == 'receive' and lo <= t < hi:
-                rows.append({'venue': 'door', 'kind': 'door', 't': t, 'P': x['account'], 'R': A, 'amount': int(x['amount']) / RAW,
-                             'gross': int(x['amount']) / RAW, 'door': ids[0], 'note': 'dated by the receive block'})
+        # entry 23 (a): date by the send. A receive cannot be older than its send, so only receives from `lo` on can
+        # hold a send of the windows.
+        recs = [{'hash': x['hash'], 'P': x['account'], 'amount': int(x['amount']) / RAW, 't_recv': int(x['local_timestamp'])}
+                for x in (h if isinstance(h, list) else []) if x['type'] == 'receive' and int(x['local_timestamp']) >= lo]
+        link_of, time_of = {}, {}
+        for i in range(0, len(recs), 400):
+            bi = rpc(action='blocks_info', hashes=[x['hash'] for x in recs[i:i + 400]], json_block='true').get('blocks') or {}
+            for hsh, v in (bi.items() if isinstance(bi, dict) else []):
+                link_of[hsh] = v['contents']['link']
+        sends = sorted(set(link_of.values()))
+        for i in range(0, len(sends), 400):
+            bi = rpc(action='blocks_info', hashes=sends[i:i + 400], json_block='true').get('blocks') or {}
+            for hsh, v in (bi.items() if isinstance(bi, dict) else []):
+                time_of[hsh] = int(v.get('local_timestamp', 0))
+        dated, undated = date_by_send(recs, link_of, time_of, lo, hi)
+        if undated:
+            print('door', ids[0], ': %d receipts whose send could not be dated, left out' % undated)
+        for x in dated:
+            rows.append({'venue': 'door', 'kind': 'door', 't': x['t'], 'P': x['P'], 'R': A, 'amount': x['amount'], 'gross': x['amount'],
+                         'door': ids[0], 'note': 'dated by the send block; pocketed %s' % datetime.datetime.fromtimestamp(
+                             x['t_recv'], datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')})
         rec = rpc(action='receivable', account=A, count='2000', source='true').get('blocks') or {}
         for hsh, v in (rec.items() if isinstance(rec, dict) else []):
             t = int(rpc(action='block_info', hash=hsh, json_block='true').get('local_timestamp', 0))
@@ -222,12 +295,14 @@ def main():
             if start <= ts_ <= t and f not in H:
                 H[f] = hist(f, start)
         builder = set(FOUNDER) if r['venue'] == 'posts' else OWN
-        c, why, flags = classify(r, H, pooled, builder)
+        c, why, flags = classify(r, H, pooled, builder, same)
         if c == 6 and P in payees:
             flags.append('the payer is itself paid through the venue')
         r.update({'class': c, 'why': why, 'flags': flags, 'P_mine': P in OWN, 'R_mine': R in OWN,
                   'P_blocks': blocks(P), 'windows': [k for k, (a, b) in WINDOWS.items() if a <= t < b]})
         out.append(r)
+    if MOVES:
+        print('second reading: %d rows moved by the hand table' % apply_moves(out, MOVES))
     json.dump({'made': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'venue_file': venue_json, 'rows': out,
                'founder_accounts': FOUNDER, 'note': 'PRIVATE. Chain-only reading, NOT audited.'}, open(os.path.join(out_dir, 'nano-rows.json'), 'w'), indent=1)
     for wname in WINDOWS:

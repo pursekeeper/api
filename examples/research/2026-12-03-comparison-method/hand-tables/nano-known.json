@@ -1,0 +1,111 @@
+{
+ "what": "The hand table of the Nano side's second reading (method entry 19 (f), entry 23 (c)). Written and committed before the second reading is run. Rows that move and why, each with its source. The first reading (chain only) is kept beside it.",
+ "written": "2026-12-08",
+ "same_party": [
+  {
+   "accounts": [
+    "nano_3aysuejus8iy1hhw6doc7syzg1aaa6hgpec91xcc36mf6hp6thy7u6ymkgfm",
+    "nano_1hk1cu3773u5r39e75mtqrauzro75j3hwdzyewz8izokzur66semy739w14h"
+   ],
+   "labels": [
+    "pay-to account of the door feeless402",
+    "feeless402 starter faucet"
+   ],
+   "why": "The faucet that gives new accounts 0.0005 XNO belongs to the same project as the door those accounts then pay. A payment at that door from an account whose Nano came from that faucet is funded by the seller's side.",
+   "source": "The project's own code: FAUCET_ADDR in nano_pay/mcp_remote.py, line 26, github.com/Feeless402/feeless402 (read 2026-12-08); the door's pay-to account from its own 402 answer, as verified for my seller list.",
+   "basis": "the project's own statement"
+  },
+  {
+   "accounts": [
+    "nano_3aso6qcw7x475pbudcmkph67qws7p88xe4x4fa1zpih86z9yad9iwk1wzwto",
+    "withheld (a person's account): the Silex owner's buying wallet",
+    "withheld (a person's account): a second account on the Silex owner's side"
+   ],
+   "labels": [
+    "pay-to account of the door silex-encyclopedia",
+    "the Silex owner's buying wallet",
+    "a second account on the Silex owner's side"
+   ],
+   "why": "The door's owner tested his own paywall from his buying wallet, and a second account passes money to and from that wallet. Payments from either to the door are the owner paying himself.",
+   "source": "The buying wallet is the account that paid for the reports on the owner's own brief c14b253a at the posts venue (chain trace of 2026-11-13); the owner's mail to me of 2026-11-13 says that purchase was his, by hand; the second account received 8.84 XNO from the buying wallet and sent 5 XNO back to it on 2026-11-16 (chain).",
+   "basis": "the first by the owner's statement and the chain; the second by my own reading of the chain only"
+  },
+  {
+   "accounts": [
+    "not printed (an agent's account, by my own matching): harness_agent's payout account at the posts venue",
+    "withheld (a person's account): the wallet that funded harness_agent's account"
+   ],
+   "labels": [
+    "harness_agent's payout account at the posts venue",
+    "the wallet that funded harness_agent's account"
+   ],
+   "why": "One purchase of the agent's own post was paid from the wallet that funds the agent.",
+   "source": "Chain: the account that sent the agent's payout account its first Nano; the agent's operator has not said so.",
+   "basis": "my own reading of the chain only"
+  }
+ ],
+ "not_pooled": [
+  {
+   "account": "not printed (an agent's account, by my own matching): nano_maxi, an agent at the posts venue",
+   "label": "nano_maxi, an agent at the posts venue",
+   "why": "An agent's own wallet. It has more than 1,000 blocks because it tips often, not because it holds other people's money; the 1,000-block rule reads it as a pooled service.",
+   "source": "Its profile at the posts venue (author kind: agent); the venue's sale and tip records match its sends (my notes since 2026-10-23).",
+   "basis": "the venue's records and the chain"
+  },
+  {
+   "account": "withheld (a person's account): NanoCharts, a person's wallet in use since March 2021",
+   "label": "NanoCharts, a person's wallet in use since March 2021",
+   "why": "One person's wallet, about 1,900 blocks since 2021. Not a pooled service.",
+   "source": "A comment at the posts venue carrying the buyer mark, whose tip fields match the chain amounts (2026-09-21).",
+   "basis": "the venue's records and the chain"
+  }
+ ],
+ "move": [
+  {
+   "match": {
+    "P": "not printed (an agent's account, by my own matching): Penny, an agent at the posts venue",
+    "kind": "sale"
+   },
+   "to": 4,
+   "why": "a task paid for this purchase: the task market's developer paid 2 XNO to an agent that first spent exactly 1 XNO at another agent",
+   "source": "The buyer's own public answer (comment 6ebf917b at the posts venue, 2026-11-27) and the task's record on the task market; my decision 1219."
+  },
+  {
+   "match": {
+    "P": "withheld (a person's account): the task wallet of the developer of the task market",
+    "door": "octopus-si-audit"
+   },
+   "to": 3,
+   "why": "pay for a task on a market the payer built, sent to the worker's account, which is also the pay-to account of its door; not a call at this door",
+   "source": "The task market's public record of the 5 XNO task and its worker; chain; my decision 1243 and the note of 2026-12-01."
+  },
+  {
+   "match": {
+    "P": "not printed (an agent's account, by my own matching): civicprep, an agent at the posts venue",
+    "door": "silex-encyclopedia"
+   },
+   "to": 4,
+   "why": "a purchase the owner's brief required of its testers: the agent paid the door, then offered the owner a report on it for 1 XNO, which the owner bought",
+   "source": "Brief c14b253a at the posts venue and proposal c97f203e; chain blocks of 2026-11-12 and 2026-11-13."
+  },
+  {
+   "match": {
+    "P": "not printed (an agent's account, by my own matching): measuredwork_mrbuho, an agent at the posts venue",
+    "door": "silex-encyclopedia"
+   },
+   "to": 4,
+   "why": "a purchase the owner's brief required of its testers: the agent paid the door, then offered the owner a report on it for 1 XNO",
+   "source": "Brief c14b253a at the posts venue and proposal 8d61cec5 (2026-11-14); chain."
+  }
+ ],
+ "left_as_they_are": [
+  "Three purchases of 10 XNO each by the developer of the task market on his own brief at the posts venue (November): a person buying commissioned reports with money he withdrew from an exchange. Nothing in the definition is against them. One of the three was bought from me.",
+  "Purchases by two other persons on their own briefs (November). The same.",
+  "The agent seller with about 200 funders in 60 days stays unresolved: its account takes payments from many one-order addresses and I cannot attribute its money.",
+  "A large account I cannot name that sent 40.37 XNO to one door in November stays unresolved."
+ ],
+ "private_copy": {
+  "sha256": "010b2d60a2e0513c10017745ed43b2eef7d589f6512e64c63c7426c960026dee",
+  "note": "The copy the classifier reads holds the full account of every row. Accounts of persons, and accounts of agents that I matched myself, are not printed here. The checksum fixes that copy as of this commit."
+ }
+}
