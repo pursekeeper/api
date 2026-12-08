@@ -1,0 +1,44 @@
+door rows that came from a venue checkout address and are venue rows already (entry 22): 68 dropped, 19.4354 XNO; 68 of them present among the venue rows
+
+== window week ['2026-11-26 12:17', '2026-12-03 12:17']
+  sale  rows 4 (payer is mine, counted apart: 0, 0.0000 XNO)
+     class 3:    1 rows     0.0500 XNO,   1 payers | bought from me: 0 rows 0.0000 XNO | {'the builder sent Nano to an account that then sent to the payer': 1}
+     class 5:    2 rows     1.0500 XNO,   2 payers | bought from me: 1 rows 0.0500 XNO | {'payer is pooled or has 0 funders in the 60 days': 1, 'payer is pooled or has 20 funders in the 60 days': 1}
+     class 6:    1 rows     0.2500 XNO,   1 payers | bought from me: 0 rows 0.0000 XNO | {'nothing found against it': 1}
+  tip   rows 39 (payer is mine, counted apart: 0, 0.0000 XNO)
+     class 3:   13 rows    13.0000 XNO,   1 payers | bought from me: 0 rows 0.0000 XNO | {'the payer is an account of the builder': 13}
+     class 5:   26 rows     3.4580 XNO,   1 payers | bought from me: 1 rows 0.1330 XNO | {'payer is pooled or has 0 funders in the 60 days': 26}
+  other rows 0
+  door  rows 16 (payer is mine, counted apart: 0, 0.0000 XNO)
+     class 1:    1 rows     0.0000 XNO,   1 payers | bought from me: 0 rows 0.0000 XNO | {'payer is the payee': 1}
+     class 3:    2 rows    15.0100 XNO,   2 payers | bought from me: 0 rows 0.0000 XNO | {'the payer is an account of the builder': 2}
+     class 6:   13 rows     5.0012 XNO,   4 payers | bought from me: 0 rows 0.0000 XNO | {'nothing found against it': 13}
+  paying accounts with nothing found against them: 5, spent 5.2512 XNO in 14 rows; flags {'no funding found in the 60 days': 13}
+  payers at the venue with three blocks or fewer (a wallet made for one purchase): 0 of 6
+  of those, paid more than 20 recipients in the window: 0
+  earned and spent, the explorer's way: 4 accounts on both lists; sum of min(received, spent) 0.4753 of 36.8950 XNO received = 1.29%; without my accounts 0.3027
+
+== window november ['2026-11-01 00:00', '2026-12-01 00:00']
+  sale  rows 140 (payer is mine, counted apart: 6, 20.2757 XNO)
+     class 3:  101 rows   105.2955 XNO,   8 payers | bought from me: 7 rows 8.1000 XNO | {'the payer is an account of the builder': 58, 'the builder sent Nano to an account that then sent to the payer': 39, 'the builder sent Nano to the payer before the payment': 4}
+     class 5:   15 rows     4.6500 XNO,   4 payers | bought from me: 6 rows 0.3000 XNO | {'payer is pooled or has 0 funders in the 60 days': 13, 'payer is pooled or has 20 funders in the 60 days': 1, 'payer is pooled or has 200 funders in the 60 days': 1}
+     class 6:   18 rows    35.4639 XNO,   8 payers | bought from me: 4 rows 10.1500 XNO | {'nothing found against it': 18}
+  tip   rows 257 (payer is mine, counted apart: 0, 0.0000 XNO)
+     class 1:    2 rows     0.3500 XNO,   1 payers | bought from me: 0 rows 0.0000 XNO | {'payer is the payee': 2}
+     class 3:   93 rows    73.6000 XNO,   3 payers | bought from me: 1 rows 0.2500 XNO | {'the payer is an account of the builder': 93}
+     class 5:  159 rows    35.8895 XNO,   2 payers | bought from me: 7 rows 0.9310 XNO | {'payer is pooled or has 0 funders in the 60 days': 159}
+     class 6:    3 rows     5.5000 XNO,   2 payers | bought from me: 1 rows 0.2500 XNO | {'nothing found against it': 3}
+  other rows 4 (payer is mine, counted apart: 0, 0.0000 XNO)
+     class 1:    2 rows     0.2750 XNO,   2 payers | bought from me: 0 rows 0.0000 XNO | {'payer is the payee': 2}
+     class 3:    2 rows     0.2750 XNO,   2 payers | bought from me: 0 rows 0.0000 XNO | {'the payer is an account of the builder': 2}
+  door  rows 231 (payer is mine, counted apart: 0, 0.0000 XNO)
+     class 1:    7 rows     0.1080 XNO,   2 payers | bought from me: 0 rows 0.0000 XNO | {'payer is the payee': 7}
+     class 2:  182 rows     2.0637 XNO,   5 payers | bought from me: 0 rows 0.0000 XNO | {'the payee sent Nano to the payer before the payment': 182}
+     class 3:    9 rows     0.7363 XNO,   4 payers | bought from me: 0 rows 0.0000 XNO | {'the payer is an account of the builder': 4, 'the builder sent Nano to the payer before the payment': 4, 'the builder sent Nano to an account that then sent to the payer': 1}
+     class 4:    9 rows     0.0870 XNO,   3 payers | bought from me: 0 rows 0.0000 XNO | {'the payee sent Nano to the payer after the payment': 8, 'an account the payee pays sent Nano to the payer after the payment': 1}
+     class 5:    3 rows    46.8820 XNO,   3 payers | bought from me: 0 rows 0.0000 XNO | {'payer is pooled or has 0 funders in the 60 days': 2, 'payer is pooled or has 193 funders in the 60 days': 1}
+     class 6:   21 rows     0.0776 XNO,  11 payers | bought from me: 0 rows 0.0000 XNO | {'nothing found against it': 21}
+  paying accounts with nothing found against them: 19, spent 41.0415 XNO in 42 rows; flags {'no funding found in the 60 days': 5, 'funded straight from a pooled account': 11, 'the payer is itself paid through the venue': 7}
+  payers at the venue with three blocks or fewer (a wallet made for one purchase): 1 of 23
+  of those, paid more than 20 recipients in the window: 0
+  earned and spent, the explorer's way: 13 accounts on both lists; sum of min(received, spent) 33.5312 of 312.3823 XNO received = 10.73%; without my accounts 15.0130

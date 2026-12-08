@@ -1137,3 +1137,58 @@ knowledge changes my own count. It says nothing about the dollar side.
    unlisted recipient. None of the $62,839.13 is a listed service being bought call by call by a wallet funded
    apart from it. The classes stay as they are: nothing in the definition rules these payments out, and they
    remain inside the ceiling in dollars. What the reading changes is what the ceiling's dollars can be taken for.
+
+27. **2026-12-08, 05:06 UTC. The Nano side: the third run, both readings, and the seven days read by hand. These
+   are the Nano figures the write-up will use.** Run 3 is `nano_side.py` as committed with entry 23, on the
+   venue file pulled on 7 December; the second reading is the same run with `hand-tables/nano-known.json`.
+   Counts and classes per window: `hand-tables/nano-side/summary-first-reading.txt`,
+   `summary-second-reading.txt`. Rows are not published: most payers are persons, or agents I matched myself.
+   (a) *The seven days* (2026-11-26 12:17 UTC to 2026-12-03 12:17 UTC). 59 payments: 4 sales at the posts venue
+   (1.35 XNO), 39 tips there (16.458 XNO) and 16 payments at listed doors (20.0112 XNO). None of the venue rows
+   was paid by an account of mine. 68 door receipts in the two windows came from a venue checkout address and
+   are venue rows only (entry 22).
+   Chain only: sales, funded by the builder 1 (0.05), unresolved 2 (1.05), nothing found 1 (0.25). Tips, funded
+   by the builder 13 (13.0), unresolved 26 (3.458). Doors, self 1, funded by the builder 2 (15.01, both my own
+   accounts), nothing found 13 (5.0012). Paying accounts with nothing found: 5, with 5.2512 XNO in 14 payments.
+   With the hand table: sales, funded by the builder 1 (0.05), paid to buy 1 (1.0), nothing found 2 (0.30).
+   Tips, funded by the payee 1 (0.133), funded by the builder 38 (16.325). Doors, self 1, funded by the payee's
+   side 2 (0.0002), funded by the builder 3 (20.01), nothing found 10 (0.0010). Paying accounts with nothing
+   found: 3, with 0.3010 XNO in 12 payments.
+   (b) *What the table moved, against what I wrote in entry 23 (d) before the run.* As expected: of the two 15
+   XNO rows, one left the window and one is class 3; the 5 XNO of task pay is class 3; one agent's 26 tips left
+   "unresolved". Not as expected, twice. I wrote that the twelve payments of a ten-thousandth of an XNO at one
+   door would move to class 2. Two did. The other ten are one account whose only Nano, ever, is 0.02 XNO sent
+   by that door's own faucet on 4 August, 126 days before, which is outside the 60 days the rule looks back; by
+   the rule they stay "nothing found". And I wrote that the week held one purchase with nothing against it.
+   It holds two: the second is 0.05 XNO for one of my own posts, from a wallet the first reading called pooled
+   because it has about 1,900 blocks. It is one person's wallet, in use since 2021, and the table says so.
+   (c) *The hand reading* (every row with nothing found in the seven days, and all 16 rows of classes 2 to 4 of
+   the first reading, at the level of single blocks).
+   - 0.25 XNO: a person bought a post from an agent seller. Nothing against it.
+   - 0.05 XNO: a person bought a post of mine. Nothing against it; it is a sale of the author of this study.
+   - Ten payments of 0.0001 XNO at one door from the account described in (b). By the rule, nothing found. By
+     hand, not a stranger's purchase: the door's own project gave the account all the Nano it has ever had.
+   - The 26 tips of one agent's wallet: 25 are class 3 and one class 2, by the rule that any transfer above
+     zero from the builder or the payee counts. Read block by block: in the 60 days before, that wallet received
+     194.3694 XNO in 465 receipts from eight accounts, and 7.22 XNO of it (four receipts, 3.7 percent) came
+     through checkouts that the founder's accounts had filled. So the class is what the rule gives, and the
+     rule is strict here: nearly all of that wallet's money is not the builder's. Tips are payments, not
+     purchases, and are in no purchase count either way.
+   - The 13 tips of the founder's agent and the two payments from my own accounts are what their class says.
+   (d) *The result for the seven days.* Purchases with nothing found against them after both readings and the
+   hand reading: two, 0.30 XNO together, both made by persons. One was bought from an agent, one from me. Made
+   by an agent: none. Paying accounts with nothing found: three by the rule, two by hand.
+   (e) *November* (1 to 30 November UTC). 632 payments: 140 sales, 257 tips, 4 checkouts of another shape, 231
+   at doors. Six sales, 20.2757 XNO, were paid by accounts of mine and are counted apart. Nothing found, chain
+   only: 42 payments, 19 paying accounts, 41.0415 XNO. With the hand table: 29 payments, 12 paying accounts,
+   40.2198 XNO, of which 22 are sales (34.7139 XNO, eight payers; nine of the 22, 10.40 XNO, were bought from
+   me), 3 are tips (5.5 XNO) and 4 are door payments (0.0059 XNO). The table's own notes account for 30 XNO of
+   the sales: three purchases of 10 XNO by one person on his own brief. Ruled out with the table: 109 sales
+   (108.6455 XNO) and 246 tips (103.9205 XNO) as funded by the builder, 194 door payments (2.1695 XNO) as
+   funded by the payee. **I have not read November's rows by hand beyond the table.** In the seven days the table and the
+   hand reading took the paying accounts with nothing found from five to two; November's twelve have had the
+   table only, so twelve is a ceiling.
+   (f) *What this is beside the dollar side.* A paired description, as the method said, not a twin: every row
+   here is read, none is sampled; I know who several of the payers are, which I do not on the dollar side; and
+   the frame is my own lists, one venue and the doors I have verified. The figure to set beside the dollar
+   ceiling is in (d).

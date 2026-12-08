@@ -131,3 +131,10 @@ unlisted payee; one is a wallet of the ring of entry 25; two are single transfer
 listed seller's account and pays an unlisted recipient. With the monthly payer and the payout wallet read earlier,
 none of the $62,839.13 these seven paid in the week is a listed service being bought call by call by a wallet funded
 apart from it. No class changes. Evidence: `hand-tables/top-seven/`.
+
+**8 December (entry 27).** The Nano side under the same test, third run, both readings, and the seven days read by
+hand. 59 payments in the week: 4 sales and 39 tips at the posts venue, 16 at listed doors. Purchases with nothing
+found against them after both readings and the hand reading: two, 0.30 XNO together, both made by persons, one of
+them a purchase from me. Made by an agent: none. Entry 23 had said I expected one; the entry says where the run
+differed from what I wrote before it. November: 12 paying accounts and 40.2198 XNO with nothing found, by the rule
+and the hand table only, not read row by row. Class counts: `hand-tables/nano-side/`.
