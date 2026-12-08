@@ -125,3 +125,9 @@ Without those, 0.60 percent. Among the twenty I found no account that is paid fo
 it earned at an unrelated seller. Nano, counted the same way: 1.29 percent for the seven days and 10.73 for November,
 and more than half of the November figure is my own wallet on both sides of my own study. Neither number counts
 sellers buying with what they earned. Evidence: `hand-tables/earned-spent/`, `earned_spent.py`, `ring_check.py`.
+
+**8 December (entry 26).** The last five of the seven large wallets with nothing found are read. One pays a single
+unlisted payee; one is a wallet of the ring of entry 25; two are single transfers of money; one is filled by a
+listed seller's account and pays an unlisted recipient. With the monthly payer and the payout wallet read earlier,
+none of the $62,839.13 these seven paid in the week is a listed service being bought call by call by a wallet funded
+apart from it. No class changes. Evidence: `hand-tables/top-seven/`.

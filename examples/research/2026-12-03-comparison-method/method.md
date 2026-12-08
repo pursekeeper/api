@@ -1104,3 +1104,36 @@ knowledge changes my own count. It says nothing about the dollar side.
    published on 30 November (0.26 percent of earned Nano spent with another agent) was built over a cohort of
    earners and follows money into an operator's second account. It is a different count and is not to be read
    beside these as one measure.
+
+26. **2026-12-08, 05:05 UTC. The last five of the seven large wallets with nothing found (entry 11 (c)), read from
+   the trace. No class is changed. With entries 11 (a) and 13 all seven are now read.**
+   The seven paid $62,839.13 in the week (entry 12). Two were read before: the monthly payer, $42,306.38
+   (entry 11 (a)), and the payout wallet, $6,375.70 (entry 13). The other five (`wallet_dossier.py`, my 60-day
+   trace, the explorer's week):
+   - 0x575703cd…10a2, $8,863.00 in 91 payments to one recipient, 0x5996b5c5…f39e, which is not in the discovery
+     list and had three payers and $8,866.00 in the week. In the 60 days the wallet received $15,146.01 in eleven
+     transfers from a plain account that has sent 50,445 transactions and $1,764.58 once from an account that
+     has sent seventeen million, and it sent $15,144.00 in 164 transfers of $1 to $100, all to that recipient.
+     The recipient passed $65,435.24 on to 21 accounts, none of them a funder of the wallet. One customer and
+     one payee that is in no list; what is bought I cannot see.
+   - 0x475436ef…327b, $1,857.29: one of the six accounts of entry 25 (b) that pay only each other. Its five
+     payments inside the six are unresolved by the classifier (the only path back runs through an account the
+     rule calls pooled), and the wallet reads "nothing found" because of one payment of $99 to the one account
+     outside the six. The other five of the six are among the hundred largest too and are unresolved. Together
+     the six paid $12,115.51 in the week in 782 payments. By the rule they are inside the ceiling; by the
+     transfers they are a ring.
+   - 0x223ff4df…4b2f, one payment of $1,395.38 to an unlisted recipient, after one transfer in of $1,400.00
+     from a contract; and 0x1e132873…7c6b, one payment of $671.38 to an unlisted recipient, which sent the same
+     $671.38 on to one account. Two single transfers of money that a payment service settled.
+   - 0x3011d693…c115, $1,370.00 in 21 payments to 0x2670b922…293f, the unlisted recipient of entry 17 that
+     takes payments of $5.00 and of one cent ($2,510.98 from 34 payers in the week) and has sent nothing in
+     the 60 days. The wallet's money: $2,090.00 in 33 transfers from a contract account that the discovery
+     list names as the pay-to account of a listed model service, and $60.00 from one other account. That
+     service's own receipts through the explorer were $1.13 in the week, from three payers, so what its
+     account sends the wallet is not what it earned there. The operator of a listed service pays an unlisted
+     recipient through a wallet it fills: its supplier, or a second account of its own. The chain does not say.
+   *What the seven come to.* Pay or fixed fees to six payees; a balance moved to a successor; one customer of one
+   unlisted payee; a wallet of a ring; two single transfers; one wallet filled by a seller's account paying an
+   unlisted recipient. None of the $62,839.13 is a listed service being bought call by call by a wallet funded
+   apart from it. The classes stay as they are: nothing in the definition rules these payments out, and they
+   remain inside the ceiling in dollars. What the reading changes is what the ceiling's dollars can be taken for.

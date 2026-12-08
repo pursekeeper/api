@@ -1,0 +1,43 @@
+====================================================================================================
+WALLET 0x575703cde5d38157c2bd3f9f523c71220bd210a2 | week: $8863.00 91 payments to 1 recipients | code 0, nonce 0
+  senders of a cent or more: 2 (dust-only senders: 1)
+    from 0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8 11 transfers $15146.01 blocks 53510918 .. 63927482 | code 0, nonce 50445
+    from 0xf70da97812cb96acdf810712aa562db8dfa3dbef 1 transfers $1764.58 blocks 64509581 .. 64509581 | code 0, nonce 17280916
+  wallet sent (60 days): to 1 accounts, $15144.00
+  verdict: nothing found against it
+  PAIR -> 0x5996b5c566680c0257a9b683807813dea98cf39e first payment $5.00 2026-11-27T15:57 class 6 | nothing found against it | receives x402
+      recipient sent (60 days): $65435.24 in 84 transfers to 21 accounts
+        to 0x777f7471df1176f39f2d48a71f4428f93b0fbab4 5 $16174.88 |  
+        to 0x4633fd31c5f73bb247a219922995a6d922fc776b 8 $16071.03 |  
+        to 0x9008d19f58aabd9ed0d60971565aa8510560ab41 3 $9913.00 | code 16165, nonce 2 
+        to 0x4cd00e387622c35bddb9b4c962c136462338bc31 12 $5142.64 | code 8628, nonce 1 
+====================================================================================================
+WALLET 0x223ff4dfc39ba45fc6138d951805b69a77634b2f | week: $1395.38 1 payments to 1 recipients | code 23 deleg, nonce 1
+  senders of a cent or more: 1 (dust-only senders: 0)
+    from 0xbf2f1213f47e76f1c1d9b7a536f2cb8b347d59b4 1 transfers $1400.00 blocks 63639601 .. 63639601 | code 9427, nonce 1
+  wallet sent (60 days): to 1 accounts, $1395.38
+  verdict: nothing found against it
+  PAIR -> 0xffde1acbac169f822dabc3d97d6d7127dcae6003 first payment $1395.38 2026-11-29T02:11 class 6 | nothing found against it | receives x402
+      recipient sent (60 days): $10191.57 in 4 transfers to 4 accounts
+        to 0x3e35737ed4a3d856ab4c9882e897703190cab751 1 $5072.39 |  
+        to 0x81c1310fcc44015d2b0910027c3372e7719c7e5a 1 $1933.58 |  
+        to 0x1aa07a30dcf1343d9aaa3c05db75be0b841b5b93 1 $1766.68 |  
+        to 0x771f194e5cd3b7b2805b2fef1802987133b4799b 1 $1418.92 |  
+====================================================================================================
+WALLET 0x3011d693bf24a287e302dacf5c784e232358c115 | week: $1370.00 21 payments to 1 recipients | code 0, nonce 0
+  senders of a cent or more: 2 (dust-only senders: 0)
+    from 0x8180a3cb090815d50de7d786fa98f4a908e70cd0 33 transfers $2090.00 blocks 57954664 .. 65317223 | code 123, nonce 1, receives x402, LISTED https://api.gondola-ai.com/v1/chat/completions (+2)
+    from 0x98886846918c7debe86e1d74e249dcdd64a9d367 7 transfers $60.00 blocks 52813783 .. 53130369 | code 0, nonce 639, receives x402
+  wallet sent (60 days): to 2 accounts, $2150.00
+  verdict: nothing found against it
+  PAIR -> 0x2670b922ef37c7df47158725c0cc407b5382293f first payment $135.00 2026-11-26T15:23 class 6 | nothing found against it | receives x402
+      recipient sent (60 days): $0.000000 in 0 transfers to 0 accounts
+====================================================================================================
+WALLET 0x1e1328736c2758d3b3cf329fce3f1f0f4a467c6b | week: $671.38 1 payments to 1 recipients | code 0, nonce 0
+  senders of a cent or more: 1 (dust-only senders: 0)
+    from 0x46885ae77878136dfda629db5fe75133e443c6f7 1 transfers $1001.38 blocks 57763643 .. 57763643 | code 0, nonce 723
+  wallet sent (60 days): to 2 accounts, $1001.38
+  verdict: nothing found against it
+  PAIR -> 0x966d80638dda167c211f62eeaf0d591d69daf9b7 first payment $671.38 2026-11-26T17:58 class 6 | nothing found against it | receives x402
+      recipient sent (60 days): $671.38 in 1 transfers to 1 accounts
+        to 0xea396eea989d901446974f589a4db0a1f95ac485 1 $671.38 |  
