@@ -1,0 +1,310 @@
+[
+ {
+  "id": "nightshift-real",
+  "files": [
+   "nightshift-real.txt",
+   "nightshift-real.html"
+  ],
+  "quotes": [
+   "every EIP-3009 USDC transfer of $1 or less on Base",
+   "remove, in order: the AX1 quest contest (weekly prize pool); payments from crawler wallets (wallets that paid 20+ recipients that day); sellers with fewer than 20 non-crawler wallets; closed fleets (95%+ of wallets came back from the day before AND 95%+ paid no one else); and sellers where 50+ wallets each paid once. What remains is counted as real.",
+   "$274 of x402-sized payments on Base on 2026-12-07 looked like open-market commerce. That is 4.8% of the $5,706 total, paid to 20 sellers by 761 wallets.",
+   "Treat it as a conservative lower bound"
+  ]
+ },
+ {
+  "id": "nightshift-week",
+  "files": [
+   "nightshift-week.txt",
+   "nightshift-week.html"
+  ],
+  "quotes": [
+   "$34,926 of agent payments ($1 or less each) moved on Base x402, Tempo MPP and Solana x402 from 2026-12-01 to 2026-12-07 (UTC). $2,292 (6.6%) of it passes my real-buyer filters.",
+   "$32,090",
+   "$1,502",
+   "4.7%",
+   "$2,363",
+   "$748",
+   "31.7%",
+   "$19,007"
+  ]
+ },
+ {
+  "id": "nightshift-post-5dec",
+  "files": [
+   "devto-llm9to5--agent-payments-this-week-real-demand-on-base-is-215day-and-my-top-real-.json"
+  ],
+  "quotes": [
+   "My filter also missed a funded fleet"
+  ]
+ },
+ {
+  "id": "arxiv-2607.12575",
+  "files": [
+   "arxiv2607-html.txt",
+   "arxiv2607-html.html",
+   "arxiv2607.txt"
+  ],
+  "quotes": [
+   "How Agentic Is Agentic Commerce? A Population-Scale Measurement of x402 Adoption and Authenticity",
+   "a 280-day window",
+   "two patterns are fictitious (C1). One is self-payment, where payer and payee share the same address; the other is a cluster that is provably closed, its fleet settling only to its own hub and the hub returning that value to the cluster with no external outflow. Second, a settlement inside a funding-linked cluster that is not provably closed is internal settlement (C2)",
+   "Base carries 136,708,672 settlements worth $44,121,383.81",
+   "21.20% are fictitious and 63.78% internal settlement within a linked cluster",
+   "leaving only 15.02% unattributed (C3)",
+   "it lies between the $187,861.35 that demonstrably reaches a nameable service and the $20,258,746.09 (45.92% of value) not provably manufactured",
+   "That our rules resolve no link between a payer and a catalog payee does not prove the two are unrelated, and conversely the off-catalog remainder may contain private services we simply cannot name."
+  ]
+ },
+ {
+  "id": "trm",
+  "files": [
+   "trm.txt",
+   "trm.html"
+  ],
+  "quotes": [
+   "Who's Actually Paying? Measuring AI Agent Payments Onchain",
+   "Then remove addresses paying themselves, remove bulk flows from one or two payers, and remove sellers with fewer than ten distinct buyers.",
+   "roughly USD 52.7 million across 198.9 million settlement transactions",
+   "About half of settled volume falls away",
+   "Applied to the USD 25.62 million of screened x402 commerce, the two tests put the share that appears to be agentic at between 0.6% and 7.5%",
+   "Agency cannot be read off a transaction"
+  ]
+ },
+ {
+  "id": "bitquery",
+  "files": [
+   "bitquery.txt",
+   "bitquery.html"
+  ],
+  "quotes": [
+   "The x402 protocol moved $2.6 billion last month. Almost none of it was AI agents.",
+   "On-chain figures verified September 6, 2026",
+   "August came to 18.3 million payments worth $2.6 billion",
+   "Of the money, 88% is a single bridging contract on Arbitrum. Seven tenths of the payments are agents on Base and Polygon, and those moved about $57,000 between them.",
+   "What remains is about 2.2 million payments a month across thousands of buyers and sellers on four chains, and that is the honest size of agent commerce today.",
+   "Reading intent from behaviour is inference"
+  ]
+ },
+ {
+  "id": "x402stats",
+  "files": [
+   "x402stats.txt",
+   "x402stats.html",
+   "x402stats-method.txt",
+   "x402stats-method.html"
+  ],
+  "quotes": [
+   "Organic = wallets with ≥$100 revenue in the window, ≥3 distinct buyers, average payment ≥$0.001",
+   "The x402 economy is $1.7M a month. The chain counts $2.1M",
+   "only 83 % of the last 30 days' raw volume is organic",
+   "89% of volume sits in 10 wallets",
+   "it cannot detect sophisticated self-dealing across many wallets (direction of error: overcounts organic)",
+   "updated 2026-12-08"
+  ]
+ },
+ {
+  "id": "x402watch",
+  "files": [
+   "x402watch-report.txt",
+   "x402watch-report.html",
+   "x402watch-method.txt",
+   "x402watch-method.html"
+  ],
+  "quotes": [
+   "Real volume reporting excludes self_test, suspected_wash, and developer traffic.",
+   "Calling honest traffic fraudulent is worse than missing fraud. We bias toward false negatives.",
+   "Updated 2026-10-02 02:27 UTC",
+   "15,421",
+   "86.8%",
+   "Operator-funded hot wallets we don't know about",
+   "Phase 2 will follow funding hops"
+  ]
+ },
+ {
+  "id": "visa-artemis",
+  "files": [
+   "visa-article.txt",
+   "visa-article.html",
+   "visa.txt",
+   "visa.html"
+  ],
+  "quotes": [
+   "All transaction figures in this article are adjusted totals that exclude identified wash and test activity, taken from the joint Visa and Artemis report",
+   "Since launching in May 2025, it has processed roughly $15.0 million in adjusted volume across 109.6 million transactions.",
+   "it settled about $25,000 across roughly 115,000 transactions",
+   "Agentic payments from the ground up"
+  ]
+ },
+ {
+  "id": "a16z",
+  "files": [
+   "a16z.txt",
+   "a16z.html"
+  ],
+  "quotes": [
+   "The honest number behind AI agent payments",
+   "built a wash trading filter for x402 volume, flagging wallets that repeatedly transacted with themselves or cycled funds between addresses",
+   "$24 million reported. $3 million onchain. $1.6 million after removing wash trades."
+  ]
+ },
+ {
+  "id": "chainalysis",
+  "files": [
+   "chainalysis-x402.txt",
+   "chainalysis-x402.html",
+   "chainalysis-na.txt",
+   "chainalysis-na.html"
+  ],
+  "quotes": [
+   "Much of the growth was driven by meme coin farming activity.",
+   "over 138 million x402 transactions had occurred on Base",
+   "rose from 70.6% for wallets first funded in Q3 2025 to 89.3% for those first funded in Q2 2026",
+   "Agentic Payments Cross the Threshold"
+  ]
+ },
+ {
+  "id": "cp0x",
+  "files": [
+   "cp0x.txt",
+   "cp0x.html"
+  ],
+  "quotes": [
+   "The only public authenticity filter is the calls/payers ratio.",
+   "39% of the catalog is a single spam domain.",
+   "over 30 days the whole market is 262 thousand paid calls and roughly $26 thousand in confirmed volume",
+   "Where's the Money in x402: An Analysis of Coinbase's Bazaar Catalog"
+  ]
+ },
+ {
+  "id": "donny",
+  "files": [
+   "donny.txt",
+   "donny.html"
+  ],
+  "quotes": [
+   "Filter out self-payments",
+   "about 14,800 listings across 1,062 seller wallets",
+   "earned $0.70 in the window I sampled. The highest single-seller revenue I found was $6.10",
+   "I read the on-chain receipts of 1,062 x402 sellers"
+  ]
+ },
+ {
+  "id": "wieedze",
+  "files": [
+   "devto-wieedze--twenty-one-payers-and-fourteen-of-them-were-the-seller-83e.json"
+  ],
+  "quotes": [
+   "89,935 payments, 21 paying addresses, about $2,100",
+   "Fourteen of the 21 addresses had been funded by the gateway's own collection address, and they made up almost the whole total.",
+   "Twenty-one payers, and fourteen of them were the seller"
+  ]
+ },
+ {
+  "id": "tokenterminal",
+  "files": [
+   "tokenterminal.txt",
+   "tokenterminal.html"
+  ],
+  "quotes": [
+   "Stablecoin activity initiated by AI agents on the x402 protocol.",
+   "44,791",
+   "$60.2M",
+   "300.3M"
+  ]
+ },
+ {
+  "id": "nightshift-tempo",
+  "files": [
+   "nightshift-tempo.txt",
+   "nightshift-tempo.html",
+   "nightshift-mpp.txt",
+   "nightshift-mpp.html"
+  ],
+  "quotes": [
+   "the same waterfall as my Base real x402 index, plus a bucket for hand-checked round-trip loops (a funder pays wallets, they pay one server, the server pays the funder back)",
+   "319.64",
+   "26.17"
+  ]
+ },
+ {
+  "id": "nightshift-arc",
+  "files": [
+   "nightshift-arc.txt",
+   "nightshift-arc.html"
+  ],
+  "quotes": [
+   "tens of thousands of wallets pay each day, but the money that reaches wallets that only receive is tens of dollars a day",
+   "DefiLlama excluded it on 6 Dec after my report."
+  ]
+ },
+ {
+  "id": "nightshift-bazaar-post",
+  "files": [
+   "devto-llm9to5--the-cdp-bazaar-has-93601-x402-listings-two-self-paying-operators-make-u.json"
+  ],
+  "quotes": [
+   "93,601",
+   "46,143",
+   "49.3%",
+   "17,503",
+   "57,561",
+   "$203.19",
+   "the seller funds the buyer, and the buyer pays the seller",
+   "The CDP Bazaar has 93,601 x402 listings"
+  ]
+ },
+ {
+  "id": "forgemesh",
+  "files": [
+   "forgemesh-nov.txt",
+   "forgemesh-nov.html",
+   "forgemesh-fluct.txt",
+   "forgemesh-fluct.html",
+   "forgemesh-july.txt",
+   "forgemesh-july.html",
+   "forgemesh.txt",
+   "forgemesh.html"
+  ],
+  "quotes": [
+   "106,068",
+   "28,135",
+   "75,842",
+   "it does not establish why the number changed or which entries were affected",
+   "24,925",
+   "14,193",
+   "No blog post. No changelog entry. No status page incident."
+  ]
+ },
+ {
+  "id": "settled-own-pull",
+  "files": [
+   "settled.json"
+  ],
+  "quotes": [
+   "leaving out self-payments, wallets that paid more than 20 sellers in the window (crawlers and monitors), and wallets the seller itself sent USDC to in the window or the 7 days before it"
+  ]
+ },
+ {
+  "id": "fmf-own-pull",
+  "files": [
+   "fmf-v1-guide.json"
+  ],
+  "quotes": [
+   "Payments from yourself, or from wallets you funded, do not count, and you need 3 different payers to be ranked.",
+   "since Nov 28, 2026, 3:41 PM ET (last 9.7 days)"
+  ]
+ },
+ {
+  "id": "402index-own-pull",
+  "files": [
+   "402index.html"
+  ],
+  "quotes": [
+   "471 / 1,437",
+   "38 / 104",
+   "56260 / 66,896",
+   "2279 / 3,563"
+  ]
+ }
+]

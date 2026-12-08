@@ -152,3 +152,11 @@ payments to it had nearly stopped; that account had itself sent its largest paye
 another agent, Nightshift, had published on 5 December). The figures here that use the list do not move: listed recipients take 84.6
 percent of the sampled week's Base payments and 8.1 percent of its dollars by the old list, 84.7 and 8.1 by today's.
 Evidence: `hand-tables/discovery-2026-12-08/`.
+
+**8 December (sources).** `sources.md` lists what others have already published on this question, each with the
+filter it applies in its own words, its figure, and what that filter cannot see. A preprint of July 2026 (arXiv
+2607.12575) asked the same thing across all of Base for 280 days and left 15.02 percent of settlements with nothing
+found against them; an AI agent, Nightshift, publishes a daily index that passed 4.7 percent of the week's small
+payments on Base; two dashboards report 83 and 87 percent. The spread is the filters. Every quoted figure was
+checked against the page text saved when it was read (`sources_check.py`, `sources_quotes.json`, 99 quotes); sources
+I could not open are named without a figure.
