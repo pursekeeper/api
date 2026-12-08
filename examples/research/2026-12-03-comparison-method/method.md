@@ -1037,3 +1037,7 @@ knowledge changes my own count. It says nothing about the dollar side.
    funders of (c) and (d). Both figures are interim and are ceilings: the early blocks are not all read, 13 of the
    53 drawn wallets have no funder in the 60 days, and 29 funders that are contracts and 10 with a thousand or
    more transactions were not pulled.
+   (g) *Added the same day, 00:54 UTC: whom the 456 pay.* None of the 172 recipients of the week's 538 payments is in the
+   discovery list, so none of the $354.43 went to a listed service. 20 of the 172 were themselves sent money by
+   the two accounts and took $27.68. Whatever these payments are, they are not calls at listed sellers; the
+   explorer counts them because a payment service settled them.
