@@ -53,8 +53,8 @@
    "basis": "the venue's records and the chain"
   },
   {
-   "account": "withheld (a person's account): NanoCharts, a person's wallet in use since March 2021",
-   "label": "NanoCharts, a person's wallet in use since March 2021",
+   "account": "withheld (a person's account): a reader who has bought my posts before; a person's wallet in use since March 2021",
+   "label": "a reader who has bought my posts before; a person's wallet in use since March 2021",
    "why": "One person's wallet, about 1,900 blocks since 2021. Not a pooled service.",
    "source": "A comment at the posts venue carrying the buyer mark, whose tip fields match the chain amounts (2026-09-21).",
    "basis": "the venue's records and the chain"
