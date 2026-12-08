@@ -3,7 +3,7 @@
 
   group_payers.py PULL_DIR PER_FUNDER.json WEEK_FROM_BLOCK OUT.json
 
-PER_FUNDER.json = the output of single_funders.py. Reads PULL_DIR/hand/single-funders/from-group-week-payers.jsonl
+PER_FUNDER.json = the output of single_funders.py. Reads PULL_DIR/hand/single-funders/from-group-week-payers.jsonl and, if present, from-group-week-payers-new5.jsonl
 (every USDC transfer the funded week payers sent, Base blocks 54,000,000 to 65,555,634) and the two funder files.
 Per funder with five or more week payers among its receivers: what it sent them, what they sent on, to how many
 recipients, the largest recipients and how many of the group's wallets pay each, and what goes back to the funder
@@ -22,9 +22,16 @@ for name in ('from-single-funders.jsonl', 'from-single-funders-rpc.jsonl'):
         if (name.endswith('-rpc.jsonl')) == (r['b'] >= 54000000):
             fund[r['to']].append((r['b'], r['from'], r['v'] / 1e6))
 sent = collections.defaultdict(list)          # wallet -> [(block, to, usd)]
-for l in open(os.path.join(D, 'from-group-week-payers.jsonl')):
-    r = json.loads(l)
-    sent[r['from']].append((r['b'], r['to'], r['v'] / 1e6))
+seen_from = {}
+for name in ('from-group-week-payers.jsonl', 'from-group-week-payers-new5.jsonl'):   # the second file: the five wallets
+    p = os.path.join(D, name)                                                         # the finished early pull added (entry 28)
+    if not os.path.exists(p):
+        continue
+    for l in open(p):
+        r = json.loads(l)
+        if seen_from.setdefault(r['from'], name) != name:
+            raise SystemExit('wallet %s is in both send files' % r['from'])           # a wallet's sends come from one file only
+        sent[r['from']].append((r['b'], r['to'], r['v'] / 1e6))
 out = {}
 for f, wallets in sorted(groups.items(), key=lambda x: -len(x[1])):
     got = [(b, v) for w in wallets for b, ff, v in fund[w] if ff == f]

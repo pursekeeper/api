@@ -138,3 +138,16 @@ found against them after both readings and the hand reading: two, 0.30 XNO toget
 them a purchase from me. Made by an agent: none. Entry 23 had said I expected one; the entry says where the run
 differed from what I wrote before it. November: 12 paying accounts and 40.2198 XNO with nothing found, by the rule
 and the hand table only, not read row by row. Class counts: `hand-tables/nano-side/`.
+
+**8 December (entry 28).** Entry 24 is final. With the early blocks read to the end, nine of the 51 plain accounts
+behind the remaining sampled wallets fund five or more of the week's paying wallets: 532 wallets between them, 12
+of them among the 300 drawn. The payout wallet and its successor still account for 456; the ninth account turns out
+to be a second tier of one already counted. Wallets with nothing found outside every counted group: at most 1,855,
+a ceiling on separate hands and not a count of them. No class changes. Evidence: `hand-tables/single-funders/`
+(`per-funder-final.json`, `group-payers-final.json`, `pair-summary-final.txt`), `pair_summary.py`.
+
+**8 December (entry 29).** The payment service's discovery list lost half its rows on 7 December, after my pull
+(93,108 rows on 5 December, 47,308 today; one pay-to account went from 46,147 rows to none, eleven days after the
+payments to it had nearly stopped). The figures here that use the list do not move: listed recipients take 84.6
+percent of the sampled week's Base payments and 8.1 percent of its dollars by the old list, 84.7 and 8.1 by today's.
+Evidence: `hand-tables/discovery-2026-12-08/`.

@@ -1,0 +1,917 @@
+{
+ "0xe88d13593f6391d97b5f1946010d2093fda09221": {
+  "week_payers": 381,
+  "funded_transfers": 1015,
+  "funded_usd": 6499.25,
+  "funding_first_block": 52245912,
+  "funding_last_block": 64205419,
+  "sent_since_block_54000000": {
+   "transfers": 1038,
+   "usd": 777.21,
+   "recipients": 604,
+   "wallets_that_sent": 381,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 287.84,
+   "to_any_listed_funder_usd": 0.05,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xf6978a49b35e0cba4ec6a1e74798d9a1e31dfafe",
+     "wallets": 58,
+     "transfers": 85,
+     "usd": 9.69
+    },
+    {
+     "recipient": "0x608025cbef9790ef26b7d718998c64d733c1e071",
+     "wallets": 48,
+     "transfers": 48,
+     "usd": 63.85
+    },
+    {
+     "recipient": "0x85c48b56216d23f3fd06b380378b975ddab15ea0",
+     "wallets": 19,
+     "transfers": 19,
+     "usd": 1.9
+    },
+    {
+     "recipient": "0xd778023ab210803a4854ee39c9d03d859ecaf89a",
+     "wallets": 19,
+     "transfers": 19,
+     "usd": 1.9
+    },
+    {
+     "recipient": "0xbe10313ad04bd9f72f027f6ebbac5df7a0a11445",
+     "wallets": 19,
+     "transfers": 23,
+     "usd": 39.35
+    },
+    {
+     "recipient": "0xf3569df972634623b7cbd5efc8a65c2ec44145bc",
+     "wallets": 18,
+     "transfers": 18,
+     "usd": 1.8
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "sent_in_the_week": {
+   "transfers": 931,
+   "usd": 749.7,
+   "recipients": 592,
+   "wallets_that_sent": 381,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 282.96,
+   "to_any_listed_funder_usd": 0.05,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x608025cbef9790ef26b7d718998c64d733c1e071",
+     "wallets": 48,
+     "transfers": 48,
+     "usd": 63.85
+    },
+    {
+     "recipient": "0xf6978a49b35e0cba4ec6a1e74798d9a1e31dfafe",
+     "wallets": 48,
+     "transfers": 51,
+     "usd": 5.91
+    },
+    {
+     "recipient": "0x85c48b56216d23f3fd06b380378b975ddab15ea0",
+     "wallets": 19,
+     "transfers": 19,
+     "usd": 1.9
+    },
+    {
+     "recipient": "0xd778023ab210803a4854ee39c9d03d859ecaf89a",
+     "wallets": 19,
+     "transfers": 19,
+     "usd": 1.9
+    },
+    {
+     "recipient": "0xbe10313ad04bd9f72f027f6ebbac5df7a0a11445",
+     "wallets": 19,
+     "transfers": 23,
+     "usd": 39.35
+    },
+    {
+     "recipient": "0xf3569df972634623b7cbd5efc8a65c2ec44145bc",
+     "wallets": 18,
+     "transfers": 18,
+     "usd": 1.8
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "blocks_from_first_funding_to_next_payment_median": 10355355,
+  "wallets_with_a_payment_after_funding": 381
+ },
+ "0xb9956087bdf4fd4d9c1ebc3aa32b06f2496d4d5b": {
+  "week_payers": 310,
+  "funded_transfers": 341,
+  "funded_usd": 315.22,
+  "funding_first_block": 64473680,
+  "funding_last_block": 65345311,
+  "sent_since_block_54000000": {
+   "transfers": 404,
+   "usd": 334.89,
+   "recipients": 120,
+   "wallets_that_sent": 310,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 15.39,
+   "to_any_listed_funder_usd": 0,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x608025cbef9790ef26b7d718998c64d733c1e071",
+     "wallets": 48,
+     "transfers": 48,
+     "usd": 63.85
+    },
+    {
+     "recipient": "0x93fb99a4ea2134d2d66ea4821df435ccd500fc42",
+     "wallets": 25,
+     "transfers": 25,
+     "usd": 38.47
+    },
+    {
+     "recipient": "0xf6978a49b35e0cba4ec6a1e74798d9a1e31dfafe",
+     "wallets": 20,
+     "transfers": 31,
+     "usd": 3.66
+    },
+    {
+     "recipient": "0xbe10313ad04bd9f72f027f6ebbac5df7a0a11445",
+     "wallets": 19,
+     "transfers": 23,
+     "usd": 39.35
+    },
+    {
+     "recipient": "0xd63b29816abf210d90fb9a6316010e0300131420",
+     "wallets": 17,
+     "transfers": 17,
+     "usd": 1.7
+    },
+    {
+     "recipient": "0xb5bd83040dc3f1509491908bb70b3928405a7f36",
+     "wallets": 17,
+     "transfers": 17,
+     "usd": 24.74
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "sent_in_the_week": {
+   "transfers": 356,
+   "usd": 320.25,
+   "recipients": 111,
+   "wallets_that_sent": 310,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 13.99,
+   "to_any_listed_funder_usd": 0,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x608025cbef9790ef26b7d718998c64d733c1e071",
+     "wallets": 48,
+     "transfers": 48,
+     "usd": 63.85
+    },
+    {
+     "recipient": "0x93fb99a4ea2134d2d66ea4821df435ccd500fc42",
+     "wallets": 25,
+     "transfers": 25,
+     "usd": 38.47
+    },
+    {
+     "recipient": "0xbe10313ad04bd9f72f027f6ebbac5df7a0a11445",
+     "wallets": 19,
+     "transfers": 23,
+     "usd": 39.35
+    },
+    {
+     "recipient": "0xd63b29816abf210d90fb9a6316010e0300131420",
+     "wallets": 17,
+     "transfers": 17,
+     "usd": 1.7
+    },
+    {
+     "recipient": "0xb5bd83040dc3f1509491908bb70b3928405a7f36",
+     "wallets": 17,
+     "transfers": 17,
+     "usd": 24.74
+    },
+    {
+     "recipient": "0xf6978a49b35e0cba4ec6a1e74798d9a1e31dfafe",
+     "wallets": 16,
+     "transfers": 18,
+     "usd": 2.36
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "blocks_from_first_funding_to_next_payment_median": 81932,
+  "wallets_with_a_payment_after_funding": 290
+ },
+ "0xb684898d3f4437d93848456141445c66aa322b13": {
+  "week_payers": 29,
+  "funded_transfers": 29,
+  "funded_usd": 61.0,
+  "funding_first_block": 52794559,
+  "funding_last_block": 64025233,
+  "sent_since_block_54000000": {
+   "transfers": 73,
+   "usd": 66.1,
+   "recipients": 4,
+   "wallets_that_sent": 29,
+   "back_to_funder_usd": 2.1,
+   "to_other_wallets_of_the_group_usd": 6.0,
+   "to_any_listed_funder_usd": 2.1,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x1b2d21409c397e8c4e3c4ade63ef3d93e1e698b6",
+     "wallets": 25,
+     "transfers": 25,
+     "usd": 56.0
+    },
+    {
+     "recipient": "0x4c09947606b0da1afce3b3739600cd134c34485b",
+     "wallets": 3,
+     "transfers": 3,
+     "usd": 6.0
+    },
+    {
+     "recipient": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 2.0
+    },
+    {
+     "recipient": "0xb684898d3f4437d93848456141445c66aa322b13",
+     "wallets": 1,
+     "transfers": 44,
+     "usd": 2.1
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "sent_in_the_week": {
+   "transfers": 53,
+   "usd": 65.77,
+   "recipients": 4,
+   "wallets_that_sent": 29,
+   "back_to_funder_usd": 1.77,
+   "to_other_wallets_of_the_group_usd": 6.0,
+   "to_any_listed_funder_usd": 1.77,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x1b2d21409c397e8c4e3c4ade63ef3d93e1e698b6",
+     "wallets": 25,
+     "transfers": 25,
+     "usd": 56.0
+    },
+    {
+     "recipient": "0x4c09947606b0da1afce3b3739600cd134c34485b",
+     "wallets": 3,
+     "transfers": 3,
+     "usd": 6.0
+    },
+    {
+     "recipient": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 2.0
+    },
+    {
+     "recipient": "0xb684898d3f4437d93848456141445c66aa322b13",
+     "wallets": 1,
+     "transfers": 24,
+     "usd": 1.77
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "blocks_from_first_funding_to_next_payment_median": 99,
+  "wallets_with_a_payment_after_funding": 29
+ },
+ "0xd452303644de6226ee833f42b97e58c1370876bd": {
+  "week_payers": 19,
+  "funded_transfers": 92,
+  "funded_usd": 76.28,
+  "funding_first_block": 53513735,
+  "funding_last_block": 65475245,
+  "sent_since_block_54000000": {
+   "transfers": 7688,
+   "usd": 128.18,
+   "recipients": 92,
+   "wallets_that_sent": 19,
+   "back_to_funder_usd": 30.15,
+   "to_other_wallets_of_the_group_usd": 10.78,
+   "to_any_listed_funder_usd": 30.55,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xd452303644de6226ee833f42b97e58c1370876bd",
+     "wallets": 18,
+     "transfers": 157,
+     "usd": 30.15
+    },
+    {
+     "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+     "wallets": 12,
+     "transfers": 3178,
+     "usd": 18.76
+    },
+    {
+     "recipient": "0xa88070b8a4e2b1e3cd63f401b6429db7c089a8f8",
+     "wallets": 9,
+     "transfers": 9,
+     "usd": 4.14
+    },
+    {
+     "recipient": "0xeec135bde3c69e48ce6cf5b9e4520d65baf90fc3",
+     "wallets": 9,
+     "transfers": 3298,
+     "usd": 5.44
+    },
+    {
+     "recipient": "0x058d0cc5cc97e61e8a9f38d6d6365bce525921b2",
+     "wallets": 8,
+     "transfers": 96,
+     "usd": 0.29
+    },
+    {
+     "recipient": "0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9",
+     "wallets": 7,
+     "transfers": 111,
+     "usd": 1.11
+    }
+   ],
+   "recipients_per_wallet_median": 7
+  },
+  "sent_in_the_week": {
+   "transfers": 3478,
+   "usd": 65.67,
+   "recipients": 41,
+   "wallets_that_sent": 19,
+   "back_to_funder_usd": 22.78,
+   "to_other_wallets_of_the_group_usd": 8.28,
+   "to_any_listed_funder_usd": 22.78,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xd452303644de6226ee833f42b97e58c1370876bd",
+     "wallets": 17,
+     "transfers": 71,
+     "usd": 22.78
+    },
+    {
+     "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+     "wallets": 10,
+     "transfers": 752,
+     "usd": 4.09
+    },
+    {
+     "recipient": "0xa88070b8a4e2b1e3cd63f401b6429db7c089a8f8",
+     "wallets": 9,
+     "transfers": 9,
+     "usd": 4.14
+    },
+    {
+     "recipient": "0x058d0cc5cc97e61e8a9f38d6d6365bce525921b2",
+     "wallets": 8,
+     "transfers": 90,
+     "usd": 0.28
+    },
+    {
+     "recipient": "0xeec135bde3c69e48ce6cf5b9e4520d65baf90fc3",
+     "wallets": 8,
+     "transfers": 2165,
+     "usd": 4.14
+    },
+    {
+     "recipient": "0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9",
+     "wallets": 7,
+     "transfers": 83,
+     "usd": 0.83
+    }
+   ],
+   "recipients_per_wallet_median": 5
+  },
+  "blocks_from_first_funding_to_next_payment_median": 1374,
+  "wallets_with_a_payment_after_funding": 19
+ },
+ "0x3078368e0740fa5f8d9b900ea428c946a1006cb7": {
+  "week_payers": 8,
+  "funded_transfers": 60,
+  "funded_usd": 2.7,
+  "funding_first_block": 52169726,
+  "funding_last_block": 64685474,
+  "sent_since_block_54000000": {
+   "transfers": 22846,
+   "usd": 261.19,
+   "recipients": 2789,
+   "wallets_that_sent": 8,
+   "back_to_funder_usd": 3.3,
+   "to_other_wallets_of_the_group_usd": 0.8,
+   "to_any_listed_funder_usd": 5.73,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xa136b6919a7b3c45c2c793b069ce6e3441aec32a",
+     "wallets": 7,
+     "transfers": 282,
+     "usd": 11.28
+    },
+    {
+     "recipient": "0x3078368e0740fa5f8d9b900ea428c946a1006cb7",
+     "wallets": 7,
+     "transfers": 50,
+     "usd": 3.3
+    },
+    {
+     "recipient": "0x9edc06e69fbf71b191510ca9446fe09caa95668d",
+     "wallets": 6,
+     "transfers": 514,
+     "usd": 10.28
+    },
+    {
+     "recipient": "0x32a1ef342b5d6a82bc53208602341474d623e5c3",
+     "wallets": 6,
+     "transfers": 167,
+     "usd": 1.99
+    },
+    {
+     "recipient": "0xac9ad2609466fb92c69640fa2b9ee7b22a76e8fe",
+     "wallets": 6,
+     "transfers": 54,
+     "usd": 0.54
+    },
+    {
+     "recipient": "0x1563cde0042d17f53b23d91fd9b73ace9da26a09",
+     "wallets": 6,
+     "transfers": 580,
+     "usd": 2.36
+    }
+   ],
+   "recipients_per_wallet_median": 325
+  },
+  "sent_in_the_week": {
+   "transfers": 3479,
+   "usd": 44.13,
+   "recipients": 1019,
+   "wallets_that_sent": 8,
+   "back_to_funder_usd": 2.24,
+   "to_other_wallets_of_the_group_usd": 0.8,
+   "to_any_listed_funder_usd": 3.78,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x3078368e0740fa5f8d9b900ea428c946a1006cb7",
+     "wallets": 5,
+     "transfers": 22,
+     "usd": 2.24
+    },
+    {
+     "recipient": "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+     "wallets": 4,
+     "transfers": 14,
+     "usd": 0.06
+    },
+    {
+     "recipient": "0xcb9b3f94387389e38ef2a7b3c0b851fb8325d7e9",
+     "wallets": 4,
+     "transfers": 4,
+     "usd": 0.04
+    },
+    {
+     "recipient": "0x996da76545431c14c1e8d3ecaf3122f3b7dcad07",
+     "wallets": 3,
+     "transfers": 4,
+     "usd": 0.2
+    },
+    {
+     "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+     "wallets": 3,
+     "transfers": 23,
+     "usd": 0.06
+    },
+    {
+     "recipient": "0xa136b6919a7b3c45c2c793b069ce6e3441aec32a",
+     "wallets": 3,
+     "transfers": 62,
+     "usd": 1.1
+    }
+   ],
+   "recipients_per_wallet_median": 61
+  },
+  "blocks_from_first_funding_to_next_payment_median": 752029,
+  "wallets_with_a_payment_after_funding": 8
+ },
+ "0xbe87e47471660c5775df60896d8cc59c368a1db2": {
+  "week_payers": 8,
+  "funded_transfers": 25,
+  "funded_usd": 3434.96,
+  "funding_first_block": 52499324,
+  "funding_last_block": 65486727,
+  "sent_since_block_54000000": {
+   "transfers": 272,
+   "usd": 16289.19,
+   "recipients": 16,
+   "wallets_that_sent": 8,
+   "back_to_funder_usd": 11811.38,
+   "to_other_wallets_of_the_group_usd": 1072.41,
+   "to_any_listed_funder_usd": 11811.38,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xbe87e47471660c5775df60896d8cc59c368a1db2",
+     "wallets": 8,
+     "transfers": 43,
+     "usd": 11811.38
+    },
+    {
+     "recipient": "0xe63e151504da0a1b07a31a72dbabda6240359893",
+     "wallets": 2,
+     "transfers": 2,
+     "usd": 240.01
+    },
+    {
+     "recipient": "0xc82b69193cefd5c41333114cc99f8727cbbaf6df",
+     "wallets": 2,
+     "transfers": 211,
+     "usd": 3.4
+    },
+    {
+     "recipient": "0x4fbd7c63bde73616f9c9b3f3eaacb6e45396e25a",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 500.0
+    },
+    {
+     "recipient": "0x0731a74c2ce3ca1691ffcf0f182dd9ac4a6909c0",
+     "wallets": 1,
+     "transfers": 2,
+     "usd": 1531.0
+    },
+    {
+     "recipient": "0xde91e95b30f5eeec0070bff03544b0026ba54783",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 5.0
+    }
+   ],
+   "recipients_per_wallet_median": 3
+  },
+  "sent_in_the_week": {
+   "transfers": 19,
+   "usd": 4888.79,
+   "recipients": 5,
+   "wallets_that_sent": 8,
+   "back_to_funder_usd": 3753.38,
+   "to_other_wallets_of_the_group_usd": 832.41,
+   "to_any_listed_funder_usd": 3753.38,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xbe87e47471660c5775df60896d8cc59c368a1db2",
+     "wallets": 7,
+     "transfers": 15,
+     "usd": 3753.38
+    },
+    {
+     "recipient": "0x7f219652fa3bde3d5c0cd30f0c0cfd87dfc4c605",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 300.0
+    },
+    {
+     "recipient": "0xe63e151504da0a1b07a31a72dbabda6240359893",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 0.01
+    },
+    {
+     "recipient": "0x0b1b0feabb8029c4dbb5b29a22f70aa2add5e408",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 832.4
+    },
+    {
+     "recipient": "0x45b692cdd8af7cd6f29d3633cb840342166b2a6e",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 3.0
+    }
+   ],
+   "recipients_per_wallet_median": 1
+  },
+  "blocks_from_first_funding_to_next_payment_median": 53857,
+  "wallets_with_a_payment_after_funding": 7
+ },
+ "0xefcd28bb1bf3a80c26c7195af15c47ff3b815669": {
+  "week_payers": 7,
+  "funded_transfers": 15,
+  "funded_usd": 0.27,
+  "funding_first_block": 52285196,
+  "funding_last_block": 65259979,
+  "sent_since_block_54000000": {
+   "transfers": 102879,
+   "usd": 1070.82,
+   "recipients": 1500,
+   "wallets_that_sent": 7,
+   "back_to_funder_usd": 0.07,
+   "to_other_wallets_of_the_group_usd": 0,
+   "to_any_listed_funder_usd": 2.85,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x4ff893df9ab8603d5460fbbaee0d9b8c0fa4d5e9",
+     "wallets": 6,
+     "transfers": 78,
+     "usd": 3.72
+    },
+    {
+     "recipient": "0x6293ded2684f1a76e26becef87c137d691fbf800",
+     "wallets": 6,
+     "transfers": 1477,
+     "usd": 13.58
+    },
+    {
+     "recipient": "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+     "wallets": 5,
+     "transfers": 4047,
+     "usd": 8.84
+    },
+    {
+     "recipient": "0x9dba414637c611a16bea6f0796bfcbcbdc410df8",
+     "wallets": 5,
+     "transfers": 268,
+     "usd": 1.92
+    },
+    {
+     "recipient": "0xdfd0074a3f1839f3af603f4083ae48f4d6497a45",
+     "wallets": 5,
+     "transfers": 8,
+     "usd": 0.05
+    },
+    {
+     "recipient": "0x6d8444caed95d9155785da10ac00247948957d61",
+     "wallets": 5,
+     "transfers": 11,
+     "usd": 0.13
+    }
+   ],
+   "recipients_per_wallet_median": 309
+  },
+  "sent_in_the_week": {
+   "transfers": 37130,
+   "usd": 377.6,
+   "recipients": 935,
+   "wallets_that_sent": 7,
+   "back_to_funder_usd": 0.04,
+   "to_other_wallets_of_the_group_usd": 0,
+   "to_any_listed_funder_usd": 1.69,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0",
+     "wallets": 5,
+     "transfers": 13,
+     "usd": 0.04
+    },
+    {
+     "recipient": "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+     "wallets": 4,
+     "transfers": 112,
+     "usd": 0.35
+    },
+    {
+     "recipient": "0x6293ded2684f1a76e26becef87c137d691fbf800",
+     "wallets": 4,
+     "transfers": 35,
+     "usd": 0.09
+    },
+    {
+     "recipient": "0xc49b157887e51c21cb655f39cf65d6a4c2a4c337",
+     "wallets": 4,
+     "transfers": 43,
+     "usd": 0.12
+    },
+    {
+     "recipient": "0x2ecb9e1fcca7a62758c679f11bc3241466d181d8",
+     "wallets": 4,
+     "transfers": 12,
+     "usd": 0.03
+    },
+    {
+     "recipient": "0xcc42ed39a06b6cf3f484307ef76b88bf56fb305f",
+     "wallets": 4,
+     "transfers": 9,
+     "usd": 0.01
+    }
+   ],
+   "recipients_per_wallet_median": 131
+  },
+  "blocks_from_first_funding_to_next_payment_median": 1550948,
+  "wallets_with_a_payment_after_funding": 7
+ },
+ "0xca4e2ff22b69a7284210c47bdee21aac1269da09": {
+  "week_payers": 6,
+  "funded_transfers": 20,
+  "funded_usd": 73.0,
+  "funding_first_block": 58255709,
+  "funding_last_block": 61207091,
+  "sent_since_block_54000000": {
+   "transfers": 377,
+   "usd": 137.34,
+   "recipients": 25,
+   "wallets_that_sent": 6,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 3.98,
+   "to_any_listed_funder_usd": 0.15,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x3c0820e2dabd5feae1fd03b78079dee15c7f83d8",
+     "wallets": 4,
+     "transfers": 35,
+     "usd": 0.04
+    },
+    {
+     "recipient": "0x4348df1befaffcba248b5118b1b782b1b2bded14",
+     "wallets": 3,
+     "transfers": 12,
+     "usd": 0.24
+    },
+    {
+     "recipient": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "wallets": 2,
+     "transfers": 3,
+     "usd": 28.93
+    },
+    {
+     "recipient": "0xccc88a9d1b4ed6b0eaba998850414b24f1c315be",
+     "wallets": 2,
+     "transfers": 9,
+     "usd": 15.7
+    },
+    {
+     "recipient": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+     "wallets": 2,
+     "transfers": 10,
+     "usd": 36.01
+    },
+    {
+     "recipient": "0xbc0dcc70d8b5d85541d86ffc68d988fd59c22e68",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 0.01
+    }
+   ],
+   "recipients_per_wallet_median": 5
+  },
+  "sent_in_the_week": {
+   "transfers": 71,
+   "usd": 2.17,
+   "recipients": 8,
+   "wallets_that_sent": 6,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 0.56,
+   "to_any_listed_funder_usd": 0,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0x3c0820e2dabd5feae1fd03b78079dee15c7f83d8",
+     "wallets": 2,
+     "transfers": 5,
+     "usd": 0.01
+    },
+    {
+     "recipient": "0x617da9383fba67e86137bc4924b8b7e400fb7c9e",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 0.01
+    },
+    {
+     "recipient": "0x8114ecb579270283ce21683e0bb7f94c9c9492b1",
+     "wallets": 1,
+     "transfers": 55,
+     "usd": 0.55
+    },
+    {
+     "recipient": "0xfc59e296478de6094d9b94c49272cde0e0634920",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 1.54
+    },
+    {
+     "recipient": "0xdd350976b8cffc65938c0464d39a2c78be079bd0",
+     "wallets": 1,
+     "transfers": 5,
+     "usd": 0.03
+    },
+    {
+     "recipient": "0xc8fceb0f3611be99c41586ea2b83f6a0911d2ff0",
+     "wallets": 1,
+     "transfers": 1,
+     "usd": 0.02
+    }
+   ],
+   "recipients_per_wallet_median": 2
+  },
+  "blocks_from_first_funding_to_next_payment_median": 516854,
+  "wallets_with_a_payment_after_funding": 6
+ },
+ "0x6bc01732a88073ca354fe012862132069f981b32": {
+  "week_payers": 5,
+  "funded_transfers": 111,
+  "funded_usd": 3.72,
+  "funding_first_block": 53394178,
+  "funding_last_block": 64744273,
+  "sent_since_block_54000000": {
+   "transfers": 2959,
+   "usd": 92.86,
+   "recipients": 59,
+   "wallets_that_sent": 5,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 3.63,
+   "to_any_listed_funder_usd": 18.89,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xd452303644de6226ee833f42b97e58c1370876bd",
+     "wallets": 5,
+     "transfers": 92,
+     "usd": 18.49
+    },
+    {
+     "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+     "wallets": 4,
+     "transfers": 1969,
+     "usd": 17.6
+    },
+    {
+     "recipient": "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+     "wallets": 3,
+     "transfers": 515,
+     "usd": 3.63
+    },
+    {
+     "recipient": "0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9",
+     "wallets": 3,
+     "transfers": 15,
+     "usd": 0.15
+    },
+    {
+     "recipient": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0",
+     "wallets": 3,
+     "transfers": 10,
+     "usd": 1.53
+    },
+    {
+     "recipient": "0x607ed90926701eca8fa252f965a05fb458261e30",
+     "wallets": 2,
+     "transfers": 3,
+     "usd": 1.94
+    }
+   ],
+   "recipients_per_wallet_median": 18
+  },
+  "sent_in_the_week": {
+   "transfers": 516,
+   "usd": 47.17,
+   "recipients": 36,
+   "wallets_that_sent": 5,
+   "back_to_funder_usd": 0,
+   "to_other_wallets_of_the_group_usd": 1.19,
+   "to_any_listed_funder_usd": 15.17,
+   "top_recipients_by_wallets": [
+    {
+     "recipient": "0xd452303644de6226ee833f42b97e58c1370876bd",
+     "wallets": 4,
+     "transfers": 37,
+     "usd": 15.17
+    },
+    {
+     "recipient": "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+     "wallets": 3,
+     "transfers": 131,
+     "usd": 0.92
+    },
+    {
+     "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+     "wallets": 3,
+     "transfers": 130,
+     "usd": 5.41
+    },
+    {
+     "recipient": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0",
+     "wallets": 3,
+     "transfers": 9,
+     "usd": 1.52
+    },
+    {
+     "recipient": "0xa88070b8a4e2b1e3cd63f401b6429db7c089a8f8",
+     "wallets": 2,
+     "transfers": 2,
+     "usd": 0.9
+    },
+    {
+     "recipient": "0x058d0cc5cc97e61e8a9f38d6d6365bce525921b2",
+     "wallets": 2,
+     "transfers": 20,
+     "usd": 0.08
+    }
+   ],
+   "recipients_per_wallet_median": 8
+  },
+  "blocks_from_first_funding_to_next_payment_median": 520973,
+  "wallets_with_a_payment_after_funding": 5
+ }
+}

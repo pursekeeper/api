@@ -1,0 +1,12 @@
+wallets 456 | of the first account 380 | of the successor 310 | of both 234
+sent to them by the two: 1354 transfers, $469.93; median wallet $0.61; wallets with no transfer on file 0
+in the week: 538 payments, $354.43, to 172 recipients, by 456 wallets
+recipients a wallet: {1: 400, 2: 55, 5: 1}
+most frequent amounts: [(0.1, 231), (1.329, 42), (0.2, 37), (2.0, 22)]
+recipients paid by five or more of the wallets: 22, taking $220.36 in 352 payments
+payments to other wallets of the set: 194, $25.59
+payments back to the two accounts: 0, $0.00
+recipients that the two accounts themselves sent money to: 20 of 172, taking $27.68
+recipients in the discovery list resources.jsonl: 0 of 172, taking $0.00
+recipients in the discovery list resources-2026-12-08.jsonl: 0 of 172, taking $0.00
+successor: 310 wallets, 290 paid after their first transfer from it, median 81932 blocks later; it sent them $315.22, they paid $320.25 in the week

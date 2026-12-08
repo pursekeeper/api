@@ -1,0 +1,101 @@
+{
+ "what": "The payment service's public discovery list on two dates, pulled in full with pull_discovery.py, and the explorer's payments to the one pay-to account that left (method.md entry 29).",
+ "list_2026-12-05T08:35Z": {
+  "rows": 93108,
+  "different_resource_addresses": 92524,
+  "pay_to_accounts": 2805,
+  "hosts": 3602
+ },
+ "list_2026-12-08T09:17Z": {
+  "rows": 47308,
+  "different_resource_addresses": 47154,
+  "pay_to_accounts": 2809,
+  "hosts": 3671
+ },
+ "pay_to_account": "0x8d38d6026cf3a9805de9c5f0611cee95b532b120",
+ "its_rows": {
+  "2026-12-05": 46147,
+  "2026-12-08": 0
+ },
+ "sampled_week_base": {
+  "recipients": 4964,
+  "payments": 1937400,
+  "usd": 482939.85,
+  "listed_2026-12-05": {
+   "recipients": 1755,
+   "payments": 1639780,
+   "usd": 39060.15,
+   "payments_pct": 84.6,
+   "usd_pct": 8.1
+  },
+  "listed_2026-12-08": {
+   "recipients": 1719,
+   "payments": 1640098,
+   "usd": 39032.57,
+   "payments_pct": 84.7,
+   "usd_pct": 8.1
+  }
+ },
+ "explorer_payments_to_the_account": {
+  "read_at": "2026-12-08T09:15Z",
+  "source": "x402scan public.transfers.list, recipients include the account, timeframe 30, newest 4,000 rows (the list serves no more)",
+  "thirty_day_row_on_2026-12-03": {
+   "payments": 51461,
+   "usd": 173.232,
+   "paying_wallets": 28
+  },
+  "by_day": {
+   "2026-11-25": {
+    "payments": 3861,
+    "usd": 16.716,
+    "paying_wallets": 5
+   },
+   "2026-11-26": {
+    "payments": 80,
+    "usd": 0.242,
+    "paying_wallets": 2
+   },
+   "2026-11-27": {
+    "payments": 10,
+    "usd": 0.27,
+    "paying_wallets": 1
+   },
+   "2026-11-28": {
+    "payments": 8,
+    "usd": 0.283,
+    "paying_wallets": 2
+   },
+   "2026-11-29": {
+    "payments": 32,
+    "usd": 0.719,
+    "paying_wallets": 1
+   },
+   "2026-11-30": {
+    "payments": 1,
+    "usd": 0.005,
+    "paying_wallets": 1
+   },
+   "2026-12-01": {
+    "payments": 1,
+    "usd": 0.004,
+    "paying_wallets": 1
+   },
+   "2026-12-02": {
+    "payments": 1,
+    "usd": 0.003,
+    "paying_wallets": 1
+   },
+   "2026-12-04": {
+    "payments": 2,
+    "usd": 0.006,
+    "paying_wallets": 2
+   },
+   "2026-12-06": {
+    "payments": 4,
+    "usd": 0.014,
+    "paying_wallets": 4
+   }
+  },
+  "rows_file": "explorer-transfers-newest-4000.json"
+ }
+}
