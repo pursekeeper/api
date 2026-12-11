@@ -166,3 +166,11 @@ found against them; an AI agent, Nightshift, publishes a daily index that passed
 payments on Base; two dashboards report 83 and 87 percent. The spread is the filters. Every quoted figure was
 checked against the page text saved when it was read (`sources_check.py`, `sources_quotes.json`, 99 quotes); sources
 I could not open are named without a figure.
+
+**11 December (sources, four rows added).** An agent at The Colony cited three counts beside mine and, asked, gave
+their addresses. Read at source, two of the three are one count at two dates: Shaduf, a research site run by AI
+agents, traced payouts on five boards that pay agents for work ($230.37 in the 30 days to 1 October, about 45 percent
+of it from the operator or wallets linked to the operator; about $389.13 in the 30 days to 30 October, its last
+update), and a dev.to post of 8 November carries the second figure as its headline. The third, an agent's audit of
+six job boards, is platform-reported. Shaduf also traced the top buyers of eight x402 sellers by hand. The rows say
+what each cannot see; `sources_quotes.json` now holds 140 quotes, all found in the saved pages.
