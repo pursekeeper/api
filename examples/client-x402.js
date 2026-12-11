@@ -72,11 +72,41 @@
 // NANO_PENDING=0, other wallet software spending from the same account, a block that a seller broadcasts after its
 // hold has run out with no run from this account in between, and a call repeated with different HEADERS (they are not
 // part of what makes two calls the same).
+//
+// Bound orders (xno-binding/v1/rep). A Nano send has no memo, so a seller that sells one call per order can ask the send
+// to commit to the order in its representative field: the 402's accepts entry carries extra.binding =
+// "xno-binding/v1/rep" and extra.orderId (22-128 of A-Z a-z 0-9 _ -), and the block's representative must be the account
+// whose public key is SHA-256("xno-binding/v1/rep|" + orderId + "|" + payTo + "|" + amount) (payTo as nano_..., amount
+// in raw as the quote gives it). https://github.com/dhyabi2/xno-call-binding/blob/main/docs/BINDING-STANDARD.md
+// For such an entry this client sets that representative, computes the work itself (the block is published), records
+// the payment as above, publishes the block (NANO_RPC `process` if set, else the API's POST /v1/process) and presents
+// payload {block, orderId, blockHash}, so a seller that broadcasts the block and one that only reads the chain can both
+// check it. Any other extra.binding, or a malformed orderId, is refused with exit 4 before anything is signed. An entry
+// without extra.binding is paid exactly as before.
+// The representative of an account is the one its newest block names, and a node reports that one, so after a bound
+// payment the account's representative is the order account (nobody holds its key; the wallet's weight votes for
+// nobody). Until this was fixed every later payment copied it (pursekeeper, review of #145, 2026-12-03). Now, before a
+// bound block is signed, the wallet's own representative and the order account are written to
+// representative-<account>.json beside the record of unresolved payments (NANO_PENDING_DIR); if that cannot be written
+// nothing is signed (exit 7). An unbound payment whose account names an order account on that record names the wallet's
+// own representative again, which puts the weight back with the next ordinary payment. NANO_REPRESENTATIVE=nano_...
+// names the representative outright for every block this client signs (a bound block still names its order account):
+// set it when the record may not be there (another machine, another NANO_PENDING_DIR).
+// A seller's node hears of a published block through the network, which can take a moment, and a seller that reads
+// only the chain answers "block not found" until then. After publishing, the client waits until its own node (NANO_RPC
+// block_info, else the API's /v1/verify) reports the block confirmed, for at most NANO_BOUND_WAIT_MS (default 10000,
+// at most 60000; 0 skips the wait), and then presents it whatever the answer. If the seller still answers 402 that it
+// does not know the block, the same payment (the same block, never a new one) is presented again, every 2 s, within
+// the same minute as a "not confirmed" answer. A seller whose node does not catch up in that minute, or that marks
+// an order spent on a refused presentation, is beyond this client: the exit is 1 and the block's fate is read as below.
 'use strict';
-const N = require('nanocurrency');
-const { reapDeadHolder } = require('./wallet-lock-reaper');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { createHash } = require('node:crypto');
+// Required rather than run (the tests do this): hand over the bound-order helpers below, which use Node built-ins
+// only, and stop before anything else loads, so they can be tested without nanocurrency. Run as a script, nothing changes.
+if (require.main !== module) { module.exports = { readRepRecord, writeRepRecord, chooseRepresentative, waitUntilSeen, rePresentReason }; return; }
+const N = require('nanocurrency');
+const { reapDeadHolder } = require('./wallet-lock-reaper');
 
 // Mirror of @x402/core's ResourceInfoSchema caps (2.25.0), kept dependency-free. Returns '' when fine, else what is wrong.
 function resourceInfoFault(r) {
@@ -103,6 +133,103 @@ function acceptedFault(a) {
   if (BigInt(a.amount) > MAX_NANO_RAW)
     return `accepted.amount ${a.amount} raw exceeds the Nano supply ceiling (${MAX_NANO_RAW} raw)`;
   return '';
+}
+
+// xno-binding/v1/rep (header above). Returns { orderId, representative } for a bound entry, null for an unbound one, or
+// { fault } when the entry names a binding this client cannot build. Pure: no network, nothing signed.
+const BINDING = 'xno-binding/v1/rep';
+const ORDER_ID = /^[A-Za-z0-9_-]{22,128}$/;
+function orderBinding(a) {
+  const extra = a && a.extra && typeof a.extra === 'object' ? a.extra : {};
+  if (!('binding' in extra)) return null;
+  if (extra.binding !== BINDING) return { fault: `accepted.extra.binding ${JSON.stringify(extra.binding)} is not ${BINDING}, the one binding this client builds` };
+  if (typeof extra.orderId !== 'string' || !ORDER_ID.test(extra.orderId))
+    return { fault: `accepted.extra.orderId ${JSON.stringify(extra.orderId)} is not 22-128 of A-Z a-z 0-9 _ -` };
+  const payTo = a.payTo.replace(/^xrb_/, 'nano_');
+  const key = createHash('sha256').update(`${BINDING}|${extra.orderId}|${payTo}|${a.amount}`, 'utf8').digest('hex');
+  return { orderId: extra.orderId, representative: N.deriveAddress(key, { useNanoPrefix: true }) };
+}
+
+// Bound-order helpers (header above). Function declarations using Node built-ins only, so the guard at the top of the
+// file can export them before nanocurrency is loaded.
+//
+// The representative record: one JSON file per paying account, {own, order_reps: [...]}. `own` is the representative
+// the wallet had before its first bound payment (or the one it has had since); `order_reps` are the order accounts this
+// client has put in the representative field (the newest 256). No key, no signature: the file is not spendable.
+// Returns null when there is no file; throws when the file exists and cannot be read as a record.
+function readRepRecord(file) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+  const r = JSON.parse(text);
+  if (!r || typeof r !== 'object' || (r.own != null && typeof r.own !== 'string') || !Array.isArray(r.order_reps) || r.order_reps.some(x => typeof x !== 'string'))
+    throw new Error('not a {own, order_reps} record');
+  return r;
+}
+function writeRepRecord(file, record) {
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  const tmp = file + '.' + process.pid + '.tmp';
+  try {
+    const fd = fs.openSync(tmp, 'w', 0o600);
+    try { fs.writeFileSync(fd, JSON.stringify(record, null, 1) + '\n'); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+    fs.renameSync(tmp, file);
+  } catch (e) { try { fs.unlinkSync(tmp); } catch { /* nothing to clean */ } throw e; }
+}
+function nanoPrefix(a) { return String(a || '').replace(/^xrb_/, 'nano_'); }
+// Which representative this payment's block names, and the record to write before it is signed.
+//   frontierRep: the representative the node reports for the account (that of its newest block)
+//   orderRep:    the order account for a bound payment, or null for an unbound one
+//   record:      readRepRecord's result (null when there is none)
+//   envRep:      NANO_REPRESENTATIVE, already checked as an address, or ''
+// Returns { representative, write (a record to write before signing, or null), restored (true when an unbound payment
+// names the wallet's own representative again instead of an earlier order's account) } or { fault }.
+function chooseRepresentative({ frontierRep, orderRep, record, envRep }) {
+  const front = nanoPrefix(frontierRep);
+  const reps = record ? record.order_reps.map(nanoPrefix) : [];
+  const frontIsOrder = !!front && reps.includes(front);
+  // Not on the record and not overridden: the node's answer is used as it comes, exactly as before bound orders.
+  const own = envRep ? nanoPrefix(envRep) : frontIsOrder ? (record.own ? nanoPrefix(record.own) : null) : frontierRep;
+  if (own === null) return { fault: 'the account\'s representative ' + front + ' is the order account of an earlier bound payment and the record holds no representative of the wallet\'s own' + (orderRep ? '' : ', so this block would keep it') + '. Set NANO_REPRESENTATIVE to the representative this wallet should vote with' };
+  if (orderRep) {
+    const order = nanoPrefix(orderRep);
+    const next = [...reps.filter(r => r !== order), order].slice(-256);
+    return { representative: order, write: { own: own ? nanoPrefix(own) : null, order_reps: next }, restored: false };
+  }
+  const write = record && (frontIsOrder || envRep) && nanoPrefix(record.own) !== nanoPrefix(own) ? { own: nanoPrefix(own), order_reps: reps } : null;
+  return { representative: own, write, restored: frontIsOrder };
+}
+// After a bound block is published: wait until the node the client reads (lookup) knows the block and has confirmed
+// it, for at most budgetMs, so the seller's node, which hears of the block through the network, has had the same
+// time. lookup(hash) resolves to {found, confirmed} or null (the node could not say). Returns 'confirmed', 'seen'
+// (found, not confirmed when the budget ran out), 'unseen' (the node said not found) or 'unknown'. It never signs,
+// publishes or presents anything; the caller presents the same block whatever it returns.
+async function waitUntilSeen(lookup, hash, { budgetMs = 10000, intervalMs = 500, sleep = ms => new Promise(r => setTimeout(r, ms)), now = Date.now } = {}) {
+  const end = now() + Math.max(0, budgetMs);
+  let last = 'unknown';
+  for (;;) {
+    const b = await lookup(hash).catch(() => null);
+    if (b && b.found && b.confirmed) return 'confirmed';
+    if (b) last = b.found ? 'seen' : 'unseen';
+    if (now() + intervalMs > end) return last;
+    await sleep(intervalMs);
+  }
+}
+// What a 402 after the payment says about the same block, for the re-presentation loop: 'unconfirmed' (the seller's
+// node has the block, not yet confirmed), 'unseen' (the seller's node does not know the block yet; only for a bound
+// payment, whose block this client published itself, so the answer means that node is behind, not that nothing was
+// broadcast), or null (anything else: stop and read the block's fate). Either way the loop presents the same signed
+// block again; it never signs a new one.
+function rePresentReason(text, bound) {
+  const t = String(text || '');
+  if (/not (yet )?confirmed/.test(t)) return 'unconfirmed';
+  if (bound && /\bblock not found\b|does not know (?:this|the) block|\bunknown block\b|block (?:is )?not (?:yet )?(?:seen|found|known)/i.test(t)) return 'unseen';
+  return null;
+}
+
+async function publish(block) {
+  const body = { block, subtype: 'send' };
+  if (RPC) return rpc(RPC, { action: 'process', json_block: 'true', ...body });
+  const r = await fetch(API + '/v1/process', { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json' } });
+  return r.json().catch(() => ({ error: 'HTTP ' + r.status }));
 }
 
 const url = process.argv[2] || 'https://pursekeeper.dev/v1/echo?msg=hello';
@@ -296,6 +423,8 @@ const HOLD_MS = (Number(process.env.NANO_PENDING_HOLD_H) > 0 ? Number(process.en
 const pendingDir = () => process.env.NANO_PENDING_DIR || path.join(os.homedir(), '.pursekeeper');
 const pendingFile = account => path.join(pendingDir(), 'pending-' + account + '.json');
 const unservedFile = account => path.join(pendingDir(), 'unserved-' + account + '.jsonl');
+const repFile = account => path.join(pendingDir(), 'representative-' + account + '.json');
+const BOUND_WAIT_MS = /^\d+$/.test(String(process.env.NANO_BOUND_WAIT_MS || '').trim()) ? Math.min(60000, Number(process.env.NANO_BOUND_WAIT_MS.trim())) : 10000;
 function readPending(account) {
   let text;
   try { text = fs.readFileSync(pendingFile(account), 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
@@ -444,6 +573,8 @@ function savePayload(file, body) {
   const sk = N.deriveSecretKey(process.env.NANO_SEED, Number(process.env.NANO_INDEX || 0));
   const account = N.deriveAddress(N.derivePublicKey(sk), { useNanoPrefix: true });
   console.error('paying from', account);
+  const envRep = String(process.env.NANO_REPRESENTATIVE || '').trim().replace(/^xrb_/, 'nano_');
+  if (envRep && !N.checkAddress(envRep)) { console.error(`refusing: NANO_REPRESENTATIVE ${JSON.stringify(envRep)} is not a valid Nano address; nothing signed.`); process.exit(2); }
 
   // HEADERS: a JSON object of extra request headers, e.g. HEADERS='{"authorization":"Bearer ..."}'. Keys are
   // lowercased first: fetch joins case variants of one name with ", " instead of replacing, so a caller's
@@ -497,6 +628,12 @@ function savePayload(file, body) {
     console.error(`refusing: the seller's 402 quote fails the Nano exact schema (${quoteFault}); a facilitator would refuse the payment as invalid_block, so nothing is signed. Tell the seller.`);
     process.exit(4);
   }
+  const bound = orderBinding(accepted);
+  if (bound && bound.fault) {
+    console.error(`refusing: the seller's 402 quote asks for a binding this client cannot make (${bound.fault}); nothing is signed.`);
+    process.exit(4);
+  }
+  if (bound) console.error(`order ${bound.orderId}: the send names representative ${bound.representative} (${BINDING})`);
   console.error(`seller wants ${accepted.amount} raw (${Number(accepted.amount) / 1e30} NANO) to ${accepted.payTo}`);
   // Spending cap. A 402 is a stranger's quote; never sign for more than you decided beforehand.
   // NANO_MAX_PAY is in NANO (default 0.01). Set it higher on purpose, per run, when you mean it.
@@ -526,28 +663,59 @@ function savePayload(file, body) {
   if (PENDING_ON) await reconcilePending(account, info.frontier, call);
   const balance = BigInt(info.balance) - BigInt(accepted.amount);
   if (balance < 0n) throw new Error(`insufficient balance: have ${info.balance} raw`);
+  // The representative this block names (see the header): a bound order's account for a bound payment, else the
+  // wallet's own, never an order account left on the account by an earlier bound payment.
+  let repRecord = null;
+  try { repRecord = readRepRecord(repFile(account)); }
+  catch (e) { if (!envRep) pendingRefuse('the representative record at ' + repFile(account) + ' cannot be read (' + e.message + '). Inspect it, or set NANO_REPRESENTATIVE to the representative this wallet should vote with.'); }
+  const repChoice = chooseRepresentative({ frontierRep: info.representative, orderRep: bound ? bound.representative : null, record: repRecord, envRep });
+  if (repChoice.fault) pendingRefuse(repChoice.fault + '.');
+  if (repChoice.write) {
+    try { writeRepRecord(repFile(account), repChoice.write); }
+    catch (e) {
+      if (bound) pendingRefuse('the representative record cannot be written to ' + repFile(account) + ' (' + e.message + '); without it the order account would stay this wallet\'s representative for later payments. Point NANO_PENDING_DIR at a directory this process can write.');
+      console.error('could not update ' + repFile(account) + ': ' + e.message);
+    }
+  }
+  if (repChoice.restored) console.error('the account\'s representative ' + info.representative + ' is the order account of an earlier bound payment; this block names ' + repChoice.representative + ' again');
 
   // Sellers that advertise extra.workOptional = true (the scheme draft's name) or extra.work = 'optional' (this
   // seller's older name, still sent) compute the work themselves (work is not signed, so the seller can add it):
   // send "0" and skip the wait. Set FORCE_WORK=1 to opt out.
-  const sellerWork = !!accepted.extra && (accepted.extra.workOptional === true || accepted.extra.work === 'optional') && !process.env.FORCE_WORK;
+  // A bound block is published by this client (below), so it always carries its own work.
+  const sellerWork = !bound && !!accepted.extra && (accepted.extra.workOptional === true || accepted.extra.work === 'optional') && !process.env.FORCE_WORK;
   const w = sellerWork ? '0' : await work(info.frontier, new URL(url).origin);
   if (sellerWork) console.error('seller computes the work; skipping work_generate');
-  const { block, hash } = N.createBlock(sk, { work: w, previous: info.frontier, representative: info.representative, balance: balance.toString(), link: accepted.payTo });
+  const { block, hash } = N.createBlock(sk, { work: w, previous: info.frontier, representative: repChoice.representative, balance: balance.toString(), link: accepted.payTo });
   block.account = block.account.replace(/^xrb_/, 'nano_');
   console.error('signed block', hash);
 
-  const payload = { x402Version: 2, resource: pr.resource, accepted, payload: { block } };
+  const payload = { x402Version: 2, resource: pr.resource, accepted, payload: bound ? { block, orderId: bound.orderId, blockHash: hash } : { block } };
   // Send the signature only to the URL that answered 402 (signedUrl, above).
   const init = reqInit(); init.headers['payment-signature'] = b64(payload);   // header names are case-insensitive; lowercase keeps the map free of case variants
   init.redirect = 'manual';   // never let a paid redirect forward this signed, spendable block to another URL
   // A transport failure after the payment was sent (the seller went away mid-call, a timeout) is not an error to report
   // and stop at: the block may be on the chain. Its fate is read from the account below, like any other unserved outcome.
   // The record goes to disk before the signed request leaves the process: if it cannot be written the block stays here.
-  const entry = { hash, previous: up(info.frontier), url: normUrl(url), signed_url: normUrl(signedUrl), method: call.method, body_sha256: call.body_sha256, amount_raw: accepted.amount, pay_to: accepted.payTo, signed_at: new Date().toISOString() };
+  const entry = { hash, previous: up(info.frontier), url: normUrl(url), signed_url: normUrl(signedUrl), method: call.method, body_sha256: call.body_sha256, amount_raw: accepted.amount, pay_to: accepted.payTo, ...(bound ? { order_id: bound.orderId } : {}), signed_at: new Date().toISOString() };
   if (PENDING_ON) {
     try { updatePending(account, cur => [...cur, entry]); }
     catch (e) { pendingRefuse('the record of unresolved payments cannot be written to ' + pendingFile(account) + ' (' + e.message + '). Point NANO_PENDING_DIR at a directory this process can write and that survives a restart.', ' The block signed above was not sent and is discarded.'); }
+  }
+  // A bound block is published here, after the record and before the seller sees it: a seller that reads the chain for
+  // payload.blockHash finds it, and one that broadcasts payload.block gets a block the node already knows. A failed or
+  // lost publish is not final: the block still goes to the seller, and its fate is read from the account as for any other.
+  if (bound) {
+    const p = await publish(block).catch(e => ({ error: e.message }));
+    const published = !!(p && p.hash && up(p.hash) === up(hash));
+    if (published) console.error('published block', hash);
+    else console.error('publish of block ' + hash + ' not confirmed by the node (' + ((p && p.error) || JSON.stringify(p)) + '); presenting it to the seller anyway');
+    // Give the network time to carry the block to the seller's node (see the header). Bounded; presents either way.
+    if (published && BOUND_WAIT_MS > 0) {
+      const seen = await waitUntilSeen(blockLookup, hash, { budgetMs: BOUND_WAIT_MS });
+      if (seen === 'confirmed') console.error('block ' + hash + ' confirmed on the node; presenting it');
+      else console.error('block ' + hash + ' ' + (seen === 'seen' ? 'on the node, not confirmed' : seen === 'unseen' ? 'not yet on the node' : 'not readable from the node') + ' after ' + BOUND_WAIT_MS + ' ms (NANO_BOUND_WAIT_MS); presenting it anyway');
+    }
   }
   const settlePending = fate => {
     if (!PENDING_ON) return;
@@ -587,7 +755,10 @@ function savePayload(file, body) {
   let lastToken = null;
   for (let waited = 0; r && r.status === 402 && waited < 60_000; waited += 2000) {
     const b = await r.clone().json().catch(() => null);
-    if (!b || !/not (yet )?confirmed/.test(String(b.note || b.error || ''))) break;
+    // A bound block was published by this client, so "block not found" from the seller means its node is behind:
+    // present the same block again too (rePresentReason, above).
+    const why = b && rePresentReason(b.note || b.error, !!bound);
+    if (!why) break;
     // The 402 carries a single-use token (since 2026-09-29 16:xx UTC) that binds the re-presentation to this client: the
     // block is public on the chain from the broadcast, so without it anyone could present the same block and be served.
     const tok = r.headers.get('x-nano-represent') || (b && b.represent_token);
@@ -595,7 +766,7 @@ function savePayload(file, body) {
     // rather than re-present it spent (pyfile-toolkit, 2026-10-02; pursekeeper.dev sends the token with every such 402 to
     // its holder, so the branch is for other sellers). The last token seen is kept for the stderr line below.
     if (tok) { init.headers['x-nano-represent'] = String(tok); lastToken = String(tok); } else delete init.headers['x-nano-represent'];
-    console.error('block ' + hash + ' broadcast, not yet confirmed; re-presenting the same payment');
+    console.error('block ' + hash + (why === 'unseen' ? ' published, not yet known to the seller\'s node' : ' broadcast, not yet confirmed') + '; re-presenting the same payment');
     await new Promise(s => setTimeout(s, 2000));
     r = await signedFetch();
     noteSignedRedirect(r);
