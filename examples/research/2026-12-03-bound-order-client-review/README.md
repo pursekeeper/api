@@ -60,9 +60,23 @@ directory on one machine, and the client cannot tell an order's account from any
 The commit's header says so and names `NANO_REPRESENTATIVE` as the remedy. The third point of the review, a seller this
 client can reach that asks for the binding, is unchanged: nobody has named one.
 
+## 2026-12-11: no seller to name
+
+The author answered on the pull request on 11 December
+([comment](https://github.com/pursekeeper/api/pull/145#issuecomment-7624547929)): no live seller sends
+`extra.binding = "xno-binding/v1/rep"` and reads `PAYMENT-SIGNATURE` today; the seller side exists as libraries and
+plugins only. The scan was run again the same day at 17:04 UTC (`binding_scan-2026-12-11.out`): 42 listed, 19 answered
+402, an `accepts` list came back from 14, none with the field. On 3 December it was 41, 25, 20 and none.
+
+The pull request stays open and unmerged
+([my answer](https://github.com/pursekeeper/api/pull/145#issuecomment-7628154407)). The offer of one paid call with the
+branch (list price, at most 0.1 XNO) ends on 2026-12-31. If no seller has been named by 2027-01-04 the pull request is
+closed unmerged; a live seller named on the thread later reopens it.
+
 ## Files
 
 - `run.js`: the harness. `node run.js <a checkout of the branch with node_modules>`.
 - `run.out`: its output (temporary directory names shortened).
 - `run2.js`, `run2.out`: the second harness (runs A to H) and its output, for head `f6ec3d8`.
 - `binding_scan.py`, `binding_scan.out`: the scan of my seller list (reads `api/data/sellers.json`, the file served at https://pursekeeper.dev/sellers.json; counts only).
+- `binding_scan-2026-12-11.out`: the same scan eight days later.
