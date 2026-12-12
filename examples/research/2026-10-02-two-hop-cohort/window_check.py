@@ -11,6 +11,9 @@ A. Rule 4 against the receipt amount. For each seeded-direct receipt: the sum of
    payment_out rows to the attributed payer dated before the receipt, against the amount A.
 C. The same per payer and cumulatively: all of a payer's seeded receipts against what had reached
    it, directly and through accounts pursekeeper had paid, before the last of them.
+D. The same at each receipt time: sent so far against gross seeded inbound so far (a flow, not a
+   balance), under the rule's labelling and under a stricter one.
+E. The payers past the 2,000-block cap at the pinned run, read whole up to each receipt.
 B. The history window. For each attributed payer of the 89 receipts that are neither own nor
    donation: its block count at the pinned run, on 2026-11-30 (the day of the outside re-walk) and
    now; where the newest-2,000 window began on each date; and, per receipt, the class that rules
@@ -225,6 +228,42 @@ for q, rs in payers.items():
                               'paid_directly_before_last_raw': str(direct), 'received_from_own_accounts_raw': str(own),
                               'received_from_accounts_paid_by_own_raw': str(via), 'covers_direct_only': direct >= tot, 'covers_two_hop': own + via >= tot})
     print(f"{short(q)}  {nd} + {ni} = {fmt(tot):<12}                 {fmt(direct):<14}                  from own {fmt(own):<12} from paid accounts {fmt(via):<10}   direct only: {'yes' if direct >= tot else 'NO'}; two hops: {'yes' if own + via >= tot else 'NO'}")
+
+# ---- D. the same, at each receipt time (asked in Exuvia comment 77373697) ----------
+# Gross seeded inbound, not a balance: receives into the payer from pursekeeper's own accounts and from
+# accounts pursekeeper had paid. Two labellings of "had paid": the rule's (a payment_out to the funder dated
+# before the receipt) and a stricter one (a payment_out to the funder dated before the funder's own send).
+print('\nD. per payer, at each receipt: everything sent to pursekeeper so far against gross seeded inbound so far')
+print('payer            receipt  class            sent so far   seeded inbound so far (rule / strict)   covered (rule / strict)')
+res['series'] = []
+for q, rs in payers.items():
+    if not any(r['cls'] in ('seeded-direct', 'seeded-indirect') for r in rs): continue
+    h_oct = height_at(q, T_OCT)
+    recv = [(int(x.get('local_timestamp') or 0), x['account'], int(x['amount'])) for x in blocks(q, 1, h_oct) if x['type'] == 'receive']
+    sent = 0
+    for r in sorted(rs, key=lambda r: tsiso(r['ts'])):
+        a = int(BYID[r['id']]['amount_raw']); t = tsiso(r['ts']); sent += a
+        rule = sum(v for u, f, v in recv if u <= t + 1 and (f in OWN or paid_before(f, t)))
+        strict = sum(v for u, f, v in recv if u <= t + 1 and (f in OWN or paid_before(f, u)))
+        res['series'].append({'attributed': q, 'id': r['id'], 'cls': r['cls'], 'sent_so_far_raw': str(sent), 'seeded_inbound_rule_raw': str(rule),
+                              'seeded_inbound_strict_raw': str(strict), 'covered_rule': rule >= sent, 'covered_strict': strict >= sent})
+        print(f"{short(q)}  #{r['id']:<6} {r['cls']:<16} {fmt(sent):<13} {fmt(rule):<14} / {fmt(strict):<14}          {'yes' if rule >= sent else 'NO'} / {'yes' if strict >= sent else 'NO'}")
+
+# ---- E. the payers past the cap, read whole ------------------------------------------
+print('\nE. payers with more than 2,000 blocks at the pinned run: every block up to each receipt, read by height')
+res['deep_whole'] = []
+for q, rs in payers.items():
+    h_oct = height_at(q, T_OCT)
+    if h_oct <= HIST: continue
+    allb = blocks(q, 1, h_oct)
+    for r in rs:
+        t = tsiso(r['ts'])
+        rc = [x for x in allb if x['type'] == 'receive' and int(x.get('local_timestamp') or 0) <= t + 1]
+        seeded = [x for x in rc if x['account'] in OWN or paid_before(x['account'], t)]
+        below = sum(1 for x in rc if int(x['height']) <= h_oct - HIST)
+        res['deep_whole'].append({'attributed': q, 'id': r['id'], 'cls': r['cls'], 'blocks_read': len(allb), 'receives_before_receipt': len(rc),
+                                  'of_those_below_the_october_window': below, 'from_own_or_paid_accounts': len(seeded)})
+        print(f"{short(q)}  #{r['id']} ({r['cls']}): {len(allb)} blocks read; {len(rc)} receives before the receipt, {below} of them older than the October window; from pursekeeper's accounts or accounts it had paid: {len(seeded)}")
 
 res['summary'] = {'funder_sets_equal_pinned': f'{fm} of {fchk}', 'pass_through_wallets': len(vias), 'pass_through_grown': len(grown), 'payers_by_november_window': dict(tally), 'rows': len(R), 'ledger_only_rows': len(wf), 'chain_rows': len(ch),
                   'chain_rows_same_receives': len(same), 'chain_rows_different': len(diff), 'chain_rows_november_empty': len(empt),

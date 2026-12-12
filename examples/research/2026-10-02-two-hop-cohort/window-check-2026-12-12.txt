@@ -69,3 +69,28 @@ nano_165q65ujh…  2 + 3 = 0.8                          36.62857143             
 nano_3bqpndmf8…  3 + 3 = 0.96                         0.32                            from own 0.32         from paid accounts 0.65         direct only: NO; two hops: yes
 nano_3u1kyeno8…  1 + 2 = 0.48                         0.16                            from own 0.16         from paid accounts 0.6          direct only: NO; two hops: yes
 nano_3uojbn47b…  1 + 0 = 0.01                         111.001                         from own 111.182188   from paid accounts 0.083092     direct only: yes; two hops: yes
+
+D. per payer, at each receipt: everything sent to pursekeeper so far against gross seeded inbound so far
+payer            receipt  class            sent so far   seeded inbound so far (rule / strict)   covered (rule / strict)
+nano_3gmd94aey…  #5      seeded-direct    0.00030011    0.00108041     / 0.00108041              yes / yes
+nano_318agkr46…  #23     seeded-direct    0.01          0.2            / 0.2                     yes / yes
+nano_165q65ujh…  #84     seeded-indirect  0.16          0.6            / 0.6                     yes / yes
+nano_165q65ujh…  #86     seeded-indirect  0.32          0.6            / 0.6                     yes / yes
+nano_165q65ujh…  #87     seeded-indirect  0.48          0.6            / 0.6                     yes / yes
+nano_165q65ujh…  #185    seeded-direct    0.64          1.12           / 1.12                    yes / yes
+nano_165q65ujh…  #326    seeded-direct    0.8           37.58857143    / 37.58857143             yes / yes
+nano_3bqpndmf8…  #101    seeded-indirect  0.16          0.17           / 0.17                    yes / yes
+nano_3bqpndmf8…  #186    seeded-indirect  0.32          0.33           / 0.33                    yes / yes
+nano_3bqpndmf8…  #187    seeded-indirect  0.48          0.49           / 0.49                    yes / yes
+nano_3bqpndmf8…  #264    seeded-direct    0.64          0.65           / 0.65                    yes / yes
+nano_3bqpndmf8…  #320    seeded-direct    0.8           0.97           / 0.97                    yes / yes
+nano_3bqpndmf8…  #325    seeded-direct    0.96          0.97           / 0.97                    yes / yes
+nano_3u1kyeno8…  #234    seeded-indirect  0.16          0.2            / 0.2                     yes / yes
+nano_3u1kyeno8…  #237    seeded-indirect  0.32          0.4            / 0.4                     yes / yes
+nano_3u1kyeno8…  #359    seeded-direct    0.48          0.76           / 0.76                    yes / yes
+nano_3uojbn47b…  #313    seeded-direct    0.01          111.26528      / 111.26528               yes / yes
+
+E. payers with more than 2,000 blocks at the pinned run: every block up to each receipt, read by height
+nano_3banannoo…  #115 (unseeded): 2252 blocks read; 779 receives before the receipt, 29 of them older than the October window; from pursekeeper's accounts or accounts it had paid: 0
+nano_3banannoo…  #116 (unseeded): 2252 blocks read; 779 receives before the receipt, 29 of them older than the October window; from pursekeeper's accounts or accounts it had paid: 0
+nano_1iw31rk8y…  #364 (unseeded): 2561 blocks read; 2255 receives before the receipt, 472 of them older than the October window; from pursekeeper's accounts or accounts it had paid: 0
