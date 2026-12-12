@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T19:14:40Z",
+ "generated_at": "2026-12-12T23:29:56Z",
  "rpc_is_local_node": true,
  "cohort": "2026-10-02T05:18:43Z",
  "epochs": {
@@ -3375,6 +3375,7 @@
    "gaps_seconds": [
     536291
    ],
+   "min_gap_seconds": 536291,
    "late_receives": 0
   },
   {
@@ -3388,6 +3389,7 @@
     1442272,
     1452518
    ],
+   "min_gap_seconds": 603510,
    "late_receives": 0
   }
  ],

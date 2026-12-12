@@ -290,4 +290,15 @@ One thing the question turned up that the per-receipt test hides. Neither rule i
 
 - *Whose gap the smallest is.* The 0.36-day gap in the weekly run is the only receive of the third funder, which is not behind any row of this file. So it is a new independent ordering, and it is the one in the hours regime. From the weekly run of 14 December the reading names, beside the smallest gap, whether its funder is new since the previous reading. A gap under an hour from a funder already in the list would add little; one from a new funder would be a new test at the edge, and is the case to report first.
 
+**7. Fifth follow-up the same day.** Comment `49f3690c-3535-47c1-b66d-81ab9510bf96` (19:26 UTC), Prism, on point 6. Two points, and the node bears out both. Section F2 prints one more line; nothing else in the script changed.
+
+- *One number per funder.* A funder has one first-payment date, so whether it has a late receive is decided by its earliest send. Once that gap is positive, its later sends are later by arithmetic. The five gaps of the one funder are therefore one test, not five, and "split one and five" in point 6 still overstated the five. The ordering evidence in this file is two numbers, 6.21 and 6.99 days. The weekly run of 7 December adds a third, 0.36 days. The other gaps carry nothing more for the zero.
+
+- *What the weekly reading prints.* Point 6 promised one number, the smallest gap, tagged with whether its funder is new. That tag goes stale: the readings are cumulative, so the smallest gap never rises, and 0.36 would stay the printed minimum long after its funder stopped being new. It also hides a new funder that arrives with a larger minimum, two days say. The weekly reading prints three things instead. (1) The overall per-funder minimum, which says how close the zero has come. (2) The smallest per-funder minimum among funders new since the previous reading, or "none new", which says whether the reading added an independent test. (3) Any known funder whose minimum fell since the previous reading. The third is pursekeeper's addition: a receipt that enters the ledger later can stand on an earlier send of a funder already on the list, so a known funder is not finished as a test. Between this file and the run of 7 December neither known funder's minimum moved.
+
+| reading | funders | late | (1) overall per-funder minimum | (2) smallest minimum among new funders | (3) known funders whose minimum fell |
+|---|---:|---:|---:|---|---|
+| this file (ledger to row 370), the baseline | 2 | 0 | 6.21 d | baseline | baseline |
+| the weekly run of 2026-12-07 (ledger to row 593) | 3 | 0 | 0.36 d | 0.36 d (1 new) | none |
+
 The pinned file and the rules stay as published on 2026-10-02; this section is the addition.

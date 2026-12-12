@@ -133,6 +133,7 @@ by funder (every receive from a funder is tested against that funder's one first
     nano_16fgnoqwi… first paid 2026-09-09T01:40:01Z: 1 distinct receive(s), gap(s) in days 6.21
     nano_3uojbn47b… first paid 2026-09-09T09:58:54Z: 5 distinct receive(s), gap(s) in days 6.99, 12.11, 12.16, 16.69, 16.81
     the smallest gap (6.21 d) is funder nano_16fgnoqwi…'s
+    ordering evidence, one minimum per funder (a funder's later sends are later than its earliest by arithmetic): 6.21, 6.99 d
 
 F3. section E under three cutoffs of the paid list (pursekeeper's own accounts count under all three)
 nano_3banannoo…  #115: 779 receives before the receipt; from own accounts or accounts paid before the receipt (the rule): 0; paid at any time through ledger row 370 (the cut): 0; paid at any time through ledger row 598 (today): 0

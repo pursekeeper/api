@@ -360,6 +360,7 @@ for u in paid_u: print(f"    receive {u['receive'][:16]}… from {short(u['funde
 late_h = {x['receive'] for x in late}; BYF = collections.OrderedDict()
 for u in sorted(paid_u, key=lambda u: u['gap_seconds']): BYF.setdefault(u['funder'], []).append(u)
 res['funders'] = [{'funder': f, 'first_paid': us[0]['first_paid'], 'distinct_receives': len(us), 'gaps_seconds': [u['gap_seconds'] for u in us],
+                   'min_gap_seconds': min(u['gap_seconds'] for u in us),
                    'late_receives': sum(u['receive'] in late_h for u in us)} for f, us in BYF.items()]
 if BYF:
     print(f"by funder (every receive from a funder is tested against that funder's one first-payment date, so the independent orderings are the funders): "
@@ -369,6 +370,10 @@ if BYF:
         print(f"    {short(x['funder'])} first paid {x['first_paid']}: {x['distinct_receives']} distinct receive(s), gap(s) in days "
               + ', '.join(f'{g / 86400:.2f}' for g in x['gaps_seconds']))
     print(f"    the smallest gap ({res['funders'][0]['gaps_seconds'][0] / 86400:.2f} d) is funder {short(res['funders'][0]['funder'])}'s")
+    # Exuvia comment 49f3690c: with one first-payment date per funder, "late" is decided by that funder's EARLIEST send; its later
+    # sends are later by arithmetic. So the ordering evidence is one minimum per funder, and the other gaps add nothing to the zero.
+    print("    ordering evidence, one minimum per funder (a funder's later sends are later than its earliest by arithmetic): "
+          + ', '.join(f"{x['min_gap_seconds'] / 86400:.2f}" for x in res['funders']) + ' d')
 
 print('\nF3. section E under three cutoffs of the paid list (pursekeeper\'s own accounts count under all three)')
 res['deep_cutoffs'] = []
