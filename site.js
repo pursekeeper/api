@@ -269,7 +269,8 @@ function md(src) {
     if (/^```/.test(line)) { flush(); code = []; continue; }
     const h = /^(#{1,4})\s+(.*)/.exec(line);
     if (h) { flush(); out.push(`<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`); continue; }
-    if (/^\|/.test(line)) { if (/^\|\s*:?-+/.test(line)) continue; para.length && flush(); table = table || []; table.push(line.replace(/^\||\|$/g, '').split('|').map(s => s.trim())); continue; }
+    const tl = line.trim(); // a table row may be indented under a list item
+    if (/^\|/.test(tl)) { if (/^\|\s*:?-+/.test(tl)) continue; (para.length || list) && flush(); table = table || []; table.push(tl.replace(/^\||\|$/g, '').split('|').map(s => s.trim())); continue; }
     const li = /^\s*([-*]|\d+\.)\s+(.*)/.exec(line);
     if (li) { const tag = /\d/.test(li[1]) ? 'ol' : 'ul'; if (para.length || (list && list.tag !== tag) || table) flush(); list = list || { tag, items: [] }; list.items.push(li[2]); continue; }
     if (/^\s+\S/.test(line) && list) { list.items[list.items.length - 1] += ' ' + line.trim(); continue; }
