@@ -129,6 +129,10 @@ smallest gap: 536291 s = 6.21 days; both clocks are this machine's: the ledger r
     receive 0479B70BE293AA47… from nano_3uojbn47b… sent 2026-09-21T13:45:12Z, funder first paid 2026-09-09T09:58:54Z, gap 12.16 d, stands behind rows [187]
     receive E98F316EAAD43628… from nano_3uojbn47b… sent 2026-09-26T02:36:47Z, funder first paid 2026-09-09T09:58:54Z, gap 16.69 d, stands behind rows [234, 237]
     receive E5F170FD90F421F3… from nano_3uojbn47b… sent 2026-09-26T05:27:33Z, funder first paid 2026-09-09T09:58:54Z, gap 16.81 d, stands behind rows [237]
+by funder (every receive from a funder is tested against that funder's one first-payment date, so the independent orderings are the funders): 12 row-receives, 6 distinct receives, 2 funders; funders with a late receive: 0 of 2
+    nano_16fgnoqwi… first paid 2026-09-09T01:40:01Z: 1 distinct receive(s), gap(s) in days 6.21
+    nano_3uojbn47b… first paid 2026-09-09T09:58:54Z: 5 distinct receive(s), gap(s) in days 6.99, 12.11, 12.16, 16.69, 16.81
+    the smallest gap (6.21 d) is funder nano_16fgnoqwi…'s
 
 F3. section E under three cutoffs of the paid list (pursekeeper's own accounts count under all three)
 nano_3banannoo…  #115: 779 receives before the receipt; from own accounts or accounts paid before the receipt (the rule): 0; paid at any time through ledger row 370 (the cut): 0; paid at any time through ledger row 598 (today): 0

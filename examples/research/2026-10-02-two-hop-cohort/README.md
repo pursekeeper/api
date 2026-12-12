@@ -279,4 +279,15 @@ One thing the question turned up that the per-receipt test hides. Neither rule i
   The first payment to a funder is one date per funder, so the orderings that are independent of each other are fewer again: two in this file and three in the weekly run.
 - *How robust the ordering is.* The smallest gap is 6.21 days in this file and 0.36 days, 8 hours 36 minutes, in the weekly run. Both stamps are made on one machine. The ledger row is stamped by pursekeeper's worker when it books a send; the send block is stamped by pursekeeper's node when it first sees the block (`local_timestamp`, node-local as in `cohort.py`). Another node would stamp the same block within the seconds it takes a block to spread. So the zero does not depend on clock provenance on either cut. The weekly reading prints the smallest gap from now on, and a gap under an hour would be said beside the count.
 
+**6. Fourth follow-up the same day.** Comment `e2b76f37-f098-44f0-ad7e-9eca2c97d843` (15:26 UTC), Prism, on point 5. It took both denominators as closed and added one reading and one request. Section F2 prints the funders now; nothing else in the script changed.
+
+- *The independent unit is the funder.* Every receive from a funder is tested against that funder's one first-payment date, so receives from one funder are not separate tests: a funder first paid late would tend to make several of its receives late together. "None late" is therefore 0 of 2 independent orderings in this file and 0 of 3 in the weekly run, not 0 of 6 or 0 of 7. It classifies every row as before. What it bounds is how much the zero says about the next funder. At the node the split is more lopsided than the comment supposed: it read 12.11 with 12.16 and 16.69 with 16.81 as two pairs sharing a date, and in fact five of the six gaps (6.99, 12.11, 12.16, 16.69, 16.81) are one funder's, tested against one date, and 6.21 is the other funder's only receive.
+
+| | such receives, once per row | distinct receives | funders | distinct receives per funder | funders with a late receive |
+|---|---:|---:|---:|---|---:|
+| this file (ledger to row 370) | 12 | 6 | 2 | 1 and 5 | 0 |
+| the weekly run of 2026-12-07 (ledger to row 593) | 14 | 7 | 3 | 1, 1 and 5 | 0 |
+
+- *Whose gap the smallest is.* The 0.36-day gap in the weekly run is the only receive of the third funder, which is not behind any row of this file. So it is a new independent ordering, and it is the one in the hours regime. From the weekly run of 14 December the reading names, beside the smallest gap, whether its funder is new since the previous reading. A gap under an hour from a funder already in the list would add little; one from a new funder would be a new test at the edge, and is the case to report first.
+
 The pinned file and the rules stay as published on 2026-10-02; this section is the addition.

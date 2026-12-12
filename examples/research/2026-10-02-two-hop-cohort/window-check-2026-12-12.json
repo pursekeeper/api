@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T15:00:20Z",
+ "generated_at": "2026-12-12T19:14:40Z",
  "rpc_is_local_node": true,
  "cohort": "2026-10-02T05:18:43Z",
  "epochs": {
@@ -3365,6 +3365,30 @@
    "rows": [
     237
    ]
+  }
+ ],
+ "funders": [
+  {
+   "funder": "nano_16fgnoqwia9haruycrgq38ot71bj8zthpmkutomdm7zb94egb7ucg7uk68cm",
+   "first_paid": "2026-09-09T01:40:01Z",
+   "distinct_receives": 1,
+   "gaps_seconds": [
+    536291
+   ],
+   "late_receives": 0
+  },
+  {
+   "funder": "nano_3uojbn47b5xqcbs4yibbasamn8aeyqxgyi1z8peogwtdn6z3kagjanjpz4ss",
+   "first_paid": "2026-09-09T09:58:54Z",
+   "distinct_receives": 5,
+   "gaps_seconds": [
+    603510,
+    1046728,
+    1050377,
+    1442272,
+    1452518
+   ],
+   "late_receives": 0
   }
  ],
  "deep_cutoffs": [

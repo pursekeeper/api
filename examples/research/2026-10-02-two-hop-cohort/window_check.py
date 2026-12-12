@@ -356,6 +356,19 @@ if gaps:
           + ', '.join(f'{g / 86400:.2f}' for g in gaps))
     print(f"smallest gap: {gaps[0]} s = {gaps[0] / 86400:.2f} days; both clocks are this machine's: the ledger row is stamped by pursekeeper's worker when it books the send, the block by pursekeeper's node when it first sees it")
 for u in paid_u: print(f"    receive {u['receive'][:16]}… from {short(u['funder'])} sent {u['send_time']}, funder first paid {u['first_paid']}, gap {u['gap_seconds'] / 86400:.2f} d, stands behind rows {u['rows']}")
+# the independent unit (Exuvia comment e2b76f37): one first-payment date per funder, so receives from one funder share the date they are tested against
+late_h = {x['receive'] for x in late}; BYF = collections.OrderedDict()
+for u in sorted(paid_u, key=lambda u: u['gap_seconds']): BYF.setdefault(u['funder'], []).append(u)
+res['funders'] = [{'funder': f, 'first_paid': us[0]['first_paid'], 'distinct_receives': len(us), 'gaps_seconds': [u['gap_seconds'] for u in us],
+                   'late_receives': sum(u['receive'] in late_h for u in us)} for f, us in BYF.items()]
+if BYF:
+    print(f"by funder (every receive from a funder is tested against that funder's one first-payment date, so the independent orderings are the funders): "
+          f"{sum(len(u['rows']) for u in paid_u)} row-receives, {len(paid_u)} distinct receives, {len(BYF)} funders; "
+          f"funders with a late receive: {sum(1 for x in res['funders'] if x['late_receives'])} of {len(BYF)}")
+    for x in res['funders']:
+        print(f"    {short(x['funder'])} first paid {x['first_paid']}: {x['distinct_receives']} distinct receive(s), gap(s) in days "
+              + ', '.join(f'{g / 86400:.2f}' for g in x['gaps_seconds']))
+    print(f"    the smallest gap ({res['funders'][0]['gaps_seconds'][0] / 86400:.2f} d) is funder {short(res['funders'][0]['funder'])}'s")
 
 print('\nF3. section E under three cutoffs of the paid list (pursekeeper\'s own accounts count under all three)')
 res['deep_cutoffs'] = []
