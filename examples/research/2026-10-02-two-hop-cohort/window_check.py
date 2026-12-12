@@ -14,6 +14,10 @@ C. The same per payer and cumulatively: all of a payer's seeded receipts against
 D. The same at each receipt time: sent so far against gross seeded inbound so far (a flow, not a
    balance), under the rule's labelling and under a stricter one.
 E. The payers past the 2,000-block cap at the pinned run, read whole up to each receipt.
+F. Asked in Exuvia comment 849eaf18: the raw margins of section D and which single receive, taken
+   out, leaves the cover exact or short; every chain-window row re-classed with a funder counted
+   only if pursekeeper had paid it before the funder's own send block (the send's timestamp, not
+   the payer's receive); and section E's count under three cutoffs of the paid list.
 B. The history window. For each attributed payer of the 89 receipts that are neither own nor
    donation: its block count at the pinned run, on 2026-11-30 (the day of the outside re-walk) and
    now; where the newest-2,000 window began on each date; and, per receipt, the class that rules
@@ -264,6 +268,97 @@ for q, rs in payers.items():
         res['deep_whole'].append({'attributed': q, 'id': r['id'], 'cls': r['cls'], 'blocks_read': len(allb), 'receives_before_receipt': len(rc),
                                   'of_those_below_the_october_window': below, 'from_own_or_paid_accounts': len(seeded)})
         print(f"{short(q)}  #{r['id']} ({r['cls']}): {len(allb)} blocks read; {len(rc)} receives before the receipt, {below} of them older than the October window; from pursekeeper's accounts or accounts it had paid: {len(seeded)}")
+
+# ---- F. margins, the strict labelling on every row, and the cutoff of the paid list (comment 849eaf18) ----
+_send = {}
+def send_time(recv_hash):
+    """timestamp of the send block a receive block pockets (the funder's own send)"""
+    if recv_hash not in _send:
+        b = rpc(action='block_info', hash=recv_hash, json_block='true')
+        src = rpc(action='block_info', hash=b['contents']['link'], json_block='true')
+        _send[recv_hash] = (int(src['local_timestamp']), b['contents']['link'])
+    return _send[recv_hash]
+ALLOUT = collections.defaultdict(list)
+for r in LEDGER:
+    if r['kind'] == 'payment_out': ALLOUT[r['counterparty']].append(r)
+
+print('\nF1. section D in raw: margin = gross seeded inbound so far minus sent so far; and the seeded receives one by one')
+res['margins'] = []
+for q, rs in payers.items():
+    if not any(r['cls'] in ('seeded-direct', 'seeded-indirect') for r in rs): continue
+    h_oct = height_at(q, T_OCT)
+    recv = [x for x in blocks(q, 1, h_oct) if x['type'] == 'receive']
+    def lab(x, t):                                    # (rule, strict by receive time, strict by send time)
+        f = x['account']; u = int(x.get('local_timestamp') or 0)
+        if f in OWN: return True, True, True
+        if not paid_before(f, t): return False, False, False
+        return True, bool(paid_before(f, u)), bool(paid_before(f, send_time(x['hash'])[0]))
+    sent = 0
+    for r in sorted(rs, key=lambda r: tsiso(r['ts'])):
+        a = int(BYID[r['id']]['amount_raw']); t = tsiso(r['ts']); sent += a
+        pre = [x for x in recv if int(x.get('local_timestamp') or 0) <= t + 1]
+        labs = [lab(x, t) for x in pre]
+        rule = sum(int(x['amount']) for x, l in zip(pre, labs) if l[0])
+        strict_send = sum(int(x['amount']) for x, l in zip(pre, labs) if l[2])
+        cnt = [int(x['amount']) for x, l in zip(pre, labs) if l[2]]
+        m = strict_send - sent
+        short_if = sum(1 for v in cnt if v > m); exact_if = sum(1 for v in cnt if v == m)
+        res['margins'].append({'attributed': q, 'id': r['id'], 'sent_so_far_raw': str(sent), 'seeded_inbound_rule_raw': str(rule),
+                               'seeded_inbound_strict_by_send_time_raw': str(strict_send), 'margin_raw': str(m), 'seeded_receives_counted': len(cnt),
+                               'smallest_counted_raw': str(min(cnt)) if cnt else None, 'receives_whose_removal_leaves_short': short_if,
+                               'receives_whose_removal_leaves_exact': exact_if, 'rule_equals_strict': rule == strict_send})
+        print(f"{short(q)}  #{r['id']:<5} sent {sent} raw; inbound rule {rule} raw, strict (send time) {strict_send} raw; {'IDENTICAL' if rule == strict_send else 'DIFFER'}; "
+              f"margin {m} raw = {fmt(m)}; {len(cnt)} seeded receives so far, smallest {fmt(min(cnt)) if cnt else '-'}; taking out one leaves the cover short for {short_if} of them, exact for {exact_if}")
+M = res['margins']
+print(f"series points: {len(M)}; rule and strict inbound identical raw for raw at {sum(x['rule_equals_strict'] for x in M)}")
+
+print('\nF2. every chain-window row: class with a funder counted only if pursekeeper had paid it before the funder\'s own send block')
+res['strict_rows'] = []; late = []
+for r in rows:
+    if r['cls'] == 'seeded-direct': continue
+    q = r['attributed']; a = int(BYID[r['id']]['amount_raw']); t = tsiso(r['ts'])
+    h_oct = height_at(q, T_OCT); lo = max(1, h_oct - HIST + 1)
+    s_rule = s_strict = 0; n_rule = n_strict = 0
+    for x in blocks(q, lo, h_oct):
+        if x['type'] != 'receive' or int(x.get('local_timestamp') or 0) > t + 1: continue
+        f = x['account']; v = int(x['amount'])
+        if f in OWN: s_rule += v; s_strict += v; n_rule += 1; n_strict += 1; continue
+        if not paid_before(f, t): continue
+        s_rule += v; n_rule += 1
+        st, link = send_time(x['hash'])
+        if paid_before(f, st): s_strict += v; n_strict += 1
+        else: late.append({'id': r['id'], 'receive': x['hash'], 'send': link, 'send_time': iso(st), 'funder': f, 'amount_raw': str(v),
+                           'first_paid': min(o['ts'] for o in OUT[f])})
+    c_rule = 'seeded-indirect' if (s_rule >= a and s_rule > 0) else 'mixed' if s_rule > 0 else 'unseeded'
+    c_strict = 'seeded-indirect' if (s_strict >= a and s_strict > 0) else 'mixed' if s_strict > 0 else 'unseeded'
+    res['strict_rows'].append({'id': r['id'], 'file_cls': r['cls'], 'rule_cls': c_rule, 'strict_cls': c_strict, 'seeded_receives_rule': n_rule,
+                               'seeded_receives_strict': n_strict, 'seeded_rule_raw': str(s_rule), 'seeded_strict_raw': str(s_strict)})
+S = res['strict_rows']; res['late_funder_receives'] = late
+base = lambda c: 'unseeded' if c.startswith('unseeded') else c
+print(f"chain-window rows: {len(S)}; rule class as rebuilt equals the pinned file: {sum(x['rule_cls'] == base(x['file_cls']) for x in S)}")
+print(f"rows with at least one receive counted as seeded by the rule: {sum(1 for x in S if x['seeded_receives_rule'])}; receives so counted: {sum(x['seeded_receives_rule'] for x in S)} (a receive is counted once per row it stands behind)")
+print(f"of those, from a funder pursekeeper first paid only AFTER that funder's send: {len(late)}")
+for x in late: print('   ', x)
+print(f"rows whose class differs under the strict labelling: {sum(x['rule_cls'] != x['strict_cls'] for x in S)}; rows whose seeded sum differs: {sum(x['seeded_rule_raw'] != x['seeded_strict_raw'] for x in S)}")
+
+print('\nF3. section E under three cutoffs of the paid list (pursekeeper\'s own accounts count under all three)')
+res['deep_cutoffs'] = []
+for q, rs in payers.items():
+    h_oct = height_at(q, T_OCT)
+    if h_oct <= HIST: continue
+    allb = blocks(q, 1, h_oct)
+    for r in rs:
+        t = tsiso(r['ts'])
+        rc = [x for x in allb if x['type'] == 'receive' and int(x.get('local_timestamp') or 0) <= t + 1]
+        n_t = sum(1 for x in rc if x['account'] in OWN or paid_before(x['account'], t))
+        n_cut = sum(1 for x in rc if x['account'] in OWN or OUT.get(x['account']))
+        n_all = sum(1 for x in rc if x['account'] in OWN or ALLOUT.get(x['account']))
+        res['deep_cutoffs'].append({'attributed': q, 'id': r['id'], 'receives_before_receipt': len(rc), 'from_accounts_paid_before_the_receipt': n_t,
+                                    'from_accounts_paid_at_any_time_through_the_cut': n_cut, 'from_accounts_paid_at_any_time_through_ledger_row': max(x['id'] for x in LEDGER),
+                                    'from_accounts_paid_at_any_time_whole_ledger': n_all})
+        print(f"{short(q)}  #{r['id']}: {len(rc)} receives before the receipt; from own accounts or accounts paid before the receipt (the rule): {n_t}; "
+              f"paid at any time through ledger row {MAXID} (the cut): {n_cut}; paid at any time through ledger row {max(x['id'] for x in LEDGER)} (today): {n_all}")
+print(f"paid accounts on the list: {len(OUT)} through the cut, {len(ALLOUT)} today")
 
 res['summary'] = {'funder_sets_equal_pinned': f'{fm} of {fchk}', 'pass_through_wallets': len(vias), 'pass_through_grown': len(grown), 'payers_by_november_window': dict(tally), 'rows': len(R), 'ledger_only_rows': len(wf), 'chain_rows': len(ch),
                   'chain_rows_same_receives': len(same), 'chain_rows_different': len(diff), 'chain_rows_november_empty': len(empt),
