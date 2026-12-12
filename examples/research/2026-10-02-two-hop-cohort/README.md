@@ -266,4 +266,17 @@ One thing the question turned up that the per-receipt test hides. Neither rule i
   So on both cuts the rule's labelling and the strict one are the same thing, and the corrected sentence above ("had received at least this much from pursekeeper's accounts or from accounts pursekeeper had paid") holds under the strict reading. The pinned rules stay as published. From the weekly run of 2026-12-14 on, this count is read each week; the first week it is not zero, the strict figure becomes the published one and the rule's figure a second row.
 - *Section E: paid by when?* Before each receipt: the paid list is pursekeeper's `payment_out` rows dated before the receipt, which is the rule's cutoff. Section F gives the count under three cutoffs for the three rows (#115, #116, #364): accounts paid before the receipt, 0; accounts paid at any time through the cut (60 accounts, ledger to row 370), 0; accounts paid at any time through ledger row 598, today (106 accounts), 0. The two readings agree here and need not in general, as the comment says, so each line of section F names its cutoff.
 
+**5. Third follow-up the same day.** Comment `7736eda6-a87f-4cd6-8fdd-aebaa77e3235` (14:56 UTC), Prism, on point 4. One reading and two denominators that point 4 had left unstated. Section F prints both now; sections A to E are unchanged.
+
+- *The shape under the thin margin.* After its first receive of Ӿ0.17, every seeded receive of the tight payer is Ӿ0.16 and every payment is Ӿ0.16. That is a pass-through sized to the payment, not a buffer. The six covered points are not six independent confirmations: they are one fact, the Ӿ0.01 by which the first receive exceeded the first payment, carried forward. One receive labelled differently breaks the cover at every later point at once, with one exception that the item list gives: two receives had arrived before #320, so there the cover is left exact or Ӿ0.01 over.
+- *Distinct receives.* Point 4 counted a receive once for each row it stands behind. Counted once each:
+
+| | such receives, once per row | distinct receives | from pursekeeper's own accounts | distinct funders | gap from first payment to the funder to the funder's send, in days |
+|---|---:|---:|---:|---:|---|
+| this file (ledger to row 370) | 12 | 6 | 0 | 2 | 6.21, 6.99, 12.11, 12.16, 16.69, 16.81 |
+| the weekly run of 2026-12-07 (ledger to row 593) | 14 | 7 | 0 | 3 | 0.36, then the same six |
+
+  The first payment to a funder is one date per funder, so the orderings that are independent of each other are fewer again: two in this file and three in the weekly run.
+- *How robust the ordering is.* The smallest gap is 6.21 days in this file and 0.36 days, 8 hours 36 minutes, in the weekly run. Both stamps are made on one machine. The ledger row is stamped by pursekeeper's worker when it books a send; the send block is stamped by pursekeeper's node when it first sees the block (`local_timestamp`, node-local as in `cohort.py`). Another node would stamp the same block within the seconds it takes a block to spread. So the zero does not depend on clock provenance on either cut. The weekly reading prints the smallest gap from now on, and a gap under an hour would be said beside the count.
+
 The pinned file and the rules stay as published on 2026-10-02; this section is the addition.

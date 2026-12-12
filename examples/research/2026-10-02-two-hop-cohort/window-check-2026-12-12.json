@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T14:36:21Z",
+ "generated_at": "2026-12-12T15:00:20Z",
  "rpc_is_local_node": true,
  "cohort": "2026-10-02T05:18:43Z",
  "epochs": {
@@ -3281,6 +3281,92 @@
   }
  ],
  "late_funder_receives": [],
+ "counted_receives": [
+  {
+   "receive": "87B3DF21557DB49D244DE412EE02132DE01808A82C36B6F5099811D2F66E1490",
+   "send": "5E5775845D0DDA130EB268967282F24465D6D96593A8D164146AC02A93BBE75E",
+   "funder": "nano_16fgnoqwia9haruycrgq38ot71bj8zthpmkutomdm7zb94egb7ucg7uk68cm",
+   "own_account": false,
+   "amount_raw": "600000000000000000000000000000",
+   "send_time": "2026-09-15T06:38:13Z",
+   "first_paid": "2026-09-09T01:40:01Z",
+   "gap_seconds": 536291,
+   "rows": [
+    84,
+    86,
+    87
+   ]
+  },
+  {
+   "receive": "91AAE4831BD37EE65433B03576BA03C1746EC751CA5F1A97A7A4FAAB8B953523",
+   "send": "2D251DB4D4298FD774A7EFD8CAB8798556836AC7B76CF3D939B9C87E1AB74723",
+   "funder": "nano_3uojbn47b5xqcbs4yibbasamn8aeyqxgyi1z8peogwtdn6z3kagjanjpz4ss",
+   "own_account": false,
+   "amount_raw": "170000000000000000000000000000",
+   "send_time": "2026-09-16T09:37:25Z",
+   "first_paid": "2026-09-09T09:58:54Z",
+   "gap_seconds": 603510,
+   "rows": [
+    101,
+    186,
+    187
+   ]
+  },
+  {
+   "receive": "2469D02CD014832BD7B01C13D77FD34ED7B49D482B707E289D1E1A983EFF76FA",
+   "send": "C55499BECD3566C352FBAD8D96632F3CD253F0EA8D7705D1A1527BF9E032D9CE",
+   "funder": "nano_3uojbn47b5xqcbs4yibbasamn8aeyqxgyi1z8peogwtdn6z3kagjanjpz4ss",
+   "own_account": false,
+   "amount_raw": "160000000000000000000000000000",
+   "send_time": "2026-09-21T12:44:23Z",
+   "first_paid": "2026-09-09T09:58:54Z",
+   "gap_seconds": 1046728,
+   "rows": [
+    186,
+    187
+   ]
+  },
+  {
+   "receive": "0479B70BE293AA47A87B2E88599E5A507A67B9005FF14D75CC66B136F5EA99CC",
+   "send": "7AED402FB37149DA33B7748AD5F2D940751A48BC3B1D5DF5CF143B6C98ABDEFF",
+   "funder": "nano_3uojbn47b5xqcbs4yibbasamn8aeyqxgyi1z8peogwtdn6z3kagjanjpz4ss",
+   "own_account": false,
+   "amount_raw": "160000000000000000000000000000",
+   "send_time": "2026-09-21T13:45:12Z",
+   "first_paid": "2026-09-09T09:58:54Z",
+   "gap_seconds": 1050377,
+   "rows": [
+    187
+   ]
+  },
+  {
+   "receive": "E98F316EAAD436284FCAA71075F2D469327DDA8574BC5740381B32240D4541F8",
+   "send": "F89D510F064E83694EA44FB751541534B8FDA4E2FB770DBA3375BAFAABECC0A6",
+   "funder": "nano_3uojbn47b5xqcbs4yibbasamn8aeyqxgyi1z8peogwtdn6z3kagjanjpz4ss",
+   "own_account": false,
+   "amount_raw": "200000000000000000000000000000",
+   "send_time": "2026-09-26T02:36:47Z",
+   "first_paid": "2026-09-09T09:58:54Z",
+   "gap_seconds": 1442272,
+   "rows": [
+    234,
+    237
+   ]
+  },
+  {
+   "receive": "E5F170FD90F421F35158D12C7476A8EB5A0B952937E74716C601A21AA01B29FB",
+   "send": "8487E1A576356A94C1ABD2DD60ED986587A48F2CE2452A05FA6D9DCC73DDFA29",
+   "funder": "nano_3uojbn47b5xqcbs4yibbasamn8aeyqxgyi1z8peogwtdn6z3kagjanjpz4ss",
+   "own_account": false,
+   "amount_raw": "200000000000000000000000000000",
+   "send_time": "2026-09-26T05:27:33Z",
+   "first_paid": "2026-09-09T09:58:54Z",
+   "gap_seconds": 1452518,
+   "rows": [
+    237
+   ]
+  }
+ ],
  "deep_cutoffs": [
   {
    "attributed": "nano_3banannooopfbie7zxbq75h9ug6gdxb5xugfpap78g65q6sxhfqfij9t4k54",

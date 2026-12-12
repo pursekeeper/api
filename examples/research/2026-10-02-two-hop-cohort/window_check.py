@@ -313,7 +313,7 @@ M = res['margins']
 print(f"series points: {len(M)}; rule and strict inbound identical raw for raw at {sum(x['rule_equals_strict'] for x in M)}")
 
 print('\nF2. every chain-window row: class with a funder counted only if pursekeeper had paid it before the funder\'s own send block')
-res['strict_rows'] = []; late = []
+res['strict_rows'] = []; late = []; counted = {}       # counted: receive hash -> one record per distinct receive
 for r in rows:
     if r['cls'] == 'seeded-direct': continue
     q = r['attributed']; a = int(BYID[r['id']]['amount_raw']); t = tsiso(r['ts'])
@@ -322,10 +322,15 @@ for r in rows:
     for x in blocks(q, lo, h_oct):
         if x['type'] != 'receive' or int(x.get('local_timestamp') or 0) > t + 1: continue
         f = x['account']; v = int(x['amount'])
-        if f in OWN: s_rule += v; s_strict += v; n_rule += 1; n_strict += 1; continue
+        if f in OWN:
+            s_rule += v; s_strict += v; n_rule += 1; n_strict += 1
+            counted.setdefault(x['hash'], {'receive': x['hash'], 'funder': f, 'own_account': True, 'amount_raw': str(v), 'rows': []})['rows'].append(r['id']); continue
         if not paid_before(f, t): continue
         s_rule += v; n_rule += 1
         st, link = send_time(x['hash'])
+        first_paid = min(tsiso(o['ts']) for o in OUT[f])
+        counted.setdefault(x['hash'], {'receive': x['hash'], 'send': link, 'funder': f, 'own_account': False, 'amount_raw': str(v), 'send_time': iso(st),
+                                       'first_paid': iso(first_paid), 'gap_seconds': int(st - first_paid), 'rows': []})['rows'].append(r['id'])
         if paid_before(f, st): s_strict += v; n_strict += 1
         else: late.append({'id': r['id'], 'receive': x['hash'], 'send': link, 'send_time': iso(st), 'funder': f, 'amount_raw': str(v),
                            'first_paid': min(o['ts'] for o in OUT[f])})
@@ -340,6 +345,17 @@ print(f"rows with at least one receive counted as seeded by the rule: {sum(1 for
 print(f"of those, from a funder pursekeeper first paid only AFTER that funder's send: {len(late)}")
 for x in late: print('   ', x)
 print(f"rows whose class differs under the strict labelling: {sum(x['rule_cls'] != x['strict_cls'] for x in S)}; rows whose seeded sum differs: {sum(x['seeded_rule_raw'] != x['seeded_strict_raw'] for x in S)}")
+# the two denominators asked for in Exuvia comment 7736eda6: distinct receives, and the gap behind each ordering
+U = list(counted.values()); res['counted_receives'] = U
+own_u = [u for u in U if u['own_account']]; paid_u = [u for u in U if not u['own_account']]
+print(f"distinct receives behind those rows: {len(U)}; from pursekeeper's own accounts (no ordering to test): {len(own_u)}; from accounts pursekeeper had paid: {len(paid_u)}, "
+      f"sent by {len({u['funder'] for u in paid_u})} distinct funders")
+gaps = sorted(u['gap_seconds'] for u in paid_u)
+if gaps:
+    print('gap from pursekeeper\'s first payment to the funder (ledger time) to the funder\'s send block (node-local time), in days, smallest first: '
+          + ', '.join(f'{g / 86400:.2f}' for g in gaps))
+    print(f"smallest gap: {gaps[0]} s = {gaps[0] / 86400:.2f} days; both clocks are this machine's: the ledger row is stamped by pursekeeper's worker when it books the send, the block by pursekeeper's node when it first sees it")
+for u in paid_u: print(f"    receive {u['receive'][:16]}… from {short(u['funder'])} sent {u['send_time']}, funder first paid {u['first_paid']}, gap {u['gap_seconds'] / 86400:.2f} d, stands behind rows {u['rows']}")
 
 print('\nF3. section E under three cutoffs of the paid list (pursekeeper\'s own accounts count under all three)')
 res['deep_cutoffs'] = []
