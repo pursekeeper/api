@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Two checks on the 2026-10-02 two-hop cohort, asked for in Exuvia comment 5096dbf5 (2026-12-12).
+
+    python3 window_check.py --rpc http://127.0.0.1:7076 [--ledger URL|file] [--own URL|file]
+                            [--cohort file] [--inputs file] [--out out.json]
+
+Defaults: the public ledger export, the api repo's own-addresses.json, and the pinned cohort file
+and inputs.json beside this script. --rpc is any Nano node with account_history and account_info.
+
+A. Rule 4 against the receipt amount. For each seeded-direct receipt: the sum of pursekeeper's
+   payment_out rows to the attributed payer dated before the receipt, against the amount A.
+C. The same per payer and cumulatively: all of a payer's seeded receipts against what had reached
+   it, directly and through accounts pursekeeper had paid, before the last of them.
+B. The history window. For each attributed payer of the 89 receipts that are neither own nor
+   donation: its block count at the pinned run, on 2026-11-30 (the day of the outside re-walk) and
+   now; where the newest-2,000 window began on each date; and, per receipt, the class that rules
+   4 to 7 give with the window as it stood on each date.
+
+Blocks are addressed by height (account_history with reverse and offset), so a window "as of" a
+date is the 2,000 heights ending at the last block the node stamped at or before that date.
+Read-only. Timestamps are node-local, as in cohort.py.
+"""
+import json, os, sys, collections, datetime, urllib.request
+
+RAW = 10**30
+HIST = 2000
+
+def arg(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+RPC = arg('--rpc', 'http://127.0.0.1:7076')
+
+def rpc(**kw):
+    req = urllib.request.Request(RPC, data=json.dumps(kw).encode(), headers={'content-type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=120) as r: return json.load(r)
+
+def tsiso(s): return datetime.datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
+def iso(t): return datetime.datetime.fromtimestamp(int(t), datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+def fmt(raw):
+    s = f'{int(raw) / RAW:.8f}'.rstrip('0').rstrip('.'); return s or '0'
+def short(a): return a[:14] + '…'
+
+def fetch(src):
+    if src.startswith('http'):
+        req = urllib.request.Request(src, headers={'accept': 'application/json', 'user-agent': 'window_check.py'})
+        with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
+    return json.load(open(src))
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEDGER = fetch(arg('--ledger', 'https://pursekeeper.dev/log.json'))
+LEDGER = LEDGER['ledger'] if isinstance(LEDGER, dict) else LEDGER
+COHORT = fetch(arg('--cohort', os.path.join(HERE, 'cohort-2026-10-02.json')))
+INPUTS = fetch(arg('--inputs', os.path.join(HERE, 'inputs.json')))
+OWN = {INPUTS['hot']} | {a['address'] for a in fetch(arg('--own', 'https://raw.githubusercontent.com/pursekeeper/api/main/data/own-addresses.json'))['addresses']}
+MAXID = COHORT['ledger_max_id']
+BYID = {r['id']: r for r in LEDGER}
+OUT = collections.defaultdict(list)
+for r in LEDGER:
+    if r['kind'] == 'payment_out' and r['id'] <= MAXID: OUT[r['counterparty']].append(r)
+
+T_OCT = tsiso(COHORT['generated_at'])                 # the pinned run
+T_NOV_A = tsiso('2026-11-30T00:00:00Z')               # the outside re-walk was read some time on
+T_NOV_B = tsiso('2026-11-30T12:41:21Z')               # 2026-11-30, before its comment at 12:41:21 UTC
+T_NOW = datetime.datetime.now(datetime.timezone.utc).timestamp()
+
+def paid_before(acct, t): return [r for r in OUT.get(acct, []) if tsiso(r['ts']) < t]
+
+# ---- chain reads by height -------------------------------------------------
+_count, _blk = {}, {}
+def block_count(acct):
+    if acct not in _count:
+        r = rpc(action='account_info', account=acct)
+        _count[acct] = 0 if 'error' in r else int(r['block_count'])
+    return _count[acct]
+def blocks(acct, lo, hi):
+    """history entries with lo <= height <= hi, ascending"""
+    out = []; h = lo
+    while h <= hi:
+        n = min(1000, hi - h + 1)
+        got = rpc(action='account_history', account=acct, count=str(n), reverse='true', offset=str(h - 1)).get('history') or []
+        if not got: break
+        out += got; h += len(got)
+    return out
+def block_at(acct, h):
+    k = (acct, h)
+    if k not in _blk: _blk[k] = blocks(acct, h, h)[0]
+    return _blk[k]
+def height_at(acct, t):
+    """the highest block stamped at or before t (0 if none)"""
+    n = block_count(acct)
+    if n == 0 or int(block_at(acct, 1)['local_timestamp']) > t: return 0
+    lo, hi = 1, n                                     # invariant: ts(lo) <= t
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if int(block_at(acct, mid)['local_timestamp']) <= t: lo = mid
+        else: hi = mid - 1
+    return lo
+
+def classify(q, a, t, lo, hi, hist):
+    """rules 4 to 7 for attributed payer q, amount a, time t, reading heights lo..hi"""
+    if paid_before(q, t): return 'seeded-direct', {}, 0
+    funders = collections.OrderedDict()
+    for x in hist:
+        if lo <= int(x['height']) <= hi and x['type'] == 'receive' and int(x.get('local_timestamp') or 0) <= t + 1:
+            funders[x['account']] = funders.get(x['account'], 0) + int(x['amount'])
+    seeded = sum(v for f, v in funders.items() if f in OWN or paid_before(f, t))
+    cls = 'seeded-indirect' if (seeded >= a and seeded > 0) else 'mixed' if seeded > 0 else 'unseeded'
+    return cls, funders, seeded
+
+rows = [r for r in COHORT['rows'] if r['cls'] not in ('own', 'donation')]
+res = {'generated_at': iso(T_NOW), 'rpc_is_local_node': RPC.startswith('http://127.0.0.1'), 'cohort': COHORT['generated_at'],
+       'epochs': {'october': iso(T_OCT), 'november_from': iso(T_NOV_A), 'november_to': iso(T_NOV_B)}, 'rule4': [], 'payers': [], 'rows': []}
+
+# ---- A. rule 4 against A ----------------------------------------------------
+print('A. seeded-direct receipts: paid to the payer before T, against the receipt amount A')
+print('id   T (ledger)                A            paid before T (rows, sum)   sum >= A   class if rule 4 required sum >= A')
+for r in rows:
+    if r['cls'] != 'seeded-direct': continue
+    q = r['attributed']; a = int(BYID[r['id']]['amount_raw']); t = tsiso(r['ts'])
+    pb = paid_before(q, t); s = sum(int(x['amount_raw']) for x in pb)
+    alt = 'seeded-direct'
+    if s < a:                                         # fall through to rules 5-7 on the October window
+        h_oct = height_at(q, T_OCT); lo = max(1, h_oct - HIST + 1)
+        hist = blocks(q, lo, h_oct)
+        funders = collections.OrderedDict()
+        for x in hist:
+            if x['type'] == 'receive' and int(x.get('local_timestamp') or 0) <= t + 1:
+                funders[x['account']] = funders.get(x['account'], 0) + int(x['amount'])
+        seeded = sum(v for f, v in funders.items() if f in OWN or paid_before(f, t))
+        alt = ('seeded-indirect' if (seeded >= a and seeded > 0) else 'mixed' if seeded > 0 else 'unseeded') + f' (two-hop seeded sum {fmt(seeded)})'
+    res['rule4'].append({'id': r['id'], 'ts': r['ts'], 'attributed': q, 'amount_raw': str(a), 'paid_before_rows': len(pb),
+                         'paid_before_ids': [x['id'] for x in pb], 'paid_before_raw': str(s), 'covers': s >= a, 'class_if_rule4_needed_A': alt})
+    print(f"{r['id']:<4} {r['ts']:<25} {fmt(a):<12} {len(pb):>3} rows, {fmt(s):<14}      {'yes' if s >= a else 'NO ':<8}   {alt}   {short(q)}")
+
+# ---- B. the window ------------------------------------------------------------
+payers = collections.OrderedDict()
+for r in rows: payers.setdefault(r['attributed'], []).append(r)
+print(f'\nB. {len(payers)} attributed payers behind {len(rows)} receipts; window = newest {HIST} blocks at each read')
+print('payer            receipts (classes)            blocks: 10-02 / 11-30 / now   Nov window starts            first T .. last T                      Nov window')
+tally = collections.Counter()
+for q, rs in payers.items():
+    n_now = block_count(q)
+    h_oct, h_na, h_nb = height_at(q, T_OCT), height_at(q, T_NOV_A), height_at(q, T_NOV_B)
+    lo_oct, lo_na, lo_nb = max(1, h_oct - HIST + 1), max(1, h_na - HIST + 1), max(1, h_nb - HIST + 1)
+    hist = blocks(q, min(lo_oct, lo_na), h_nb) if h_nb else []
+    first_t, last_t = min(tsiso(r['ts']) for r in rs), max(tsiso(r['ts']) for r in rs)
+    win_start = int(block_at(q, lo_nb)['local_timestamp']) if h_nb else None
+    if h_nb <= HIST: state = 'whole history'
+    elif win_start is not None and win_start > last_t + 1: state = 'starts after every receipt'
+    elif win_start is not None and win_start > first_t + 1: state = 'starts after some receipts'
+    else: state = 'cut, starts before the first receipt'
+    cl = collections.Counter(r['cls'] for r in rs)
+    p = {'attributed': q, 'receipts': len(rs), 'classes': dict(cl), 'blocks_october': h_oct, 'blocks_november_from': h_na,
+         'blocks_november_to': h_nb, 'blocks_now': n_now, 'october_window_from_height': lo_oct, 'november_window_from_height': lo_nb,
+         'november_window_starts': iso(win_start) if win_start else None, 'first_receipt': iso(first_t), 'last_receipt': iso(last_t),
+         'november_window': state, 'deep_in_october': h_oct > HIST}
+    res['payers'].append(p); tally[state] += 1
+    print(f"{short(q)}  {len(rs):>2} ({', '.join(f'{k} {v}' for k, v in cl.items()):<28}) {h_oct:>7} / {h_nb:>7} / {n_now:>7}   "
+          f"{(iso(win_start) if h_nb > HIST else 'block 1'):<22}  {iso(first_t)} .. {iso(last_t)}   {state}{'  [deep in October too]' if h_oct > HIST else ''}"
+          f"{'  [count moved during 11-30: ' + str(h_na) + ' at 00:00]' if h_na != h_nb else ''}")
+    for r in rs:
+        a = int(BYID[r['id']]['amount_raw']); t = tsiso(r['ts'])
+        c_oct, f_oct, s_oct = classify(q, a, t, lo_oct, h_oct, hist)
+        c_na, f_na, s_na = classify(q, a, t, lo_na, h_na, hist)
+        c_nb, f_nb, s_nb = classify(q, a, t, lo_nb, h_nb, hist)
+        same = (f_nb == f_oct and f_na == f_oct)
+        res['rows'].append({'id': r['id'], 'attributed': q, 'file_cls': r['cls'], 'october_cls': c_oct, 'november_cls_from': c_na, 'november_cls_to': c_nb,
+                            'pre_receipt_funders_october': len(f_oct), 'pre_receipt_funders_november': len(f_nb),
+                            'pre_receipt_inbound_october_raw': str(sum(f_oct.values())), 'pre_receipt_inbound_november_raw': str(sum(f_nb.values())),
+                            'same_pre_receipt_receives': same, 'window_free': r['cls'] == 'seeded-direct'})
+print('\npayers by state of the November window:', dict(tally))
+
+R = res['rows']
+print(f"\nrows: {len(R)}")
+print('reconstructed October class equals the pinned file:', sum(x['october_cls'] == x['file_cls'] for x in R), 'of', len(R))
+bad = [x for x in R if x['october_cls'] != x['file_cls']]
+for x in bad: print('   DIFFERS', x)
+wf = [x for x in R if x['window_free']]
+print('decided by the ledger alone (rule 4, no chain window):', len(wf))
+ch = [x for x in R if not x['window_free']]
+same = [x for x in ch if x['same_pre_receipt_receives']]
+print(f'chain-window rows: {len(ch)}; same pre-receipt receives in the October and November windows: {len(same)}')
+diff = [x for x in ch if not x['same_pre_receipt_receives']]
+empt = [x for x in diff if x['pre_receipt_funders_november'] == 0]
+print(f'  different: {len(diff)}; of those, November window holds NO pre-receipt receive: {len(empt)}')
+print('  different rows by file class:', dict(collections.Counter(x['file_cls'] for x in diff)), 'ids', sorted(x['id'] for x in diff))
+print('  November class (window at 12:41) equals file class:', sum(x['november_cls_to'] == x['file_cls'] for x in R), 'of', len(R))
+print('  November class (window at 00:00) equals file class:', sum(x['november_cls_from'] == x['file_cls'] for x in R), 'of', len(R))
+for x in diff:
+    print(f"   #{x['id']}: pre-receipt funders {x['pre_receipt_funders_october']} -> {x['pre_receipt_funders_november']}, pre-receipt inbound {fmt(x['pre_receipt_inbound_october_raw'])} -> {fmt(x['pre_receipt_inbound_november_raw'])}, class {x['file_cls']} -> {x['november_cls_to']}")
+for x in R:
+    if x['november_cls_to'] != x['file_cls'] or x['november_cls_from'] != x['file_cls']: print('   NOV DIFFERS', x['id'], x['file_cls'], x['november_cls_from'], x['november_cls_to'])
+# cross-check: the October window rebuilt by height against the funders printed in the pinned file
+fm = 0; fchk = 0
+for r in rows:
+    if r['cls'] == 'seeded-direct': continue
+    q = r['attributed']; t = tsiso(r['ts']); h_oct = height_at(q, T_OCT); lo = max(1, h_oct - HIST + 1)
+    got = collections.OrderedDict()
+    for x in blocks(q, lo, h_oct):
+        if x['type'] == 'receive' and int(x.get('local_timestamp') or 0) <= t + 1: got[x['account']] = got.get(x['account'], 0) + int(x['amount'])
+    want = [f['account'] for f in r.get('funders', [])]
+    fchk += 1; fm += (list(got.keys()) == want)
+print(f'  funder accounts rebuilt for the October window equal the pinned file, in order: {fm} of {fchk} chain rows')
+
+# the pass-through wallets (criterion b, first half): has any grown past 4 blocks
+vias = sorted({r['via'] for r in rows if r.get('via')})
+grown = [(v, block_count(v)) for v in vias if block_count(v) > 4]
+print(f'  pass-through wallets behind these rows: {len(vias)}; with more than 4 blocks today: {len(grown)}', grown)
+
+# ---- C. per payer, cumulatively -------------------------------------------------
+print('\nC. payers with seeded receipts: all seeded receipts through the cut against what reached the payer before the last of them')
+print('payer            seeded receipts (direct + indirect)   paid directly before the last   own or paid-by-own money received on chain before the last   covers')
+res['cumulative'] = []
+for q, rs in payers.items():
+    sr = [r for r in rs if r['cls'] in ('seeded-direct', 'seeded-indirect')]
+    if not sr: continue
+    tl = max(tsiso(r['ts']) for r in sr)
+    tot = sum(int(BYID[r['id']]['amount_raw']) for r in sr)
+    direct = sum(int(x['amount_raw']) for x in paid_before(q, tl))
+    h_oct = height_at(q, T_OCT)
+    chain = collections.OrderedDict()
+    for x in blocks(q, max(1, h_oct - HIST + 1), h_oct):
+        if x['type'] == 'receive' and int(x.get('local_timestamp') or 0) <= tl + 1: chain[x['account']] = chain.get(x['account'], 0) + int(x['amount'])
+    own = sum(v for f, v in chain.items() if f in OWN); via = sum(v for f, v in chain.items() if f not in OWN and paid_before(f, tl))
+    nd = sum(1 for r in sr if r['cls'] == 'seeded-direct'); ni = len(sr) - nd
+    res['cumulative'].append({'attributed': q, 'seeded_direct_receipts': nd, 'seeded_indirect_receipts': ni, 'seeded_receipts_raw': str(tot),
+                              'paid_directly_before_last_raw': str(direct), 'received_from_own_accounts_raw': str(own),
+                              'received_from_accounts_paid_by_own_raw': str(via), 'covers_direct_only': direct >= tot, 'covers_two_hop': own + via >= tot})
+    print(f"{short(q)}  {nd} + {ni} = {fmt(tot):<12}                 {fmt(direct):<14}                  from own {fmt(own):<12} from paid accounts {fmt(via):<10}   direct only: {'yes' if direct >= tot else 'NO'}; two hops: {'yes' if own + via >= tot else 'NO'}")
+
+res['summary'] = {'funder_sets_equal_pinned': f'{fm} of {fchk}', 'pass_through_wallets': len(vias), 'pass_through_grown': len(grown), 'payers_by_november_window': dict(tally), 'rows': len(R), 'ledger_only_rows': len(wf), 'chain_rows': len(ch),
+                  'chain_rows_same_receives': len(same), 'chain_rows_different': len(diff), 'chain_rows_november_empty': len(empt),
+                  'different_ids': sorted(x['id'] for x in diff)}
+if arg('--out'): json.dump(res, open(arg('--out'), 'w'), indent=1)

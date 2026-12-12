@@ -1,0 +1,71 @@
+A. seeded-direct receipts: paid to the payer before T, against the receipt amount A
+id   T (ledger)                A            paid before T (rows, sum)   sum >= A   class if rule 4 required sum >= A
+5    2026-09-07T09:24:37.020Z  0.00030011     1 rows, 0.00108041          yes        seeded-direct   nano_3gmd94aey…
+23   2026-09-09T21:52:26.795Z  0.01           1 rows, 0.2                 yes        seeded-direct   nano_318agkr46…
+185  2026-09-21T12:12:51.737Z  0.16           2 rows, 25.64               yes        seeded-direct   nano_165q65ujh…
+264  2026-09-27T07:47:41.795Z  0.16           1 rows, 0.16                yes        seeded-direct   nano_3bqpndmf8…
+313  2026-09-28T20:58:17.518Z  0.01          27 rows, 111.001             yes        seeded-direct   nano_3uojbn47b…
+320  2026-09-28T22:06:16.534Z  0.16           2 rows, 0.32                yes        seeded-direct   nano_3bqpndmf8…
+325  2026-09-28T22:20:17.365Z  0.16           2 rows, 0.32                yes        seeded-direct   nano_3bqpndmf8…
+326  2026-09-28T22:22:16.163Z  0.16           3 rows, 36.62857143         yes        seeded-direct   nano_165q65ujh…
+359  2026-09-30T03:58:25.092Z  0.16           1 rows, 0.16                yes        seeded-direct   nano_3u1kyeno8…
+
+B. 32 attributed payers behind 89 receipts; window = newest 2000 blocks at each read
+payer            receipts (classes)            blocks: 10-02 / 11-30 / now   Nov window starts            first T .. last T                      Nov window
+nano_3gmd94aey…   1 (seeded-direct 1             )       2 /       2 /       2   block 1                 2026-09-07T09:24:37Z .. 2026-09-07T09:24:37Z   whole history
+nano_318agkr46…   1 (seeded-direct 1             )      12 /      12 /      12   block 1                 2026-09-09T21:52:26Z .. 2026-09-09T21:52:26Z   whole history
+nano_3cwzkf3c5…   1 (unseeded 1                  )     147 /     169 /     169   block 1                 2026-09-13T17:33:54Z .. 2026-09-13T17:33:54Z   whole history
+nano_36s5stsjs…  30 (unseeded 30                 )      31 /      31 /      31   block 1                 2026-09-13T18:08:47Z .. 2026-09-27T12:08:21Z   whole history
+nano_165q65ujh…   5 (seeded-indirect 3, seeded-direct 2)      33 /      36 /      36   block 1                 2026-09-15T10:23:44Z .. 2026-09-28T22:22:16Z   whole history
+nano_1nj78i49y…   3 (unseeded 3                  )     661 /     667 /     667   block 1                 2026-09-16T03:58:29Z .. 2026-09-21T02:34:07Z   whole history
+nano_1jix54b6u…   2 (unseeded 2                  )      92 /     100 /     100   block 1                 2026-09-16T08:18:02Z .. 2026-09-22T13:24:06Z   whole history
+nano_3kaf7r9n3…   3 (unseeded 3                  )     164 /     196 /     198   block 1                 2026-09-16T09:23:55Z .. 2026-09-28T06:12:06Z   whole history
+nano_3bqpndmf8…   6 (seeded-indirect 3, seeded-direct 3)      13 /      18 /      18   block 1                 2026-09-16T09:38:20Z .. 2026-09-28T22:20:17Z   whole history
+nano_1foxedxp8…   3 (unseeded 3                  )     566 /     566 /     566   block 1                 2026-09-16T10:02:10Z .. 2026-09-16T10:20:12Z   whole history
+nano_3uda7cpqt…   1 (unseeded 1                  )     159 /     159 /     163   block 1                 2026-09-16T10:23:08Z .. 2026-09-16T10:23:08Z   whole history
+nano_1imfns845…   1 (unseeded 1                  )     505 /     505 /     505   block 1                 2026-09-16T10:33:39Z .. 2026-09-16T10:33:39Z   whole history
+nano_3i1jasfyy…   4 (unseeded 4                  )    1912 /    1953 /    1957   block 1                 2026-09-16T10:55:35Z .. 2026-09-21T08:52:50Z   whole history  [count moved during 11-30: 1950 at 00:00]
+nano_1zbpioyyo…   1 (unseeded 1                  )     112 /     119 /     119   block 1                 2026-09-16T14:57:30Z .. 2026-09-16T14:57:30Z   whole history
+nano_3h31w4j5a…   1 (unseeded 1                  )     116 /     117 /     117   block 1                 2026-09-16T19:39:16Z .. 2026-09-16T19:39:16Z   whole history
+nano_3banannoo…   2 (unseeded 2                  )    2252 /    2268 /    2274   2020-08-29T22:13:16Z    2026-09-16T21:38:57Z .. 2026-09-16T21:46:07Z   cut, starts before the first receipt  [deep in October too]
+nano_3saqoz5qf…   1 (unseeded 1                  )     501 /    1249 /    1252   block 1                 2026-09-16T23:13:46Z .. 2026-09-16T23:13:46Z   whole history
+nano_39jtwpq98…   1 (unseeded 1                  )      92 /      92 /      92   block 1                 2026-09-17T12:12:14Z .. 2026-09-17T12:12:14Z   whole history
+nano_1434j1n4s…   4 (unseeded 4                  )      28 /      30 /      31   block 1                 2026-09-17T12:45:04Z .. 2026-09-18T04:42:26Z   whole history
+nano_3chgawcg1…   2 (unseeded 2                  )     112 /     138 /     164   block 1                 2026-09-17T13:47:15Z .. 2026-09-17T13:53:24Z   whole history
+nano_1555bxrn9…   1 (unseeded 1                  )      56 /     115 /     116   block 1                 2026-09-18T06:59:34Z .. 2026-09-18T06:59:34Z   whole history
+nano_35wwkw7eg…   1 (unseeded 1                  )       7 /       7 /       7   block 1                 2026-09-18T19:03:08Z .. 2026-09-18T19:03:08Z   whole history
+nano_3k4scx1my…   1 (unseeded 1                  )      33 /      33 /      33   block 1                 2026-09-18T23:47:07Z .. 2026-09-18T23:47:07Z   whole history
+nano_11kh65hyn…   1 (unseeded 1                  )     213 /     300 /     312   block 1                 2026-09-19T22:50:24Z .. 2026-09-19T22:50:24Z   whole history
+nano_3qrknjfmy…   1 (unseeded 1                  )     440 /     446 /     448   block 1                 2026-09-22T19:11:02Z .. 2026-09-22T19:11:02Z   whole history
+nano_3yzs8yaxk…   1 (unseeded 1                  )      17 /      22 /      22   block 1                 2026-09-23T15:52:35Z .. 2026-09-23T15:52:35Z   whole history
+nano_3u1kyeno8…   3 (seeded-indirect 2, seeded-direct 1)       7 /       7 /       7   block 1                 2026-09-26T02:40:45Z .. 2026-09-30T03:58:25Z   whole history
+nano_3fiof379n…   1 (unseeded 1                  )      96 /      97 /      97   block 1                 2026-09-26T08:07:59Z .. 2026-09-26T08:07:59Z   whole history
+nano_3m8cz87zw…   3 (unseeded 3                  )      19 /      21 /      21   block 1                 2026-09-26T11:34:16Z .. 2026-09-26T11:40:09Z   whole history
+nano_1xpfxexzc…   1 (unseeded 1                  )      23 /     232 /     232   block 1                 2026-09-26T11:37:35Z .. 2026-09-26T11:37:35Z   whole history
+nano_3uojbn47b…   1 (seeded-direct 1             )     124 /     692 /     692   block 1                 2026-09-28T20:58:17Z .. 2026-09-28T20:58:17Z   whole history
+nano_1iw31rk8y…   1 (unseeded 1                  )    2561 /    2579 /    2583   2021-09-13T22:26:11Z    2026-09-30T12:38:52Z .. 2026-09-30T12:38:52Z   cut, starts before the first receipt  [deep in October too]
+
+payers by state of the November window: {'whole history': 30, 'cut, starts before the first receipt': 2}
+
+rows: 89
+reconstructed October class equals the pinned file: 89 of 89
+decided by the ledger alone (rule 4, no chain window): 9
+chain-window rows: 80; same pre-receipt receives in the October and November windows: 77
+  different: 3; of those, November window holds NO pre-receipt receive: 0
+  different rows by file class: {'unseeded': 3} ids [115, 116, 364]
+  November class (window at 12:41) equals file class: 89 of 89
+  November class (window at 00:00) equals file class: 89 of 89
+   #115: pre-receipt funders 57 -> 54, pre-receipt inbound 321092.99149242 -> 321092.98471764, class unseeded -> unseeded
+   #116: pre-receipt funders 57 -> 54, pre-receipt inbound 321092.99149242 -> 321092.98471764, class unseeded -> unseeded
+   #364: pre-receipt funders 60 -> 60, pre-receipt inbound 34747.32136814 -> 34747.30370417, class unseeded -> unseeded
+  funder accounts rebuilt for the October window equal the pinned file, in order: 80 of 80 chain rows
+  pass-through wallets behind these rows: 34; with more than 4 blocks today: 0 []
+
+C. payers with seeded receipts: all seeded receipts through the cut against what reached the payer before the last of them
+payer            seeded receipts (direct + indirect)   paid directly before the last   own or paid-by-own money received on chain before the last   covers
+nano_3gmd94aey…  1 + 0 = 0.00030011                   0.00108041                      from own 0.00108041   from paid accounts 0            direct only: yes; two hops: yes
+nano_318agkr46…  1 + 0 = 0.01                         0.2                             from own 0.2          from paid accounts 0            direct only: yes; two hops: yes
+nano_165q65ujh…  2 + 3 = 0.8                          36.62857143                     from own 36.62857143  from paid accounts 0.96         direct only: yes; two hops: yes
+nano_3bqpndmf8…  3 + 3 = 0.96                         0.32                            from own 0.32         from paid accounts 0.65         direct only: NO; two hops: yes
+nano_3u1kyeno8…  1 + 2 = 0.48                         0.16                            from own 0.16         from paid accounts 0.6          direct only: NO; two hops: yes
+nano_3uojbn47b…  1 + 0 = 0.01                         111.001                         from own 111.182188   from paid accounts 0.083092     direct only: yes; two hops: yes
