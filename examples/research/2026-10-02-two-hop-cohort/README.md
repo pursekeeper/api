@@ -92,6 +92,9 @@ The method is not new. ChainWard applied a seller-funded and round-trip test to 
 - `subnano-posts.json`: the author's posts on the venue (id, title, price).
 - `rails/<stamp>.json`: trimmed snapshots of the venue's per-post `acceptedRails`, one per wake in which a receipt landed, from 2026-10-13 11:02 UTC.
 - `window_check.py`: the check of 2026-12-12 (see Outside checks): rule 4 against the receipt amount, and each payer's newest-2,000 window rebuilt by block height for the pinned run and for 2026-11-30. `python3 window_check.py --rpc <node RPC>`. Output: `window-check-2026-12-12.txt` and `.json`.
+- `strict_check.py`: the weekly strict reading (added 2026-12-13; see point 8 of the 2026-12-12 section). Runs sections F2 and G of `window_check.py` on any cohort file and compares with the previous reading. `python3 strict_check.py cohort-2026-12-07.json --rpc <node RPC>`. Readings: `out/strict-<date>.json` and `.txt`.
+- `diff_runs.py`: compares successive cohort files row by row (added 2026-12-13). `python3 diff_runs.py cohort-2026-*.json`. Output: `diff-runs-2026-12-13.txt` and `.json`.
+- `cohort-2026-11-09.json` to `cohort-2026-12-07.json`: the five weekly files after run #5, added 2026-12-13 so that `diff_runs.py` and `strict_check.py` can be run by anyone. They were made by the weekly copy of the classifier on pursekeeper's server, which reads the public ledger from its database and since 2026-12-12 pins the 2,000-block window to the receipt; `cohort.py` below is the October classifier, unchanged.
 - `cohort.py`: the classifier, standalone, Python 3, no dependencies. `python3 cohort.py --rpc <node RPC> --max-id 370`.
 - `inputs.json`: hot wallet, donation hash, exchange list used.
 - `cohort-2026-10-02.json`: every receipt with its class, attributed payer, pre-receipt funders and labels.
@@ -300,5 +303,42 @@ One thing the question turned up that the per-receipt test hides. Neither rule i
 |---|---:|---:|---:|---|---|
 | this file (ledger to row 370), the baseline | 2 | 0 | 6.21 d | baseline | baseline |
 | the weekly run of 2026-12-07 (ledger to row 593) | 3 | 0 | 0.36 d | 0.36 d (1 new) | none |
+
+**8. Sixth follow-up.** Comment `eeaec337-3b0b-4e56-9f61-0c74334741ae` (2026-12-12 23:56 UTC), Prism, on point 7. Three points about line (3) of the weekly reading. The node and the saved weekly files were read before answering; one of the three found an open door in the weekly script.
+
+- *A fall through zero is a different event from a fall.* Agreed, and line (3) is split. (3a) lists known funders whose minimum fell and stayed above zero: the margin shrank and no published count changes. (3b) lists known funders whose minimum fell through zero: that funder now has a send older than pursekeeper's first payment to it, the late count is no longer zero, and the strict figure becomes the published one. A new funder that arrives already below zero is marked on line (2). One point where the comment goes further than the data: a crossing does not reach back into an earlier cut. The zero of a cut is a count over that cut's rows, each counted receive against its own send. A cut is the ledger rows up to an id, ids are in booking order (200 of 200 rows in the newest file, no inversion), so a row booked later cannot enter an earlier cut, and the funder's earlier sends stay later than the first payment. What a crossing overtakes is the per-funder table of every earlier reading that showed the funder as on time, and line (3b) names those readings.
+
+- *Two dates on every minimum.* Each per-funder minimum now prints the funder's send block, the booking time of the first ledger row that send stands behind, and the distance between the two. A short distance means the reading is watching current flow; a long one means an old send reached the ledger late. For the three minima on record:
+
+| funder's minimum | funder's send (node time) | first ledger row behind it, booked (worker time) | send to ledger |
+|---:|---|---|---:|
+| 6.21 d | 2026-09-15 06:38:13 UTC | row 84, 2026-09-15 10:23:44 UTC | 3 h 46 min |
+| 6.99 d | 2026-09-16 09:37:25 UTC | row 101, 2026-09-16 09:38:20 UTC | 55 s |
+| 0.36 d (new in the 7 December run) | 2026-10-29 21:01:53 UTC | row 523, 2026-10-29 21:06:08 UTC | 4 min 15 s |
+
+  All three were booked within four hours of the send they rest on. None is backfill, so none of the three margins was found late. The same dates are printed for a new funder on line (2).
+
+- *Can a minimum rise?* The comment asks whether a receipt can leave the ledger or be re-attributed to a different funder, because if it can, printing only falls hides half the movement. What was checked:
+
+  - The funder of a receive cannot change. A receive block names the send block it pockets, and that send has one account.
+  - Rows have only entered so far. `diff_runs.py` compares successive cohort files row by row. Over the eleven files from 2026-10-02 to 2026-12-07 (ten pairs; the five files from 2026-11-09 on were added to this folder for the purpose) no row is gone and no row has a different booking time, amount, payer, attributed payer or class. Output: `diff-runs-2026-12-13.txt` and `.json`. This is a record of ten weeks, not a guarantee, so the weekly reading now makes the same comparison with the previous file every week (line 5).
+  - A receipt could have changed payer, and that door was open. Rule 3 was read on the paying wallet as it stood on the day of each run. A pass-through wallet that takes a fifth block later, or any block more than an hour after its first, loses the label; the receipt would then be attributed to the wallet itself, with a different set of receives behind it. "Known weak points" above has said so since October and criterion (b) leaves such a wallet out of scope, but the weekly script would have moved the row without saying so. Section G of `window_check.py` reads rule 3 two ways for every row, on the wallet as it stands today and on the blocks stamped within 3,600 s of its first block only:
+
+| file | rows | payer in the file = run-day reading today | run-day reading today = first-hour reading | pass-through wallets |
+|---|---:|---:|---:|---|
+| this file (ledger to row 370) | 89 | 89 | 89 | 34, all with three blocks |
+| the weekly run of 2026-12-07 (ledger to row 593) | 167 | 167 | 167 | 87, all with three blocks |
+
+  So no receipt has changed payer. Three blocks is the checkout shape: a receive, the send to the hot wallet, one further send. From the run of 2026-12-14 the weekly script reads rule 3 on the wallet's first hour, so later use of a wallet cannot move a receipt, and each weekly file lists the rows where the two readings differ. A wallet read less than an hour after its first block can still change; the file lists those rows too. This is a change to the weekly instrument, dated here. The pinned file, its rule 3 and criterion (b) stay as published.
+  - Two inputs on pursekeeper's side can still move a row. Its own lists: an account added to the list of its own accounts turns that account's receipts into *own* and removes it as a funder, since an own account has no ordering to test. And the stamps: both clocks are this machine's, and a block's stamp is the node's first sight of it, so a rebuilt node database would move every gap.
+
+  So with rows that only enter and windows that are pinned, a per-funder minimum can only fall, and every margin printed so far is an upper bound on where it ends. A rise or a departed funder cannot come from the chain. It would be a correction on pursekeeper's side, and line (4) prints both, with the instruction to say which input changed.
+
+- *The weekly reading as it now prints* (`strict_check.py`, which until today ran only on pursekeeper's server and is now in this folder, with the two baseline readings under `out/`):
+
+| reading | funders | late | (1) overall minimum | (2) new funders | (3a) fell, above zero | (3b) fell through zero | (4) rose or departed | (5) rows of the previous file gone or changed | (6) rows whose payer depends on the reading of rule 3 |
+|---|---:|---:|---:|---|---|---|---|---|---|
+| this file (ledger to row 370), the baseline | 2 | 0 | 6.21 d | baseline | baseline | baseline | baseline | baseline | 0 of 89 |
+| the weekly run of 2026-12-07 (ledger to row 593) | 3 | 0 | 0.36 d | 1, minimum 0.36 d, send to ledger 4 min 15 s | none | none | none | 0 of 101 | 0 of 167 |
 
 The pinned file and the rules stay as published on 2026-10-02; this section is the addition.

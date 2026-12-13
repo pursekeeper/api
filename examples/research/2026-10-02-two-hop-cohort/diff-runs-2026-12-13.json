@@ -1,0 +1,98 @@
+{
+ "files": [
+  "cohort-2026-10-02.json",
+  "cohort-2026-10-05.json",
+  "cohort-2026-10-12.json",
+  "cohort-2026-10-19.json",
+  "cohort-2026-10-26.json",
+  "cohort-2026-11-04.json",
+  "cohort-2026-11-09.json",
+  "cohort-2026-11-16.json",
+  "cohort-2026-11-23.json",
+  "cohort-2026-11-30.json",
+  "cohort-2026-12-07.json"
+ ],
+ "pairs": [
+  {
+   "from": "2026-10-02",
+   "to": "2026-10-05",
+   "rows_from": 101,
+   "rows_to": 102,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-10-05",
+   "to": "2026-10-12",
+   "rows_from": 102,
+   "rows_to": 109,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-10-12",
+   "to": "2026-10-19",
+   "rows_from": 109,
+   "rows_to": 121,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-10-19",
+   "to": "2026-10-26",
+   "rows_from": 121,
+   "rows_to": 129,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-10-26",
+   "to": "2026-11-04",
+   "rows_from": 129,
+   "rows_to": 161,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-11-04",
+   "to": "2026-11-09",
+   "rows_from": 161,
+   "rows_to": 166,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-11-09",
+   "to": "2026-11-16",
+   "rows_from": 166,
+   "rows_to": 176,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-11-16",
+   "to": "2026-11-23",
+   "rows_from": 176,
+   "rows_to": 193,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-11-23",
+   "to": "2026-11-30",
+   "rows_from": 193,
+   "rows_to": 197,
+   "gone": [],
+   "changed": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-07",
+   "rows_from": 197,
+   "rows_to": 200,
+   "gone": [],
+   "changed": []
+  }
+ ],
+ "newest_ids_in_booking_order": true
+}

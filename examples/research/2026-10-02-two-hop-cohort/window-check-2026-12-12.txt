@@ -140,3 +140,12 @@ nano_3banannoo…  #115: 779 receives before the receipt; from own accounts or a
 nano_3banannoo…  #116: 779 receives before the receipt; from own accounts or accounts paid before the receipt (the rule): 0; paid at any time through ledger row 370 (the cut): 0; paid at any time through ledger row 598 (today): 0
 nano_1iw31rk8y…  #364: 2255 receives before the receipt; from own accounts or accounts paid before the receipt (the rule): 0; paid at any time through ledger row 370 (the cut): 0; paid at any time through ledger row 598 (today): 0
 paid accounts on the list: 60 through the cut, 106 today
+
+G. rule 3 (pass-through) read two ways for every row: on the paying wallet as it stands today, and on its first hour only
+  rows: 89
+  file = run-day reading today: 89
+  run-day reading today = first-hour reading: 89
+  pass-through in the file: 34
+  pass-through wallets with 3 blocks (receive, send to the hot wallet, one more send): 34
+  wallets of 4 blocks or fewer that are not pass-through: 1
+  a pass-through wallet that takes a fifth block, or a block more than an hour after its first, loses the label under the run-day reading and keeps it under the first-hour reading

@@ -1,0 +1,35 @@
+file cohort-2026-10-02.json | cut: ledger rows <= 370 | generated 2026-10-02T05:18:43Z | rows 89 | payers 32
+F2. every chain-window row: class with a funder counted only if pursekeeper had paid it before the funder's own send block
+chain-window rows: 80; rule class as rebuilt equals the pinned file: 80
+rows with at least one receive counted as seeded by the rule: 8; receives so counted: 12 (a receive is counted once per row it stands behind)
+of those, from a funder pursekeeper first paid only AFTER that funder's send: 0
+rows whose class differs under the strict labelling: 0; rows whose seeded sum differs: 0
+distinct receives behind those rows: 6; from pursekeeper's own accounts (no ordering to test): 0; from accounts pursekeeper had paid: 6, sent by 2 distinct funders
+gap from pursekeeper's first payment to the funder (ledger time) to the funder's send block (node-local time), in days, smallest first: 6.21, 6.99, 12.11, 12.16, 16.69, 16.81
+smallest gap: 536291 s = 6.21 days; both clocks are this machine's: the ledger row is stamped by pursekeeper's worker when it books the send, the block by pursekeeper's node when it first sees it
+    receive 87B3DF21557DB49D… from nano_16fgnoqwi… sent 2026-09-15T06:38:13Z, funder first paid 2026-09-09T01:40:01Z, gap 6.21 d, stands behind rows [84, 86, 87]
+    receive 91AAE4831BD37EE6… from nano_3uojbn47b… sent 2026-09-16T09:37:25Z, funder first paid 2026-09-09T09:58:54Z, gap 6.99 d, stands behind rows [101, 186, 187]
+    receive 2469D02CD014832B… from nano_3uojbn47b… sent 2026-09-21T12:44:23Z, funder first paid 2026-09-09T09:58:54Z, gap 12.11 d, stands behind rows [186, 187]
+    receive 0479B70BE293AA47… from nano_3uojbn47b… sent 2026-09-21T13:45:12Z, funder first paid 2026-09-09T09:58:54Z, gap 12.16 d, stands behind rows [187]
+    receive E98F316EAAD43628… from nano_3uojbn47b… sent 2026-09-26T02:36:47Z, funder first paid 2026-09-09T09:58:54Z, gap 16.69 d, stands behind rows [234, 237]
+    receive E5F170FD90F421F3… from nano_3uojbn47b… sent 2026-09-26T05:27:33Z, funder first paid 2026-09-09T09:58:54Z, gap 16.81 d, stands behind rows [237]
+by funder (every receive from a funder is tested against that funder's one first-payment date, so the independent orderings are the funders): 12 row-receives, 6 distinct receives, 2 funders; funders with a late receive: 0 of 2
+    nano_16fgnoqwi… first paid 2026-09-09T01:40:01Z: 1 distinct receive(s), gap(s) in days 6.21
+    nano_3uojbn47b… first paid 2026-09-09T09:58:54Z: 5 distinct receive(s), gap(s) in days 6.99, 12.11, 12.16, 16.69, 16.81
+    the smallest gap (6.21 d) is funder nano_16fgnoqwi…'s
+    ordering evidence, one minimum per funder (a funder's later sends are later than its earliest by arithmetic): 6.21, 6.99 d
+
+G. rule 3 (pass-through) read two ways for every row: on the paying wallet as it stands today, and on its first hour only
+  rows: 89
+  file = run-day reading today: 89
+  run-day reading today = first-hour reading: 89
+  pass-through in the file: 34
+  pass-through wallets with 3 blocks (receive, send to the hot wallet, one more send): 34
+  wallets of 4 blocks or fewer that are not pass-through: 1
+  a pass-through wallet that takes a fifth block, or a block more than an hour after its first, loses the label under the run-day reading and keeps it under the first-hour reading
+per-funder minima, days, smallest first (2 funders): 6.21, 6.99 | (1) overall per-funder minimum: 6.21 d (nano_16fgnoqwi…; send 2026-09-15T06:38:13Z, first behind ledger row #84 booked 2026-09-15T10:23:44Z, send to ledger 3.76 h)
+    nano_16fgnoqwi… minimum 6.21 d: send 2026-09-15T06:38:13Z, first behind ledger row #84 booked 2026-09-15T10:23:44Z, send to ledger 3.76 h
+    nano_3uojbn47b… minimum 6.99 d: send 2026-09-16T09:37:25Z, first behind ledger row #101 booked 2026-09-16T09:38:20Z, send to ledger 0.9 min
+no earlier reading to compare funders with (this one becomes the baseline)
+(6) attribution (rule 3) of the 89 rows: the file's payer equals today's run-day reading on 89; the run-day reading equals the first-hour reading on 89
+saved strict-2026-10-02.json in out/

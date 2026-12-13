@@ -394,6 +394,39 @@ for q, rs in payers.items():
               f"paid at any time through ledger row {MAXID} (the cut): {n_cut}; paid at any time through ledger row {max(x['id'] for x in LEDGER)} (today): {n_all}")
 print(f"paid accounts on the list: {len(OUT)} through the cut, {len(ALLOUT)} today")
 
+# ---- G. can a receipt change payer between runs? rule 3 read on the run day and on the wallet's first hour (comment eeaec337) ----
+print('\nG. rule 3 (pass-through) read two ways for every row: on the paying wallet as it stands today, and on its first hour only')
+HOT = INPUTS['hot']
+def pt_shape(h, p):
+    """rule 3 on a list of blocks: at most 4, only receives and sends, one funding account, emptied, within 3,600 s, a send to the hot wallet"""
+    if not h or len(h) > 4: return None
+    recv = [x for x in h if x['type'] == 'receive']; send = [x for x in h if x['type'] == 'send']
+    if len(recv) + len(send) != len(h) or not recv: return None
+    fs = {x['account'] for x in recv}
+    if len(fs) != 1: return None
+    ts = [int(x.get('local_timestamp') or 0) for x in h]; f = next(iter(fs))
+    ok = sum(int(x['amount']) for x in recv) == sum(int(x['amount']) for x in send) and max(ts) - min(ts) <= 3600 and any(x['account'] == HOT for x in send)
+    return f if ok and f != p else None
+res['pass_through_readings'] = []; g = collections.Counter()
+for r in rows:
+    p = r['via'] or r['payer']                     # the wallet that sent to the hot wallet
+    n = block_count(p)
+    first = blocks(p, 1, min(n, 5))
+    t0 = int(first[0].get('local_timestamp') or 0) if first else 0
+    hour = [x for x in first if int(x.get('local_timestamp') or 0) - t0 <= 3600]
+    today = pt_shape(first, p) if n <= 4 else None  # the reading of the pinned run and of every weekly run to 2026-12-07
+    pinned = pt_shape(hour, p) if len(hour) <= 4 else None   # the reading of the weekly run from 2026-12-14
+    filed = r['attributed'] if r.get('via') else None
+    res['pass_through_readings'].append({'id': r['id'], 'wallet': p, 'blocks_today': n, 'file': filed, 'run_day_reading_today': today, 'first_hour_reading': pinned})
+    g['rows'] += 1; g['file = run-day reading today'] += filed == today; g['run-day reading today = first-hour reading'] += today == pinned
+    g['pass-through in the file'] += bool(filed); g['pass-through wallets with 3 blocks (receive, send to the hot wallet, one more send)'] += bool(filed) and n == 3
+    g['wallets of 4 blocks or fewer that are not pass-through'] += (not filed) and n <= 4
+for k, v in g.items(): print(f'  {k}: {v}')
+for x in res['pass_through_readings']:
+    if x['file'] != x['run_day_reading_today'] or x['run_day_reading_today'] != x['first_hour_reading']: print('  DIFFERS', x)
+print('  a pass-through wallet that takes a fifth block, or a block more than an hour after its first, loses the label under the run-day reading and keeps it under the first-hour reading')
+res['pass_through_counts'] = dict(g)
+
 res['summary'] = {'funder_sets_equal_pinned': f'{fm} of {fchk}', 'pass_through_wallets': len(vias), 'pass_through_grown': len(grown), 'payers_by_november_window': dict(tally), 'rows': len(R), 'ledger_only_rows': len(wf), 'chain_rows': len(ch),
                   'chain_rows_same_receives': len(same), 'chain_rows_different': len(diff), 'chain_rows_november_empty': len(empt),
                   'different_ids': sorted(x['id'] for x in diff)}

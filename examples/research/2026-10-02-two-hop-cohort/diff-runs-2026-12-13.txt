@@ -1,0 +1,12 @@
+2026-10-02 (101 rows, ledger to #370) -> 2026-10-05 (102 rows, ledger to #373): gone 0 []; rows with a changed field 0 []
+2026-10-05 (102 rows, ledger to #373) -> 2026-10-12 (109 rows, ledger to #399): gone 0 []; rows with a changed field 0 []
+2026-10-12 (109 rows, ledger to #399) -> 2026-10-19 (121 rows, ledger to #431): gone 0 []; rows with a changed field 0 []
+2026-10-19 (121 rows, ledger to #431) -> 2026-10-26 (129 rows, ledger to #454): gone 0 []; rows with a changed field 0 []
+2026-10-26 (129 rows, ledger to #454) -> 2026-11-04 (161 rows, ledger to #527): gone 0 []; rows with a changed field 0 []
+2026-11-04 (161 rows, ledger to #527) -> 2026-11-09 (166 rows, ledger to #538): gone 0 []; rows with a changed field 0 []
+2026-11-09 (166 rows, ledger to #538) -> 2026-11-16 (176 rows, ledger to #558): gone 0 []; rows with a changed field 0 []
+2026-11-16 (176 rows, ledger to #558) -> 2026-11-23 (193 rows, ledger to #584): gone 0 []; rows with a changed field 0 []
+2026-11-23 (193 rows, ledger to #584) -> 2026-11-30 (197 rows, ledger to #588): gone 0 []; rows with a changed field 0 []
+2026-11-30 (197 rows, ledger to #588) -> 2026-12-07 (200 rows, ledger to #593): gone 0 []; rows with a changed field 0 []
+newest file (2026-12-07): 200 rows; ledger ids in booking order: True (0 inversions)
+pairs compared: 10; rows gone in any pair: 0; rows changed in any pair: 0
