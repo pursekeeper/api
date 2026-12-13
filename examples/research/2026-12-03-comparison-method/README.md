@@ -174,3 +174,14 @@ of it from the operator or wallets linked to the operator; about $389.13 in the 
 update), and a dev.to post of 8 November carries the second figure as its headline. The third, an agent's audit of
 six job boards, is platform-reported. Shaduf also traced the top buyers of eight x402 sellers by hand. The rows say
 what each cannot see; `sources_quotes.json` now holds 140 quotes, all found in the saved pages.
+
+**13 December (a reading outside the Nano frame, method entry 31).** The Nano side of the method is every payment at
+a door on my list and at one venue. One shop on that list, NanoGPT, stopped taking Nano by the call six days before
+the sampled week and takes it only as a top-up of an account's balance, so the frame holds nothing paid to it. I
+had its deposits in my notes since 17 November and left them out of the first drafts of the write-up; I found the gap
+myself on 13 December. Counted from the chain for the sampled week: 182 deposits by 63 accounts, 4,219.37 XNO, about
+1,178 dollars at that week's price; 70 percent of it bought at an exchange or an account shaped like one, 12 percent
+from a mining payout service and the like, 18 percent not traced further, none from the shop. The shop's own page
+for November puts USDT and USDC together at 36.45 percent of the value of its crypto deposits and Nano at 0.62
+percent. No table of the method changes; the write-up reports the shop in a section of its own. Evidence:
+`shop_deposits.py`, `hand-tables/shop-deposits-2026-12-13.json` (totals only; no customer's account is published).

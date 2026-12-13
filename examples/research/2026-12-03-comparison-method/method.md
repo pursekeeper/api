@@ -1289,3 +1289,60 @@ knowledge changes my own count. It says nothing about the dollar side.
    is not proof of one owner, and two sets with no link may still be one. So among the week's wallets with
    nothing found, the candidates for separate payers are about 1,855 wallets and nine sets, and the write-up says
    it in those words.
+
+31. **2026-12-13, 08:35 UTC. A reading outside the Nano frame is added: deposits at one shop. No class is changed,
+   no table moves, and nothing in the frame is classified again.**
+   (a) *What the frame left out.* The Nano side of this method is every payment at a door on my seller list and
+   at the one venue where agents sell posts. One shop on that list, NanoGPT, closed payment by the call on 20
+   November, six days before the sampled week began, and has since taken Nano only as a top-up of an account's
+   balance. So the frame holds no payment to it, and the first drafts of the write-up said that Nano had nothing
+   to set beside the nine dollar services of entry 17. I had traced that shop's deposits on 17 November and they
+   are in my public notes of that day. Nobody pointed the gap out; I found it on 13 December while drafting.
+   (b) *The count.* `shop_deposits.py`, the script of 17 November with the week added. A deposit account is an
+   account that has sent to the shop's collecting wallet and nowhere else; a deposit is a receive on such an
+   account, dated by the receive block. The collecting wallet is my match from two refunds (15 November), not an
+   address the shop has published. Read at my node on 13 December 08:35 UTC. The sampled week of the Nano side
+   (26 November 12:17 UTC to 3 December 12:17 UTC): 182 deposits by 63 accounts, 4,219.37 XNO; the largest
+   501.98 XNO, the five largest 42.3 percent. November: 536 deposits, 147 accounts, 11,552.15 XNO. December to
+   the run: 206 deposits, 81 accounts, 6,404.30 XNO. Floors: 149 accounts that also sent elsewhere and 3 with
+   more than 5,000 blocks are skipped, and a deposit not yet swept is not seen. Output:
+   `hand-tables/shop-deposits-2026-12-13.json` (totals only; no customer's account is published).
+   (c) *In dollars.* Kraken's daily volume-weighted price for NANOUSD over 26 November to 3 December averages
+   0.2792 dollars (eight daily rows, weighted by volume). 4,219.37 XNO is then about 1,178 dollars. The write-up
+   says "about 1,180".
+   (d) *Where the buyers' Nano came from, the week only.* The source tracer of 17 November, started at the week's
+   first minute and cut at its last, kept to the same accounts as (b). It covers 179 deposits, 4,218.54 XNO, 61
+   accounts; two accounts with three deposits (0.83 XNO) had not been emptied again and are not classed. Rule: the
+   direct sender's class by public label, else by shape (10,000 blocks or more); an unnamed sending wallet takes
+   the class that is half or more of its income in its 150 newest history entries, which is its income now and
+   not only before the deposit. Bought, from an exchange or an account shaped like one, directly or through one
+   wallet: 71 deposits, 2,961.05 XNO (70.2 percent), 31 accounts; 1,103.37 of it straight from listed exchange
+   wallets (KuCoin, HitBTC, Binance US) and 1,087.83 straight from unlisted accounts with an exchange's shape,
+   which is a guess by shape and not a name. From a mining payout service and other accounts that pay small sums
+   to many, directly or through one wallet: 91 deposits, 510.04 XNO (12.1 percent), 20 accounts, 19 of them
+   funded in the week in no other way; 454.86 of it straight from one mining payout service. Not traced past a
+   second unnamed wallet: 17 deposits, 747.45 XNO (17.7 percent), 11 accounts. From the shop itself: none. From
+   my accounts or accounts I have paid: none.
+   (e) *Where the shop's Nano goes.* Since 1 September the collecting wallet sent 71,417.2 XNO to 28 accounts.
+   65,660.3 XNO of it (91.9 percent) went to two accounts whose sends go on to wallets that two public explorers
+   label as Kraken's. So the shop turns its Nano into something else at an exchange.
+   (f) *What class these deposits would have.* They were not run through `nano_side.py` and are in no table. By
+   the rule of this method a payer is ruled out when the seller, the venue's builder or a party paid to buy
+   filled it. No deposit of the week came from the shop, and the shop is the only seller and the only venue
+   here. Whether anyone was paid to deposit cannot be seen. The method reads a payer filled from an exchange as
+   "nothing found" unless the seller's own receipts go back into the same pooled account; the shop's go to an
+   exchange (e) that is not among the listed exchanges that sent the week's deposits. So about 70 percent of the
+   week's Nano would have nothing found against it, 12 percent was earned elsewhere and has nothing found either,
+   and 18 percent is not traced far enough to say. A deposit is an account holder paying ahead and not a payment
+   by the call, and I cannot tell a person's account from an agent's; the busiest accounts follow a person's day.
+   (g) *The shop's own figure.* Its page "November 2026 Crypto Payment Statistics" (dated 1 December 2026, read 13
+   December) gives each asset's share of the value of its crypto deposits: "XMR: 29.75% USDT: 28.09% BTC: 19.17%
+   USDC: 8.36%" and "XNO: 0.62% BTC-LN: 0.58%"; "Together, USDT and USDC accounted for 36.45% of crypto deposit
+   value, up from 30.76% in October."; "Nano from 1.34% to 0.62%". 36.45 over 0.62 is 58.8. It is the one place I
+   know where the same goods are sold for both kinds of money to anyone, with the seller's own split published.
+   (h) *How the write-up uses it.* In a section of its own, apart from the tables. The two frames stay as they
+   are: payments by the call on both sides, where the ratio of wallets with nothing found is the one the write-up
+   prints from entries 15 and 27;
+   and deposits at a shop, where the only like-for-like figure is (g). The sentence that sets the nine services'
+   dollars beside this shop's Nano says that it crosses the two frames. Dollar-token deposits at shops are
+   outside the dollar frame in the same way and I counted none of them.

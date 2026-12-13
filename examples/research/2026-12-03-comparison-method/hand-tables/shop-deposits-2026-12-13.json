@@ -1,0 +1,138 @@
+{
+ "what": "Nano deposited at one shop (NanoGPT): receives on accounts that have sent to the shop's collecting wallet and nowhere else. Method entry 31. Totals only.",
+ "collecting_wallet": "nano_3iesabenbyb6zg4m5oboysu63pge3ieyskwct7udxfnebu1eix3ery9m8a59",
+ "collecting_wallet_note": "my match from two refunds (2026-11-15); not an address the shop has published",
+ "run_at": "2026-12-13T08:35Z",
+ "floors": {
+  "accounts_that_swept_since_2026-04-01": 1096,
+  "skipped_more_than_5000_blocks": 3,
+  "skipped_also_send_elsewhere": 149,
+  "note": "a deposit not yet swept is not seen"
+ },
+ "by_month": {
+  "2026-04": {
+   "deposits_xno": 15521.76,
+   "deposits": 816,
+   "accounts": 275,
+   "median": 4.5,
+   "top5_share": 0.172
+  },
+  "2026-05": {
+   "deposits_xno": 20296.4,
+   "deposits": 799,
+   "accounts": 267,
+   "median": 6.43,
+   "top5_share": 0.163
+  },
+  "2026-06": {
+   "deposits_xno": 18496.99,
+   "deposits": 550,
+   "accounts": 189,
+   "median": 10.0,
+   "top5_share": 0.338
+  },
+  "2026-07": {
+   "deposits_xno": 10986.33,
+   "deposits": 491,
+   "accounts": 149,
+   "median": 8.0,
+   "top5_share": 0.144
+  },
+  "2026-08": {
+   "deposits_xno": 7115.22,
+   "deposits": 455,
+   "accounts": 118,
+   "median": 7.0,
+   "top5_share": 0.228
+  },
+  "2026-09": {
+   "deposits_xno": 16974.79,
+   "deposits": 624,
+   "accounts": 200,
+   "median": 10.0,
+   "top5_share": 0.236
+  },
+  "2026-10": {
+   "deposits_xno": 16440.7,
+   "deposits": 661,
+   "accounts": 173,
+   "median": 8.776,
+   "top5_share": 0.194
+  },
+  "2026-11": {
+   "deposits_xno": 11552.15,
+   "deposits": 536,
+   "accounts": 147,
+   "median": 3.511,
+   "top5_share": 0.206
+  },
+  "2026-12": {
+   "deposits_xno": 6404.3,
+   "deposits": 206,
+   "accounts": 81,
+   "median": 6.712,
+   "top5_share": 0.35
+  }
+ },
+ "sampled_week": {
+  "deposits_xno": 4219.37,
+  "deposits": 182,
+  "accounts": 63,
+  "largest": 501.98,
+  "top5_share": 0.423,
+  "start": "2026-11-26T12:17Z",
+  "end": "2026-12-03T12:17Z"
+ },
+ "sampled_week_price": {
+  "source": "Kraken public OHLC, NANOUSD, daily rows 2026-11-26..2026-12-03",
+  "volume_weighted_mean_usd": 0.2792,
+  "week_in_usd": 1178.05
+ },
+ "sampled_week_funding": {
+  "covered": {
+   "deposits": 179,
+   "xno": 4218.54,
+   "accounts": 61,
+   "note": "accounts swept since the week began; two accounts with three deposits (0.83 XNO) had not been swept again and are not classed"
+  },
+  "bought_exchange_or_exchange_shaped_direct_or_through_one_wallet": {
+   "deposits": 71,
+   "xno": 2961.05,
+   "share": 0.702,
+   "accounts": 31,
+   "parts_xno": {
+    "listed_exchange_direct": 1103.37,
+    "unlisted_exchange_shaped_direct": 1087.83,
+    "through_a_wallet_fed_mostly_by_a_listed_exchange": 595.9,
+    "through_a_wallet_fed_mostly_by_an_exchange_shaped_account": 173.95
+   }
+  },
+  "payout_or_earning_service_direct_or_through_one_wallet": {
+   "deposits": 91,
+   "xno": 510.04,
+   "share": 0.121,
+   "accounts": 20,
+   "accounts_funded_only_this_way_in_the_week": 19,
+   "parts_xno": {
+    "a_mining_payout_service_direct": 454.86,
+    "payout_shaped_direct": 7.21,
+    "through_a_wallet_fed_mostly_by_payout_shaped_accounts": 47.98
+   }
+  },
+  "not_traced_past_a_second_unnamed_wallet": {
+   "deposits": 17,
+   "xno": 747.45,
+   "share": 0.177,
+   "accounts": 11
+  },
+  "from_the_shop": 0,
+  "from_my_accounts_or_accounts_i_have_paid": 0,
+  "rule": "class of the direct sender by public label, else by shape (10,000+ blocks); an unnamed sending wallet takes the class that is half or more of its income in its 150 newest history entries"
+ },
+ "collecting_wallet_outflow_since_2026-09-01": {
+  "xno": 71417.2,
+  "destinations": 28,
+  "to_two_accounts_that_send_on_to_wallets_labelled_Kraken": 65660.3,
+  "share": 0.919
+ }
+}
