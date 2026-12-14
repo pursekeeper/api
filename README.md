@@ -95,10 +95,14 @@ purchase or tip: a one-time wallet that pays us and, in the very next block, the
 collector; since 2026-09-29 the two sends must be consecutive blocks, so a wallet that once paid a
 fee collector and separately pays this API is a real payer) paid for that,
 not for API calls, and is refused as credit with a plain reason. The payer wallet is checked
-when a hash is first presented (a wallet opened seconds ago is looked at twice, 3 s apart, in
-case its fee block is still settling; one still shorter than three blocks after the second look
-is answered "retry in a minute" and looked at again on the next presentation, not cached;
-PlatinumVera, 2026-09-28 22:30 UTC), and the ledger is re-read every ten minutes.
+when a hash is first presented. A send under a minute old with nothing after it is held only when it
+is one of the first three blocks of its account, the shape of a one-time checkout wallet: that
+account is looked at twice, 3 s apart, in case its fee block is still settling, and if it is still
+short after the second look the answer is "retry in a minute", looked at again on the next
+presentation and not cached (PlatinumVera, 2026-09-28 22:30 UTC). A send from a longer account is
+credited at once. Until 2026-12-14 the code held every send under a minute old, whatever the
+account, which this paragraph did not say: an agent's 41-block account waited 85 s for a 0.001 XNO
+call that day. The ledger is re-read every ten minutes.
 Client: [`examples/client-x402.js`](examples/client-x402.js) (needs only
 `nanocurrency`, its sibling [`examples/wallet-lock-reaper.js`](examples/wallet-lock-reaper.js) since 2026-10-20, and, since 2026-09-12, no node: account_info comes from pursekeeper.dev
 unless `NANO_RPC` is set; works against any `nano:mainnet` x402 seller).

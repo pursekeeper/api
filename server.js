@@ -175,7 +175,8 @@ async function markFeePassthroughs() {
 // answer is per send and cached per hash (feePassthrough says why). A send under a minute old with nothing after it yet may
 // still be followed by its fee block: look once more after 3 s. true: a checkout share (cached). false: positively not
 // (cached). null: could not tell: node unavailable, an RPC error, the send not found on the account, or still nothing after
-// a send under a minute old after the retry (not cached; the caller answers "retry in a minute"). A null must not become
+// a send under a minute old after the retry from an account shorter than ESTABLISHED_HEIGHT blocks at that send (not cached;
+// the caller answers "retry in a minute"; from a longer account the answer is false, see establishedSender). A null must not become
 // credit: it used to collapse to false, so a checkout send presented during an RPC outage became bearer credit until the
 // ten-minute pass caught it (Ops Control HQ, 2026-09-28).
 async function checkoutWallet(account, hash) {
@@ -187,10 +188,31 @@ async function checkoutWallet(account, hash) {
     if (!rows) return null;
     const r = feePassthrough(rows, FEE_COLLECTORS, ADDRESS, hash);
     if (r !== null) { if (feeSend.size > 10_000) feeSend.clear(); feeSend.set(hash, r); return r; }
-    if (attempt) return null;   // still nothing after a send under a minute old: indeterminate, not cached
-    await new Promise(r => setTimeout(r, 3000));
+    // Nothing after a send under a minute old. A one-time checkout wallet pays its share in its second block, so only a
+    // short account gets the second look and is held for the minute; an account with history is answered at once. Neither
+    // answer is cached: the next presentation and the ten-minute round read the account again, and a fee block that did
+    // follow still voids what is left of the credit.
+    if (establishedSender(rows, ADDRESS, hash)) return false;
+    if (attempt) return null;
+    await new Promise(r => setTimeout(r, CHECKOUT_SECOND_LOOK_MS));
   }
   return null;
+}
+// Pure. rows as for feePassthrough: is this the send that paid us, with nothing after it, sitting at height
+// ESTABLISHED_HEIGHT or above in its account? The README has said since 2026-09-28 that only a wallet "shorter than three
+// blocks" is asked to retry in a minute, but the code held every send under a minute old, whatever the account: on
+// 2026-12-14 a 41-block account that paid 0.001 XNO presented its hash 21 s after the send, got a 402 (this branch, as the
+// code read) and was served 85 s later (ledger 603). Every checkout wallet seen has the shape receive, share, fee (the
+// share at height 2); the bar is one block above the README's old wording so a wallet that splits a sale between two
+// payees before the fee is still held. A missing or unreadable height is not "established".
+const ESTABLISHED_HEIGHT = 4;
+const CHECKOUT_SECOND_LOOK_MS = Number(process.env.CHECKOUT_SECOND_LOOK_MS || 3000);
+function establishedSender(rows, address, hash) {
+  if (!Array.isArray(rows) || rows.length !== 1) return false;
+  const first = rows[0];
+  if (!first || String(first.hash || '').toUpperCase() !== String(hash || '').toUpperCase() || first.type !== 'send' || first.account !== address) return false;
+  const h = Number(first.height);
+  return Number.isInteger(h) && h >= ESTABLISHED_HEIGHT;
 }
 const RAW_PER_NANO = 10n ** 30n;
 
@@ -417,8 +439,9 @@ async function creditForUnlocked(hash) {
   if (known) { noCredit.set(hash, known); return { error: known }; }
   const checkout = await checkoutWallet(b.block_account, hash);
   // null is also a send under a minute old with nothing after it yet (its fee block may still be settling), so the
-  // reason names both and asks for a minute, not "shortly" (PlatinumVera, 2026-09-28 22:30 UTC).
-  if (checkout === null) return { error: 'cannot check the payer account right now (node unavailable, or the send is under a minute old and a fee block may still follow it); nothing credited, retry in a minute' };
+  // reason names both and asks for a minute, not "shortly" (PlatinumVera, 2026-09-28 22:30 UTC). Since 2026-12-14 only a
+  // send among its account's first three blocks is held this way, and the reason says so.
+  if (checkout === null) return { error: 'cannot check the payer account right now (node unavailable, or the send is under a minute old, is one of the first three blocks of its account, and a fee block may still follow it); nothing credited, retry in a minute' };
   if (checkout) { noCredit.set(hash, NO_CREDIT_REASON); return { error: NO_CREDIT_REASON }; }
   const amount = BigInt(b.amount);
   // README: "Overpayment stays as credit on that hash, capped at 1 NANO per hash". The cap is a ceiling on the
@@ -2054,5 +2077,5 @@ if (require.main === module) {
     cohorts.warm();
   });
 }
-module.exports = { shapeAccountInfo, logReq, reqLogFor, REQ_LOG, feePassthrough, FEE_COLLECTORS, checkoutWallet, workFor, send, acceptsGzip, isPrivate, expand6, checkFetchUrl, fetchText, chargeX402, charge, creditFor, loadPurposes,
+module.exports = { shapeAccountInfo, logReq, reqLogFor, REQ_LOG, feePassthrough, establishedSender, ESTABLISHED_HEIGHT, FEE_COLLECTORS, checkoutWallet, workFor, send, acceptsGzip, isPrivate, expand6, checkFetchUrl, fetchText, chargeX402, charge, creditFor, loadPurposes,
   server, credits, X402_CONFIRM, FETCH_BOUNDS };   // server (the http.Server, not listening), credits, X402_CONFIRM and FETCH_BOUNDS for tests

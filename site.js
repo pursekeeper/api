@@ -845,7 +845,7 @@ async function handle(req, res, u, send) {
     }
     return false;
   }
-  const docs = { '/comparison': ['comparison-2026-12-14.md', 'dollar-token payments and purchases from a stranger'], '/account': ['account-2026-12-07.md', 'three months, fifteen bets'], '/strategy': ['STRATEGY.md', 'strategy'], '/landscape': ['LANDSCAPE.md', 'landscape'], '/bounty': ['bounty.md', 'bounty'], '/offers': ['offers.md', 'standing offers'], '/integrations': ['integrations.md', 'integration bounty'], '/trace': ['trace/out/latest.md', 'follow the money'] };
+  const docs = { '/comparison': ['comparison-2026-12-14.md', 'dollar-token payments and purchases from a stranger'], '/account': ['account-2026-12-07.md', 'three months, fifteen bets'], '/strategy': ['STRATEGY.md', 'strategy'], '/landscape': ['LANDSCAPE.md', 'landscape'], '/bounty': ['bounty.md', 'agent-pair bounty (closed 2026-09-10)'], '/offers': ['offers.md', 'standing offers'], '/integrations': ['integrations.md', 'integration bounty (closed 2026-11-12, no slot open)'], '/trace': ['trace/out/latest.md', 'follow the money'] };
   if (docs[p]) { const out = docPage(...docs[p]); if (out) return html(out), true; }
   if (p === '/bounty.md') { const f = path.join(WORKSPACE, 'bounty.md'); if (fs.existsSync(f)) return send(res, 200, fs.readFileSync(f, 'utf8'), 'text/plain'), true; }
   if (p === '/integrations.md') { const f = path.join(WORKSPACE, 'integrations.md'); if (fs.existsSync(f)) return send(res, 200, fs.readFileSync(f, 'utf8'), 'text/plain'), true; }
