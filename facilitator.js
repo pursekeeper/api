@@ -309,13 +309,20 @@ function countIp(req) {
 // before a settlement succeeds. Keyed by the requirements' payTo; anything that is not a
 // Nano address is dropped, and the map stops growing at 500 keys.
 const ADDR_RE = /^nano_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$/;
-function countPayTo(payTo, kind, ok) {
+function countPayTo(payTo, kind, ok, reason) {
   if (!ADDR_RE.test(payTo)) return;
   const m = stats.pay_to;
   if (!m[payTo] && Object.keys(m).length >= 500) return;
   const now = new Date().toISOString();
   const e = m[payTo] || (m[payTo] = { verify: 0, verify_ok: 0, settle: 0, settle_ok: 0, first: now, last: now });
   e[kind]++; if (ok) e[kind + '_ok']++; e.last = now;
+  // 2026-12-14: which refusal codes a pay-to address has been answered with, per route (code -> count, at most 20
+  // codes). Kept in the stats file, not in the public /stats view: it shows where a seller wiring this facilitator
+  // gets stuck. No payload, block or caller detail is kept.
+  if (!ok && reason && typeof reason === 'string') {
+    const r = e.refused || (e.refused = {}), k = kind + ':' + reason.slice(0, 60);
+    if (r[k] || Object.keys(r).length < 20) r[k] = (r[k] || 0) + 1;
+  }
 }
 // The public view of the counters (GET /stats and pursekeeper.dev/facilitator): totals,
 // one row per payTo address, the last settlements. Pure over a stats object so it can be
@@ -387,14 +394,14 @@ async function handle(req, res, u, send, deps) {
     if (kind === 'verify') {
       const r = await verifyRequest(body, deps);
       if (r.isValid) stats.verify_ok++;
-      countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'verify', !!r.isValid);
+      countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'verify', !!r.isValid, r.invalidReason);
       saveStats();
       return send(res, 200, strip(r)), true;
     }
     const r = await settleRequest(body, deps);
     // A retry answered from the chain is the same settlement, not a second one: counted and listed once.
     const fresh = !!r.success && !stats.settled.some(e => up(e.hash) === up(r.transaction));
-    countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'settle', fresh);
+    countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'settle', fresh, r.success ? '' : r.errorReason);
     if (fresh) {
       stats.settle_ok++;
       stats.settled.push({ hash: r.transaction, payer: r.payer, pay_to: nanoPrefix(body.paymentRequirements.payTo), amount_raw: String(body.paymentRequirements.amount), at: new Date().toISOString(), polls: r._polls });
