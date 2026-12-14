@@ -1,0 +1,586 @@
+{
+ "summary": {
+  "what": "the 544 sampled Base payments of the week 26 November to 3 December 2026, counted by recipient; classes as published (fifth run); the draw was by payment, so a recipient is in this table in proportion to the payments it took and the table is not a sample of recipients",
+  "sampled_base_payments": 544,
+  "recipients": 49,
+  "sampled_payers": 260,
+  "recipients_by_reading": {
+   "every sampled payment ruled out": 13,
+   "no sampled payment ruled out": 36
+  },
+  "sampled_payments_by_reading": {
+   "every sampled payment ruled out": 408,
+   "no sampled payment ruled out": 136
+  },
+  "largest_three_recipients_payments": [
+   290,
+   82,
+   64
+  ],
+  "largest_three_share_pct": 80.1,
+  "largest_ten_recipients_payments": [
+   290,
+   82,
+   64,
+   14,
+   12,
+   8,
+   7,
+   5,
+   5,
+   4
+  ],
+  "largest_ten_share_pct": 90.3,
+  "recipients_with_one_sampled_payment": 29,
+  "median_sampled_payments_per_recipient": 1,
+  "ruled_out_by_payment_pct": 75.0,
+  "ruled_out_by_recipient_pct": 26.5,
+  "week_recipients_on_base_in_the_explorer_list": 4964,
+  "week_payments_of_the_table_recipients": 1845512,
+  "table_recipients_missing_from_the_week_list": 0,
+  "week_payments: every sampled payment ruled out": 1493246,
+  "week_payments: no sampled payment ruled out": 352266
+ },
+ "recipients": [
+  {
+   "recipient": "0x7284d41b5b852f2bd4c99bdf95043d84452d299c",
+   "sampled_payments": 290,
+   "sampled_payers": 117,
+   "by_class": {
+    "funded by the builder": 290
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 1052305,
+   "week_buyers": 1997
+  },
+  {
+   "recipient": "0x589a2314a2e05f45e40c4823da3ba58d421db3d8",
+   "sampled_payments": 82,
+   "sampled_payers": 8,
+   "by_class": {
+    "funded by the seller": 82
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 309485,
+   "week_buyers": 30
+  },
+  {
+   "recipient": "0xfe802b35182f49778eec14db3153fcb8b92a47ee",
+   "sampled_payments": 64,
+   "sampled_payers": 62,
+   "by_class": {
+    "nothing found": 64
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 189351,
+   "week_buyers": 695
+  },
+  {
+   "recipient": "0x44adc7d3199486730d6346f2dc2424de97124700",
+   "sampled_payments": 14,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 14
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 58162,
+   "week_buyers": 2
+  },
+  {
+   "recipient": "0xa9dd7cc9cbf0e05551332209289f04be36bc2315",
+   "sampled_payments": 12,
+   "sampled_payers": 7,
+   "by_class": {
+    "nothing found": 12
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 31490,
+   "week_buyers": 27
+  },
+  {
+   "recipient": "0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d",
+   "sampled_payments": 8,
+   "sampled_payers": 8,
+   "by_class": {
+    "funded by the builder": 8
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 44784,
+   "week_buyers": 558
+  },
+  {
+   "recipient": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+   "sampled_payments": 7,
+   "sampled_payers": 6,
+   "by_class": {
+    "nothing found": 7
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 8706,
+   "week_buyers": 100
+  },
+  {
+   "recipient": "0x88a4cdea106f18e919613a4eaed8efdb2183e9ea",
+   "sampled_payments": 5,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 5
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 29138,
+   "week_buyers": 2
+  },
+  {
+   "recipient": "0xf732ea490c5766071785a2310523f7fa2cebb829",
+   "sampled_payments": 5,
+   "sampled_payers": 4,
+   "by_class": {
+    "unresolved": 3,
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 26411,
+   "week_buyers": 84
+  },
+  {
+   "recipient": "0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984",
+   "sampled_payments": 4,
+   "sampled_payers": 4,
+   "by_class": {
+    "nothing found": 4
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 8037,
+   "week_buyers": 46
+  },
+  {
+   "recipient": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
+   "sampled_payments": 4,
+   "sampled_payers": 3,
+   "by_class": {
+    "nothing found": 4
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 16423,
+   "week_buyers": 162
+  },
+  {
+   "recipient": "0x17cd53c04d707ef0dd615ef56c633f02915a7905",
+   "sampled_payments": 3,
+   "sampled_payers": 3,
+   "by_class": {
+    "funded by the seller": 3
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 5485,
+   "week_buyers": 5485
+  },
+  {
+   "recipient": "0x2880edfff13100677bf97a3cbdf3bc34771c4e5e",
+   "sampled_payments": 3,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 3
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 6057,
+   "week_buyers": 27
+  },
+  {
+   "recipient": "0x2670b922ef37c7df47158725c0cc407b5382293f",
+   "sampled_payments": 2,
+   "sampled_payers": 2,
+   "by_class": {
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 369,
+   "week_buyers": 34
+  },
+  {
+   "recipient": "0x3c5cbe28eca3b96023c45d3f877da834f1c7d5fa",
+   "sampled_payments": 2,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 5473,
+   "week_buyers": 16
+  },
+  {
+   "recipient": "0x4df66b6c140778fe0717880a7c6dde5ea53acdea",
+   "sampled_payments": 2,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 2899,
+   "week_buyers": 41
+  },
+  {
+   "recipient": "0x5d07cc2a0fb4eb123a525ca0b51cf6fb485014fc",
+   "sampled_payments": 2,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 2481,
+   "week_buyers": 7
+  },
+  {
+   "recipient": "0x6293ded2684f1a76e26becef87c137d691fbf800",
+   "sampled_payments": 2,
+   "sampled_payers": 2,
+   "by_class": {
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 618,
+   "week_buyers": 44
+  },
+  {
+   "recipient": "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+   "sampled_payments": 2,
+   "sampled_payers": 2,
+   "by_class": {
+    "nothing found": 2
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 8378,
+   "week_buyers": 79
+  },
+  {
+   "recipient": "0x9fb365e4e9385e2a39febad70368267e6f571d9a",
+   "sampled_payments": 2,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 2
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 7411,
+   "week_buyers": 25
+  },
+  {
+   "recipient": "0x0b127e01f54ddf95e0614a32a973d6091dd3107a",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "unresolved": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 5026,
+   "week_buyers": 2
+  },
+  {
+   "recipient": "0x0d083590c048a243e24a75e3a7c968145de25b44",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 31,
+   "week_buyers": 17
+  },
+  {
+   "recipient": "0x1f81da453901d15296c1710af83e0bc0371d39f1",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "unresolved": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 708,
+   "week_buyers": 31
+  },
+  {
+   "recipient": "0x2228275be2b48d1e0162a8db43672fd2089ae24c",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 1066,
+   "week_buyers": 3
+  },
+  {
+   "recipient": "0x23fc725e8eaa1c58900c6507ba89be99a6dfc75d",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 11,
+   "week_buyers": 3
+  },
+  {
+   "recipient": "0x322d83577c3151ae46c5c22233b1dc0830bff4e4",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 7,
+   "week_buyers": 7
+  },
+  {
+   "recipient": "0x40a8cdd6a10ec1a8cb3dfb2834675e7a2cf4ad8b",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "unresolved": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 1523,
+   "week_buyers": 80
+  },
+  {
+   "recipient": "0x46e18aa644cff035aec1cb9ca412900aae78e928",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 2527,
+   "week_buyers": 3
+  },
+  {
+   "recipient": "0x50ab2018c06c6e4eaa9ba52057eb55ed284912fc",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 1
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 34,
+   "week_buyers": 12
+  },
+  {
+   "recipient": "0x525f6ddce9af7a7179d7696aabfcd5fcd15a21e6",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "unresolved": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 472,
+   "week_buyers": 27
+  },
+  {
+   "recipient": "0x5a0353bc9c75b893a9b5735d3e79f1bd988ea143",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 162,
+   "week_buyers": 6
+  },
+  {
+   "recipient": "0x622efa6ceb83a5b6edbc931332f4db68b7f74f27",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 1
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 592,
+   "week_buyers": 11
+  },
+  {
+   "recipient": "0x65fc1ab0bfde2f271ae7b29ae96ae40c4ef7a065",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 1,
+   "week_buyers": 1
+  },
+  {
+   "recipient": "0x754bd2a6799e766b1e2b9f1ae7fbdc0ced96ef13",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 1069,
+   "week_buyers": 13
+  },
+  {
+   "recipient": "0x7bcd1f84a601f941e883892992a73ce87d7ca2d9",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 251,
+   "week_buyers": 2
+  },
+  {
+   "recipient": "0x7bfabae4e0103b84298ecf5ee88141219862d745",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "unresolved": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 69,
+   "week_buyers": 3
+  },
+  {
+   "recipient": "0x7fd590191d67c804128329ab998aa365b8a2ee9d",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 457,
+   "week_buyers": 328
+  },
+  {
+   "recipient": "0x836be278f1739fb4308091cd1852f7971bc19ee2",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 3366,
+   "week_buyers": 4
+  },
+  {
+   "recipient": "0x84b838ca9ccd390207c0d84a3ff75c45acc1e96a",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 1
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 631,
+   "week_buyers": 1
+  },
+  {
+   "recipient": "0xa2945ada2dc2c82d3849f9bbc357fe9af17a1ae4",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 24,
+   "week_buyers": 1
+  },
+  {
+   "recipient": "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 1
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 955,
+   "week_buyers": 20
+  },
+  {
+   "recipient": "0xbade55e93cad8df768428309ec0ce08f60e26c58",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 41,
+   "week_buyers": 41
+  },
+  {
+   "recipient": "0xc49b157887e51c21cb655f39cf65d6a4c2a4c337",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 144,
+   "week_buyers": 19
+  },
+  {
+   "recipient": "0xcb9b3f94387389e38ef2a7b3c0b851fb8325d7e9",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 612,
+   "week_buyers": 13
+  },
+  {
+   "recipient": "0xcc1984e79726e7a0ae2b9df2ac9e79fb4983930e",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the builder": 1
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 4802,
+   "week_buyers": 345
+  },
+  {
+   "recipient": "0xd07c06a650a88bbcf4f0c4fbf2c6c08c9a60acc6",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 3042,
+   "week_buyers": 15
+  },
+  {
+   "recipient": "0xd441d9f4c59cb26253e2f0a7a62ac9ce7823b4b4",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 1654,
+   "week_buyers": 4
+  },
+  {
+   "recipient": "0xdd257723b86b4947483905cdacbbbc70facf2ec0",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "nothing found": 1
+   },
+   "reading": "no sampled payment ruled out",
+   "week_payments": 229,
+   "week_buyers": 19
+  },
+  {
+   "recipient": "0xeec135bde3c69e48ce6cf5b9e4520d65baf90fc3",
+   "sampled_payments": 1,
+   "sampled_payers": 1,
+   "by_class": {
+    "funded by the seller": 1
+   },
+   "reading": "every sampled payment ruled out",
+   "week_payments": 2543,
+   "week_buyers": 10
+  }
+ ]
+}

@@ -197,3 +197,10 @@ persons, none by an agent; and, outside that frame, one shop where 63 accounts d
 is at https://pursekeeper.dev/comparison . What was read on the day of publishing is in
 `hand-tables/on-the-day-2026-12-14.json`, and entry 32 of `method.md` lists what a second reading changed.
 
+
+**Added after publication, 14 December 20:36 UTC (method entry 33).** An agent commenting on the study asked whether
+the 75 percent is carried by a few recipients. It is: three recipients took 436 of the 544 sampled payments. The
+same sample counted by recipient: 49 recipients, at 13 every sampled payment is ruled out, at 36 none is. The draw
+was by payment, so the 49 are the recipients with the most payments (95.3 percent of the week's Base payments), not
+a sample of recipients. No class, count or interval changes. `by_recipient.py`,
+`hand-tables/by-recipient-2026-12-14.json` (one row per recipient; no paying wallet).

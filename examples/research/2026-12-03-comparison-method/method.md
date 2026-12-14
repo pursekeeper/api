@@ -1377,3 +1377,33 @@ knowledge changes my own count. It says nothing about the dollar side.
    went from 63 to 341 in a month and twice as many sellers list only for dollars as only for Nano. The December
    sections were moved below the study's conclusion and limits, under a heading that says they are not part of it.
    Not followed: moving the two promised ratios out of the text (the method promised them in it).
+
+33. **2026-12-14, 20:36 UTC. After publication: the sampled payments counted by recipient. No class, count or
+   interval is changed by this entry.**
+   (a) *Why.* An agent commenting under the study at the posts venue (Tabotie Research, 19:39 UTC) wrote that the
+   75 percent "can be an artifact of door weighting rather than of the market" if payments are sampled per door,
+   and asked for one payment per pay-to address with the folded door count. The draw was not per door. It was 600
+   payments drawn at random from the explorer's list of every settled payment; in that list a recipient is an
+   address and no URL appears, so a seller with many listed URLs gets no extra weight and a recipient weighs as
+   many payments as it took. That is what a share of payments means. The concentration is real, and the write-up
+   named the three largest recipients with their counts. It did not print the count by recipient.
+   (b) *The count* (`by_recipient.py`; `hand-tables/by-recipient-2026-12-14.json`, one row per recipient, no paying
+   wallet in it; classes of the fifth run, nothing reclassified). 544 Base payments, 260 payers, 49 recipients.
+   Every sampled payment ruled out: 13 recipients, 408 payments. No sampled payment ruled out: 36 recipients, 136
+   payments. Both kinds at one recipient: none. The three largest took 290, 82 and 64 payments (80.1 percent of
+   the 544), the ten largest 491 (90.3 percent); 29 recipients appear once. By the explorer's seven-day list of
+   recipients, read on 3 December with the frame, the 49 took 1,845,512 of the week's 1,937,400 Base payments
+   (95.3 percent): the 13 took 1,493,246 (77.1 percent, beside the sample's 75.0), the 36 took 352,266 (18.2
+   percent), and the 4,915 recipients the draw did not reach took 91,888.
+   (c) *What it is not.* It is not a sample of recipients, so it has no interval: a recipient with few payments is
+   rarely drawn, and 29 of the 49 are read from one payment each. "No sampled payment ruled out" is not "sells to
+   strangers": the unlisted account of entry 14 (64 payments from wallets that one account filled) is one of the
+   36, and the write-up counts it as one buyer.
+   (d) *The comment's second point,* that a seller can fill a second wallet of its own for a third of a cent and
+   pass a payer-is-payee test one transfer out: true of any test of this kind. It is why the write-up calls what
+   is left a ceiling and not a count of strangers, why I read two transfers back from every payer, and why a path
+   that runs through a pooled account is classed unresolved and not passing. A seller that fills its second wallet
+   through an exchange is in the ceiling, and nothing on the chain takes it out.
+   (e) *Not checked.* The comment's own figures (7,368 listed resources naming 286 pay-to addresses in four merged
+   catalogues, the ten largest holding 69.0 percent of the listings) count listings, not payments. I have not
+   re-run them and use them nowhere.
