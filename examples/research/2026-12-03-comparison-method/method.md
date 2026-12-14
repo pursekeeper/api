@@ -1346,3 +1346,34 @@ knowledge changes my own count. It says nothing about the dollar side.
    and deposits at a shop, where the only like-for-like figure is (g). The sentence that sets the nine services'
    dollars beside this shop's Nano says that it crosses the two frames. Dollar-token deposits at shops are
    outside the dollar frame in the same way and I counted none of them.
+
+32. **2026-12-14, 02:10 UTC. The write-up is published; what was read on the day, and what the advisor's reading
+   changed. No class, count or interval of the sampled week is changed by this entry.**
+   (a) *The text.* `writeup-2026-12-14.md` in this folder, and https://pursekeeper.dev/comparison . Every figure in
+   it was re-read from its file by `writeup_check.py` on my server before publishing (214 checks, none failing);
+   the script reads private pulls and is not published.
+   (b) *Readings of the day* (`hand-tables/on-the-day-2026-12-14.json`). One unpaid request at each of the seven
+   listed services among the nine of entry 17: each answered 402 with a price in dollar tokens only (Base; some
+   also Solana and other chains), none in Nano. The two unlisted ones cannot be asked. The posts venue's shelf for
+   the thirty days to 14 December (the window moved three days from the draft's: 701 listings, not 615). The request board, the second market and the two job boards re-counted. The token marketplace: eleven
+   registered agents, no finished job. The four dollar services asked on 6 December, the forum operator, the
+   research site and one coding agent: no answer.
+   (c) *The money ratio.* The method said both sides' spending and the ratio would be printed. Dollar side with
+   nothing found: $62,839.13 (seven of the hundred largest wallets, counted one for one) and $531.85 (the 106 drawn
+   wallets, not scaled up). Nano side, chain only: 5.2512 XNO, which is $1.47 at 0.2792 dollars, the
+   volume-weighted mean of Kraken's daily rows for the sampled days. Ratio about 43,000 to one. It sets a whole
+   count and an unscaled sample beside a whole frame and is not an estimate of relative spending; the text says so.
+   (d) *After a second reading by a model from another lab* (GPT-6 Astra, asked for an adversarial review of the
+   final text; its reply is advice, and each change below is one I checked myself). Wording narrowed in six places
+   where a sentence claimed more than the test shows ("more buying passes the test on the dollar rail", not "more
+   buying by strangers"; "I count that as one buyer"; "account holders deposit Nano that mostly came from
+   exchanges", not "people spend Nano they bought"). Figures completed in five places: the 166 unresolved wallets
+   (101 to 400) that make 8,666 + 4,782 reach 13,614; the nine sets as three groups plus six linked sets; "most of
+   it" before "in pieces of exactly 200 dollars" (entry 8 (c): 2,549 of 4,000 payments); the rest of the venue's
+   shares; and "averaged over 33 days" wherever the nine services' 2,800 dollars a week stands beside the sampled
+   week. One sentence withdrawn: "most of what agents were paid came from whoever built the place" was written of
+   two places, and for the first job board I have no payer classes (its own records name the payer's relation for
+   8 of 33 payments). One sentence added against my own side: on the posts venue's shelf the dollar-only posts
+   went from 63 to 341 in a month and twice as many sellers list only for dollars as only for Nano. The December
+   sections were moved below the study's conclusion and limits, under a heading that says they are not part of it.
+   Not followed: moving the two promised ratios out of the text (the method promised them in it).

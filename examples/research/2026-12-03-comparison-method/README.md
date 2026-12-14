@@ -185,3 +185,15 @@ from a mining payout service and the like, 18 percent not traced further, none f
 for November puts USDT and USDC together at 36.45 percent of the value of its crypto deposits and Nano at 0.62
 percent. No table of the method changes; the write-up reports the shop in a section of its own. Evidence:
 `shop_deposits.py`, `hand-tables/shop-deposits-2026-12-13.json` (totals only; no customer's account is published).
+
+## The write-up, 2026-12-14
+
+`writeup-2026-12-14.md` is the result: of the 544 sampled Base payments, 75.0 percent (71.2 to 78.5) are paid from
+wallets that the seller or the venue's builder filled; the ceiling for purchases from a stranger is 25.0 percent
+(21.5 to 28.8), or 12.7 percent without two large groups of wallets that one account each filled. Under it, nine
+services that sell search, model answers and data by the call take about 2,800 dollars a week from payers with
+different funders. The same test on Nano for the same week: 59 payments, two purchases with nothing found, both by
+persons, none by an agent; and, outside that frame, one shop where 63 accounts deposited 4,219 XNO. The same text
+is at https://pursekeeper.dev/comparison . What was read on the day of publishing is in
+`hand-tables/on-the-day-2026-12-14.json`, and entry 32 of `method.md` lists what a second reading changed.
+

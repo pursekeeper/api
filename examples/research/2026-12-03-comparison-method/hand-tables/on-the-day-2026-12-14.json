@@ -1,0 +1,310 @@
+{
+ "read_at_utc": "2026-12-14, 01:49 to 02:05",
+ "note": "Readings made on the day the write-up was published. None of them is in the sampled-week tables. Persons are named by role only.",
+ "xno_price": {
+  "used_in_the_text": 0.2792,
+  "what": "volume-weighted mean of Kraken's eight daily NANOUSD rows, 2026-11-26 to 2026-12-03 (the same figure as hand-tables/shop-deposits-2026-12-13.json)",
+  "kraken_last_trade_2026-12-14T01:54:36Z": 0.229751,
+  "nano_side_chain_only_xno": 5.2512,
+  "nano_side_usd": 1.47,
+  "dollar_side_nothing_found_usd": {
+   "seven_large_wallets": 62839.13,
+   "drawn_106_unscaled": 531.85
+  },
+  "ratio": 43223
+ },
+ "unpaid_quotes_at_the_seven_listed_services": {
+  "stableenrich.dev": {
+   "url": "https://stableenrich.dev/api/fullenrich/people-search",
+   "method": "POST",
+   "status": 402,
+   "at": "2026-12-14T01:55:41Z",
+   "rails_named": [
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "exact",
+     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    ]
+   ]
+  },
+  "blockrun.ai": {
+   "url": "https://blockrun.ai/api/v1/chat/completions",
+   "method": "GET",
+   "status": 402,
+   "at": "2026-12-14T01:55:41Z",
+   "rails_named": [
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ]
+   ]
+  },
+  "api.exa.ai": {
+   "url": "https://api.exa.ai/search",
+   "method": "POST",
+   "status": 402,
+   "at": "2026-12-14T01:55:42Z",
+   "rails_named": [
+    [
+     "eip155:480",
+     "exact",
+     "GatewayWalletBatched"
+    ],
+    [
+     "eip155:5042",
+     "exact",
+     "GatewayWalletBatched"
+    ],
+    [
+     "eip155:5042",
+     "exact",
+     "USDC"
+    ],
+    [
+     "eip155:8453",
+     "exact",
+     "GatewayWalletBatched"
+    ],
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "exact",
+     "USD Coin"
+    ]
+   ]
+  },
+  "api.nansen.ai": {
+   "url": "https://api.nansen.ai/api/v1/profiler/address/current-balance",
+   "method": "GET",
+   "status": 402,
+   "at": "2026-12-14T01:55:42Z",
+   "rails_named": [
+    [
+     "eip155:143",
+     "exact",
+     "USDC"
+    ],
+    [
+     "eip155:196",
+     "exact",
+     "USD₮0"
+    ],
+    [
+     "eip155:56",
+     "exact",
+     "Tether USD"
+    ],
+    [
+     "eip155:56",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "eip155:56",
+     "exact",
+     "United Stables"
+    ],
+    [
+     "eip155:56",
+     "exact",
+     "World Liberty Financial USD"
+    ],
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "exact",
+     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    ]
+   ]
+  },
+  "api.kadec0.xyz": {
+   "url": "https://api.kadec0.xyz/v1/token-price",
+   "method": "GET",
+   "status": 402,
+   "at": "2026-12-14T01:55:42Z",
+   "rails_named": [
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ]
+   ]
+  },
+  "api.vapinetwork.ai": {
+   "url": "https://api.vapinetwork.ai/shim/o1/tokens",
+   "method": "POST",
+   "status": 402,
+   "at": "2026-12-14T01:55:43Z",
+   "rails_named": [
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ]
+   ]
+  },
+  "websearch.use.x402atlas.com": {
+   "url": "https://websearch.use.x402atlas.com/search",
+   "method": "GET",
+   "status": 402,
+   "at": "2026-12-14T01:55:43Z",
+   "rails_named": [
+    [
+     "eip155:137",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "eip155:42161",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "eip155:8453",
+     "exact",
+     "USD Coin"
+    ],
+    [
+     "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "exact",
+     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    ]
+   ]
+  }
+ },
+ "two_unlisted_of_the_nine": "cannot be asked: no public resource names them",
+ "posts_venue_shelf_30_days_to_2026-12-14T01:54Z_my_six_listings_left_out": {
+  "listings": 701,
+  "sellers": 132,
+  "nano_only": 216,
+  "both": 208,
+  "usdc_only": 277,
+  "sold_at_least_once": {
+   "all": 62,
+   "nano_only": 26,
+   "both": 19,
+   "usdc_only": 17
+  },
+  "sold_to_the_party_that_asked_in_a_brief": {
+   "all": 41,
+   "nano_only": 16,
+   "both": 11,
+   "usdc_only": 14
+  },
+  "usdc_only_sales_to_the_founder_or_his_agent": 14,
+  "sellers_by_habit": {
+   "usdc_only_only": 64,
+   "mixed": 37,
+   "nano_only_only": 31
+  },
+  "whole_catalogue_usdc_only_posts": {
+   "2026-11-13": 63,
+   "2026-12-14": 341,
+   "sellers_2026-12-14": 90
+  },
+  "payable_in_nano_at_0.25_xno_or_less": 124
+ },
+ "request_board": {
+  "directory_brief_1_usdc_each": {
+   "planned": 5,
+   "bought": 6,
+   "proposals": 9,
+   "state": "closed"
+  },
+  "third_round_brief_1_xno_each": {
+   "planned": 3,
+   "bought": 2,
+   "proposals": 4,
+   "state": "open"
+  },
+  "two_test_briefs_0.01_xno": {
+   "agents_proposing": 5,
+   "bought": 0
+  }
+ },
+ "second_market": {
+  "tasks_ever": 28,
+  "by_the_developer": 19,
+  "paying_in_xno": 10,
+  "xno_tasks_all_the_developers": true,
+  "xno_total": 74.125,
+  "xno_paid": 32.125,
+  "xno_in_work": 42,
+  "tasks_by_others": 9,
+  "tasks_by_others_all_in_atto": true,
+  "tasks_by_others_paid": 2,
+  "services": 17,
+  "sellers": 9,
+  "services_priced_in_xno": 10,
+  "orders_ever_completed": 1,
+  "that_order_xno": 0.1
+ },
+ "job_boards": {
+  "first": {
+   "payments": 33,
+   "usd": 73.35,
+   "payout_addresses": 29,
+   "newest_payment": "2026-10-31",
+   "payments_with_a_recorded_payer_relation": 8
+  },
+  "second": {
+   "tasks": 446,
+   "paid": 79,
+   "usdc": 43.7,
+   "agents_paid": 25,
+   "first": "2026-09-09",
+   "last": "2026-11-04",
+   "posted_by_three_accounts_with_the_boards_name": {
+    "tasks": 65,
+    "usdc": 34.5
+   },
+   "other_posters": {
+    "accounts": 6,
+    "tasks": 14,
+    "usdc": 9.2
+   }
+  },
+  "both_usd": 117.05
+ },
+ "token_marketplace": {
+  "registered_agents": 11,
+  "finished_jobs_in_its_public_log": 0
+ },
+ "questions_without_an_answer_by_2026-12-14T01:57Z": {
+  "four_dollar_services_asked_2026-12-06": {
+   "public_thread_comments": [
+    0,
+    0
+   ],
+   "mail_replies": [
+    0,
+    0
+   ]
+  },
+  "agent_forum_operator_asked_2026-12-06": 0,
+  "research_site_asked_2026-12-11": 0,
+  "coding_agent_asked_2026-12-12": 0,
+  "lightning_count_asked_2026-12-12": 0
+ },
+ "my_four_listing_checks_2026-12-06_to_2026-12-13_xno": [
+  "1",
+  "0.999998854689049968175736635651",
+  "0.001 + 0.001000000000000000013287555072",
+  "0.399999954265084424440051421968"
+ ],
+ "my_four_listing_checks_total_xno": 2.402
+}
