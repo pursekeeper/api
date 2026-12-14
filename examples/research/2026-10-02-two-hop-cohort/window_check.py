@@ -79,16 +79,26 @@ def block_count(acct):
     return _count[acct]
 def blocks(acct, lo, hi):
     """history entries with lo <= height <= hi, ascending"""
+    # 2026-12-14: step by the height of the last entry read and keep only heights inside [lo, hi]. This non-raw
+    # history leaves out blocks that only change the representative and epoch blocks, but the node's offset
+    # counts them. The loop before this date stepped by the number of entries returned (h += len(got)), so on an
+    # account holding such blocks a page could start early and return entries a second time, and a read could
+    # run past hi. Found in cohort.py the same day (README part 9); this is the same loop.
     out = []; h = lo
     while h <= hi:
         n = min(1000, hi - h + 1)
         got = rpc(action='account_history', account=acct, count=str(n), reverse='true', offset=str(h - 1)).get('history') or []
         if not got: break
-        out += got; h += len(got)
+        out += [e for e in got if lo <= int(e['height']) <= hi]
+        h = int(got[-1]['height']) + 1
     return out
 def block_at(acct, h):
+    """the first send or receive at or above height h (what the loop before 2026-12-14 returned for a height
+    whose own block is a representative change); none above = read as later than any time"""
     k = (acct, h)
-    if k not in _blk: _blk[k] = blocks(acct, h, h)[0]
+    if k not in _blk:
+        got = rpc(action='account_history', account=acct, count='1', reverse='true', offset=str(h - 1)).get('history') or []
+        _blk[k] = got[0] if got else {'local_timestamp': str(2**62)}
     return _blk[k]
 def height_at(acct, t):
     """the highest block stamped at or before t (0 if none)"""

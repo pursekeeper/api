@@ -67,14 +67,20 @@ def receives_of(acct, n):
     and changes between its receives returned fewer than n receives when count=n was used directly
     (pursekeeper/api#130, reported by pyfile-toolkit 2026-10-26). Returns (rows, blocks_read, truncated):
     truncated is True when BLOCK_CAP blocks were read without reaching n receives."""
-    out, offset = [], 0
+    out, offset, seen = [], 0, set()
     while len(out) < n and offset < BLOCK_CAP:
         page = min(PAGE, BLOCK_CAP - offset)
         d = ask(action='account_history', account=acct, count=str(page), offset=str(offset))
         h = d.get('history')
         if not isinstance(h, list) or not h:   # "" for an unopened account; [] past the end
             return out[:n], offset, False
-        out.extend(x for x in h if x.get('type') == 'receive')
+        # 2026-12-14: a row is kept once, by block hash. A node leaves representative-change and epoch blocks
+        # out of this answer but counts them in offset, so stepping by the rows returned starts the next page
+        # that many blocks early and the rows at the page edge come back again. Before this date a receive at
+        # a page edge of a target with such blocks and more than PAGE blocks could be listed and counted twice.
+        fresh = [x for x in h if x.get('hash') not in seen]
+        seen.update(x.get('hash') for x in fresh)
+        out.extend(x for x in fresh if x.get('type') == 'receive')
         offset += len(h)
         if len(h) < page:
             return out[:n], offset, False

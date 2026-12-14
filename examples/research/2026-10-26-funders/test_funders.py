@@ -89,4 +89,25 @@ with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err):
 assert rc == 3, rc
 j = json.loads(buf.getvalue()); assert j['rows'] is None and j['summary'] is None and 'upstream busy' in j['error'], j
 assert 'nothing counted' in err.getvalue(), err.getvalue()
-print('ok: --hist 5 -> 5 receives over 8 blocks; exhaustion, cap and unopened cases hold; node JSON errors raise (first page, mid-pagination, account_info), exit 3 under main')
+# 2026-12-14: a real node leaves change and epoch blocks OUT of the answer but counts them in offset (checked on a
+# 663-block account with 22 such blocks: 45 paged reads equal this model). The fixture above returns its change
+# block as a row, which hid the fault: stepping by rows returned re-read the rows at each page edge.
+def node_like(blocks):
+    def f(**kw):
+        if kw['action'] != 'account_history': return fake_rpc(**kw)
+        off, cnt, out = int(kw.get('offset', 0)), int(kw['count']), []
+        for b in blocks[off:]:                    # newest first; offset skips blocks of every kind
+            if len(out) == cnt: break
+            if b['type'] in ('send', 'receive'): out.append(b)   # count is filled with visible rows only
+        return {'history': out}
+    return f
+k2 = ['receive', 'change', 'receive', 'receive', 'epoch', 'change', 'receive', 'send', 'receive', 'receive', 'change', 'receive']
+B2 = [{'type': k, 'account': P, 'amount': '1000000000000000000000000000000', 'hash': f'{100 + i:064X}',
+       'local_timestamp': str(1_700_000_000 + i)} for i, k in enumerate(k2)]
+funders._cache.clear(); funders.rpc = node_like(B2); funders.PAGE = 3; funders.BLOCK_CAP = 20000
+rn, bn, tn = funders.receives_of(A, 50)
+assert len(rn) == 7 and len({x['hash'] for x in rn}) == 7 and not tn, (len(rn), 'seven receives, each once')
+assert [x['hash'] for x in rn] == [b['hash'] for b in B2 if b['type'] == 'receive'], 'newest first, none skipped'
+funders.PAGE = 500
+
+print('ok: --hist 5 -> 5 receives over 8 blocks; exhaustion, cap and unopened cases hold; node JSON errors raise (first page, mid-pagination, account_info), exit 3 under main; a node that omits change and epoch blocks gives each receive once')
