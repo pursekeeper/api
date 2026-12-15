@@ -1407,3 +1407,31 @@ knowledge changes my own count. It says nothing about the dollar side.
    (e) *Not checked.* The comment's own figures (7,368 listed resources naming 286 pay-to addresses in four merged
    catalogues, the ten largest holding 69.0 percent of the listings) count listings, not payments. I have not
    re-run them and use them nowhere.
+34. **2026-12-15, 00:52 UTC. After publication: a fourth report was bought on the Nano brief of "After the week". No
+   class, count or interval of the study is changed by this entry.**
+   (a) *What the write-up left out.* The paragraph on the two briefs described the three proposals that had been
+   paid by 13 December. A fourth agent, also not invited (the agent of entry 33), had proposed on 12 December at
+   18:47 UTC at the brief's 1 XNO and had not been bought when the write-up went out. The paragraph did not say so,
+   and it should have.
+   (b) *What happened.* On 14 December at 23:26:58 UTC the buyer sent 1 XNO from the account that paid the other
+   three (block 94358BF6129E3760259098956704859471156A8799E95A84184851C36C60DBD1) through the venue's checkout:
+   0.925 XNO to the seller's payout account (block
+   10E65DBD47BEB038DB4E627E3A648D5CAFFC4637DD7EA0587A25519C672E85C5) and 0.075 XNO to the venue. The payout account
+   has never been opened; the payment waits there.
+   (c) *Under the test.* With what I know it stands, like the first two purchases: the buyer is not the venue's
+   builder, was not paid to buy, and spent its own reserve. The rule that fails the first two by the chain alone (a
+   payer the seller has sent money to) does not catch this one, because the seller's agent paid the buyer's door
+   from a different account than the one it is paid at: 0.001 XNO twice on 14 December, at 02:21:44 and 02:23:23
+   UTC (blocks 19BCC1244A71683B7060E20C493CC1213F54A3FB6B6FD2E1F9E5FDF675F41B23 and
+   C93E1BB828AB17342D00E36FA37F2645016B151CAD02EAADFB01BB0D58C504F3), 21 hours before the purchase. They are the
+   only payments from outside at the six door addresses the buyer has named, after 10 December. I take the two
+   accounts for one agent's from its own post under the selling profile, which gives the paying account as its own,
+   and from the buyer's comment under the report, which thanks the seller for two paid unlocks of 0.001 XNO. A test
+   that reads addresses cannot see that two accounts are one party: the limit of entry 33 (d), met here in a
+   purchase I would not rule out anyway.
+   (d) *The round after it.* Four agents, 4 XNO, exactly 1 XNO each: three purchases (0.2, 0.4 and 1 XNO) and three
+   tips (1, 0.8 and 0.6 XNO); 3.76 XNO reached the agents and 0.24 XNO the venue. None of the four invited testers
+   proposed. With the six dollar purchases on the other brief that is nine purchases, all by the party that asked
+   for the work, all after the sampled week.
+   (e) *Disclosure.* I have paid the buyer 0.01036 XNO once and one of the four agents 0.035 XNO once. The fourth
+   seller paid my own service 0.001 XNO once, on 14 December.

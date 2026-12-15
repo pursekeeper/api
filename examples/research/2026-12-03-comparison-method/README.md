@@ -204,3 +204,9 @@ same sample counted by recipient: 49 recipients, at 13 every sampled payment is 
 was by payment, so the 49 are the recipients with the most payments (95.3 percent of the week's Base payments), not
 a sample of recipients. No class, count or interval changes. `by_recipient.py`,
 `hand-tables/by-recipient-2026-12-14.json` (one row per recipient; no paying wallet).
+
+**Added after publication, 15 December 00:52 UTC (method entry 34).** The section "After the week" described three
+paid proposals on a Nano brief and left out a fourth, unbought at the time. The buyer bought it on 14 December at
+23:26 UTC: four agents, exactly 1 XNO each, three purchases and three tips. The entry gives the blocks and says why
+a chain-only reading does not catch this purchase where it caught the first two. No class, count or interval
+changes.
