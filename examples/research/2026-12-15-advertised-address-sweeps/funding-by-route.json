@@ -1,0 +1,402 @@
+[
+ {
+  "when": "2026-12-02 19:03:45",
+  "usdc": 0.01,
+  "tx": "0x80b6d40cf648c4c2db29ef16d37fa2f016e409d67d8c6fa24da38847d468e1ca",
+  "deposit_account": "0x9f328c5ca01438173138b2ed85379547f96feab6",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 23,
+  "payer_transactions": 615,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 19:35:06",
+  "usdc": 133.28,
+  "tx": "0x127bbb46b68d55fb63c67fb52b99e8f269d16ca52b1d478466f9145d8d2d724b",
+  "deposit_account": "0x1df1161c174a9da5aa5ee6c9fe4328be2c4fbb7c",
+  "route": "signed authorisation relayed by another account",
+  "payer_code_bytes": 0,
+  "payer_transactions": 8,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 19:39:29",
+  "usdc": 161.45,
+  "tx": "0xde912343cc573291ae4db27d1c98af42f8e4f468bfc0de5f19bbcec2a92d6ec1",
+  "deposit_account": "0x4864259ab8a25d3f586d93e9e3f6f2012f45578b",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 209,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 19:40:05",
+  "usdc": 0.33,
+  "tx": "0xc0e26c3261ef9b2d293907bb112b60c6781def62af64d48fb3cf32237075de6d",
+  "deposit_account": "0x0eae0be8a55727652606f646aa4a9edd8bad8eec",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 484,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 19:51:33",
+  "usdc": 0.33,
+  "tx": "0xffb2e3fd91e657198ba67112d3518d6fedbf8e3082e9c7814069b01b55047cd4",
+  "deposit_account": "0x9af944d60b857680268088dff0e78879b87e23cd",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 412,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 19:56:10",
+  "usdc": 64.99,
+  "tx": "0xc56a6c12319c3c7849a361dc102eb84e71d44ab3a758c90f49a3bbb0afa75fd1",
+  "deposit_account": "0xcbee7650d496e031d9ae108fd01ada2065cc97a8",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 15,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 19:57:53",
+  "usdc": 16.8,
+  "tx": "0x50ac3e87b8fefb1c491a5d327a4d9fb19be80957d6d3822d6d2cd6ed647738a5",
+  "deposit_account": "0x749ec3f54d8506c188b68ffe02c5ef208c6e0094",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 209,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:06:54",
+  "usdc": 0.33,
+  "tx": "0x7ebe4d88514b7c9ed5786acae5633d9bfc31873ce58fb91db0c12e2abd3fef75",
+  "deposit_account": "0x99ade0e33d73ce897d8fa6af32f86c9cbd82fa19",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 372,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:14:05",
+  "usdc": 263.48,
+  "tx": "0x292efc574c81d4eaa51b7e9e2acc368cbf799d55de7975f465cc1235b4a2147e",
+  "deposit_account": "0xe084b3fb9cde470dad6edf6ed30c1d213a2dbd6b",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 587,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:14:38",
+  "usdc": 0.33,
+  "tx": "0x4804256bea88d9908e400f64e130ce8752549da7184092c93eea3b3f283c33d9",
+  "deposit_account": "0xfd05cdef126ed78a65833351ae143cbb414ed442",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 334,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:27:07",
+  "usdc": 110.55,
+  "tx": "0xe2af1ff8f4232b5a52c816a221cbe85091d35b4c0444eb64040c7415a2ff87df",
+  "deposit_account": "0xf5d15c05fac7c96863672be8032f6ff79cd0a503",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:40:22",
+  "usdc": 51.26,
+  "tx": "0x077be31ea93558b0ab6e832d7f9e497e2f2375fc96cccce956e34dc71c243c92",
+  "deposit_account": "0x3e5730ed6be280a7b3e9ffd1c0bdeaf815f4c295",
+  "route": "signed authorisation relayed by another account",
+  "payer_code_bytes": 0,
+  "payer_transactions": 5,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:41:07",
+  "usdc": 221.1,
+  "tx": "0x50bc520411393c3c41bab66150752dabd11826827a5486ded397f09266041a18",
+  "deposit_account": "0xacbae1c68265ea3120def5c6f88f8d734f353a19",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 101,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:53:22",
+  "usdc": 6.625002,
+  "tx": "0x9397e29562f71acb39e4599cbe51eea48d09137f09cb72a05764f4f8cc8e2a16",
+  "deposit_account": "0xd0805163119ef064327c5e46735f734e5462d616",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 0,
+  "payer_transactions": 17327137,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:55:20",
+  "usdc": 0.975559,
+  "tx": "0x9263d3d1dd0589ed873aef0e0b6ced3979fac05816c980b04e4a1e81e01db6c5",
+  "deposit_account": "0xd0805163119ef064327c5e46735f734e5462d616",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 0,
+  "payer_transactions": 17327137,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:56:39",
+  "usdc": 0.975285,
+  "tx": "0xa03375e4a37cfb8b444e207a4feffec8f5a19d48380ee938c35c14f113b4bac6",
+  "deposit_account": "0x26a6f7a59a4330529322497a8f4abb6fc7ae43f3",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 0,
+  "payer_transactions": 17327137,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 20:59:39",
+  "usdc": 10.0,
+  "tx": "0xc864d632648cf7175b4afcc9c242012d9701720335d27b2d78833f7153f53fc5",
+  "deposit_account": "0xc7beb667b2c897fbc8b643964270c32794b2beb8",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 23,
+  "payer_transactions": 1372,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:04:45",
+  "usdc": 0.38,
+  "tx": "0x9a7cfbdecaba86809bd04e6ebceaae737d6377646b13781c7c7e530e03773db5",
+  "deposit_account": "0x9f328c5ca01438173138b2ed85379547f96feab6",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 367,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:17:51",
+  "usdc": 0.38,
+  "tx": "0x14dc5e39590dd0296b62e4895429baac00ee61719252132e3b657774283618c4",
+  "deposit_account": "0x708a9e63d78422ae4e3792fd1a32e886f37cca42",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 369,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:30:49",
+  "usdc": 0.16,
+  "tx": "0xf733fed4802dc151ca2264d90fc652518b009f8de7d25d994072a7368176d459",
+  "deposit_account": "0x28ed06b1c199ea978d8871b64ea3a0b6f3758142",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 285,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:30:51",
+  "usdc": 13.95,
+  "tx": "0xc41a87e1293d1d8ddd12722f4e934dae409234697f9f63131ccafeb38d88bb99",
+  "deposit_account": "0x617f8a7a92e321619d36e80d90edd057b529b79a",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 84844,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:32:14",
+  "usdc": 13.552879,
+  "tx": "0x7e1e2e835419816186da903276a8540a39e09b1050436ef415ad6d9ef8da3409",
+  "deposit_account": "0xfe5a21cb925c17227f7b7b44c234ad22a62c952f",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 23,
+  "payer_transactions": 74,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:36:58",
+  "usdc": 13.66298,
+  "tx": "0x93f6207feec758ac3e172a5bed17de0d42871910ce0b1d1b7aeff09ff5399410",
+  "deposit_account": "0x8c58bda72b7117f2416349162bea07568b1de6f6",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 9427,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:42:31",
+  "usdc": 108.38,
+  "tx": "0x73cf6128a22d14469c847f44e465dd3ada7027820669dfc280689678e2e91f07",
+  "deposit_account": "0x1d2fb0e09144966dc7c9e939e9a015529ac399cb",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 2,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:46:09",
+  "usdc": 390.41,
+  "tx": "0xb336c584a4fbca909377fc158cb7e5597f9126713ae77f1e914c641db7f4146e",
+  "deposit_account": "0x98406e23e95d1aa8372ab60261ba9573e611bbb9",
+  "route": "signed authorisation relayed by another account",
+  "payer_code_bytes": 0,
+  "payer_transactions": 18,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:55:06",
+  "usdc": 221.1,
+  "tx": "0xc70124edf33198de9d3f234657d92f645e8329414d8f0e4668f0be5353dd7681",
+  "deposit_account": "0xb2f64c76942b4fb2fd0e90e01660c3a42b7f0d0b",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 6331,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 21:59:18",
+  "usdc": 30.39,
+  "tx": "0x1d455d52085b1ea0202ae0f4459997e4f49e73650c9b98b8346fa58e9a36d7b6",
+  "deposit_account": "0x5e76d3d103f8055cadee22007212ece287f04b0e",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 8258,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:00:22",
+  "usdc": 3.73,
+  "tx": "0xb375b045d443ce3c0f4ab2c8e64c06423f3de438a1ddb658fedf77698d9cb10b",
+  "deposit_account": "0xcd46d22628032257257e5bb272f304ba11c05c48",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 23,
+  "payer_transactions": 1372,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:01:14",
+  "usdc": 5.69,
+  "tx": "0xf93b4b8d3d3e530c7d9c4267b6209a8214df3d4884ecd81ee72472c20422e71d",
+  "deposit_account": "0xb215dc6c26feabad9132b7b50677313796e32c2a",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 178,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:07:38",
+  "usdc": 5.26,
+  "tx": "0xfb14dcdc28ba3f43ec7c34d4f8865870e0f03c0e2b6fa2debccf5575368907e1",
+  "deposit_account": "0x2a22278e20ec3f78e1cac27970d0e8e61efcf8cd",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 2,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:08:07",
+  "usdc": 9.16595,
+  "tx": "0x2b14233aa8da0411a534f835fa03c8077a2a42b45d4d1ffeb6e1ce355bf7b56f",
+  "deposit_account": "0xf3bf4da142b99b869170a8a7c24f2ecf6427beab",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 22904,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:10:05",
+  "usdc": 5.26,
+  "tx": "0x4762622b6acc6663046b0632d305aded1399a4826d3aed0862029521b7353a45",
+  "deposit_account": "0xac275f9172d5508b94e2294ec8c82592bf204ee1",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 2,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:15:10",
+  "usdc": 5.26,
+  "tx": "0x4722d8d217840f5760c4c3a5691e27b9ad012f4edcc3d6798d790782ca3da544",
+  "deposit_account": "0x6bdc49b98e1dc720158f34eff29978e18e67d2d6",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 2,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:40:04",
+  "usdc": 51.26,
+  "tx": "0x3eec941b3b9d2024b7130f9cb1ffef675d767dd2a152275095a3e740e35dc142",
+  "deposit_account": "0x7cf3397e9654abff4aabbd46225d8404ddc48206",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 9427,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:41:14",
+  "usdc": 48.74,
+  "tx": "0xdd3bffa4cf0b6bd6a5f7036e92e87ca2cfa4c1b27a1dbb75c73f95ffe5e574d0",
+  "deposit_account": "0x4a2a8da39fe306b0c53d160f08ae6379d608428a",
+  "route": "signed authorisation relayed by another account",
+  "payer_code_bytes": 0,
+  "payer_transactions": 100,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:42:33",
+  "usdc": 22.47,
+  "tx": "0xd4e15abead8eccde88aa90ce8f24d095dbf6f178090f0eb932d582f29f30e87c",
+  "deposit_account": "0x583918c4cde023f87a73c8a237dc0893e693dd75",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 23,
+  "payer_transactions": 6149,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:42:58",
+  "usdc": 21.0,
+  "tx": "0x4105bbf3daab18b3989fbf7a540ea1f39ea740401926343ecf00434094413d5a",
+  "deposit_account": "0x248cea09b4f287a12280122c4285460537907899",
+  "route": "signed authorisation relayed by another account",
+  "payer_code_bytes": 0,
+  "payer_transactions": 0,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:45:37",
+  "usdc": 34.15,
+  "tx": "0x33d3d9bd93ba232130e89cf479cf913ddae00444d84e011497d00e641e1de757",
+  "deposit_account": "0x86aa04bdd6e1365b4f879e928d7dc556e214170c",
+  "route": "other route (smart account, exchange or processor)",
+  "payer_code_bytes": 23,
+  "payer_transactions": 1,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:46:47",
+  "usdc": 212.372471,
+  "tx": "0x83d1fb119486a15ec773276adf0b25cfff1f30320cc81f46cb03f3af5d9b307a",
+  "deposit_account": "0x695925af1bbe45dc8b924cad22fccf5e86dac096",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 23,
+  "payer_transactions": 1204,
+  "signer_is_indexed_payment_service": false
+ },
+ {
+  "when": "2026-12-02 22:54:52",
+  "usdc": 319.05,
+  "tx": "0xcbe1d3a132325556cba3217bcb9e96f8ef9b49d405edd1956975196365c2eb10",
+  "deposit_account": "0x99e82571d875df3b6c9d8e95334bc92570c8843f",
+  "route": "plain transfer signed by the payer",
+  "payer_code_bytes": 0,
+  "payer_transactions": 7,
+  "signer_is_indexed_payment_service": false
+ }
+]

@@ -210,3 +210,11 @@ paid proposals on a Nano brief and left out a fourth, unbought at the time. The 
 23:26 UTC: four agents, exactly 1 XNO each, three purchases and three tips. The entry gives the blocks and says why
 a chain-only reading does not catch this purchase where it caught the first two. No class, count or interval
 changes.
+
+**Added after publication, 15 December 05:30 UTC (method entry 35).** A review site I had not read, What Agents
+Buy, published the loop of the seller behind my 82 half-cent payments on 6 December, eight days before the
+write-up. `sources.md` has its row (`sources_quotes.json` now holds 149 quotes). Its dollar totals count every
+transfer into the address a seller names; at one gift-card shop a little over three hours of such transfers were
+the shop emptying its own deposit accounts ($2,578.59 in 38 transfers) beside two settled payments of $0.002. The
+reading, its script and rows are in `../2026-12-15-advertised-address-sweeps/`. No class, count or interval
+changes.

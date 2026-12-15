@@ -387,5 +387,25 @@
    "35 escrow payouts totalling",
    "$113.99 in 30 days across every seller on the platform"
   ]
+ },
+ {
+  "id": "whatagentsbuy-own-pull",
+  "files": [
+   "whatagentsbuy-leaderboard.html",
+   "whatagentsbuy-one-seller-paying-itself.html",
+   "whatagentsbuy-what-actually-sells.html",
+   "whatagentsbuy-about.html"
+  ],
+  "quotes": [
+   "USDC received at the seller wallets we track",
+   "seller-funded means that on a day I measured, most of its dollars came from wallets the seller itself had sent USDC to before they first paid it",
+   "one wallet means a single wallet holds 90% or more",
+   "5.3 million x402 payments",
+   "$1.07 million paid to x402 sellers",
+   "took 1,085,950 payments",
+   "Ten addresses took 92% of the $681,192",
+   "took 46% of the dollars",
+   "money leaving a wallet is as often cost of goods or a treasury sweep as it is recycling"
+  ]
  }
 ]

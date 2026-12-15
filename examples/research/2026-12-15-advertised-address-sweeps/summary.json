@@ -1,0 +1,50 @@
+{
+ "address": "0x480cd46e6fade651a0437deadda53d5c8e7d846a",
+ "from_block": 65253234,
+ "to_block": 65313749,
+ "first_row": "2026-12-02 20:01:08",
+ "last_row": "2026-12-02 23:02:33",
+ "transfers_in": {
+  "indexed payment service, under a cent": {
+   "count": 2,
+   "usdc": 0.004
+  },
+  "other signer, under a cent": {
+   "count": 3,
+   "usdc": 9e-05
+  },
+  "self-sweep, a cent or more": {
+   "count": 38,
+   "usdc": 2578.590126
+  }
+ },
+ "self_sweeps": {
+  "count": 38,
+  "senders_that_never_sent_a_transaction_and_have_no_code": 38,
+  "minute_of_hour": {
+   "00": 2,
+   "01": 25,
+   "30": 11
+  },
+  "accounts_whose_funding_equals_the_swept_amount": 38
+ },
+ "funding_of_the_swept_accounts": {
+  "transfers": 40,
+  "payers": 33,
+  "routes": {
+   "other route (smart account, exchange or processor)": {
+    "count": 16,
+    "usdc": 928.584776
+   },
+   "plain transfer signed by the payer": {
+    "count": 19,
+    "usdc": 1005.31535
+   },
+   "signed authorisation relayed by another account": {
+    "count": 5,
+    "usdc": 644.69
+   }
+  },
+  "signed_by_an_indexed_payment_service": 0
+ }
+}
