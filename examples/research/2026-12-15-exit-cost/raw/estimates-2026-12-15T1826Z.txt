@@ -1,0 +1,24 @@
+USDT-BSC 0.76 {"amountTo":0.0840301,"amountFrom":0.76}
+USDT-BSC 1 {"amountTo":0.1343436,"amountFrom":1}
+USDT-BSC 1.27 {"amountTo":0.1909468,"amountFrom":1.27}
+USDT-BSC 2.5 {"amountTo":0.4488058,"amountFrom":2.5}
+USDT-BSC 5 {"amountTo":0.9729096,"amountFrom":5}
+USDT-BSC 10 {"amountTo":2.0211161,"amountFrom":10}
+USDT-BSC 50 {"amountTo":10.3582616,"amountFrom":50}
+USDT-BSC 200 {"amountTo":41.5340947,"amountFrom":200}
+USDT-MATIC 0.76 {"amountTo":0.15047540600000034,"amountFrom":0.76}
+USDT-MATIC 1 {"amountTo":0.20115184999999938,"amountFrom":1}
+USDT-MATIC 1.27 {"amountTo":0.2556913025000002,"amountFrom":1.27}
+USDT-MATIC 2.5 {"amountTo":0.5130143750000004,"amountFrom":2.5}
+USDT-MATIC 5 {"amountTo":1.0360287499999998,"amountFrom":5}
+USDT-MATIC 10 {"amountTo":2.1015184999999996,"amountFrom":10}
+USDT-MATIC 50 {"amountTo":10.498734474109504,"amountFrom":50}
+USDT-MATIC 200 {"amountTo":41.8991944741095,"amountFrom":200}
+USDC-BASE 0.76 {"error":true,"message":"Not available"}
+USDC-BASE 1 {"error":true,"message":"Not available"}
+USDC-BASE 1.27 {"amountTo":0.025957,"amountFrom":1.27}
+USDC-BASE 2.5 {"amountTo":0.281293,"amountFrom":2.5}
+USDC-BASE 5 {"amountTo":0.800269,"amountFrom":5}
+USDC-BASE 10 {"amountTo":1.838221,"amountFrom":10}
+USDC-BASE 50 {"amountTo":10.093952,"amountFrom":50}
+USDC-BASE 200 {"amountTo":40.996062,"amountFrom":200}

@@ -1,0 +1,259 @@
+{
+ "read_at": "2026-12-15T18:34:08Z",
+ "limits": {
+  "USDT-MATIC": {
+   "min": 0.56099,
+   "max": 18648.01865
+  },
+  "USDT-BSC": {
+   "min": 0.75999,
+   "max": 18648.01865
+  },
+  "USDC-MATIC": {
+   "min": 1.47663,
+   "max": 18648.01865
+  },
+  "USDT-ETH": {
+   "min": 1.87229,
+   "max": 18648.01865
+  },
+  "USDC-BASE": {
+   "min": 2.51815,
+   "max": 18648.01865
+  },
+  "USDC-SOL": {
+   "min": 8.12454,
+   "max": 18648.01865
+  }
+ },
+ "quotes": {
+  "USDT-MATIC": {
+   "0.133": {
+    "amountTo": 0.01775965692499993,
+    "amountFrom": 0.133
+   },
+   "0.76": {
+    "amountTo": 0.14862661100000032,
+    "amountFrom": 0.76
+   },
+   "1": {
+    "amountTo": 0.19871922500000053,
+    "amountFrom": 1
+   },
+   "1.27": {
+    "amountTo": 0.2550734157499997,
+    "amountFrom": 1.27
+   },
+   "2.5": {
+    "amountTo": 0.5117980625000005,
+    "amountFrom": 2.5
+   },
+   "5": {
+    "amountTo": 1.033596125,
+    "amountFrom": 5
+   },
+   "10": {
+    "amountTo": 2.07719225,
+    "amountFrom": 10
+   },
+   "50": {
+    "amountTo": 10.390762168883244,
+    "amountFrom": 50
+   },
+   "200": {
+    "amountTo": 41.50047716888324,
+    "amountFrom": 200
+   }
+  },
+  "USDT-BSC": {
+   "0.133": {
+    "error": true,
+    "message": "Not available"
+   },
+   "0.76": {
+    "amountTo": 0.0872414,
+    "amountFrom": 0.76
+   },
+   "1": {
+    "amountTo": 0.1369802,
+    "amountFrom": 1
+   },
+   "1.27": {
+    "amountTo": 0.1929357,
+    "amountFrom": 1.27
+   },
+   "2.5": {
+    "amountTo": 0.4478452,
+    "amountFrom": 2.5
+   },
+   "5": {
+    "amountTo": 0.9659532,
+    "amountFrom": 5
+   },
+   "10": {
+    "amountTo": 2.0021692,
+    "amountFrom": 10
+   },
+   "50": {
+    "amountTo": 10.2569482,
+    "amountFrom": 50
+   },
+   "200": {
+    "amountTo": 41.1466648,
+    "amountFrom": 200
+   }
+  },
+  "USDC-MATIC": {
+   "0.133": {
+    "error": true,
+    "message": "Not available"
+   },
+   "0.76": {
+    "amountTo": 0.020935,
+    "amountFrom": 0.76
+   },
+   "1": {
+    "amountTo": 0.070625,
+    "amountFrom": 1
+   },
+   "1.27": {
+    "amountTo": 0.126526,
+    "amountFrom": 1.27
+   },
+   "2.5": {
+    "amountTo": 0.381188,
+    "amountFrom": 2.5
+   },
+   "5": {
+    "amountTo": 0.898793,
+    "amountFrom": 5
+   },
+   "10": {
+    "amountTo": 1.934003,
+    "amountFrom": 10
+   },
+   "50": {
+    "amountTo": 10.180766,
+    "amountFrom": 50
+   },
+   "200": {
+    "amountTo": 41.116116,
+    "amountFrom": 200
+   }
+  },
+  "USDT-ETH": {
+   "0.133": {
+    "error": true,
+    "message": "Not available"
+   },
+   "0.76": {
+    "error": true,
+    "message": "Not available"
+   },
+   "1": {
+    "amountTo": 0.034117,
+    "amountFrom": 1
+   },
+   "1.27": {
+    "amountTo": 0.090065,
+    "amountFrom": 1.27
+   },
+   "2.5": {
+    "amountTo": 0.344941,
+    "amountFrom": 2.5
+   },
+   "5": {
+    "amountTo": 0.862982,
+    "amountFrom": 5
+   },
+   "10": {
+    "amountTo": 1.899063,
+    "amountFrom": 10
+   },
+   "50": {
+    "amountTo": 10.152769,
+    "amountFrom": 50
+   },
+   "200": {
+    "amountTo": 41.038471,
+    "amountFrom": 200
+   }
+  },
+  "USDC-BASE": {
+   "0.133": {
+    "error": true,
+    "message": "Not available"
+   },
+   "0.76": {
+    "error": true,
+    "message": "Not available"
+   },
+   "1": {
+    "error": true,
+    "message": "Not available"
+   },
+   "1.27": {
+    "amountTo": 0.030391,
+    "amountFrom": 1.27
+   },
+   "2.5": {
+    "amountTo": 0.285155,
+    "amountFrom": 2.5
+   },
+   "5": {
+    "amountTo": 0.802967,
+    "amountFrom": 5
+   },
+   "10": {
+    "amountTo": 1.838591,
+    "amountFrom": 10
+   },
+   "50": {
+    "amountTo": 10.088655,
+    "amountFrom": 50
+   },
+   "200": {
+    "amountTo": 40.986116,
+    "amountFrom": 200
+   }
+  },
+  "USDC-SOL": {
+   "0.133": {
+    "error": true,
+    "message": "Not available"
+   },
+   "0.76": {
+    "error": true,
+    "message": "Not available"
+   },
+   "1": {
+    "amountTo": 0.006204,
+    "amountFrom": 1
+   },
+   "1.27": {
+    "amountTo": 0.062106,
+    "amountFrom": 1.27
+   },
+   "2.5": {
+    "amountTo": 0.316768,
+    "amountFrom": 2.5
+   },
+   "5": {
+    "amountTo": 0.834372,
+    "amountFrom": 5
+   },
+   "10": {
+    "amountTo": 1.869582,
+    "amountFrom": 10
+   },
+   "50": {
+    "amountTo": 10.116346,
+    "amountFrom": 50
+   },
+   "200": {
+    "amountTo": 40.976067,
+    "amountFrom": 200
+   }
+  }
+ }
+}

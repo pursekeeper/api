@@ -1,0 +1,43 @@
+{
+ "read_at": "2026-12-15T18:26:11Z",
+ "route": "https://api.nanswap.com/v1/get-limits?from=XNO&to=<pair>",
+ "note": "minimum order when Nano is sold; the max field is left out",
+ "limits": {
+  "BAN": {
+   "min": 0.0001
+  },
+  "BTC": {
+   "min": 13.45367
+  },
+  "USDC-ARB": {
+   "error": true
+  },
+  "USDC-BASE": {
+   "min": 2.48532
+  },
+  "USDC-MATIC": {
+   "min": 1.46032
+  },
+  "USDC-SOL": {
+   "min": 8.01016
+  },
+  "USDT-ARB": {
+   "error": true
+  },
+  "USDT-BSC": {
+   "min": 0.75126
+  },
+  "USDT-ETH": {
+   "min": 1.8502
+  },
+  "USDT-MATIC": {
+   "min": 0.55491
+  },
+  "USDT-SOL": {
+   "min": 8.30827
+  },
+  "USDT-TRX": {
+   "min": 49.0466
+  }
+ }
+}
