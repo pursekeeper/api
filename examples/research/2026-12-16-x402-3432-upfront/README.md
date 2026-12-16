@@ -197,6 +197,11 @@ An offer at the cap is paid and one above it is refused before anything is signe
 applies only to assets a scheme reports as dollar-pegged: an `XNO` entry without `maxAmountPerPayment` has no
 limit at all (D5: an offer of 1,000 XNO is accepted).
 
+The package's client README (step 4, "Set Spend Controls (Required Step)") and its example client list `XNO`
+without `maxAmountPerPayment`. A client set up that way signs whatever amount a 402 asks, up to its balance,
+while its dollar tokens stay under the one-dollar default. A cap line in the README's example would close that:
+for instance `maxAmountPerPayment: "100000000000000000000000000000"` for 0.1 XNO.
+
 ## Not checked
 
 - The Go and Python clients were read, not run. The test used a stand-in for the dollar-token scheme (it reports
