@@ -1,0 +1,43 @@
+{
+ "sellers_paid_in_7_days": 5108,
+ "paid_by_exactly_one_wallet": 3075,
+ "paid_by_two_or_more": 2033,
+ "test_wallet": {
+  "address": "0xa1d1c0cf717402ff3651aa4873ccf96410b01978",
+  "payments": 725,
+  "usd": 15.855581,
+  "sellers_paid": 534,
+  "only_payer_at": 137,
+  "one_of_two_at": 124
+ },
+ "single_payer_reads": {
+  "asked": 3075,
+  "answered": 3073,
+  "distinct_wallets": 675
+ },
+ "single_payer_sellers_by_how_many_such_sellers_their_wallet_pays": {
+  "over 100": {
+   "wallets": 5,
+   "sellers": 1320
+  },
+  "21-100": {
+   "wallets": 20,
+   "sellers": 791
+  },
+  "2-20": {
+   "wallets": 110,
+   "sellers": 422
+  },
+  "1": {
+   "wallets": 540,
+   "sellers": 540
+  }
+ },
+ "largest_five": [
+  481,
+  340,
+  256,
+  137,
+  106
+ ]
+}

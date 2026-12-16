@@ -1,0 +1,2702 @@
+[
+{
+"wallet": "0xb9956087bdf4fd4d9c1ebc3aa32b06f2496d4d5b",
+"single_payer_sellers": 481
+},
+{
+"wallet": "0x315052195577d6393d44ae025580ec577ad1f18f",
+"single_payer_sellers": 340
+},
+{
+"wallet": "0x9d3d9410be95fa1d230734b961997427fc61d837",
+"single_payer_sellers": 256
+},
+{
+"wallet": "0xa1d1c0cf717402ff3651aa4873ccf96410b01978",
+"single_payer_sellers": 137
+},
+{
+"wallet": "0x54e163e9b8edda194d83f46add921bfa5fc5f4e0",
+"single_payer_sellers": 106
+},
+{
+"wallet": "0xeda6e1203f26d0e68a0d57c10317ae03a093d776",
+"single_payer_sellers": 90
+},
+{
+"wallet": "5f9qhhfduub5erzzmtiryicfpz3mjb2d5uwabrp7nsrv",
+"single_payer_sellers": 80
+},
+{
+"wallet": "0x679ecda12e6a1f9fbe16dd91f73c43b86a1f54b2",
+"single_payer_sellers": 52
+},
+{
+"wallet": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+"single_payer_sellers": 44
+},
+{
+"wallet": "0x337c1508dfa4590d465e9b26b5979b35d1fe5a65",
+"single_payer_sellers": 41
+},
+{
+"wallet": "0xc1b38b5cb584dd94f7f3e9859fa1ac8565baaa1e",
+"single_payer_sellers": 36
+},
+{
+"wallet": "0xe694fb4c8275aeb6e2874d45b43079ec532ce437",
+"single_payer_sellers": 36
+},
+{
+"wallet": "0x5dae53c66b6111a7700e49b5bcad728bdadf6c18",
+"single_payer_sellers": 36
+},
+{
+"wallet": "0x0a84297d45f10e231382dfcfd0066419ebbc2d12",
+"single_payer_sellers": 36
+},
+{
+"wallet": "0x47b9575ff2d98e5b99d4edd05b9b243f33221d95",
+"single_payer_sellers": 36
+},
+{
+"wallet": "0xe153200258e3009636334317310be4b65baa9056",
+"single_payer_sellers": 35
+},
+{
+"wallet": "0xaf6ee95c97a36671df3d9d9270ed55732c635307",
+"single_payer_sellers": 35
+},
+{
+"wallet": "0xfd4fe6c9b6b68a697b5ee318378342946a6ef74c",
+"single_payer_sellers": 35
+},
+{
+"wallet": "0x8060f6e373aefc188e7e6202603b4b6e1993aef8",
+"single_payer_sellers": 35
+},
+{
+"wallet": "0xc46dd217ec08056752d516636d90444881b078a2",
+"single_payer_sellers": 34
+},
+{
+"wallet": "0x20bba3132e2c2c756cf8d19da1d38376688fba1e",
+"single_payer_sellers": 30
+},
+{
+"wallet": "43gxlqk4qhxggnxqvgrysaa1r7oq9fcx4g7ugn7zcuch",
+"single_payer_sellers": 27
+},
+{
+"wallet": "9vaapd1cpe4i8pquarwe7lvzxmmvgdgffd4q8xjgaqru",
+"single_payer_sellers": 25
+},
+{
+"wallet": "0x19a0cac832c96caf290a254113961ae40a62d63d",
+"single_payer_sellers": 24
+},
+{
+"wallet": "0xc9c7b38c0942914fc8ea12063bc92dcd3b581670",
+"single_payer_sellers": 24
+},
+{
+"wallet": "0x4672da1bc556d43a1dd3eea474ce936516003b50",
+"single_payer_sellers": 20
+},
+{
+"wallet": "0x051b7420813e689506f6a4e295697c4368d4da22",
+"single_payer_sellers": 15
+},
+{
+"wallet": "0xa19f621581dbc851a21d6179868111709a52accc",
+"single_payer_sellers": 15
+},
+{
+"wallet": "0x4020074e9df2ce1dee5a9c1b5c3f541d02a10003",
+"single_payer_sellers": 14
+},
+{
+"wallet": "0x404018c829a4e5ac5f703d1eb0b942ae7852017f",
+"single_payer_sellers": 12
+},
+{
+"wallet": "0xa2263e0aad3dac5e974ee07e81396030b7c72f31",
+"single_payer_sellers": 11
+},
+{
+"wallet": "0x79f896ff38691931fc2494610c106ad755e6f758",
+"single_payer_sellers": 10
+},
+{
+"wallet": "0xb614a98a5e22a17df765da74f97fd25daf6c1410",
+"single_payer_sellers": 9
+},
+{
+"wallet": "0x000000000040f45bb6722481915df68fd8c4e5cb",
+"single_payer_sellers": 8
+},
+{
+"wallet": "0x35a9dd3fae03ae16dd93a67d185569ec0aa3e6c3",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0xe17453f7959800a5e8e24edceea0dd2b8bd3da29",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0x4f53ae281ed09f4511de74458445677af08bb93b",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0xa4d5d613c519bb99338afb9a40e5c3ff60b2bdca",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0xb9148cd4157ad89691f86b762e9e1a166b788d45",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0xead3f133d529bbf0e3ffa8a29dd58926ff7e81dd",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0x5a88642397752375330d31eac834e8684fba6d11",
+"single_payer_sellers": 7
+},
+{
+"wallet": "j27hmyhf4aptm5fcfpsn4r4h6gr2quutfjejftqcw6da",
+"single_payer_sellers": 7
+},
+{
+"wallet": "0x8736ae11c1f3c6eba0a023baa455b2372fca2aab",
+"single_payer_sellers": 6
+},
+{
+"wallet": "0xca728d352e638d27b3bfdca2bc1ed49ec7a235af",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0x1e3e7affe1803c372e8674639a0b66f095731b17",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0xc49a44b3a610bb92e422a2db33de63da29399d2f",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0xe63e151504da0a1b07a31a72dbabda6240359893",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0x7145819f05409771913718247126b6bafacea582",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0x73cc9400bd9f086d7427d3421d79195a68bb1ea4",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0xc931c0c2c8b00c6774271828a2305ecefeb27fcc",
+"single_payer_sellers": 5
+},
+{
+"wallet": "0x72c573fd7de6a3dec3035d48db938ebf733d159b",
+"single_payer_sellers": 4
+},
+{
+"wallet": "0xb86760cc843ed560b6f4799c8221520e38def2c7",
+"single_payer_sellers": 4
+},
+{
+"wallet": "0x7722dfae6bbed2fd02dc07455c2f5bf14be25e4a",
+"single_payer_sellers": 4
+},
+{
+"wallet": "0x591879b6ebfa469f0145838357dc26d3dcec271d",
+"single_payer_sellers": 4
+},
+{
+"wallet": "0xf0af871006859171358fadadab71cf3c26b0e34e",
+"single_payer_sellers": 4
+},
+{
+"wallet": "0x0a7108d28778634bfe2e74159a24e68fd3d876a5",
+"single_payer_sellers": 4
+},
+{
+"wallet": "0x0b0bf4b5baae863dab9d80568d42054f1d219679",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xf6c6e2e530bb311c14a49c1a07c720fc232c07c5",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xb13b783ae0442a0b169443ce28760b1feed68858",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x7c828cddd592e875f98857331ab5b98779a02620",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x0363f86de6b517c7d34762b39d91af19364551bd",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x1b70d042b6c751274987275f948a8831c6a4a9b8",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x8c279d3dfcfb1d2f002d13013ff241092e80d536",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x2c519f13e1a9c3d5e626852c39785dab27fe8be1",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x768d38973e92c0a56a12f1fe221538393a0797c1",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x23e3d1e5f7ac00ed184295616fce5c4b56db817a",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xe7ae155342bf3bd403fabb23cb3c63750abb67b3",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x118d847aecebbf5605cf78b656f3119c1e53b606",
+"single_payer_sellers": 3
+},
+{
+"wallet": "ansrgpcgbjhwhz1q3mpqmiwk2nhkurdymwypwu8enu3b",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x037b2f95aac1fa55b1ba513376cd07d9cf1b4f31",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xb2dfb659f2d693fcc52d5b93eef7273d1c1da661",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x5467fc265c3d6103a459a60b347bd30b7583d618",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x9ed1fdd10e2864d0ae7e8c6466e99c46f9f0c764",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x4c4138cf1cb7db0a48476b2c808cb3ce0dd1f807",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x7d180acc8ea4909add57fb6f895c3eac17a3116d",
+"single_payer_sellers": 3
+},
+{
+"wallet": "baos3vffws8vmxa1ktupspazvnhfvv3ottpf1tf5nngo",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xdaa366b3684a11bf846b7667a845c055f00a04c1",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x6583fec58a88d3137f95d86c039d5e104731ca7c",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xe62923133a417cee4241677865ed5a63f44f4b54",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xd36890d237bce44fc8d328ae3a727600ed8388be",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xa83cf24b0ccfa23d080e2045cc44ac4616ab8132",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xaa34bd941511cc82a19878e2efbe0bd7077e1db3",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0xa12871853f653f76ec303b94ac4fb6c46578a3f1",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x35fe83e85f949b7235595a76782296c6c9c3c030",
+"single_payer_sellers": 3
+},
+{
+"wallet": "g7xdziohfu5ucpz7xq6wpg2yzw5asaqpvnewjhothdiz",
+"single_payer_sellers": 3
+},
+{
+"wallet": "0x833f763ac7119ebcd5259434f851f6e944ee9805",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x3b974cea8697e9f4c6179378376e208c29b472db",
+"single_payer_sellers": 2
+},
+{
+"wallet": "331nebz4i3xjyauhvyhnpw9xbow7d6p1qmpnupd76mth",
+"single_payer_sellers": 2
+},
+{
+"wallet": "7vum4jyfggbzmc2eeu4azjmkt1uybjmtgiadvoppbmzp",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x607ed90926701eca8fa252f965a05fb458261e30",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x4047e3dff603db76be48995538e7b08f4d20deba",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x36ff14f16b057deb3daf86dd37f3e065d1f2ef17",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x539567137621363bc699aa6c8dfc3be1466ac8f8",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x3c87028837e4f1509938f2e27084cbfa4a065ad0",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x3a876a7701be2a31268c7ba8380aa1f68c104669",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x839c716afec3bda1cbb40096c381e8cb3f436ff1",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x40505da32d7ecbf67cfc7f2f7cbf7d33eabe223e",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x430a232c61c7f16fcc03f2de64882ec5118c889e",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x1cfffac9aa5590338f2650f1461b70feddad0fcb",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xf97763c943ebcaa124adb6d5c4cb90821dc5b711",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x816e2682af98b63336c202b2bd93c1139ecd8e71",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x888db5a751684c4490347d3c225fa6b56602e4e0",
+"single_payer_sellers": 2
+},
+{
+"wallet": "4u5z32bzhwjcag48msmizfqvkxmpy5ido51ededvq8fv",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x599c10bff3971b4f1b87a1f087f57dc957a503a9",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x9d42eba8868cfd38a50ba615ee0cf903f1bbece9",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x2641ebcfa191bbcb32bf75f26b7dc9f925dc2999",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x276e07d2b2539d9ff06170ec3fee08a77e845e46",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x8ded484ddfbab949909ea634955ff06db585d9f6",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x45814c9b05486639d6290f43c5069c584bead625",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x90b11fc7846b13c981502a02f3a7ed8cd4586787",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x751a4c3841be287544c371b4ee09bd3366aea7cf",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x5eaabd731d2bc0490c2d47e41858e9b0629455a0",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x95a7229ea64ca8f7c9176e569a0ecc4f3315b014",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xbc3b1b32c9365bdb94e4c94cf6ad59d37641e74d",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xf19fd492c29d705baed883a4c2dd7695ec9ece32",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x55d8b79309ee7296cad60285fc8bb3489e9f3360",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x3a0aa040b8785babc28b8436065dd2057c17773e",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xef83e27564119569bc0f2d5a61150d9e05e2973f",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x63350a380be37dc0e6dd426e2ebb585c776dfce7",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xdc987f04c51281862c98958e5fe5a2c1c9d59ec0",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x59b7b4e741b2f16e82bd071b8406751783bf8967",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xb423a9e8dfa948f1caac7cb4da591d31e51151d5",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xf867216083fcd18df379aee3720bdf0a9e107005",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x8ec901f7e2710163387d70950f680f1ea2269d15",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x78ef0e61869cb0135e47696d434890ab80d06cd3",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x2ae810ec43285d750f793096b85c76c87759999d",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x3a0ef7567cb4c676756b2b3aa21d31e4595ddc90",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x1c43208ecb12932eb2dc91cb0043a2bc2b1ab102",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xf67b694fac8deb814e245303bdd21fe190ccfc27",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x46fc689fc22c62392000598778164f859bbff93e",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xa26944496e256f83cd53863de4fa1c43baaa284f",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xae49b3cf7ce20d62e9876fac76a904147b110bf5",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xe78d6ef47de92c89d3c964206fcc7174d3c3497d",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0x97cefd79dfd47aeb0245f87861bc39c370c569bc",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xacc7aebf890612432522c7971cf3882272cdb406",
+"single_payer_sellers": 2
+},
+{
+"wallet": "0xe633a72dc226adb32e2e1eef35930e5ec2046fb8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "2jboucbawxff3c3vkis4wvqprrfg6y4h9z4sgupfruxv",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x52af3e6d13f7c13ec887a2e69058a1432aa5b768",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x74698e0f6e80d2ec5e6185b5c6cf90f240c67c45",
+"single_payer_sellers": 1
+},
+{
+"wallet": "24ua73uvwzx1zck2vnguydvl9bkuprfb3udxh9ttfila",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x79b37945e7115bb30df08644bb66f27c40031cbe",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfb5625d44be488414606773244f0de35410b2f39",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x763a39fe8e8bfd0f8b764c6acefd4b0a33543b18",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x26ef77052203eff4aeec95f1f8aaaea56260bbbc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x55c103bad2e8ee615cba34866335e83ac42c54aa",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xda4e9628315e1e3662f9496dc98a57746f8b4910",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x90f5c3914c338e9c5a7629b604e2111ffa09e415",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x38b644ece873b4f4a2e0007d4da711b67f538d67",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8956f0b7699cfe486e42a44dca9f3ff2b6aac2cf",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xdefd2c52c453c0657a14096bbb6a58628fc8c2d8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6c764765453fed7afbd1cd79df5591efbeca62b5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6b6072844094da31fae35b68cb8f7bbad91cf153",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xae6e133021ed998b97c5de2fecbbe59ce5686048",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x97ef458544d6579232079f800a1a847aafb9e802",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xabe0e018af3f03e05ba2a0eec21ffd0438f4b78b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x263d445adb0d42e685a052f85ab70fa60a264f26",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa087fa11accfff457fd259401a416c7b6ebfd648",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6275e7c7079d195815b8a82b5448b9f1ccc5f915",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x548c1bed61f70819db5721415f2f5a6a29690f3e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe15da8465e954166d8a9a4e610713d1473328ae0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5eb860128a1e495d01189804dc78e3cc53199626",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xae9ad223a1d4e9adecfd3bd8363f1b8ea4e0d512",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3d46a3de2225b95c299b3964054df331d6daaaf8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6f9df77aec5ec30fa0b156b8579b780e448c8ba0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa33ba0afe01b4c9a866f9b06c27119a289c10272",
+"single_payer_sellers": 1
+},
+{
+"wallet": "4fnnkapm29qlmelga8va4wztjrffqatcfnavbafcuwjb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x956d1625b687a46e016b5480dfc448e430eaf82a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "btjbng2vg8bbrvbn4rytfquaofvsgxxs9cnfwnwybxtk",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x65a76f54597bba5f4a1676a542899e9d084b7c32",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0f58551bffb332664d2e843b402ac6e0ca4150c5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "a81a5pmzfu5aypjvzfosfe17hweyedvbyj2xgbzjcfex",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x146b4be871c5ce550724b99ed32fbe4a35d4eb01",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xecd59406926a05394f2f6e02e6edee2011d1becc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x539d9bd2e7115aebd37e833c3a5772ec5e29801f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xae7c34b72d0f49605ee2448c5f0d0ecfb4fcfec8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6417804584b589da23a31e98ccd0077812fe2da2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "8mdxjjeupjq3l1jr6cyjydushwfaxcggazevvamt5kmy",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x674a6c77813fc690966b239e8c46fca63039aa95",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd60799e6b706da442ef66ca92608a58c94407fbb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3f048b9622ca25bc9a3eaa9cac782a7acb0b5824",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0a4ce288e10f159d1ddaea5eb25ce13107531ea3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x93a328865cd80a13f2b3a22801053056be485e3d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x395085bfaea40f17a8fbefbbe5ffe90756727fac",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd589ae3a0868c991c7adbf817b829fa6b09c0719",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xadb8f20c00e42509589526865223ba372802a6f7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "2msf6bbyayukrrtvmafnp6d7iowwgcncvqwmfh8pclgt",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x65ceff7e1c2f64ffe9bd216a2281c34201247a24",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x46175bd94dba9d355c8ef3e218094b568fdc3a49",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3d65348e23bca89f1ca126faa4e88222f349cf38",
+"single_payer_sellers": 1
+},
+{
+"wallet": "cwndcdsqhrtdbrcjf91szhe1myks8l3jaxuz6vthuss8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbe87e47471660c5775df60896d8cc59c368a1db2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x79e4c2ef82baaefed30410e61e24dbfbcb428146",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2238f3720fd0483d2863ed4294447f7dabf7f1db",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa03772fbd16dbf3760b59f1c5921bceb8a6b2920",
+"single_payer_sellers": 1
+},
+{
+"wallet": "bom61wdd7xwa9kbrwumymqxdunbzqwdzxjahezqtussu",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4200ac50897a5ff6e7f270b71af6da20367dfe62",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x050add1e491c80433d7408deddeeecbf81ab83fb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3074d19f6fe98e6ac13d8037c4c98ca999870660",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa4f183a6799f0310fccc545b07f2dcc960223de2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe2d8dc842fc5037c99c332bd57baaba3649f66c2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x020ee26a0ca1bff58406bc449d4ea66b6edd27e2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "fce1sdkreirfwwpphqjjqywuxtgescm61ogokanpiby1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "7ce11uxtzkmebgvmpikruygi9dlpsqznur3gfnoepiyq",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x30a6cb9170bf5dbb9e92614b1bf26a33920a641e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8964e34e1eda468a4868d230fbba16c2c5a5d8fc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x61fb0c8def27627c45c0e0d7f3b55d13b645a5fd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd5f3bed0bb62f7086a8fa7a4ff3411f85549848d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3075c1595f1d4fb2d634d43bf97602dc0fc1ae11",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x84fe4ba2d7510e79216744a98895327d8a63db1b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x146f27a8c3ef7f4d75f0d8cebef337ad8cb21507",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x659808f89297039958142de1271135d94570a667",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc2c4af425437506c632794246710a44067356192",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4c4f4dff0155bd33ba6f73eb841d41ed72f41f87",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x07020b580244f0334e992dfc9df0b2d57095e74a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "22wc2rqhtt39lgjig3f2stuj9gbg7msjkrzvswgabrmy",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd6d6c859ac0cf89d082b2e5aa2e21ee2169f932c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8a1755e4724276eee65e129df40fb255ed691a69",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd5e1d51aeb31a9c1b0dbf9a762654adf1e53b836",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7b8f864af70a2427426f6a12ef8c2a709f85b448",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5805b46c097bb72ee1f039c702d11ac59d0a74d7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfdf3a743cb6e4c964aaf7ec1cd351f4c2b880574",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xde95feb6ae7644e627602e243e5950cf7992ff8e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x376cd793b06569f65e5abf9949d3a3dbbb567b55",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe0f8476aee274ca1dd3176949d5c277350a96238",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x62d8a41412db91d0d2f334b7d0ce17220d108e19",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7013916fd4a3e64d77f1d81809d61d466258fb7a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa88150e4bd13635aff734ebdeae8b5d4776add47",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x48ece3d781881bd414d56d8a83c235a923cbc5cc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3cf20ebdd8943ef4cd545b0378953b90ec58ee69",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x00057ce745daf1f28eb977e15d1c9f4fe729b6b0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc04a3e79d7272aba52344fe9bb2e8f1bac6715d4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7c660612033f74b2d5ebb2aeec6e7c3d36b2e47a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfb9819456bd9248a9d3c9e12f4cb7bbda5fc2578",
+"single_payer_sellers": 1
+},
+{
+"wallet": "ajjxqw7kzhzsdzu1xzjh2akxwzmqghsa6nay8ubztesg",
+"single_payer_sellers": 1
+},
+{
+"wallet": "2nhxgnqvtm8ldk1xzywkuc6j6nsvte96ev6bamebcwus",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xaf8c1b222afba4dab03e22762f8485feb76d4eaa",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8bfd23ac002fc998c3f6d41a30bc765277e3c083",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa806d23d72591c4c6c1c5824834a3c08c124378a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa74251bddb2829da1716128373fc919172c91f67",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7b97303d62517ea9e26d1e1b199eac42a487f430",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x857b3f613d746b2e68919c2a402b9b9b23d415d6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc431a6333a523ee8177ec0a7d1da0472877e596b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x90ee1ebccfa2021711c595e1410e22401570b4ac",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x64185e7f6d012e084a19c8b860865052719c33bb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xdf714987b56e3c288d94a1d56961290860848c4d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xee8de465d7b65b176ba660cee5ef097791863208",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x88cd8e166e4c36855a7311e84808a82ac0123aed",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7317e018286d63e8894626bd583e19b12f8e328b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xafb60ad7f0d04c6844525351daf2a30c5fe5d874",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x22e71e56774973199843e6bfa02c58d32d279e09",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb3a168e5be638aefb1e3597c0bad85c869121502",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x83045ef36f54ac1e1527f4ef938db129153ad927",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x28cd978ba19f13a0c6bb977857ff3b8ce8d6fc49",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfa337127bc33f5223740a03117851f3a48dfd1c0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x21a81181ab28e3e8f5a71355ec8603c8dfcfe94e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa810f96deae91492a66ce27a0749ae25725ee526",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xec3caf9281a1b5371f76ee3a3eab895fdecce31e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0e879a803e31907337af1e27510f83cc1129e9cc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x23c49106a476c4b3e9ab3f6cefec6c70b9381de8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd1b1bc50bf91672e6cdf6405b0881963d89b2887",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x63153aed34d5e90a89f3cd09c2bcb7b97aeba5bd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb6f8a3dd798cb59bfc6e9d2f4a99bafb6b2e2743",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9e5be81d1d3c292a28fab001ea911c56aa4f3e39",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x43b0520498a0f765aab2d44ea5ee5d5ddd6099c2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc53819dcd6afd98236fcb0335647f3ca202ff8e9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd3fdb99806b96f7aa65d3d64cc0b86568b4e14dd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf56730e92872f281d15b5922260e769b4f445d48",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfb0995e12b030679a0bb6bd8c656a6260abae731",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x153a645461e830abd496b6c61d58ccb4e2848e22",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2a846d9da9db358aee709ff8fb5a9a711327fe77",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x507e72043c2e1de5b0ba6e90f47568a2e3cf50d1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x31ec21b7a58b78c81ae1b255a94748178c39b0eb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc52cf644641f27c4c866c3083edfac5d9a4cffd6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x38d48853aa5dac50ac0bbf73d63649f2fc4d73df",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf6997435ca8dd50d9e9e794320ec87379dceb09c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0f72bb675cbd7c430b628393d5a3342db48f27c1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x47722077234ec5b3064f689ebf0ee8de0cb56bb3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x748cb596d5a6ca77003f85c1c39e108afb11dda8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xcca2db85028e0c671a108e2ce50273fc770be7ac",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8e490d2cf09a95e2f4861512ae0ee248d1f6e45c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4f4c15d9bd7c796a9f9b769b78323ea3e0054104",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6fc4268ce92336687e93b5e869657435a768ea18",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbac993455c15503a5279c026c6a595506d86fff3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7188737fd1a1897ba6361f32e675f77d9120ce43",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0bd437b41a6c5b101f5a8cacf59f6ef9e97bf142",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x08677bbf5b68271b7ce62aa4773823aca497e196",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0c0dbc942ba11aba3a5f49e4545c554738efd571",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe07e9cbf9a55d02e3ac356ed4706353d98c5a618",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6e7dea661eb9cf8848347bea686947cdf41cc89d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x222c56f371fe69b26069e9714a8605929f3acc6f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x471c7294c27ed150ae31b51db47b8a66f5da5dc7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2481e29895b43e87e547a50fb0bb5aa1e70585eb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x81d4678093347542559f46ccf4e1ab0f3c6119f6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "besfje2nowvhefr94deaa7c41wcmg2rw9zob11akrfsg",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x00fbdeb474079952a17af743075a7b607d4913f8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc9ca4f6784dddcbc21dbeeabacb70cff7ea2d928",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x78445120e87b401ed7234f9dcdabe28b6a5b7de8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7231f257b1a0d7db32d5ed902944339c9f02d3d8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5ff29c084c64b80672c6e7f3ef6af6b9409ad164",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x66d70e63dd3a47197029af223f7ce092e3ab9290",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa11595e599fd38ce487518ca090036391a1dc81e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfb1304e81755dc70954b085e407d4a4dd1dd4337",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x163b8c089acb09afe6d8c8138fb726bd56ba4431",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe70f099f0e139f8a2d8ac6e48f7457d99738b968",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbc3aca5d3580953d54c3656cc81d80cd7e5e82a5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6e2535b8b77f2a0e6b6f707fbb0fe2c8b9d7e72c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x82a7b4a83bc92360a9183c3b8ca770f6d9ed06ad",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe163d65a85d6ef78786b22d8729d6960bb8ea75a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xad25abbb557babb2adf76ac2e672485d102865b5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xaae566eee483ae8e170a168d1bcaba92919eb637",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf5eb5165bb614c2df23e1bc01c5efed4266892de",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7d98a52e657e93d9020c487ae1351d2c68c1bd7f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfa597ed5a2c76873c97b4a229cbcf0ebcbdfb14e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4c1b8b49066c0aeeabbee3429caa1cbde1f70d0f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x67cc40282d7178b6ab882c3df0ef17403cc2dfbd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7eb418153ff8fc99012a6e81b1f46633a43da22f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6acbaf0e41534b84c60b5b6a1b4de6ad27bf90ab",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3200e728f87be178b6fd289694f360ffeac2bb38",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7cb21a14f37ecf389623fbdc3394a96b6263da6e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xebb854ebb4e79b59fbb05fec7a9ec5dacaef740d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xed0a5b21cd09e83335bf1bacb3adb169584fdfa0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x90eea701c36b98567d165a79f4a6d3bb00d4a0b7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x98c12126020eeaa119a1f1a7b006e99fb41ad5b9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8f092470e5ae5d55ec49e42a9d17ef7bd2ec8f8d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x622efa6ceb83a5b6edbc931332f4db68b7f74f27",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x29033a2d655e72e8125d0ae852bfb118c9fe64ef",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x789396c4a865d543ef075c20775b85aa03c08e1b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xcade2b9bb3790f11a3fc4542e45282abfa54a94b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x125def1dea3d1341c72acd520a28ff7dfecf1084",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6a76c13b631938f06e423f36576be1cf7afd8a20",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xeba13671a2f1993ee26a4e286db6e491fa5c99bc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4bb694ab725f9dd1e29749badf398df824861875",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd7878e329af9aaed90e4d5e0532da250d6424610",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb7d1c2f1a8fddd038244643559a4ff91971e5262",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x1c5778013a0bc6838534d79b58985c3fbdca017a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x12eb1639cab6b87c07a14272d6c459d125e1deb8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbdefe561ed297f5f106a6ef8312033becfae1205",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb960e8322f1faa3d918f2cf046cde4469ff4b73e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf62bde20881dc7fb24e41aeedad4f21d28fdecc3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf40a0f4fe45945d01078112ece9d374d0fe7ab7b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2cfce880170a67ad9e0e7bc67343f5000303712b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xacadf24d703ab9e89ed3f605f868ad2826091c2a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4794a3780ed6b9893d1194b1f3c2cf8a9789166c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8cf73fde1829fe1263aaed1ef66cbda4ad5054dc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfcd62c777c2a9dc76ca99e412d3345636eb3f5a8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x80dc034e42ce232f5f57f8f4bef467185224133a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe58b26cc925223f6da53188afd08814db2a9c673",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x15eae0792636b3dca7b5002f673b66d27c9d7aff",
+"single_payer_sellers": 1
+},
+{
+"wallet": "7i2gknhedbnauobbldzb8ndatehtd8r8rarlp6bzezoq",
+"single_payer_sellers": 1
+},
+{
+"wallet": "8uh6agzhexjjrun5unes9mbkr82b7jdgdhnymyc5nm4j",
+"single_payer_sellers": 1
+},
+{
+"wallet": "xqowvfhhgmmasgjxn16t9cnsjtlxgk3dmjmraxj17xb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "djnq5fuprdxquk9v25a15zlibqy9zmwggh8jzf7eppce",
+"single_payer_sellers": 1
+},
+{
+"wallet": "2tw9fnweztek8sbnpfwjhkzc8st4atewlndjparmx99a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "buzwqzxmcdtv9fepfsuf5pynrmnes5g2n1dhulwd2lhk",
+"single_payer_sellers": 1
+},
+{
+"wallet": "2qoukow36cytfashw3p1b2wlamianrxwf2rnnrzmn24v",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x67c10ce2ebddeda415ff449d487f9d9a642e09ed",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xeb3309b1096d88c227fd683dfa89518b2d4827fd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0d4d5e5eab1854ebe4a4c875a0e78c2be577555c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x507cb71fc9f2a5f2452fa34461587b8eae10a408",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5630ab6874b2159f62e0427b7a55714f63d005d3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x121688e3523dcbbd4f1b0ae665694088f8c9d193",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x22c7cd2721f5cd14e36a28515e4619677336f400",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa5fe9aa6bc984ec018bda5ad8a057279346de830",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd98d27e486a01bff4c37d56a8f4ea77e301ae02a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5eab70e9459ef24efe17b2f7f123f70518824103",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x407f1d509cb0efab93148c7a6bf41bfa6ab09b0b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8d6fab6dcf81ceadfa884df5845a51f7ab28c985",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf6999d33e973e488bd6d9b44387ea9203bcc2308",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8167428278d12456f0c0567c7fc97088082225d0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5c21abd499beaa151189e60f24e2a9c7d828d94c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa9cace67b27b6ec66377eac30706ecc7ad409d69",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe69e944ff8300a78558c731de38cd77a0cd32391",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x336ce05a4c0d5be6b18adc60e5bab7afb788a674",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x16b463a72e630590b20ac4d6b30f8b32e5eb2b15",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc00cfefd7d5ae9f6c817e3d1ce2ee0fb06f82320",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x40da9e955ece561808cafbb45a13ee235e566ea0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3a3b84fa3f906ae20d8744c083d2d89b77966eeb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x998839a136648a69a54251e20b8e19f45856db59",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8033cc602bb9562b5ac0d9881139f1d8aae92229",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf22102e2cc9c2766c1d6a561fbecfd3c94c4d51a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6788b38d27d179d0a540a64ade1e3a7795e25f09",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x28a7b71cc6dc555371aea88f4f83200d37d7bccf",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x904340ba0e6d1d89c01cf6f0a49cabe1445cc7a7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x445592770d7efa0395ea7f515741a290bb4c9a9c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x30d809ddaf57f52f8e11e0c7e99f05189a5bbdc1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe3badbd4f38214b9eae528a1a5398f6678f63fb3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd2c1701a8a488e1e86dcd9c83ed02f98108da98c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf85955c82d1fe2be079b3a6ac5ead497ebf168e4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xaac18567bc414b5b8c0a870002c24dbd04b2f8c6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7c367c1dbce9777c00f2ae5fb3eba7fb962ac78b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x938c7a94a279274cacebd516a748c54d18016b42",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x1c3a068430f8fe592703d07b9fd063d47bde8aba",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x56c8ed4cb5d47f4ecf49a76ec1496ac7d0ded8be",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2d8c1c5529ccbaa1a46f6c5945a56a6d79d33f14",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x27895b5620c0c3871c6f4fb6accffbe52de809c0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x697e3390833120f2ec23d4ce01fb709a348b4b33",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x009c39fdca5f9603c98aa4ee8f7213a0cfb56083",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xff32f5f3273a31f5b33f429ab63b65f9e733b65e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc144a2fb3afd0aa4ca7b0a5225a566a3a9e6c602",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf52f80d36a40260cf90c4ca86fbbed847c98d963",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbc6f9ce0d1a02385ad844f5143b224ae66c0d028",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf9c6fa328a94c0624440dca6764207a235637f57",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x1145598e6a715bd84de08acfa7e72559d4e4cb4a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x32c22121e8533748cdb4da5a112e9518bc2f9b65",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc0106274401625cc5142fd10df7d188465e1b3d2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0fc1f9961ac44a7daed0e74bf2743a71d47246df",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd69901c5e28c84e0b99ba29bff0f94b5a4380e9c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x18e05d989727b288b3416022b55fbb869742e9bc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbddd293cc9f3fdedbab5f90d6b27ce48a52e605b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x301d29a26d92e36826ecf53ba69cb7fc5aa98f19",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x290e5bba63f6af0bb5885a8fd3adb35a7d50c2dc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x593c8f423f64c1f0be76a2bdb68815d82eca4c89",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x75103661869a18a29b972b28c5e4bd82a7a879f5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xccf046b7f28409a3bc322ac8c92a407beaa77b6e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbf5c7e27e0f2134f6177b10c3256e6af50f27581",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe1b2d39c6450a1036f5d6fa94d37711160a07a2c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3f7fd2b69b629199013814a7dd4c4c6836aa69ab",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5a72aed18d31d106c8bcdba2c9183dad1bcdb13c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa880153a381fc8d9af0933a4c8a69fa32de6ef22",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4b56c8e03df93c9ac7a37cccb6f175428a8e0cfa",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb70571bead0ca2aef03215a160588e3a9937b64e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xcfc99a2a81bbcf18aec7b6af0897464912b838b7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf7d59c1ec3773d53c7a241891e9f38d97e33cda2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe96ce7c1d1a300f01d45098c5c921e52c10faa6b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe60883cbf7c2a61b2ede7296d75b89542a286422",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf17a4eaa502674a910397e7e6147337db69d16e1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe021b900579557680de064199e99db70dc47a74e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xdfcc6a1fcd3ba983266889d507d8fe453a0ebd36",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x22e92e56d96e3742b0e0dfdedd894ebd7cf99684",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x00eda2a067e5942592b3e13b8a68e37ad09b8ddb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb622c9787d19f6c3fb5605fe80314db0ffb8f277",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x58953d8978e9904076fae7f0362f9edc8ac52d65",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3eac687a9877b89794278dfd946a955694bc0321",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x540a6cad002c740aa3ae6daf750951250ea7c4bc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x900c27ca3ebf0a662551cda38798bc844260be08",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8488e45d428a3b2bc7116c8657b8ff23cd042ef6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2b1101ad0284aa8cab7f3d765784be4f40e655e7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc209ba5b477e583dccdd42234ad0bd303a04b1ee",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x424d9cb7934c56d697bd54f47e5c15fd8b206985",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7b8a66406b4911487d354ffc42970fd27117574b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa7774b02cbeeef2dda03b107b5d3492064b4278c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd27f058429b119eded12f3f20ea158f5631f3d0b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf66d1d809719bfc5bfcf67395177f2c638e24ba3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xcdf5fccea89411d8259553c9f626b49abf07b55d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa33bdb66773b464420c5b0cab22064ec0a0fae19",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0bd02144ba7d5bfafb6cbd1aba361e5402d21be4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x77a914cd6be7d264ca37af3ec224b59f5629ff24",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x00ae6c098b029feca8f9885d65d38f639afaf10b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8d4566bfb9b226c242fdd59e148fb05e9b0ad4a6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9b57f528473df1bbc1d47804917ada3ace565597",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x1a5f2688058be84523fb42d374c688fd3ebc22be",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4cfb54cc92251e79772876b95e9b1c95ddad357b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x23e13602705c175e3fe617741a610db9e3807774",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd56c0ccd209ffd710c429871c27b3b5275cbe4e0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2c05c08d64683cfb30fe872356287ce80da2c667",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x163ce75f729f61fa08f3bd3921534e7eadf584d6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9deb604d69476f68d1f5d1abeb6bb87ccca1b9e6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa55c12f874edc0a56b436adf379adfd5ea4b2403",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0087bf217f80dbdf401d67c2817e4e1913d4b697",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xdf7da455aab23fcc15bb3502a90187616e6b2684",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6bfd758bf04e4a67692574a44329d824963851f7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x14d8fe338de4ee516c4a8a9f8b8fdd4da09abace",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf744bb42b5888535239d0c7dff487e2bddadc73c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xec2abd3eda89bed90124736e317e847d5fb6d034",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd9fe7c1aa6a2a520dcbc8cf8290d2af7c704259f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x406677314cd41770d9800dc2c19883cbd0ab2bd4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5ba5c93a38eac171b21e76ac290c9fe46b39f6c3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa6f483599acdf27481e987ddadb4abcb200e2b94",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3dc9b79c4210120323918376b71a185bbfab185d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa8c67366e51272ab8175a970f12826269ea1b8dc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6c6ebeba5a494ae79ed263eced833e0dc3adf981",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf65878f6d337ed9a8bbdfa9d8e9e90f96a67de44",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x04d623ebf7f51481adc5fab6f26237941018febb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x368f8b692ff728e902b7b0d774e507f63f224d81",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2f76064baa9471435a1161781707f54622653f7b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2b4765f0991906b93ec8651fa95f8f3b7f55c74c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x11dbc954e42fd341058fc61ff39907017657c08f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xdf2eacd7ff3650244b24f0b5ede036cd222cbfdb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8856fc508ca0ae2b6290f833ee552c48a297de06",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x61c4dabf4961f776016a65637e79e3759106a403",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe77e4cef49e7a9533f403a430c317ba8703590fa",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd089749e279347b36542f57f8ca60c94a0a2ae1e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4c76df52501e4cfcbda649e251701f2d6f8ef7f6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6087f22dd915588b132abd0e2108d4ecc03629b9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x56a647959a785083298997b565f973106a32307d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3e79f1e5c50bdfd912701590d40a53b4e451749e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9d320a51e1b31f69be0d077905a2e5f7853a283c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb91e82a8972a17cbb3f94e7c112e54cb8a8eb08e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4fd96ad6789a833fcd471774597fb67c5b393f9d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2a398e7be0899cdd79247ce467a7630c4fb47c88",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x048a7ab15afc5db6a695d5347a779ddf1b1ecf61",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x402feee072d655b85e08f1751af9ddbcd249521f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6d872e574a124dbf02e578459a5acffc2643ca9d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x05feaf368459c5c92db022546f773a6105f8a054",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfc882f9347402031d81e976692bd05ce82ccba5f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5a8e89617115ac72223aa132b62ae5c346d5ac89",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2971a2d9cbd886c7a4b8dccb8f78896884dc8345",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa54e9463bcf79195a66c9e84775530b05590545c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x534619104a9248b55a0293bf32e64ef939d8b5d0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x025b21664ffc21d820c79fa697d1277032a58c63",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe2e221e28e7f62fe42317aabd445a1e0ff6d4b80",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2a90420fb962fce1b567cc90992116f33ebd7d5c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2c5684571fe5d04a125f47e5e398a3c5cd104bc2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x23a1809eb37713587431652999d26f93e5d61564",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x78f86c1089171c67b86bbd96982b26898781c324",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x676702444d73488993083eea1436237f26b77cd3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x676f348fca8c9b75942b32947eddf391e820b1d4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5e617bac19912e6d212cb303ae84655e9e203532",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0c3d200ff7e6629b2e27f14b87b5a944980a4225",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf7d3146df57791bef864620e2ceeb6fd523c9dc2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xaca1cd6821bca23374caaf6dfb9be48177160e96",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x884a932fc5e963041304015e4e89111cc63e1568",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9ba747ba196f21834db07a045598765981c225e2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb57bd35dfefdb72410fa82712f0427054444c200",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe2729cb68ccdae7b96475cb3137a1277e8a94a6d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe6ca46ac8e1c753271892537e6c7103e01f510a8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5b43bf4fab4ee88a979a2cca1c916565328c8741",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x905efe6e7d5e0f83eaadcb601e12275470cb33e8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xad69b999d2d4a2ea7213ab6c5aac2f79829ca843",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd6d734be872a3962d69fe3d9a09ace264ec6c256",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7415d1e68958edd3bca4a28ab806d41295b7ec7f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa88070b8a4e2b1e3cd63f401b6429db7c089a8f8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd13223a6d6b3fefb48bbd802dc3efd267786f9b6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6a14e94e30c9c1cf953a7b4a3a9ae1e4454b6d61",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x73fea8b88c4ebb3f8f1350ef3e959bd9d98d6e9d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x456669c476d7d8a02148ab25db1ae1bcf52a7467",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8be5b53574cb4896221d8c2ff3ec68af2fd478a2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x27afaba37e2a2f45f04bc24ff96bfc0dd2a774b1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfd07aa16699e8a2dc8f6dc671bcfbc2f21fe2064",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x1fc60ed5721a49a51283b0f74bd30caf3556d368",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9da4b249b8afa7818de5bff7eed8b13e6feeb9b3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6fa99a7aee56aa98a5b95488c2de5eadd544da83",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7c2dccdde36d549967d26a6cc102c0cd8891572f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x83d9c72f6a4c7b77f7cd39e86bf8009fa2d649e3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x319a5c483f4cfbc86538a86f48f806467e2b4dc6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3f64951ec2c219611e5691f02aa85b45bf763373",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf1ec0c1064a6b1c30ec592f2358f87396868c2f0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4caa50fc3137e6a6b44a3201d94b3fddaaa8c2b5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x53010ab0cc922a77ac29b82e84f90f02ab5c62c4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9cbc0dc9a977b3f249e9c81787cb80c929c4f4e4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x36ca4a9aea8d874d0087c844151ac94eae1268e5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xdf5e4b67cb66a589cdffe3a039926ddb4341a70a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0b2c4e5eaf4b385500f81a906fe6f93ebdefbb15",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xce98d7aec4fafd529d1d0e049d6db7748d08c517",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9f8951cb8b060f52fdf87297b3c5b00f7aa18f52",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9d30beb408f1b7b896f38433753fac338c106c98",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc9da8fe27f0a88c713e5f7fa8c66c434eef94d90",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x39b63b7ac29b632052cb641e143020c49409c6e6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf556e25fff7b82ab43ae48e056c0adf980de0fe7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa329fe591fe73d3102117c2aa80b5174ce404e8d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x16a54b4bfc95db8dd3621544b4148957aa1d6eb8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5d7f05eb6e9c7fd8f9546f2cd2077ec217a28185",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6f6739734e9335d2a159f0967eb611bc5b40f44a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe16c06431274a208a0688979e6507aefdbfb1c12",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x74de752aaf6ccd3c6279096f0365343d5d1519eb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x520d743a906276007562179611af954e1764567d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbb059c30611f2fc6112710afc7f04baa5f69481f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x213b6bb4fb073e86167c58da6cb6e9477557daa8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7d3142475b7f1e59908f44990267ba06abeb7b8d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x88fb787b23cf125a104a9c8dd42c62a513dc3fd5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6e3c2cf350f6829f9611b1256ccc8b21c76810b7",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x05214de13582da688088f5328220d74f76a4cbb4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf201121873fb9461f9606ec5e5d2959f62f6d12b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x82dff9e47f713fa65f78f3e9666ff8742166955b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x941f96a2e186ebed5b00d92b673fa29678b8a2bd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3ff8af505f5c0dc0e44ae2686638de1f90f48c8b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfc27a0f2e264c3e5e902b1bb82c240ef98c06eb1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x899f918f8653439778f97a1778e46f5517d2d572",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa9e14bf39bc1f1003bc44e786255ee9ef021bf22",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x14b4e41d22cf18ff74ba7c0fa8cfd5d9774ee1a9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x22cfd38b9837e6f977b16f2ff6439ad7aa6b9bfe",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xae4457b6d1c3211784d542857852f79ee919162f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5ccda83791931acd03da7182010c14048e189d44",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8c095895ea85280b996819094ac9067989b94be1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x27790d8199d11cd4fa7f42afc2c8f3c81519fce3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x294b096df4ca72b95fc8a745dde456994dc120c1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe7796ab2d338271a7ace41204d43223f40f69fc4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x3664af5ba3599ffddf0363b0a960ee6556133aec",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x32999e4106c18a8c65eb6ca4e38a62530a518177",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7ca05b20603e3e70e2f8affae91bffb0bbb7d4f6",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x963e95abaadcb2bf5a65ff4e4ec379e024dd1add",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd9272d13765b10f948e1ef2d514a28d9b9fb2258",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x02297edf56ad8ea7ecbed3866ccff58771ccbe1a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8e73f9815a81700f6a27c1e2c8a9e2c300392b57",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x14b936a2e1e22d3c302727e49422949e46f3f59c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe98eb180a3d6d320e678ba285e2c4ea9dbf98274",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7b45343bb510642e5fb7595b54f1a94ae257850a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7bdb01144e0025f8c4003588d52111e62451de05",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6875e35a09cc0a89d62b5d489a1b5a2150040ca5",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6b718ecd813d1e5b308d58973ef711cc0606e9fc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x03dd4b4e6f6cc8e4cd52f495fd327ef722b764c8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9a1066feec0822996875a28a3d4e058175af6c92",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf33139fe79084e5debc627ec0895fbb83099507f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xcb8bef38f5044cb2fd44739ec0b62e7eaf880a77",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb4e78ad00e2805a2b17cba3fddc978dadec107d1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa8f6f941c561bbf9592173f4b4fd7c039e363a6c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9d383db685b51334f6c7f5bc241643b9db59d3c4",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x40e7219567b0cd07735aad4a7f33a6d8d7e85fb2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa73af06af04620d5ff3c9dbd57957a372b0995ff",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x714e6f0611eabaf316beac601824f0a85a40d554",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa22eab961e14ba7e02f8ad250d4d138705c124d9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfccca18170a028974d2930712a9044a2a4905e6f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x916ae9f93573d7f4941e00938eaff44a590e9653",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8c6fad94ec02706ea67c2339c91b24b26f255891",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x40019aeb0ed55914aa25429160a40691507434a0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9c17a4d25150d08a59358b80c8988bb37335531b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x9ed8f6f53e7cdada2f38cc5e468dd41a15ffd75a",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf450e526536bd46825fae943a967d24396f9b519",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0d21291345b4c115742d04b8a8200215b3142a50",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x37c2495678224fd36cea01b19fa1640908b98991",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x78b0d7dbec62c3f1f34bbbf6abc2ce40d0fa6e18",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xd9187d3c2bc26530a4aa55f99192a78a009b8c49",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbe3b3c624792807a889f2ef0b55c2706fc080d87",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf2a7ce7f0f84413374d615a7260962afa4ce767d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6b67578fe2f41538e557587ae4a18b56cacdc46e",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x618ac14626ec404de174210730bb427ae4262025",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc040f7fa33d9dbfc3baa76d939c4e4b7594b62af",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x8edb1d7848f90da87fbfd9498e8c83e4f35d4e7c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbc660ef4d8f337073e594cef0a58006f3baadcbb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc3610d7a98af8a4acec140ee9a6d9dc0e0956f06",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x1f0607e97069f7139d3b2f6b44bb970ef4942fa1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x5c3d61167d9dfa2e4171416d08484220f1374456",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x744d2a5377931bbdd8692477dc9c39e747a84566",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2007c7a2bb46da07aa9fd12acabca5101b3814f1",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x96c995938ffd7ebc9f999364e8aec7e825cfc283",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x7c470734c7807d5551469775b98cda7c236062cc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe5ef00f348f0c2986cc9cd74cc2d6f8d25db441f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa03a6a102425f4aa8d24ea1ef58d05adf0d2fc33",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xa6f64ac1b3e04979bc985bfd5de92c54370c92c0",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe7c4b01add2f17f7ea59f1de809facf76044dd53",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbcda01248aa47dce818ca881c328574330db5aae",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x4ad5cf1092526f9c140ea3ed91ed319b0bf4d543",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xe6faa12cb8ee3cdaa0bebdd83acc71f90d2928fb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0598ea1947e8c3979dfb05a3b0a79872ea25f627",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x37239df5f8ffe8541657624726e0ffc517b38c57",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x86beb3be005610fcc242a763407f744a56c3068b",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x07f83cb50bfef3601f7e216c255e50d37cb9999f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x84d70b7d51cb8aa044e0a766bf0cf124a666ad21",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc8dc4dce4430048080773bea5b2d65c031a0fd79",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x904c5db8308080f7a272c9db27ba92684808573c",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xf6c8eda067cad4784f1dfb0bf17498795d6c3d60",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xad9be6122e9a6a0b8a9e03fb860e7a1fd6576ed9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xab1b58740cb036133ffb14ad4861088131741111",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x2de1866d67d8bdb54272471067de0b33b3802c56",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xbb549974e3d929950323fb52181e8cf16c408846",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x288a609ecb199cf8179289f98a879195e2106c14",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xfcba3aade17c0fb7c4fe9a14e35d27f73e34c83f",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xc724589d4e4e21a6f99f7350b5a626526da0eeb3",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xaee7a457a41316bcd106e68905ce6bde5bef308d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x0440383b02a10be0dea587c5b5fbb622dbf4719d",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x078b4744d6c970a507025aaa6ffd4b44bb1934f8",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x395aa35a2d0340f2c222f665b36ab4d4009ed045",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0xb54be5726384f7568da9bd555b7e2bad598a9adb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x92f5d3ec97cec1389c40066138fa311abab35ecc",
+"single_payer_sellers": 1
+},
+{
+"wallet": "0x6df111654ef8b937ff12c1b2e8c45ae1983a0039",
+"single_payer_sellers": 1
+},
+{
+"wallet": "582vuskjhbukjxyx4ll5cnjd5n29melrequghusng3zd",
+"single_payer_sellers": 1
+},
+{
+"wallet": "cykpmmvvgdynhsy1ghkwpjw7uehuvs5s5wz2pn1ndvls",
+"single_payer_sellers": 1
+},
+{
+"wallet": "8mx7thqfnkdua6g4hlrojkvps17qnikp7cy4feb47tjt",
+"single_payer_sellers": 1
+},
+{
+"wallet": "3sng11lxu3jeaihvqcegpqlnerfdfkyqsz3k2vunt8os",
+"single_payer_sellers": 1
+},
+{
+"wallet": "akuko2m8e3uvkaafazreu5tosv6kx9han7lqzcydhgso",
+"single_payer_sellers": 1
+},
+{
+"wallet": "ggzxpmj8eshvgbfjpz97narzu7bae4znzzvfyysshfqo",
+"single_payer_sellers": 1
+},
+{
+"wallet": "hzfcfsbstfgrgvgbujtuhqgrkqsjcpehlu8sihbbsadi",
+"single_payer_sellers": 1
+},
+{
+"wallet": "2eczs3gscwbakyolksvxjisuxjkknsmn1us8nqm4mucg",
+"single_payer_sellers": 1
+},
+{
+"wallet": "gtk1uf1xesfuyiy3k7hzaamdz6sjtkpby9fkm5pbimdg",
+"single_payer_sellers": 1
+},
+{
+"wallet": "3yqjd9gnqoejs4vncgtaadeubtsp9e9meuyd1lgxkld2",
+"single_payer_sellers": 1
+},
+{
+"wallet": "epyhbnkq6hdppcobhq4hgph5gxq1gjuzw5o1ogkfjdrg",
+"single_payer_sellers": 1
+},
+{
+"wallet": "8urqzqb5r1nheaj3eu614qsgpvpa5qstwvxisy5bj5xu",
+"single_payer_sellers": 1
+},
+{
+"wallet": "5yjvvwgtvukngn6fdpizwj71puuthcgr7xq5jlufwyg9",
+"single_payer_sellers": 1
+},
+{
+"wallet": "34cmq3hb3adwpxwablsbqprbtrfhi354zasfbb3z5v2z",
+"single_payer_sellers": 1
+},
+{
+"wallet": "22cdx2yylmnb3xj4cv2vtxbj7ivqbf59hspxeyfcsebb",
+"single_payer_sellers": 1
+},
+{
+"wallet": "9vkzgpmjx5n4aat583bku41sdr93zn6kdsgcju4hhvn",
+"single_payer_sellers": 1
+},
+{
+"wallet": "6pb9u4zumbevf4rrfockpqudtbe11s9n7wxcndfrdubh",
+"single_payer_sellers": 1
+},
+{
+"wallet": "gjlvyzihznyj4frqd8tkmaewgt9gyqozqzup6bj4gqyo",
+"single_payer_sellers": 1
+},
+{
+"wallet": "4rzmo886txqasje2yb3nq3tmjegh14ccngkmynurqvmw",
+"single_payer_sellers": 1
+},
+{
+"wallet": "nhvxwgbrjaevvn3jzkutck5zcf5mkdas7rtsbbvaeaa",
+"single_payer_sellers": 1
+}
+]
