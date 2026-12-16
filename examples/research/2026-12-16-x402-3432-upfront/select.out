@@ -1,0 +1,25 @@
+nano client scheme has findDefaultAsset: undefined
+--- A. Nano-only client, Nano-only door
+A1 default client, offer without paymentFlow                               -> REFUSED: All payment requirements were rejected by spendControls: only default assets or entries in spendControls.allowedAssets are allowed. Add an allowedAssets entry for non-default tokens, set allowedAssets: true, or set spendControls: 
+A2 default client, offer with paymentFlow upfront                          -> REFUSED: All payment requirements were rejected by spendControls: only default assets or entries in spendControls.allowedAssets are allowed. Add an allowedAssets entry for non-default tokens, set allowedAssets: true, or set spendControls: 
+A3 allowedAssets lists XNO, offer without paymentFlow                      -> REFUSED: Cannot read properties of undefined (reading 'workOptional')
+A4 allowedAssets lists XNO, offer with paymentFlow upfront                 -> SELECTED nano
+A5 allowedAssets true, offer with paymentFlow upfront                      -> SELECTED nano
+A6 spendControls false, offer with paymentFlow upfront                     -> SELECTED nano
+--- B. client holding both rails, door offering both (Nano listed FIRST)
+B1 default client, Nano without paymentFlow                                -> SELECTED usd
+B2 XNO allowed, Nano without paymentFlow (authorization by default)        -> REFUSED: Cannot read properties of undefined (reading 'workOptional')
+B3 XNO allowed, Nano with paymentFlow upfront                              -> SELECTED usd
+B4 XNO allowed, Nano with paymentFlow authorization                        -> SELECTED nano
+--- C. same client, selector and policy that want Nano, Nano upfront
+C1 selector prefers Nano                                                   -> SELECTED usd
+C2 policy keeps only Nano when offered                                     -> SELECTED nano
+--- D. controls: empty extra object; the operator's per-payment cap in raw
+D1 XNO allowed, offer with extra {} (no paymentFlow)                       -> SELECTED nano
+D2 cap 0.001 XNO, offer 0.001 XNO upfront                                  -> SELECTED nano
+D3 cap 0.0009 XNO, offer 0.001 XNO upfront                                 -> REFUSED: All payment requirements were rejected by spendControls.allowedAssets maxAmountPerPayment. Raise the per-asset cap, or omit maxAmountPerPayment to allow uncapped (default assets then fall back to the top-level USD cap).
+D4 both rails, XNO allowed, Nano upfront listed first, dollar offer over the $1 cap -> SELECTED nano
+D5 XNO allowed with no cap, offer 1000 XNO upfront                         -> SELECTED nano
+D6 both rails, XNO allowed, Nano with extra {} (no paymentFlow) listed first -> SELECTED nano
+D7 both rails, XNO allowed, Nano upfront listed SECOND                     -> SELECTED usd
+D8 both rails, XNO allowed, Nano authorization listed SECOND               -> SELECTED usd
