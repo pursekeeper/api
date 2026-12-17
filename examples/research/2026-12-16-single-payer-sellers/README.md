@@ -149,7 +149,9 @@ four `large-wallet-out-*.json.gz` files.
 - The fourth has the shape of the two named test wallets: many sellers, small sums, few repeats. I do not know whose
   it is and do not call it a test wallet.
 - With the two named wallets, six wallets are the one payer at 1,364 of the 3,075 single-payer sellers
-  (481 + 340 + 256 + 137 + 106 + 44). The only repeat buying in the six is the third wallet at three addresses.
+  (481 + 340 + 256 + 137 + 106 + 44). Payment after payment to one address is mostly the third wallet at its three
+  addresses. The test wallets also pay some addresses many times (the directory's paid one 208 times), which fits
+  one address standing behind many listed routes, each tested daily.
 - A shape is not an explanation. A daily run of ten-cent payments can be a payout, a faucet or a paid test; one cent
   to 341 addresses can be a check that an address answers. I have asked nobody.
 
