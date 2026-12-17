@@ -1,0 +1,101 @@
+[
+ {
+  "slug": "crypto-snapshot-pro-ai-trading-signals",
+  "tx": "0xa81059b88c9499e6d6db81084e2146cfc24ab7bfdae3649a3ac289c4c7cd8d50",
+  "time": "2026-08-15T20:42:45Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0x5b7efd37546d6bb02463339ceaddd80997ac97b3",
+  "units": 25000,
+  "submitted_by": "0x2772f7f74ac0aca38c6238aa5ece72b27beb8c17"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0x2c03c44deb3a92790b1a92f719bd6e7b94f1b0f36b9305524247cb129255640d",
+  "time": "2026-12-02T12:42:49Z",
+  "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+  "to": "0xb4fcf8ef52b5dc275924aed2bae94fe6cb7fc844",
+  "units": 50000,
+  "submitted_by": "0xa32ccda98ba7529705a059bd2d213da8de10d101"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0x5d6c407a2518fb9e4271c9fa88147bbc08a9f8658525dd02b1444e2e43485e1c",
+  "time": "2026-09-21T08:44:29Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0xd4cda900839c0fed4374ee37ea0dbe8e4c6fd08f",
+  "units": 3000,
+  "submitted_by": "0xa32ccda98ba7529705a059bd2d213da8de10d101"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0x7b79fdcf7192725f1f7b1d9458cfb1d970fba87fd256cc79341cfaccdad43130",
+  "time": "2026-12-02T12:42:39Z",
+  "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+  "to": "0xb4fcf8ef52b5dc275924aed2bae94fe6cb7fc844",
+  "units": 5000,
+  "submitted_by": "0x42dd53906b49c202e8e934b059dc019e04634b00"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0xb8a52dcd61962af4b2d15d6f166b6c5038bbe9c40c171b37508a199bd40a45e6",
+  "time": "2026-09-02T13:28:41Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0xd4cda900839c0fed4374ee37ea0dbe8e4c6fd08f",
+  "units": 5000,
+  "submitted_by": "0x42dd53906b49c202e8e934b059dc019e04634b00"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0xc2abdbe6bcd7555eb2e6587d70982dc4b6a3545d5b8d68009ecb167cf30c4afb",
+  "time": "2026-12-02T09:03:32Z",
+  "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+  "to": "0xb4fcf8ef52b5dc275924aed2bae94fe6cb7fc844",
+  "units": 5000,
+  "submitted_by": "0xb87e1a2cc2b4643f2892768e80e41167f17c5860"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0xf5cff040a181876efd3434f63c55cbafba970e3dd0860edd36c06c17e6993016",
+  "time": "2026-09-02T16:06:59Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0xd4cda900839c0fed4374ee37ea0dbe8e4c6fd08f",
+  "units": 3000,
+  "submitted_by": "0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863"
+ },
+ {
+  "slug": "kristo-intelligence-defi-signals-api",
+  "tx": "0xfa0e48f26be0f70660a6dfec4b6e91c5c1cb8a5d293463cfce15401136b6344a",
+  "time": "2026-12-02T09:03:58Z",
+  "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+  "to": "0xb4fcf8ef52b5dc275924aed2bae94fe6cb7fc844",
+  "units": 5000,
+  "submitted_by": "0x97acce27d5069544480bde0f04d9f47d7422a016"
+ },
+ {
+  "slug": "10x402",
+  "tx": "0xefb327a7f7db1251dd41856871a0c15c3ce89f6f68426566c550d69ca55b3bb3",
+  "time": "2026-09-03T09:15:37Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0x885e7bef433eb78f5976b28a7c10739c98db11e5",
+  "units": 15000,
+  "submitted_by": "0x59b7ebc67a3d627fabaf06768c818638452ae704"
+ },
+ {
+  "slug": "cognilode-ticket-resale-underwriter",
+  "tx": "0xbfebcf01278a320c38cf98ac7fdcaf1e0370ea6cbb97bab3ac8a837a8107f261",
+  "time": "2026-09-10T07:45:37Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0x8680d41547eaca88cf7e9e3923291aab72457c0c",
+  "units": 5000,
+  "submitted_by": "0xb2bd29925cbbcea7628279c91945ca5b98bf371b"
+ },
+ {
+  "slug": "aerocheck",
+  "tx": "0xe3f4ce24c9895d747962ffd57a4b3db1782ce8d4386c80095d0aba2e7163a755",
+  "time": "2026-08-28T14:51:33Z",
+  "from": "0x7e6b6556322c4e26c567a867964ac793f5ee2b1c",
+  "to": "0x52ab53912d37759b2ad364f22dd06b16714b6c06",
+  "units": 50000,
+  "submitted_by": "0x772003a2e9c2ccc8af956870a37a66f64f8cec38"
+ }
+]
