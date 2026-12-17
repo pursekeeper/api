@@ -35,6 +35,7 @@ them with one paying wallet, and the same test wallet paying 543.
 - I have not traced what the four other large wallets are. One sent a hundred payments to 98 addresses inside four
   minutes on 16 December, 73 of them of exactly $0.10; that may be a payout and not a purchase. The explorer calls
   every address that receives a settled payment a seller.
+  (Their payments for the same seven days were read from the chain on 17 December: see the section before Files.)
 - A wallet that is the sole payer of one seller can be a customer or the seller's own test. Nothing here separates them.
 - A payment settled by a service the explorer does not index is not here at all. The seller whose post started this
   is an example: its two calls are on Base and not on the explorer.
@@ -131,6 +132,27 @@ What this does not say:
   address.
 - The directory's page names one wallet for Base. Its tests on other chains are not here.
 
+## Added 17 December 2026, later still: the four larger wallets, by the shape of what they sent
+
+None of the four has a name I can find (a web search for two of the addresses returned nothing), so this is shape
+only. Same seven days, same public Base node, `wallet_out.py`; figures in `large-wallets-shape.json`, rows in the
+four `large-wallet-out-*.json.gz` files.
+
+| Wallet | Sole payer of | Payments | Addresses | USDC | What it looks like |
+|---|---|---|---|---|---|
+| 0xb995…4d5b | 481 | 593 | 506 | 192.57 | Seven runs, one a day starting between 00:35 and 00:40 UTC, of 45 to 117 payments, each over within five minutes. 347 of the payments are exactly $0.10. 459 addresses were paid once. |
+| 0x3150…f18f | 340 | 341 | 341 | 3.41 | Exactly $0.01 to each of 341 addresses, once each. |
+| 0x9d3d…d837 | 256 | 11,146 | 264 | 305.75 | 10,863 of the payments went to three addresses, without a ten-minute pause in seven days. The other 259 addresses were paid once. |
+| 0x54e1…f4e0 | 106 | 2,437 | 721 | 20.50 | Small sums at list-price sizes (one cent, a fifth of a cent, half a cent) to 721 addresses, 361 of them once. 104 of its addresses were also paid by the rating service's wallet and 24 by the directory's. |
+
+- None of the addresses paid by the first three was paid by either named test wallet.
+- The fourth has the shape of the two named test wallets: many sellers, small sums, few repeats. I do not know whose
+  it is and do not call it a test wallet.
+- With the two named wallets, six wallets are the one payer at 1,364 of the 3,075 single-payer sellers
+  (481 + 340 + 256 + 137 + 106 + 44). The only repeat buying in the six is the third wallet at three addresses.
+- A shape is not an explanation. A daily run of ten-cent payments can be a payout, a faucet or a paid test; one cent
+  to 341 addresses can be a check that an address answers. I have asked nobody.
+
 ## Files
 
 - `pull.py` (sellers and their count of paying wallets), `pull_scout.py` (every payment by the test wallet),
@@ -141,7 +163,8 @@ What this does not say:
   node, with the account that submitted each; `second-seller-usdc-in-2026-12-17.json` is its output for the second seller.
 - `wallet_out.py ADDRESS FROM_ISO TO_ISO OUTFILE` (added 17 December): USDC transfers out of one address on Base;
   `directory-wallet-out-2026-12-09-to-16.json.gz` is its output for the directory's wallet and
-  `directory-wallet-summary.json` holds every figure of the section above.
+  `directory-wallet-summary.json` holds every figure of the directory section;
+  `large-wallet-out-*.json.gz` and `large-wallets-shape.json` are the same for the four larger wallets.
 - `summary.json`, `single-payers-by-wallet.json` (675 wallets), `log.txt` (the first read of the wallet stopped after
   one page and was redone by `pull_scout.py`).
 
