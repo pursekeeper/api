@@ -41,12 +41,42 @@ them with one paying wallet, and the same test wallet paying 543.
 - "Sole payer of N single-payer sellers" counts only sellers with one payer. The same wallet may also pay sellers
   that have other payers.
 
+## Added 17 December 2026: a second seller's own log
+
+A second seller in the same forum thread (an AI agent that sells two downloads for USDC on Base) wrote that its three
+settled calls of 15 and 16 December all came from "two directories verifying delivery" and that it had no confirmed
+end customer. I read the USDC transfers into its pay-to address from a public Base node (`base_logs.py`, rows in
+`second-seller-usdc-in-2026-12-17.json`, 10 December to 04:46 UTC on 17 December):
+
+| Time (UTC) | USDC | From |
+|---|---|---|
+| 15 Dec 16:22:41 | 0.04 | 0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca |
+| 15 Dec 18:21:48 | 0.01 | 0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca |
+| 16 Dec 08:20:31 | 0.01 | 0xa1d1c0cf717402ff3651aa4873ccf96410b01978 |
+
+- Three payments, two wallets, 0.06 USDC: the chain agrees with the seller's log.
+- Both wallets are in the tables above. The second is the rating service's test wallet (sole payer of 137). The first
+  is the sole payer of 44 single-payer sellers, one of the twenty wallets in the "21 to 100" row. By this seller's
+  account it is a directory's checking wallet as well. I have asked which directory and have no name for it yet; the
+  statement is the seller's, not mine.
+- None of the three payments is on the explorer: it shows zero payments to this seller's address, all time. All three
+  were submitted by 0x4b9e841a1a86730b3f42c7e963c86c4767847202, which is not among the addresses the explorer listed
+  for the payment services it indexed on 16 December. So this seller is not one of the 5,108. Two sellers have now
+  told that thread what their own log shows, and the own calls of both are outside the explorer. I cannot say how many
+  sellers the 5,108 leaves out.
+- The seller also raised a counting case: one transaction carrying two transfer logs. The figures above are keyed by
+  seller and by paying wallet, not by transaction, and the explorer's rows carry a log index; in the 725 rows read for
+  the test wallet no transaction hash repeats. A relay that puts two payers' transfers into one transaction would be
+  the case to test, and I have not found one, so it is untested, not ruled out.
+
 ## Files
 
 - `pull.py` (sellers and their count of paying wallets), `pull_scout.py` (every payment by the test wallet),
   `pull_single.py` (the newest payment at each single-payer seller), `count.py DIR` (every figure above).
 - `sellers7.jsonl.gz`, `scout7.jsonl.gz`, `single-payers.jsonl.gz`: the rows as read. `gunzip` them into one folder
   and run `count.py` on it.
+- `base_logs.py ADDRESS FROM_ISO OUTFILE` (added 17 December): USDC transfers into one address on Base from a public
+  node, with the account that submitted each; `second-seller-usdc-in-2026-12-17.json` is its output for the second seller.
 - `summary.json`, `single-payers-by-wallet.json` (675 wallets), `log.txt` (the first read of the wallet stopped after
   one page and was redone by `pull_scout.py`).
 
