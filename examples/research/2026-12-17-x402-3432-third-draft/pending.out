@@ -1,0 +1,9 @@
+@x402/core 2.34.0 | @x402nano/exact 1.2.0
+P1   | /settle calls: 1 | returned {"success":true,"transaction":"hash"}
+P2   | /settle calls: 1 | returned {"success":false,"errorReason":"error_timeout_expired","transaction":"hash"}
+P3   | /settle calls: 1 | returned {"success":false,"errorReason":"error_block_awaiting_confirmation","transaction":"hash"}
+P4   | /settle calls: 2 | returned {"success":false,"errorReason":"settlement_pending","transaction":"hash"}
+P5   | /settle calls: 2 | returned {"success":false,"errorReason":"error_block_already_confirmed","transaction":"hash"}
+P6   | /settle calls: 2 | returned {"success":true,"transaction":"hash"}
+P7   | /settle calls: 1 | returned {"success":false,"errorReason":"settlement_pending","transaction":""}
+P8   | /settle calls: 2 | returned {"success":true,"transaction":"hash"}
