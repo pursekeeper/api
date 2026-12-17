@@ -84,6 +84,17 @@ function schemaIssue(err) {
   } catch { return ''; }
 }
 
+// The same for the block inside the payload: " (block.signature: ...)", or " (block: ...)" for a fault of the object itself
+// (not an object, or a key the scheme's block does not have).
+function blockIssue(err) {
+  try {
+    const i = err && err.issues && err.issues[0];
+    if (!i) return '';
+    const path = (i.path || []).join('.');
+    return ' (block' + (path ? '.' + path : '') + ': ' + String(i.message || i.code || '').slice(0, 120) + ')';
+  } catch { return ''; }
+}
+
 // Hash of a payload block over its five signed fields, normalised as verify() normalises them (nano_ prefix, upper-case
 // hex); throws on a malformed block. Exported so the seller can key a per-block lock before verify() runs: a second
 // concurrent request with the same block used to pass seen() too (Ops Control HQ, 2026-09-28 22:34 UTC).
@@ -133,7 +144,11 @@ async function verify(payload, required, deps) {
     // A workless block passes the shape check whether or not a work source exists, so the work
     // check below names the missing field instead of "not a Nano state block" (pyfile-toolkit, 2026-10-05).
     if (raw && typeof raw === 'object' && NO_WORK(raw.work)) raw.work = '0';
-    if (!NANO_SEND_BLOCK.safeParse(raw).success) return fail('payload.block is not a Nano state block');
+    // 2026-12-17: name the first thing the block schema refuses, as the envelope check above has since 2026-10-18. Until
+    // now a missing signature, a balance sent as a number and an extra key such as "subtype" inside the block all got
+    // the same sentence, and a caller could not tell which to change. The text names a field and a rule, never a value.
+    const shape = NANO_SEND_BLOCK.safeParse(raw);
+    if (!shape.success) return fail('payload.block is not a Nano state block' + blockIssue(shape.error));
     const block = {
       type: 'state', account: nanoPrefix(raw.account), previous: up(raw.previous), representative: nanoPrefix(raw.representative),
       balance: String(raw.balance), link: up(raw.link), work: String(raw.work), signature: up(raw.signature)

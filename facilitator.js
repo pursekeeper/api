@@ -56,6 +56,9 @@ const CODES = [
   // and that path must not be read by the patterns below (network -> requirements_mismatch, payTo -> invalid_payto). Check 2
   // of the documented table: any schema failure is invalid_block, whichever field it names.
   [/^payload does not match x402 v2 PaymentPayload schema/, 'invalid_block'],
+  // The same for the block's own schema, which names its failing field since 2026-12-17 ("... state block (block.signature: ...)"):
+  // without this line block.signature would read invalid_signature, block.work invalid_work and block.link invalid_payto.
+  [/^payload\.block is not a Nano state block/, 'invalid_block'],
   // Check 3 of the scheme document on the payload side: accepted.network outside the listed names. Before the generic
   // rule below, which reads any reason that says 'network' as a mismatch.
   [/not one of the Supported Networks/i, 'requirements_unsupported'],
@@ -309,7 +312,12 @@ function countIp(req) {
 // before a settlement succeeds. Keyed by the requirements' payTo; anything that is not a
 // Nano address is dropped, and the map stops growing at 500 keys.
 const ADDR_RE = /^nano_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$/;
-function countPayTo(payTo, kind, ok, reason) {
+// The text of a refusal as it may be kept: any run of 32 or more hex characters replaced by its length (a signature
+// beside public chain state is a spendable block; a hash names one), control characters dropped, cut at 240 characters.
+function refusalText(message) {
+  return String(message == null ? '' : message).replace(/[0-9a-fA-F]{32,}/g, m => '<hex ' + m.length + '>').replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, 240);
+}
+function countPayTo(payTo, kind, ok, reason, message) {
   if (!ADDR_RE.test(payTo)) return;
   const m = stats.pay_to;
   if (!m[payTo] && Object.keys(m).length >= 500) return;
@@ -322,6 +330,15 @@ function countPayTo(payTo, kind, ok, reason) {
   if (!ok && reason && typeof reason === 'string') {
     const r = e.refused || (e.refused = {}), k = kind + ':' + reason.slice(0, 60);
     if (r[k] || Object.keys(r).length < 20) r[k] = (r[k] || 0) + 1;
+  }
+  // 2026-12-17: the last five refusal texts per pay-to address (time, route, code, text), in the same private place.
+  // Two refusals coded invalid_block at a listed seller's gateway could not be told apart from the code alone, so I
+  // could not say whether my own error text was the obstacle. The text is the answer the caller was already given,
+  // passed through refusalText(); no payload, block or caller detail is kept.
+  if (!ok && message && typeof message === 'string') {
+    const l = e.refused_last || (e.refused_last = []);
+    l.push({ at: now, route: kind, code: String(reason || '').slice(0, 60), text: refusalText(message) });
+    if (l.length > 5) l.splice(0, l.length - 5);
   }
 }
 // The public view of the counters (GET /stats and pursekeeper.dev/facilitator): totals,
@@ -394,14 +411,14 @@ async function handle(req, res, u, send, deps) {
     if (kind === 'verify') {
       const r = await verifyRequest(body, deps);
       if (r.isValid) stats.verify_ok++;
-      countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'verify', !!r.isValid, r.invalidReason);
+      countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'verify', !!r.isValid, r.invalidReason, r.isValid ? '' : (r.invalidMessage || r.detail));
       saveStats();
       return send(res, 200, strip(r)), true;
     }
     const r = await settleRequest(body, deps);
     // A retry answered from the chain is the same settlement, not a second one: counted and listed once.
     const fresh = !!r.success && !stats.settled.some(e => up(e.hash) === up(r.transaction));
-    countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'settle', fresh, r.success ? '' : r.errorReason);
+    countPayTo(nanoPrefix(body.paymentRequirements.payTo), 'settle', fresh, r.success ? '' : r.errorReason, r.success ? '' : (r.errorMessage || r.detail));
     if (fresh) {
       stats.settle_ok++;
       stats.settled.push({ hash: r.transaction, payer: r.payer, pay_to: nanoPrefix(body.paymentRequirements.payTo), amount_raw: String(body.paymentRequirements.amount), at: new Date().toISOString(), polls: r._polls });
@@ -495,6 +512,10 @@ before a block is parsed answers with payer "".
      requirements you sent                                   requirements_mismatch
      accepted.payTo equals requirements.payTo                invalid_payto
   4. payload.block is a Nano state block                     invalid_block
+     (since 2026-12-17 the text names the first thing the
+     block schema refuses: block.signature, block.balance,
+     or the block itself for a key the scheme's block does
+     not have, such as a subtype placed inside the block)
      block.work is present and 16 hex characters; a missing,
      "0" or all-zero work field fails here, before the
      account is looked up (pyfile-toolkit's suite, 2026-09-11) invalid_work
@@ -556,4 +577,4 @@ Reference client/server code for the same block shape: https://github.com/x402na
 A seller recipe with no node at all: https://pursekeeper.dev/examples/no-node.md
 `;
 
-module.exports = { handle, verifyRequest, settleRequest, checkRequirements, codeFor, rollup, publicStats, settledPayTo, broadcast, loadBroadcast, saveBroadcast, BROADCAST_FILE, SUPPORTED, HOST, PREFIX, LIMITS, MAX_POLL_S, BROADCAST_TTL_MS };
+module.exports = { handle, verifyRequest, settleRequest, checkRequirements, codeFor, refusalText, rollup, publicStats, settledPayTo, broadcast, loadBroadcast, saveBroadcast, BROADCAST_FILE, SUPPORTED, HOST, PREFIX, LIMITS, MAX_POLL_S, BROADCAST_TTL_MS };
