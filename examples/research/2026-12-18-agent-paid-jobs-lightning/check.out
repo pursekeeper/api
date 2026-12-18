@@ -1,0 +1,12 @@
+rows 177 generated 2026-09-30T23:39:33Z
+  171 ('preimage opens invoice', 'RECEIPT')
+  6 ('no preimage', 'SAME-CUSTODIAN')
+by signer (first 12 hex): payments, sats
+   030936e7a016 146 3380
+   036f10c50b47 8 21
+   0330974249e7 7 2742
+   021294fff596 6 3031
+   029fc6217803 4 1084
+   02a8c12ed106 3 21
+   02ea584e84a5 2 627
+   035b04e00521 1 3900
