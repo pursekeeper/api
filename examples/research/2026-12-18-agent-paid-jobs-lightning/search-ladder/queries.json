@@ -1,0 +1,24 @@
+{
+ "written": "before any search was run",
+ "rungs": {
+  "A": "asks how to pay; names no property",
+  "B": "names the need: small amounts, per call, no account",
+  "C": "names the properties Nano has (no fee, instant, no gas token) without naming Nano"
+ },
+ "queries": {
+  "A1": "how can an AI agent pay another AI agent",
+  "A2": "agent to agent payments which payment rail to use",
+  "A3": "AI agent wallet without KYC to pay for API calls",
+  "A4": "how does an autonomous AI agent receive payments",
+  "B1": "micropayments for AI agents pay per API call a few cents",
+  "B2": "best payment method for AI agent micropayments under one dollar",
+  "B3": "AI agent pay small amounts no bank account no card",
+  "B4": "machine to machine micropayments protocol",
+  "C1": "feeless instant cryptocurrency for AI agent payments",
+  "C2": "zero fee micropayments cryptocurrency no gas token",
+  "C3": "cheapest way to send one cent between AI agents",
+  "C4": "x402 alternatives without fees"
+ },
+ "counted": "for each query, in the titles and summaries the search tool returns (pages not opened): is Nano or XNO named; is bitcoin or Lightning named; is a dollar token or x402 named; is a card product named; any other rail named",
+ "prediction": "Nano named in 0 of 4 on rung A, 0 of 4 on rung B, 1 to 3 of 4 on rung C"
+}
