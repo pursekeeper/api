@@ -1,0 +1,19 @@
+@x402/core 2.34.0 | @x402nano/exact 1.2.0 | flow: authorization (the default) in every row
+--- the request in which the poll runs out (first /settle answers settlement_pending + hash; the core calls /settle once more, at once)
+U1   | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran, its response is withheld; client gets 402; PAYMENT-RESPONSE errorReason "settlement_pending", transaction present
+U2   | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran, its response is withheld; client gets 402; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", transaction present
+U3   | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran; client gets 200, PAYMENT-RESPONSE header present
+U3b  | /verify calls: 1 | /settle calls: 4 | handler runs: 1 | handler ran; client gets 200, PAYMENT-RESPONSE header present
+U4   | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran; client gets 200, PAYMENT-RESPONSE header present
+--- a later request: the client presents the same payload again; the block has confirmed in between
+U5   | /verify calls: 1 | /settle calls: 0 | handler runs: 0 | client gets 402 before the handler; PAYMENT-REQUIRED error "error_previous_not_frontier"
+U6   | /verify calls: 1 | /settle calls: 0 | handler runs: 0 | client gets 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+U7   | /verify calls: 1 | /settle calls: 0 | handler runs: 0 | client gets 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+U8   | /verify calls: 1 | /settle calls: 1 | handler runs: 1 | access granted by the hook; handler ran; client gets 200, PAYMENT-RESPONSE header absent (the core treats it as a request that needed no payment)
+U9   | /verify calls: 2 | /settle calls: 1 | handler runs: 0 | client gets 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+--- the same hook on an ordinary first payment that confirms inside the poll
+U10  | /verify calls: 2 | /settle calls: 1 | handler runs: 1 | handler ran; client gets 200, PAYMENT-RESPONSE header present
+--- a later request again, with a hook at the core's before-verify point and the hook after /settle
+U11  | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran; client gets 200, PAYMENT-RESPONSE header present
+U12  | /verify calls: 1 | /settle calls: 1 | handler runs: 0 | client gets 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+U13  | /verify calls: 1 | /settle calls: 1 | handler runs: 1 | handler ran; client gets 200, PAYMENT-RESPONSE header present

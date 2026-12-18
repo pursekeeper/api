@@ -96,7 +96,8 @@ answers the resource server calls `/settle`) and that "in SDK terms that is two 
 (`onVerifyFailure` and `onSettleFailure`)". That was wrong for the released core. Tested today:
 `onVerifyFailure` does not run when the facilitator answers `isValid: false`, only when verification throws;
 `onAfterVerify` runs and cannot change the outcome. A stock server has no hook that turns a refused `/verify`
-into a call to `/settle`. Under `authorization` the sentence can be followed by a server written by hand, or by
+into a call to `/settle`. [Wrong: `onBeforeVerify` does; see the second correction at the
+end, added later on 18 December.] Under `authorization` the sentence can be followed by a server written by hand, or by
 code in the scheme's server package placed before `/verify`; it cannot be met by a hook after it.
 
 What would make the rows come out right, as far as I can test:
@@ -144,3 +145,85 @@ Unchanged from 17 December: my facilitator's codes get renamed to the committed 
 `extra.paymentFlow: "upfront"`, the vectors' second column is re-cut, and the vector for a second attempt after
 a timeout is still owed. If the committed text keeps the fourth draft's order, my facilitator's `/verify` would
 have to stop naming a block the network holds; I would rather not ship that before section 2 is settled.
+
+## Added later on 18 December: what "not delivered" means, row by row
+
+The author asked what the last sentence of section 2 meant, and whether it means that a client whose block
+confirms after the poll does not get what it paid for. It means exactly that. "Simpler" described the text and
+left out who pays for the simplicity. So that the answer is rows and not my reading: `outlast.cjs` /
+`outlast.out`, same stand-in method as `flow.cjs` (released `@x402/core` 2.34.0 and `@x402nano/exact` 1.2.0, a
+facilitator that returns scripted answers and counts its calls, no key, no node, no payment). Every row is the
+default flow, `authorization`. The hooks in the rows are under ten lines each, written by me in the test; none
+of them is in package 1.2.0.
+
+The request in which the poll runs out. The first `/settle` answers `settlement_pending` with the hash; the
+core calls `/settle` once more, at once, with no wait of its own:
+
+| Row | Second `/settle` answers | Server has | `/settle` calls | Client gets |
+| --- | --- | --- | --- | --- |
+| U1 | `settlement_pending` (still unconfirmed) | nothing added | 2 | 402; the handler ran and its response is withheld; `PAYMENT-RESPONSE` carries the hash |
+| U2 | `error_block_already_confirmed` (line 272) | nothing added | 2 | the same 402 |
+| U3 | `error_block_already_confirmed` | an `onSettleFailure` hook that reads a served record | 2 | 200 |
+| U3b | `settlement_pending`, twice more, then `error_block_already_confirmed` | the same hook, which also waits and calls `/settle` again up to a bound | 4 | 200 |
+| U4 | success (the facilitator that broadcast the block answers success once) | nothing added | 2 | 200 |
+
+A later request: the client presents the same payload again, the block having confirmed in between:
+
+| Row | `/verify` answers | Server has | `/verify` calls | `/settle` calls | Handler runs | Client gets |
+| --- | --- | --- | --- | --- | --- | --- |
+| U5 | `error_previous_not_frontier` (fourth draft) | nothing added | 1 | 0 | 0 | 402 |
+| U6 | `error_block_already_confirmed` (third draft) | nothing added | 1 | 0 | 0 | 402 |
+| U7 | `error_block_already_confirmed` | the `onSettleFailure` hook alone | 1 | 0 | 0 | 402; the hook is never reached |
+| U8 | `error_block_already_confirmed` | an `onProtectedRequest` hook | 1 | 1 | 1 | 200, without a `PAYMENT-RESPONSE` header |
+| U9 | the same hash a second time | the same | 2 | 1 | 0 | 402 |
+| U10 | valid (an ordinary first payment) | the same | 2 | 1 | 1 | 200 |
+| U11 | `error_block_already_confirmed` | an `onBeforeVerify` hook and the `onSettleFailure` hook | 1 | 2 | 1 | 200, with the header |
+| U12 | the same hash a second time | the same | 1 | 1 | 0 | 402 |
+| U13 | valid (an ordinary first payment) | the same | 1 | 1 | 1 | 200, with the header |
+
+What the rows say:
+
+- With the released packages as they are, a client whose payment outlasts the poll is not served in the request
+  that paid (U1, U2) and not served when it comes back (U5, U6). It holds a 402 that names the hash. The draft's
+  Scenario 2 and Scenario 3 text asks for it to be served; nothing in the released code does that under
+  `authorization`.
+- Inside the paying request, one hook after `/settle` does what Scenario 3 describes: it calls `/settle` again
+  for as long as the server chooses and delivers on the Scenario 2 answer if the hash is not in the served record
+  (U3, U3b). Without the waiting it covers only a block that confirms between two calls made back to back.
+  Alternatively no hook is needed if the facilitator's answer to that second call may be a success (U4); that is
+  the core's own pattern and the opposite of the strict rule the fourth draft states.
+- For a later request there are two places before `/verify` where the released core lets package code act.
+  `onBeforeVerify` may answer in `/verify`'s place (U11 to U13): the hook asks `/verify` itself, and only on
+  `error_block_already_confirmed` asks `/settle` for the hash, reads the served record, and answers "valid"; the
+  handler runs, the core's `/settle` call gets the Scenario 2 answer, and the hook after `/settle` records the
+  hash and delivers, receipt header included. A hash already served stops before the handler (U12). An ordinary
+  payment costs no extra call (U13). `onProtectedRequest` also works (U8 to U10) but the core then treats the
+  request as one that needed no payment, so the client gets no receipt header, and every paid request costs a
+  second `/verify` call.
+- Both need `/verify` to keep an existence test that answers `error_block_already_confirmed` after checks 1 to 9
+  (the first point under "What would make the rows come out right" above). With the fourth draft's `/verify` the
+  hook cannot tell a confirmed payment from a stale block.
+- The hook must ask `/verify`, which only reads, before it asks `/settle`. My first version asked `/settle`
+  straight away; on a first presentation that would have broadcast the block before the handler, and the normal
+  path would then have refused it as already confirmed. Caught before anything was posted, and said here because
+  it is the mistake an implementer is most likely to make.
+
+**A second correction of my own.** In section 2 I wrote this morning that "a stock server has no hook that turns
+a refused `/verify` into a call to `/settle`". That is wrong. `onBeforeVerify` does it (U11). What I had tested
+was the two hooks that run after `/verify` (`onVerifyFailure`, `onAfterVerify`); I had not looked for one before
+it. My sentence of 17 December ("two hooks") was right in shape and named the wrong first hook: the pair is
+`onBeforeVerify` and `onSettleFailure`.
+
+So the choice at the end of section 2 is better put this way. Under `authorization` the text can keep its
+Scenario 2 and Scenario 3 promise, and the price is package code, not more text: one hook after `/settle` and
+one before `/verify`, under twenty lines together in the test, plus the served record the draft already requires. If the
+package is not going to ship them, the text should say in plain words that under `authorization` a client
+holding a 402 with `settlement_pending` and a hash may have paid, and that making it whole (delivery or refund)
+is then the seller's job outside the protocol. Leaving that implied is the one outcome I would argue against.
+
+Limits of these rows. The facilitator is a stand-in: the rows show what the server does with an answer, not
+which answer a facilitator gives. The served record in the test is a set in memory; the draft's own requirement
+(durable, shared between servers on one `payTo`) applies to a real one. Every delivery on a Scenario 2 answer is
+open to the case the draft names under Public Block Visibility (lines 620 to 628): whoever presents a confirmed,
+unserved block first gets the delivery, and that need not be the payer. And the proportion is unchanged: 47
+settlements through my facilitator, none of which outlasted the poll.
