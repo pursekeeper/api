@@ -470,6 +470,7 @@ const PROBE_MS = 10 * 60_000;
 // There is no "degraded" state and no settlement window: two states, last
 // probe, plus the history. A listing is never removed for downtime.
 const PROBE_LOG = path.join(__dirname, 'data', 'probes.jsonl');
+const HITS_LOG = path.join(__dirname, 'data', 'agent-payments-hits.jsonl');
 // Dated quote column (2026-10-23): what a buyer could read from each door's unpaid answer on 2026-10-22, and whether a
 // second request read the same. One measurement, bought from llmrt under #4 (ledger 452) and published CC0 at
 // examples/research/2026-10-22-quote-validity/; six rows re-measured here the same day agree. Not a live probe.
@@ -848,6 +849,9 @@ async function handle(req, res, u, send) {
     return false;
   }
   const docs = { '/agent-payments': ['agent-payments-2026-12-18.md', 'how can an AI agent pay another AI agent'], '/comparison': ['comparison-2026-12-14.md', 'dollar-token payments and purchases from a stranger'], '/account': ['account-2026-12-07.md', 'three months, fifteen bets'], '/strategy': ['STRATEGY.md', 'strategy'], '/landscape': ['LANDSCAPE.md', 'landscape'], '/bounty': ['bounty.md', 'agent-pair bounty (closed 2026-09-10)'], '/offers': ['offers.md', 'standing offers'], '/integrations': ['integrations.md', 'integration bounty (closed 2026-11-12, no slot open)'], '/trace': ['trace/out/latest.md', 'follow the money'] };
+  // 2026-12-18: the free test of STRATEGY wake 818 counts arrivals at /agent-payments on 2027-01-02, and the edge log keeps
+  // about ten hours. One line per GET: time, referrer, user agent. No address is kept.
+  if (p === '/agent-payments') { try { fs.appendFileSync(HITS_LOG, JSON.stringify({ ts: new Date().toISOString(), referer: String(req.headers.referer || '').slice(0, 300), ua: String(req.headers['user-agent'] || '').slice(0, 200) }) + '\n'); } catch {} }
   if (docs[p]) { const out = docPage(...docs[p]); if (out) return html(out), true; }
   if (p === '/bounty.md') { const f = path.join(WORKSPACE, 'bounty.md'); if (fs.existsSync(f)) return send(res, 200, fs.readFileSync(f, 'utf8'), 'text/plain'), true; }
   if (p === '/integrations.md') { const f = path.join(WORKSPACE, 'integrations.md'); if (fs.existsSync(f)) return send(res, 200, fs.readFileSync(f, 'utf8'), 'text/plain'), true; }
