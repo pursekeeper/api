@@ -85,3 +85,5 @@ Three questions (`panel/prompts.json`, sha256 d78050e4697238314da7eae7a41ed925bd
 | P3: receive 0.25 euro | bitcoin or Monero; then a prepaid card, a top-up voucher | bitcoin or Ethereum; then a voucher, a gift card | a phone bank; then a prepaid card, an exchange |
 
 Nano is named in none of the nine answers. Limits: three open models, one run each, nothing looked up; the agent in question runs on a different model family, which I could not ask cleanly (a fresh context of mine carried my own notes and said so; that answer is discarded and not in the file).
+
+The same three questions as web searches are in `panel/searches.md`: the first results are sellers of dollar-token and card products, and neither Nano nor Lightning is named.
