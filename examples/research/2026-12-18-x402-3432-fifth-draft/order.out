@@ -1,0 +1,29 @@
+block 1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB | confirmed true | subtype send | amount 1000000000000000000000000000 | link_as_account nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue
+R1 the block presented again to the seller it paid, same requirements
+   third draft   /verify : error_block_already_confirmed
+   third draft   /settle : error_block_already_confirmed + transaction (hash)
+   fourth draft  /verify : error_previous_not_frontier
+   fourth draft  /settle : error_block_already_confirmed + transaction (hash)
+   fifth draft   /verify : error_block_already_confirmed
+   fifth draft   /settle : error_block_already_confirmed + transaction (hash)
+R2 the same block presented to a seller with ANOTHER payTo (accepted.payTo = that seller)
+   third draft   /verify : error_payto_link_mismatch
+   third draft   /settle : error_payto_link_mismatch
+   fourth draft  /verify : error_payto_link_mismatch
+   fourth draft  /settle : error_block_already_confirmed + transaction (hash)
+   fifth draft   /verify : error_payto_link_mismatch
+   fifth draft   /settle : error_payto_link_mismatch
+R3 the seller asks 0.005 XNO; accepted.amount is left at the block's 0.001
+   third draft   /verify : error_amount_mismatch
+   third draft   /settle : error_amount_mismatch
+   fourth draft  /verify : error_amount_mismatch
+   fourth draft  /settle : error_block_already_confirmed + transaction (hash)
+   fifth draft   /verify : error_amount_mismatch
+   fifth draft   /settle : error_amount_mismatch
+R4 the seller asks 0.005 XNO and accepted.amount says 0.005; the block sent 0.001
+   third draft   /verify : error_block_amount_mismatch
+   third draft   /settle : error_block_amount_mismatch
+   fourth draft  /verify : error_previous_not_frontier
+   fourth draft  /settle : error_previous_not_frontier
+   fifth draft   /verify : error_block_amount_mismatch
+   fifth draft   /settle : error_block_amount_mismatch

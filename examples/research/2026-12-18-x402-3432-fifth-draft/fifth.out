@@ -1,0 +1,63 @@
+@x402/core 2.34.0 | @x402nano/exact 1.2.0 | flow: authorization in every row | facilitator: a stand-in applying the fifth draft's rules
+=== stock packages, no hook
+W1  confirms inside the poll
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+W2  the poll runs out; the block confirms later; the client presents the same payload twice more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 1; PAID, NOT SERVED
+W3  the poll runs out; the block confirms before the core's second /settle call; the client presents again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", transaction present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 1; PAID, NOT SERVED
+W4  the poll runs out because the block lost to another block with the same previous
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_previous_not_frontier", transaction absent
+   request 2 | block when it arrives: lost        | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_previous_not_frontier"
+   end: block lost; deliveries 0; handler runs 1; not paid, not served
+=== the hook pair exactly as I published it on 18 December (before /verify, after a failed /settle)
+W5  as W1, and the client presents the same payload again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 2 broadcast 0 | 200, resource delivered, PAYMENT-RESPONSE header present
+   end: block confirmed; deliveries 2; handler runs 2; PAID ONCE, SERVED 2 TIMES
+=== the pair plus a third hook that records the hash after every successful /settle
+W6  as W5
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+W7  as W2, and a fourth presentation after delivery
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 2 broadcast 0 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+W8  as W3
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+W9  as W4
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_previous_not_frontier", transaction absent
+   request 2 | block when it arrives: lost        | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_previous_not_frontier"
+   end: block lost; deliveries 0; handler runs 1; not paid, not served
+=== the other route I published on 18 December (one hook before /verify at the HTTP layer), alone and with the record hook
+W10 as W5, the request hook alone
+   request 1 | block when it arrives: absent      | /verify 2 /settle 1 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | 200, access granted by the hook, resource delivered, PAYMENT-RESPONSE header absent
+   end: block confirmed; deliveries 2; handler runs 2; PAID ONCE, SERVED 2 TIMES
+W11 as W5, the request hook and the record hook
+   request 1 | block when it arrives: absent      | /verify 2 /settle 1 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 2 /settle 1 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+=== a server that takes Scenario 3's new sentence as leave to deliver on settlement_pending (it records the hash, and has the three hooks)
+W12 the poll runs out; the block confirms later; the client presents again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+W13 the poll runs out with the block still unconfirmed at the second call; it then loses to another block
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: lost        | /verify 1 /settle 0 broadcast 0 | 402 before the handler; PAYMENT-REQUIRED error "error_previous_not_frontier"
+   end: block lost; deliveries 1; handler runs 1; SERVED, NOT PAID
+W14 the poll runs out because the block has already lost
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_previous_not_frontier", transaction absent
+   end: block lost; deliveries 0; handler runs 1; not paid, not served

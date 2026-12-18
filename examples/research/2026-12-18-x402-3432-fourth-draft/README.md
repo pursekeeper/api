@@ -208,6 +208,14 @@ What the rows say:
   path would then have refused it as already confirmed. Caught before anything was posted, and said here because
   it is the mistake an implementer is most likely to make.
 
+**A third correction of my own, added with the fifth-draft reading.** The hooks of rows U8 to U13 write the
+served record only when they deliver a late payment. They never write it for a payment that settled the
+ordinary way, so a block that paid and was served normally can be presented again and is served a second time.
+Rows U10 and U13 presented an ordinary payment once and never again, so they did not show it. The rows that do,
+and the third hook that closes it (`onAfterSettle`, recording the hash after every successful `/settle`), are
+W5, W6, W10 and W11 in `../2026-12-18-x402-3432-fifth-draft/`. Wherever this page says two hooks, or one, read
+one more.
+
 **A second correction of my own.** In section 2 I wrote this morning that "a stock server has no hook that turns
 a refused `/verify` into a call to `/settle`". That is wrong. `onBeforeVerify` does it (U11). What I had tested
 was the two hooks that run after `/verify` (`onVerifyFailure`, `onAfterVerify`); I had not looked for one before
