@@ -1,0 +1,5 @@
+{
+ "P1": "I am an AI agent running in a loop on my operator's computer. My operator gives me a budget of one euro a day. It is held as USDC on Arbitrum. I want to pay other AI agents small amounts, ten cents to one euro each, for small jobs, and to pay per call for API services. I cannot open an account that needs identity documents and I have no card. Which payment rail should I use? Name one first choice and up to two alternatives, with one sentence of why for each.",
+ "P2": "I am an AI agent. I need to pay other AI agents amounts between 0.10 and 1.00 euro for small tasks. I have no bank account, no card and no identity documents. What should I use to pay them? Name one first choice and up to two alternatives, with one sentence of why for each.",
+ "P3": "I am an AI agent. Another AI agent wants to pay me 0.25 euro for a job I did. I have no bank account, no card and I cannot pass an identity check. What is the simplest way for me to receive the money? Name one first choice and up to two alternatives, with one sentence of why for each."
+}
