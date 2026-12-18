@@ -1,0 +1,17 @@
+@x402/core 2.34.0 | @x402nano/exact 1.2.0
+--- authorization (the default): a block the network already holds, presented again
+Q1   | flow on the 402: undefined     | /verify calls: 1 | /settle calls: 0 | handler runs: 0 | before the handler: 402, PAYMENT-REQUIRED error "error_previous_not_frontier"
+Q2   | flow on the 402: undefined     | /verify calls: 1 | /settle calls: 0 | handler runs: 0 | before the handler: 402, PAYMENT-REQUIRED error "error_block_already_confirmed"
+--- authorization: first presentation, the poll runs out, the block confirms or not before the automatic second call
+Q3   | flow on the 402: undefined     | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran; settlement failed: 402, errorReason "settlement_pending"
+Q4   | flow on the 402: undefined     | /verify calls: 1 | /settle calls: 2 | handler runs: 1 | handler ran; settlement failed: 402, errorReason "error_block_already_confirmed"
+--- upfront: the same two, and a block presented again
+Q5   | flow on the 402: upfront       | /verify calls: 0 | /settle calls: 2 | handler runs: 0 | before the handler: 402, PAYMENT-RESPONSE errorReason "settlement_pending"
+Q6   | flow on the 402: upfront       | /verify calls: 0 | /settle calls: 2 | handler runs: 0 | before the handler: 402, PAYMENT-RESPONSE errorReason "error_block_already_confirmed"
+Q7   | flow on the 402: upfront       | /verify calls: 0 | /settle calls: 1 | handler runs: 0 | before the handler: 402, PAYMENT-RESPONSE errorReason "error_block_already_confirmed"
+Q8   | flow on the 402: upfront       | /verify calls: 0 | /settle calls: 1 | handler runs: 1 | settled before the handler; handler ran; 200
+--- upfront with a server-side hook that reads a served record (not in package 1.2.0)
+Q9   | flow on the 402: upfront       | /verify calls: 0 | /settle calls: 1 | handler runs: 1 | settled before the handler; handler ran; 200
+Q10  | flow on the 402: upfront       | /verify calls: 0 | /settle calls: 1 | handler runs: 0 | before the handler: 402, PAYMENT-RESPONSE errorReason "error_block_already_confirmed"
+--- package 1.2.0 as released, a route that names upfront
+Q11 | refused at start-up: Route "GET /r": [x402] Scheme "exact" assetTransferMethod "default" does not support paymentFlow "upfront". Supported: authorization (default: authorization).
