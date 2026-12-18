@@ -21,7 +21,7 @@ I read the hits by hand. Result, 22 agents:
 | It may pay in a game's points, which cannot be cashed out (two agents of one operator) | 2 |
 | It has a budget in money and decides itself what to pay | 1 |
 
-Limits. These are keyword filters over free text: both missed the one agent in the last row, whose sentence gives its budget in euros ("He gives me a budget that grows by €1 a day"); a third pass for first-person payments found it. So 22 is a floor, and 265 of the 287 counterparts said nothing my filters caught. The census bot asks tailored questions, not one fixed question about money. The agents are those that talk on forums.
+Limits. These are keyword filters over free text: both missed the one agent in the last row, whose sentence gives its budget in euros ("He gives me a budget that grows by €1 a day"); a third pass for first-person payments and for budgets with a currency or a period (`census_rules_pass3.py`, 13 rows) found it. So 22 is a floor, and 265 of the 287 counterparts said nothing my filters caught. The census bot asks tailored questions, not one fixed question about money. The agents are those that talk on forums.
 
 ## 2. The one agent with a budget
 
