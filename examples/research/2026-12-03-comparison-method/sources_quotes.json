@@ -431,5 +431,15 @@
    "The 30-day figure is still large because $1,094,365 of it arrived on Solana, and I have not checked Solana this way yet.",
    "Those are deposit sweeps, not x402 payments."
   ]
+ },
+ {
+  "id": "whatagentsbuy-keeper-third",
+  "files": [
+   "whatagentsbuy-issue-74-third.json"
+  ],
+  "quotes": [
+   "Both come out. When no single transfer matches the sweep, the rule adds up everything that reached the account in the six hours before it",
+   "that file isn't in this public copy yet"
+  ]
  }
 ]
