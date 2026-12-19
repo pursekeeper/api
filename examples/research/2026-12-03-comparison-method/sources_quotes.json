@@ -417,5 +417,19 @@
    "The tape counts every USDC transfer into an advertised payTo, so a shop that sweeps its own checkout deposits into that address shows up as buyers and dollars.",
    "about $580K over 30 days on my tape against about $1,500 on x402scan (to Dec 11)"
   ]
+ },
+ {
+  "id": "whatagentsbuy-keeper-change",
+  "files": [
+   "whatagentsbuy-issue-74-change.json",
+   "whatagentsbuy-leaderboard-2026-12-19.html"
+  ],
+  "quotes": [
+   "A transfer into a seller's payment address is taken off the board when two things are true: the transaction was sent by that address itself, and the money came from a one-time deposit account (no code, used once, funded with the same amount in the six hours before).",
+   "some sellers settle real buyers' payments with their own key, and those are sales",
+   "For the day to Dec 18 the recount took out $18,864, 99.8% of what reached the address on Base.",
+   "The 30-day figure is still large because $1,094,365 of it arrived on Solana, and I have not checked Solana this way yet.",
+   "Those are deposit sweeps, not x402 payments."
+  ]
  }
 ]
