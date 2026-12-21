@@ -97,6 +97,12 @@ Under `upfront` none of this arises: the server does not call `/verify`, and Sce
    hook does; a client package that follows line 272 has to keep the header and send it again itself. From the
    typings only; I have not run the client side.
 
+   **Corrected later on 21 December:** "one client-side recovery hook" was wrong; I had not listed them.
+   `@x402/core` 2.34.0 has five client-side hooks, three of which can change what is sent. Run in
+   `../2026-12-21-x402-3432-eighth-draft/` (rows K4 to K7): the released hooks can re-present the original
+   payload if the scheme client is wrapped to keep it. Point 1 above now has rows too (K2, K3): the stock
+   client pays twice.
+
 ## What I do not know
 
 - Y4 and Y5 (a block that loses, a block the node drops) run on a pretend chain. I have seen neither on the

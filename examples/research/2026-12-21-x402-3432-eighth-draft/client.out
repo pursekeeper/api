@@ -1,0 +1,24 @@
+--- stock client: x402Client + wrapFetchWithPayment + the package's client scheme, no hook
+K1 block confirms inside the poll; one call
+   calls: 200
+   blocks built: 1 (B1); presented: B1; confirmed sends to payTo: 1; deliveries: 1; handler runs: 1  => paid 1, served 1
+K2 block outlasts the poll; the caller calls again while it is pending, and again after it confirmed
+   calls: 402 settlement_pending | 402 error_frontier_not_confirmed | 200
+   blocks built: 2 (B1,B2,B2); presented: B1,B2,B2; confirmed sends to payTo: 2; deliveries: 1; handler runs: 2  => PAID 2, SERVED 1
+K3 block outlasts the poll; the caller waits until it confirmed, then calls again
+   calls: 402 settlement_pending | 200
+   blocks built: 2 (B1,B2); presented: B1,B2; confirmed sends to payTo: 2; deliveries: 1; handler runs: 2  => PAID 2, SERVED 1
+--- hooks that hand back the stored header on the next 402 (x402HTTPClient.onPaymentRequired)
+K4 onPaymentResponse stores, onPaymentRequired presents it again; calls: first, while pending, after it confirmed
+   calls: 402 settlement_pending | 402 error_frontier_not_confirmed | 200
+   blocks built: 2 (B1,B2); presented: B1,B1,B2,B1; confirmed sends to payTo: 1; deliveries: 1; handler runs: 2  => paid 1, served 1
+K5 the same plus onBeforePaymentCreation aborting while a payment is stored; same three calls, then a NEW purchase
+   calls: 402 settlement_pending | THROWS: Failed to create payment payload: Payment creation aborted: a payment for this resource is | 200 | THROWS: Failed to create payment payload: Payment creation aborted: a payment for this resource is
+   blocks built: 1 (B1); presented: B1,B1,B1,B1; confirmed sends to payTo: 1; deliveries: 1; handler runs: 2  => paid 1, served 1
+--- hooks that retry inside the same call (onPaymentResponse returns recovered after waiting; the scheme client is wrapped to return the kept payload)
+K6 block outlasts the server's poll and confirms 100 ms later; one call, then a NEW purchase
+   calls: 200 | 200
+   blocks built: 2 (B1,B1,B2); presented: B1,B1,B2; confirmed sends to payTo: 2; deliveries: 2; handler runs: 3  => paid 2, served 2
+K7 the same, but the block never confirms inside the hook's own wait (1 s); one call, then the caller calls again after it confirmed
+   calls: 402 settlement_pending | 200 | 200
+   blocks built: 2 (B1,B1,B2); presented: B1,B1,B2; confirmed sends to payTo: 2; deliveries: 2; handler runs: 3  => paid 2, served 2
