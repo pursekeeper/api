@@ -1,0 +1,64 @@
+@x402/core 2.34.0 | @x402nano/exact 1.2.0 | flow: authorization in every row | facilitator: a stand-in applying the seventh draft's rules | retry bound in the hooks: 3 calls
+=== the seventh draft to the letter: Scenario 4 retries (bounded), Scenario 5 goes on to Settlement without a look at the record, Scenario 2 decides
+Y1  the poll runs out; the client presents again; the block confirms while the server is retrying; then two more presentations
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", invalidReason undefined, transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 2 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   end: block confirmed; deliveries 1; handler runs 4; paid and served
+Y2  the poll runs out; the block is still unconfirmed when the retry ends; it confirms later; then two more presentations
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", invalidReason undefined, transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 3 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"; PAYMENT-RESPONSE header absent
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   request 5 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   end: block confirmed; deliveries 1; handler runs 4; paid and served
+Y3  an ordinary payment that confirms inside the poll, presented again three times
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   end: block confirmed; deliveries 1; handler runs 4; paid and served
+Y4  the poll runs out; while the server is retrying the block loses to another block with the same previous; presented once more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", invalidReason undefined, transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 2 /settle 0 broadcast 0 | block after: lost        | 402 before the handler; PAYMENT-REQUIRED error "error_previous_not_frontier"; PAYMENT-RESPONSE header absent
+   request 3 | block when it arrives: lost        | /verify 1 /settle 0 broadcast 0 | block after: lost        | 402 before the handler; PAYMENT-REQUIRED error "error_previous_not_frontier"; PAYMENT-RESPONSE header absent
+   end: block lost; deliveries 0; handler runs 1; not paid, not served
+Y5  the poll runs out; while the server is retrying the node stops having the block; the second broadcast confirms; then two more presentations
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", invalidReason undefined, transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 2 /settle 1 broadcast 1 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   end: block confirmed; deliveries 1; handler runs 4; paid and served
+Y6  the poll runs out; the block confirms before the core's second /settle call; presented again twice
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed", invalidReason undefined, transaction present
+   end: block confirmed; deliveries 1; handler runs 3; paid and served
+=== the same server with one addition: before a Scenario 5 request goes on, the hook looks at the served record (hash computed from the block) and refuses a served hash there
+Y7  as Y3
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+Y8  as Y2
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", invalidReason undefined, transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 3 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"; PAYMENT-RESPONSE header absent
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   request 5 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+Y9  as Y1
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending", invalidReason undefined, transaction present
+   request 2 | block when it arrives: unconfirmed | /verify 2 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+=== stock packages, no hook, for comparison
+Y10 as Y3
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | block after: confirmed   | 200, resource delivered, PAYMENT-RESPONSE header present
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"; PAYMENT-RESPONSE header absent
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
