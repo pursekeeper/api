@@ -1,0 +1,99 @@
+@x402/core 2.34.0 | @x402nano/exact 1.2.0 | flow: authorization in every row | facilitator: a stand-in with a switch for who keeps the record | retry bound in the hooks: 3 calls
+=== 1. the ninth draft as written, released packages, no hook
+Z1  LATE: the poll runs out; presented again while unconfirmed; again once confirmed; then once more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 1; PAID, NOT SERVED
+Z2  QUICK: the poll runs out; the block confirms before the core's own second /settle call; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: confirmed   | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "error_block_already_confirmed"
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 1; PAID, NOT SERVED
+=== 2. the record at the Resource Server: three hooks (before /verify, after a failed /settle, after a good /settle); the facilitator is the ninth draft's
+Z3  LATE: the poll runs out; presented again while unconfirmed; again once confirmed; then once more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 3 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+Z4  QUICK: the poll runs out; the block confirms before the core's own second /settle call; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+Z5  LATE, then the Resource Server loses its record, then presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 3 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered (record lost before this request)
+   end: block confirmed; deliveries 2; handler runs 3; PAID ONCE, SERVED 2 TIMES
+Z6  a confirmed send to payTo of the right amount, copied from the chain and presented twice by someone else
+   request 1 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; SERVED 1 TIME ON A BLOCK THE PRESENTER DID NOT PAY
+=== 3. the record at the Facilitator, any confirmed block, success once at /settle only (/verify unchanged); released packages, no hook
+Z7  LATE: the poll runs out; presented again while unconfirmed; again once confirmed; then once more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 1; PAID, NOT SERVED
+Z8  QUICK: the poll runs out; the block confirms before the core's own second /settle call; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+=== 4. the same, and /verify also passes such a block; released packages, no hook
+Z9  LATE: the poll runs out; presented again while unconfirmed; again once confirmed; then once more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+Z10 QUICK: the poll runs out; the block confirms before the core's own second /settle call; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+Z11 PLAIN: confirms inside the poll; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+Z12 LATE, then the Facilitator loses its record, then presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered (record lost before this request)
+   end: block confirmed; deliveries 2; handler runs 3; PAID ONCE, SERVED 2 TIMES
+Z13 a confirmed send to payTo of the right amount, copied from the chain and presented twice by someone else
+   request 1 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; SERVED 1 TIME ON A BLOCK THE PRESENTER DID NOT PAY
+=== 5. the record at the Facilitator, only blocks it broadcast itself, at /verify and /settle; released packages, no hook
+Z14 LATE: the poll runs out; presented again while unconfirmed; again once confirmed; then once more
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+Z15 QUICK: the poll runs out; the block confirms before the core's own second /settle call; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+Z16 PLAIN: confirms inside the poll; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 1 broadcast 1 | block after: confirmed   | 200, resource delivered
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 1; handler runs 1; paid and served
+Z17 LATE, then the Facilitator loses its record, then presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending"
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 1 broadcast 0 | block after: confirmed   | 200, resource delivered
+   request 4 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed" (record lost before this request)
+   end: block confirmed; deliveries 1; handler runs 2; paid and served
+Z18 the poll runs out; the Facilitator loses its record; the block confirms; presented again
+   request 1 | block when it arrives: absent      | /verify 1 /settle 2 broadcast 1 | block after: unconfirmed | 402, the handler ran and its response is withheld; PAYMENT-RESPONSE errorReason "settlement_pending"
+   request 2 | block when it arrives: unconfirmed | /verify 1 /settle 0 broadcast 0 | block after: unconfirmed | 402 before the handler; PAYMENT-REQUIRED error "settlement_pending" (record lost before this request)
+   request 3 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 1; PAID, NOT SERVED
+Z19 a confirmed send to payTo of the right amount, copied from the chain and presented twice by someone else
+   request 1 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   request 2 | block when it arrives: confirmed   | /verify 1 /settle 0 broadcast 0 | block after: confirmed   | 402 before the handler; PAYMENT-REQUIRED error "error_block_already_confirmed"
+   end: block confirmed; deliveries 0; handler runs 0; a block the presenter did not pay: not served
