@@ -28,8 +28,8 @@ not served.
 The proposal leaves one thing open: which party holds the record of what has been answered or served. A
 Facilitator does not have a Resource Server's record. I ran each place the record can live.
 
-Record at the Resource Server (rows Z3 to Z6). This is the ninth draft's behaviour under a new label. In the
-released core it takes three hooks: before `/verify` (retry on `settlement_pending`; pass an unserved hash on
+Record at the Resource Server (rows Z3 to Z6). This is the ninth draft's behaviour under a new label. My server
+for it uses three hooks of the released core (there are other hook placements; rows X10 to X19 of 20 December): before `/verify` (retry on `settlement_pending`; pass an unserved hash on
 `error_block_already_confirmed`), after a failed `/settle` (replace `error_block_already_confirmed` for an
 unserved hash by a success), after a good `/settle` (record the hash). Late payers are served once, a replay is
 refused before the handler. Lose the record and a replay is served again (Z5). A confirmed send to `payTo` of the
