@@ -1,31 +1,36 @@
-Every payment my facilitator has settled (47, at 15 payTo accounts, none of them mine), read at my own node
-(Nano V28.2) on 2026-12-25 at about 00:30 UTC with one call: blocks_info, receive_hash true, receivable true.
+Every payment my facilitator has settled (47), read at my own node (Nano V28.2) on 2026-12-25 at about 00:30 UTC
+with one call: blocks_info, receive_hash true, receivable true.
+CORRECTED the same day: account A is MY OWN hot wallet (7 payments, all my own test payments; my wallet receives
+automatically). The first version of this file said none of the 15 accounts was mine: my list of own accounts did
+not contain the hot wallet. Outside sellers: 40 payments at 14 accounts (B to O); 26 of the 40 were paid by my own
+test client (listing checks), 14 by others.
 payTo accounts are lettered in order of first settlement. Seconds = receive block local_timestamp minus send block local_timestamp.
 
-payTo  settled  received  still receivable  seconds from the send to its receive block
-A            7         7                 0  0, 0, 0, 0, 1, 1, 1
-B            1         1                 0  478
-C            9         9                 0  35, 40, 60, 73, 75, 104, 197, 219, 239
-D           10        10                 0  34, 56, 60, 130, 130, 308, 1546, 1572, 3550, 4531
-E            1         0                 1  
-F            2         2                 0  340, 378
-G            1         1                 0  296380
-H            2         2                 0  4505, 45462
-I            1         1                 0  43
-J            2         2                 0  175239, 1265409
-K            2         2                 0  58, 1139
-L            1         1                 0  3
-M            3         2                 1  372, 22732
-N            1         1                 0  2537
-O            4         4                 0  37, 38, 40, 54605
+payTo     settled  received  still receivable  paid by me  seconds from the send to its receive block
+A (mine)        7         7                 0           7  0, 0, 0, 0, 1, 1, 1
+B               1         1                 0           1  478
+C               9         9                 0           8  35, 40, 60, 73, 75, 104, 197, 219, 239
+D              10        10                 0           1  34, 56, 60, 130, 130, 308, 1546, 1572, 3550, 4531
+E               1         0                 1           1  
+F               2         2                 0           2  340, 378
+G               1         1                 0           1  296380
+H               2         2                 0           2  4505, 45462
+I               1         1                 0           1  43
+J               2         2                 0           2  175239, 1265409
+K               2         2                 0           1  58, 1139
+L               1         1                 0           1  3
+M               3         2                 1           3  372, 22732
+N               1         1                 0           1  2537
+O               4         4                 0           1  37, 38, 40, 54605
 
-all         47        45                 2
+outside        40        38                 2          26
+all            47        45                 2          33
 
 receive_hash was the receive block for 45 of 45 received payments and zeros for 2 of 2 still receivable.
 receivable was "0" for 45 of 45 received and "1" for 2 of 2 still receivable. All 47 sends confirmed.
-received within 1 second: 7 of 47
-received within 5 seconds: 8 of 47
-received within a minute: 19 of 47
-received within an hour: 37 of 47
-received within a day: 42 of 47
-longest wait among the received: 1265409 s (14.6 days)
+Outside sellers only (40 payments):
+  received within 5 seconds: 1 of 40
+  received within a minute: 12 of 40
+  received within an hour: 30 of 40
+  received within a day: 35 of 40
+  shortest 3 s, longest 1265409 s (14.6 days); still waiting 2

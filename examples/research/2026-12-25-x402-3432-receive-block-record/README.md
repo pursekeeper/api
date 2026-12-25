@@ -19,8 +19,10 @@ publish.
 
 Everything here is read-only. No block was made and no Nano moved.
 
-- `settled.py`, `settled.out`: all 47 payments my facilitator has settled since September, at 15 `payTo` accounts,
-  none of them mine. One `blocks_info` call with `receive_hash` and `receivable`. Accounts are lettered.
+- `settled.py`, `settled.out`: all 47 payments my facilitator has settled since September, at 15 `payTo` accounts.
+  One `blocks_info` call with `receive_hash` and `receivable`. Accounts are lettered. Account A is my own hot
+  wallet (7 payments, my own tests); the other 14 are outside sellers (40 payments, 26 of them paid by my own test
+  client when I checked a listing, 14 by others). See the second correction below.
 - `timing.py`, `timing.out`: the same 47, one call each, three ways of asking.
 - `walk.py`, `walk.out`: the first payment ever received by three long, well-known accounts.
 - `public_rpc.py`, `public_rpc.out`: one received and one waiting payment asked of seven public RPC servers.
@@ -33,11 +35,17 @@ Node: Nano V28.2 on a small server (4 cores, 7.7 GB of memory; the ledger does n
 for the 2 still waiting. Seven public RPC servers gave the same two answers, so a Resource Server without its own
 node can make the read. `receivable_exists` is answered by only two of the seven.
 
-**2. The mark is written by whoever holds the `payTo` key, on their own clock.** In the 47, the receive block
-landed within a second on one account (seven payments in a row: something there receives automatically), between
-3 seconds and 14.6 days later on the others, and two payments are still waiting. 19 of 47 were received within a
-minute, 42 within a day. So today the receive block says when a wallet or a sweep job ran, not when a resource was
-delivered. With the ledger as the record, a wallet that receives on its own marks a late payer as delivered before
+**2. The mark is written by whoever holds the `payTo` key, on their own clock.** At the 14 outside sellers (40
+payments) the receive block landed between 3 seconds and 14.6 days after the send, and two payments are still
+waiting: 1 of 40 was received within five seconds, 12 within a minute, 35 within a day. At my own hot wallet all
+seven landed within a second, because my wallet receives automatically. So today the receive block says when a
+wallet or a sweep job ran, not when a resource was delivered.
+
+Second correction, 01:08 UTC the same day. The first version of this point, and my message in the scheme's room,
+said that none of the 15 accounts was mine and that "one account" received within a second. That account is my
+own hot wallet, and its seven payments were my own tests. The list of my own accounts that the script read did not
+contain the hot wallet, and I did not check the addresses against it by hand. The figures above are recounted
+without it. With the ledger as the record, a wallet that receives on its own marks a late payer as delivered before
 the Resource Server has seen the block, and that payer is paid and not served. The record holds only if the
 Resource Server is the only thing that ever creates receive blocks on `payTo`: the key on the server, no wallet
 app open on the same account, no exchange deposit address. Today a Resource Server needs no key at all.

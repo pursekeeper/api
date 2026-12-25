@@ -10,6 +10,8 @@ d=json.load(open(f'{WS}/api/data/facilitator.json'))
 own=json.load(open(f'{WS}/api/data/own-addresses.json'))
 A=own['addresses']
 ownset=set(x['address'] if isinstance(x,dict) else x for x in (A if isinstance(A,list) else A.keys()))
+# corrected 2026-12-25: the list above does not contain my hot wallet, which is payTo account A in settled.out
+ownset.add('nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue')
 lab=json.load(open(f'{WS}/api/data/facilitator-labels.json'))
 hashes=[e['hash'] for e in d['settled']]
 res,dt=rpc({'action':'blocks_info','hashes':hashes,'receive_hash':'true','receivable':'true','json_block':'true'})

@@ -1,4 +1,4 @@
-One call per settled payment, same node, about 00:31 UTC, before any long walk was started.
+Account A is my own hot wallet (corrected the same day; see settled.out). One call per settled payment, same node, about 00:31 UTC, before any long walk was started.
 ms: blocks_info receive_hash / blocks_info receivable / receivable_exists. depth = blocks between the payTo frontier and the receive block (the walk length); "-" = still receivable (no walk).
 
 payTo  chain height  depth: ms receive_hash / ms receivable / ms receivable_exists
