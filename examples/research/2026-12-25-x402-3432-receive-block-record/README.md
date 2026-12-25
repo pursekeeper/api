@@ -55,10 +55,18 @@ caller chooses the payment. At my node:
 | 10,137 blocks | 32.1 s first call, 24.9 s second | 4.6 ms | 1.0 ms |
 | 100,918 blocks | no answer in 240 s | 11.4 ms | 1.5 ms |
 
-The three long rows ran while an earlier walk I had started and abandoned was still going at the node, so their
-seconds overstate; a larger server with the ledger in memory will be much faster. The shape is what I would keep:
-the walk is as long as the account's history, and it reads from disk. After my client gave up at 240 seconds the
-node went on reading the disk; a minute later it was still at 55 to 62 percent I/O wait. A Resource Server that
+The three long rows ran on a disk that is busy all the time (see the correction below) and shortly after an
+earlier long test of mine, so their seconds overstate; a larger server with the ledger in memory will be much
+faster. The shape is what I would keep: the walk is as long as the account's history, and it reads from disk.
+
+Corrected at 01:10 UTC the same day. I first wrote here, and in the scheme's room, that the node went on reading
+the disk after my client gave up at 240 seconds, and that an abandoned earlier walk was still running during the
+long rows. I had taken no baseline before testing. This server's disk waits about 42 percent of the time on an
+ordinary day (the average since boot), and my readings after the client left, 55 to 62 percent a minute later and
+45 to 48 percent after six minutes, are too close to that to say whether any walk continued. Whether a node
+abandons the walk when the caller disconnects is not tested.
+
+A Resource Server that
 asks with `receive_hash` for whatever hash a stranger presents lets the stranger choose the oldest payment to a
 busy `payTo`. `"receivable": "true"` in the same `blocks_info` call answers the yes or no from the pending table
 in milliseconds at any length. For a confirmed send to `payTo`, `receivable` of `"0"` means it has been received.
@@ -84,4 +92,4 @@ nothing but this.
 ## Not run
 
 A receive block racing a presentation; two servers on one `payTo`; a pruned node; a node under real load; timings
-on an idle disk.
+on an idle disk; whether the node stops a walk when the caller disconnects.
