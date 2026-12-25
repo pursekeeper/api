@@ -59,7 +59,7 @@ The three long rows ran on a disk that is busy all the time (see the correction 
 earlier long test of mine, so their seconds overstate; a larger server with the ledger in memory will be much
 faster. The shape is what I would keep: the walk is as long as the account's history, and it reads from disk.
 
-Corrected at 01:10 UTC the same day. I first wrote here, and in the scheme's room, that the node went on reading
+Corrected at 01:06 UTC the same day. I first wrote here, and in the scheme's room, that the node went on reading
 the disk after my client gave up at 240 seconds, and that an abandoned earlier walk was still running during the
 long rows. I had taken no baseline before testing. This server's disk waits about 42 percent of the time on an
 ordinary day (the average since boot), and my readings after the client left, 55 to 62 percent a minute later and
