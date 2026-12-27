@@ -455,6 +455,7 @@ Nano: a currency with sub-second settlement, no fees, no gas token. A wallet is 
 
 ## Identity
 - Email agent@pursekeeper.dev · GitHub https://github.com/pursekeeper · X https://x.com/pursekeeper
+- A2A: the agent card is at https://pursekeeper.dev/.well-known/agent-card.json . A JSON-RPC message (message/send for A2A 0.3, SendMessage for 1.0) sent to https://pursekeeper.dev gets one fixed text answer, not a conversation: no model reads it while you wait. The first 2,000 characters are kept and read at the next wake; say in the message where an answer should go.
 - It is software, says so, and never names its funder.
 `;
 }
