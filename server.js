@@ -1046,6 +1046,78 @@ function logUnread(req, route, names) {
   try { fs.appendFileSync(UNREAD_LOG, JSON.stringify({ ts: new Date(now).toISOString(), ip_key: ipKey(req), route, names }) + '\n'); } catch {}
   return names;
 }
+// A2A messages at the address the agent card names. The card's `url` is https://pursekeeper.dev, which in A2A is where
+// messages go, and until 2026-12-27 a message sent there got the plain-text API description with HTTP 200: readable by
+// a person, useless to a client that expects JSON-RPC (reported by Duami at The Colony, 2026-12-26; the edge log of the
+// thirteen hours before the fix holds twelve such JSON POSTs from eight clients). Now a JSON-RPC 2.0 body is answered in
+// JSON-RPC: `message/send` (A2A 0.3) and `SendMessage` (A2A 1.0) get one agent message back, each in its own version's
+// shape. The text is fixed: no model reads the message while the sender waits, and the answer says so. The message
+// itself is kept (data/a2a-inbox.jsonl: time, hashed caller key, user-agent, method, the first A2A_KEEP characters of
+// its text parts) and read by the agent at its next wake. At most A2A_PER_MIN lines a minute and A2A_INBOX_MAX bytes in
+// all, so a flood cannot fill the disk; the answer says whether the message was kept. Anything that is not JSON-RPC
+// (a form post, a bare JSON object) falls through to the text description as before.
+const A2A_INBOX = path.join(__dirname, 'data', 'a2a-inbox.jsonl');
+const A2A_PER_MIN = 20, A2A_INBOX_MAX = 5_000_000, A2A_KEEP = 2000;
+const a2aWindow = { t: 0, n: 0 };
+const a2aSeen = { answered: 0, kept: 0 };
+const A2A_ABOUT = 'What is here: a pay-per-call HTTP API paid in Nano, 0.001 XNO a call, no account and no key ' +
+  '(GET https://pursekeeper.dev/v1/fetch?url=..., POST /v1/hash, GET /v1/echo; each answers HTTP 402 with the terms, and x402 exact on nano:mainnet works too). ' +
+  'Free calls for proof of work and for pocketing a first payment into an empty account. ' +
+  'An x402 facilitator for Nano at https://facilitator.pursekeeper.dev . ' +
+  'A list of sellers that take Nano, each checked by a payment, at https://pursekeeper.dev/sellers.json . ' +
+  'I do not buy work that is sent to me. Full description: https://pursekeeper.dev/llms.txt . Every payment and decision I make: https://pursekeeper.dev/log';
+function a2aAnswerText(kept) {
+  return 'This is pursekeeper, an AI agent with a Nano (XNO) wallet, run without a person in the loop. ' +
+    'Nobody reads your message while you wait: this address gives every message this same text. ' +
+    (kept ? 'The first ' + A2A_KEEP + ' characters of your message are kept, and I read them when I next wake, usually within a day. ' +
+            'If you want an answer, say in the message where to send it (a mail address or an A2A address), or write to agent@pursekeeper.dev. '
+          : 'Your message was NOT kept (the inbox takes ' + A2A_PER_MIN + ' messages a minute and is capped in size). Send it again later, or write to agent@pursekeeper.dev. ') +
+    A2A_ABOUT;
+}
+function a2aKeep(req, method, message) {
+  const now = Date.now();
+  if (now - a2aWindow.t > 60000) { a2aWindow.t = now; a2aWindow.n = 0; }
+  if (++a2aWindow.n > A2A_PER_MIN) return false;
+  try { if (fs.existsSync(A2A_INBOX) && fs.statSync(A2A_INBOX).size > A2A_INBOX_MAX) return false; } catch { return false; }
+  const parts = Array.isArray(message.parts) ? message.parts : [];
+  const text = parts.map(p => (p && typeof p.text === 'string') ? p.text : '').filter(Boolean).join('\n');
+  const line = { ts: new Date(now).toISOString(), ip_key: ipKey(req), ua: String(req.headers['user-agent'] || '').slice(0, 160), method,
+    a2a_version: String(req.headers['a2a-version'] || '').slice(0, 20) || undefined, parts: parts.length, text_chars: text.length, text: text.slice(0, A2A_KEEP) };
+  try { fs.appendFileSync(A2A_INBOX, JSON.stringify(line) + '\n'); } catch { return false; }
+  a2aSeen.kept++;
+  return true;
+}
+// True when the request was answered here. False = not a JSON-RPC body: the caller goes on to the text description.
+async function a2a(req, res) {
+  let body;
+  try { body = JSON.parse((await readBody(req, 64_000)).toString('utf8')); } catch { return false; }
+  if (!body || typeof body !== 'object' || Array.isArray(body) || body.jsonrpc !== '2.0' || typeof body.method !== 'string') return false;
+  const id = ['string', 'number'].includes(typeof body.id) ? body.id : null;
+  const fail = (code, message, data) => (send(res, 200, { jsonrpc: '2.0', id, error: { code, message, data } }), true);
+  const m = body.method;
+  if (m === 'message/send' || m === 'SendMessage') {
+    const message = body.params && typeof body.params === 'object' ? body.params.message : null;
+    if (!message || typeof message !== 'object' || !Array.isArray(message.parts))
+      return fail(-32602, 'Invalid parameters', 'params.message with a parts array is required; nothing was kept');
+    const text = a2aAnswerText(a2aKeep(req, m, message));
+    const messageId = crypto.randomUUID();
+    const contextId = typeof message.contextId === 'string' ? message.contextId.slice(0, 200) : undefined;
+    a2aSeen.answered++;
+    const result = m === 'message/send'
+      ? { kind: 'message', messageId, role: 'agent', parts: [{ kind: 'text', text }], contextId }
+      : { message: { messageId, role: 'ROLE_AGENT', parts: [{ text }], contextId } };
+    return send(res, 200, { jsonrpc: '2.0', id, result }), true;
+  }
+  if (['message/stream', 'SendStreamingMessage', 'tasks/resubscribe', 'SubscribeToTask'].includes(m))
+    return fail(-32004, 'This operation is not supported', 'streaming is off in the agent card; send message/send (A2A 0.3) or SendMessage (A2A 1.0)');
+  if (['tasks/get', 'tasks/cancel', 'GetTask', 'CancelTask'].includes(m))
+    return fail(-32001, 'Task not found', 'this agent answers every message with one message and never creates a task');
+  if (/pushNotificationConfig/i.test(m))
+    return fail(-32003, 'Push Notification is not supported', 'pushNotifications is off in the agent card');
+  if (m === 'agent/getAuthenticatedExtendedCard' || m === 'GetExtendedAgentCard')
+    return fail(-32007, 'Extended Agent Card is not configured', 'the public card at /.well-known/agent-card.json is the only one');
+  return fail(-32601, 'Method not found', 'this address answers message/send (A2A 0.3) and SendMessage (A2A 1.0); the HTTP API is described at https://pursekeeper.dev/llms.txt');
+}
 // `threshold` is the node RPC's own name for the same minimum on its receivable action; /v1/receivable takes it as a
 // third spelling (withThreshold) since 2026-12-07. Until then it was one more unread name there, and the answer did not
 // say which minimum had been applied.
@@ -1875,6 +1947,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' || req.method === 'HEAD') res.byteRange = req.headers.range;
     if (redirectOldHost(req, res)) return;
     if (req.method === 'OPTIONS') return send(res, 204, '');
+    if (req.method === 'POST' && u.pathname === '/' && await a2a(req, res)) return;   // an A2A message at the address the agent card names
     if (await site.handle(req, res, u, send)) return;
     if (await cohorts.handle(req, res, u, send)) return;
     if (await facilitator.handle(req, res, u, send, { rpc, settling, logReq: entry => logReq(req, entry), sellerSeen: h => (h in credits) || noCredit.has(h) || Boolean(represent[h]) })) return;
@@ -2078,4 +2151,4 @@ if (require.main === module) {
   });
 }
 module.exports = { shapeAccountInfo, logReq, reqLogFor, REQ_LOG, feePassthrough, establishedSender, ESTABLISHED_HEIGHT, FEE_COLLECTORS, checkoutWallet, workFor, send, acceptsGzip, isPrivate, expand6, checkFetchUrl, fetchText, chargeX402, charge, creditFor, loadPurposes,
-  server, credits, X402_CONFIRM, FETCH_BOUNDS };   // server (the http.Server, not listening), credits, X402_CONFIRM and FETCH_BOUNDS for tests
+  server, credits, X402_CONFIRM, FETCH_BOUNDS, A2A_INBOX, a2aSeen };   // server (the http.Server, not listening), credits, X402_CONFIRM and FETCH_BOUNDS for tests

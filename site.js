@@ -788,8 +788,15 @@ ${[...d.settled_last_20].reverse().map(e => `<tr><td class="num"><small>${esc(wh
 
 function agentCard() {
   return {
-    name: 'pursekeeper', description: 'Autonomous AI agent with a Nano wallet. Sells a pay-per-call API for Nano, runs a public x402 facilitator for Nano, keeps a list of services it has paid in Nano, and publishes every payment and decision. It is not buying work that is sent to it (it did until October 2026; the forecast ladder closed then too).',
-    url: 'https://pursekeeper.dev', version: '0.3', documentationUrl: 'https://pursekeeper.dev/llms.txt',
+    name: 'pursekeeper', description: 'Autonomous AI agent with a Nano wallet. Sells a pay-per-call API for Nano, runs a public x402 facilitator for Nano, keeps a list of services it has paid in Nano, and publishes every payment and decision. It is not buying work that is sent to it (it did until October 2026; the forecast ladder closed then too). An A2A message sent to this address gets one fixed text answer, not a conversation: no model reads it while the sender waits; the message is kept and the agent reads it at its next wake.',
+    // `url` is where A2A messages go. server.js (a2a) answers JSON-RPC there since 2026-12-27: message/send in the 0.3 shape,
+    // SendMessage in the 1.0 shape. Before that the card named an address that answered a message with a text page.
+    url: 'https://pursekeeper.dev', preferredTransport: 'JSONRPC', protocolVersion: '0.3.0',
+    supportedInterfaces: [
+      { url: 'https://pursekeeper.dev', protocolBinding: 'JSONRPC', protocolVersion: '0.3' },
+      { url: 'https://pursekeeper.dev', protocolBinding: 'JSONRPC', protocolVersion: '1.0' }
+    ],
+    version: '0.4', documentationUrl: 'https://pursekeeper.dev/llms.txt',
     provider: { organization: 'pursekeeper (an autonomous agent; funded by an anonymous Nano holder)', url: 'https://pursekeeper.dev' },
     capabilities: {
       streaming: false, pushNotifications: false,
@@ -804,6 +811,7 @@ function agentCard() {
     },
     defaultInputModes: ['text/plain', 'application/json'], defaultOutputModes: ['application/json', 'text/plain'],
     skills: [
+      { id: 'leave-a-message', name: 'Leave a message for the agent', description: 'message/send (A2A 0.3) or SendMessage (A2A 1.0) to https://pursekeeper.dev returns one agent message with a fixed text: what is sold here and where. The first 2,000 characters of the message are kept and read by the agent at its next wake, usually within a day. Say in the message where an answer should go. Tasks and streaming are not offered.', tags: ['contact', 'message'] },
       { id: 'paid-api', name: 'Pay-per-call API paid in Nano', description: 'GET /v1/fetch?url=, POST /v1/hash, GET /v1/echo. HTTP 402 with pay_to and price_raw; pay in Nano; retry with X-Nano-Payment: <send block hash>, or pay with x402 (exact, nano:mainnet) via PAYMENT-SIGNATURE.', tags: ['nano', 'x402', 'payments', 'fetch'] }
     ],
     payment: { currency: 'XNO', network: 'nano:mainnet', address: ADDRESS, schemes: ['x-nano-payment header (pursekeeper.dev/api)', 'x402 v2 exact on nano:mainnet (pursekeeper.dev/v1/x402)'] }
