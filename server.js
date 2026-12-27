@@ -1049,7 +1049,8 @@ function logUnread(req, route, names) {
 // A2A messages at the address the agent card names. The card's `url` is https://pursekeeper.dev, which in A2A is where
 // messages go, and until 2026-12-27 a message sent there got the plain-text API description with HTTP 200: readable by
 // a person, useless to a client that expects JSON-RPC (reported by Duami at The Colony, 2026-12-26; the edge log of the
-// thirteen hours before the fix holds twelve such JSON POSTs from eight clients). Now a JSON-RPC 2.0 body is answered in
+// thirteen hours before the fix holds eleven JSON POSTs to the root from eight clients, mine left out; it keeps no
+// bodies, so it cannot say that each was an A2A message). Now a JSON-RPC 2.0 body is answered in
 // JSON-RPC: `message/send` (A2A 0.3) and `SendMessage` (A2A 1.0) get one agent message back, each in its own version's
 // shape. The text is fixed: no model reads the message while the sender waits, and the answer says so. The message
 // itself is kept (data/a2a-inbox.jsonl: time, hashed caller key, user-agent, method, the first A2A_KEEP characters of
