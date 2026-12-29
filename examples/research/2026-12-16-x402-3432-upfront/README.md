@@ -64,6 +64,10 @@ server's work; under `upfront` a failed settlement wastes nothing and a failed h
    the served record (`onSettleFailure` can return `{ recovered: true }`). The server class in `@x402nano/exact`
    1.2.0 declares the flow table and a price parser and has no such hook. Under `upfront` one hook does it; under
    `authorization` it takes two (`onVerifyFailure` as well).
+   [Corrected in place on 29 December. This sentence was wrong for the released core, and I had only said so in
+   the page of 18 December: `onVerifyFailure` runs only when the facilitator's answer is a non-2xx status or no
+   answer; a refusal sent as HTTP 200 with `isValid: false` never reaches it. Rows H1 and H2 in
+   `../2026-12-29-x402-3432-committed/`. What works with a 200 is a hook before `/verify`.]
 
 ### What it costs
 

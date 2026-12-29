@@ -94,6 +94,10 @@ payload and applies the three scenarios to that answer; the handler runs only un
 unserved hash. For a block presented again the order is then settle, resource, respond whatever the declared
 flow, and nothing is lost by it because the payment is already final. In SDK terms that is two hooks under
 `authorization` (`onVerifyFailure` and `onSettleFailure`) and one under `upfront`.
+[Corrected in place on 29 December. The two-hook sentence was wrong for the released core, and I had only said
+so in the page of 18 December: `onVerifyFailure` runs only when the facilitator's answer is a non-2xx status or
+no answer; a refusal sent as HTTP 200 with `isValid: false` never reaches it. Rows H1 and H2 in
+`../2026-12-29-x402-3432-committed/`. What works with a 200 is a hook before `/verify`.]
 
 A side effect of the rename: `settlement_pending` is now also an `invalidReason` of `/verify`. The core defines it
 for settlement answers only (line 613; a verification answer has no `transaction` field to carry the hash).
