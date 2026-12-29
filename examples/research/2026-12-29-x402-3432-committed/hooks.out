@@ -1,0 +1,12 @@
+@x402/core 2.35.0 | @x402nano/exact 1.2.0 | facilitator: a local HTTP stand-in behind the core's HTTPFacilitatorClient | every hook that can recover is registered and says "recovered"
+--- /verify refuses a block the network holds, confirmed (the text's Scenario 5)
+H1  | authorization | /verify HTTP 200 invalid | /settle not called      | hook runs: afterVerify 1 onVerifyFailure 0 onSettleFailure 0 | handler runs: 0 | refused before the handler: 402, PAYMENT-REQUIRED error "error_block_already_confirmed"
+H2  | authorization | /verify HTTP 400 invalid | /settle HTTP 200 failed | hook runs: afterVerify 1 onVerifyFailure 1 onSettleFailure 1 | handler runs: 1 | handler ran; settlement answered as success; 200
+--- /verify passes, /settle refuses the same way (Scenario 2)
+H3  | authorization | /verify HTTP 200 valid   | /settle HTTP 200 failed | hook runs: afterVerify 1 onVerifyFailure 0 onSettleFailure 1 | handler runs: 1 | handler ran; settlement answered as success; 200
+H4  | authorization | /verify HTTP 200 valid   | /settle HTTP 400 failed | hook runs: afterVerify 1 onVerifyFailure 0 onSettleFailure 1 | handler runs: 1 | handler ran; settlement answered as success; 200
+--- upfront: /settle refuses the same way
+H5  | upfront       | /verify not called       | /settle HTTP 200 failed | hook runs: afterVerify 0 onVerifyFailure 0 onSettleFailure 1 | handler runs: 1 | settled before the handler; handler ran; 200
+H6  | upfront       | /verify not called       | /settle HTTP 400 failed | hook runs: afterVerify 0 onVerifyFailure 0 onSettleFailure 1 | handler runs: 1 | settled before the handler; handler ran; 200
+--- authorization, a hook before /verify answers in its place
+H7  | authorization | /verify not called       | /settle HTTP 200 failed | hook runs: afterVerify 1 onVerifyFailure 0 onSettleFailure 1 | handler runs: 1 | handler ran; settlement answered as success; 200
