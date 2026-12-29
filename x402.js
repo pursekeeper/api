@@ -47,9 +47,14 @@ const REQUEST_HEADERS = ['payment-signature', 'x-payment'];
 // signing (pyfile-toolkit, 2026-10-05; the same keys pyfile-toolkit and CedarProof quote).
 // extra.workOptional (boolean) is the same flag under the name the scheme draft uses (kilkelly,
 // x402-nano-exact-scheme-proposal PR #1, draft of 2026-10-20); both are advertised until the draft lands.
-function requirements({ payTo, amountRaw, maxTimeoutSeconds = 60, workOptional = false }) {
+// extra.paymentFlow (since 2026-12-29): the scheme text committed that day (x402-foundation/x402 #3432, head 9ab55a9c,
+// line 160) says a Resource Server that settles before it runs its resource handler MUST set 'upfront', and that an
+// absent field means 'authorization'. This server settles first (server.js: x402.settle, then the route), so every 402
+// built here says 'upfront'. A seller that runs its handler between /verify and /settle passes 'authorization'.
+function requirements({ payTo, amountRaw, maxTimeoutSeconds = 60, workOptional = false, paymentFlow = 'upfront' }) {
+  if (paymentFlow !== 'upfront' && paymentFlow !== 'authorization') throw new Error('paymentFlow must be upfront or authorization');
   return { scheme: SCHEME, network: NETWORK, amount: String(amountRaw), asset: ASSET, payTo, maxTimeoutSeconds,
-    extra: { work: workOptional ? 'optional' : 'required', workOptional: !!workOptional, workThreshold: WORK_THRESHOLD } };
+    extra: { paymentFlow, work: workOptional ? 'optional' : 'required', workOptional: !!workOptional, workThreshold: WORK_THRESHOLD } };
 }
 
 const NO_WORK = w => w === undefined || w === null || /^0*$/.test(String(w));

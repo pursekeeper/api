@@ -292,8 +292,14 @@ test('work is only generated after the cheap checks pass', async () => {
 
 test('requirements can advertise optional work', () => {
   const req = x.requirements({ payTo: PAY_TO, amountRaw: AMOUNT, workOptional: true });
-  assert.deepEqual(req.extra, { work: 'optional', workOptional: true, workThreshold: 'fffffff800000000' });
-  assert.deepEqual(REQ.extra, { work: 'required', workOptional: false, workThreshold: 'fffffff800000000' });
+  assert.deepEqual(req.extra, { paymentFlow: 'upfront', work: 'optional', workOptional: true, workThreshold: 'fffffff800000000' });
+  assert.deepEqual(REQ.extra, { paymentFlow: 'upfront', work: 'required', workOptional: false, workThreshold: 'fffffff800000000' });
+});
+
+test('requirements name the payment flow: upfront unless the caller says authorization', () => {
+  assert.equal(x.requirements({ payTo: PAY_TO, amountRaw: AMOUNT }).extra.paymentFlow, 'upfront');
+  assert.equal(x.requirements({ payTo: PAY_TO, amountRaw: AMOUNT, paymentFlow: 'authorization' }).extra.paymentFlow, 'authorization');
+  assert.throws(() => x.requirements({ payTo: PAY_TO, amountRaw: AMOUNT, paymentFlow: 'escrow' }), /paymentFlow/);
 });
 
 // Since 2026-09-30 the landed block is recognised by its own hash wherever the frontier is: a wallet that appended a later

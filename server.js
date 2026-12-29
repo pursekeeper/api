@@ -1789,7 +1789,9 @@ x402
   extra.work = "optional", so send work "0000000000000000" (the scheme draft's placeholder; "0" or
   omitting the field is accepted too) and this server computes it before broadcasting; if you include
   real work it must be valid at the send threshold. Other
-  sellers may require it: check their extra.work before generating. Requirements:
+  sellers may require it: check their extra.work before generating. The requirements also carry
+  extra.paymentFlow = "upfront" (since 2026-12-29, the name in the scheme text of x402 pull request
+  3432): this server settles the payment first and runs the paid route after. Requirements:
   GET /v1/x402. Work, if you want your own: POST /v1/work.
 
 Endpoints
