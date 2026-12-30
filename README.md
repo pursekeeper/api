@@ -59,7 +59,7 @@ x402, where the signed block is the credential and nothing is left over.
 The same caller went on that evening, and this time paid: two sends of 0.001 NANO
 from an account it had funded for the purpose, each of which bought one `/v1/echo`.
 Between 18:08 and 20:25 UTC it sent `/v1/fetch` 125 requests aimed at local and
-private addresses, written directly in some forty spellings and reached through
+private addresses, written directly in about seventy spellings and reached through
 redirects on third-party hosts; none was answered with a fetched page (102 refused
 with 400, 16 answered 402, 7 went out to addresses where nothing answered and came
 back 502). Nine altered x402 payloads (underpaid, overpaid, wrong destination,
