@@ -30,7 +30,7 @@ the credit. Fine at 0.001 NANO per call; not a design for anything larger.
 What that weakness looked like when someone used it (2026-12-30). Every send to
 `pay_to` is public: on the chain, and on this site's log, which prints the hash.
 A caller who was not the payer read the hashes off the log, asked `/v1/credit`
-about some 240 of them, found five that could still buy a call, and bought one
+about 212 of them (232 calls), found five that could still buy a call, and bought one
 `/v1/echo` (0.001 NANO) on a hash paid in September by someone else. That call
 was put back on the payer's hash and taken off the paid-call counter. The five
 hashes (0.341 NANO between four payers) are now held: `/v1/credit` still answers
