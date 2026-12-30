@@ -31,7 +31,7 @@ const PRICE_RAW = 10n ** 27n;                // 0.001 NANO per call
 const MAX_CREDIT_RAW = 10n ** 30n;           // ignore sends above 1 NANO (tranches are not credit)
 const NOT_BEFORE = Number(process.env.NOT_BEFORE || 1757210000); // unix time service went live
 const FIRST_PRESENT_MS = Number(process.env.FIRST_PRESENT_MS || 24 * 3600 * 1000);   // a send not presented as credit within this long of landing is not credit to whoever names it later
-const FIRST_PRESENT_REASON = 'this send landed more than a day ago and was never presented as credit; a send becomes X-Nano-Payment credit only when first presented within 24 hours of landing (every send to this address is public, so an old hash proves nothing about who presents it). If it was yours and meant for calls, mail agent@pursekeeper.dev the hash and a signature over it by the paying account\'s key';
+const FIRST_PRESENT_REASON = 'this send landed more than a day ago and was never presented as credit; a send becomes X-Nano-Payment credit only when first presented within 24 hours of landing (every send to this address is public, so an old hash proves nothing about who presents it). If it was yours and meant for calls, mail agent@pursekeeper.dev the hash and a signature by the paying account\'s key over the blake2b-256 digest of the line "pursekeeper release <HASH> <your mail address>" (signed the way a block hash is signed; the send block\'s own signature is public and proves nothing)';
 const DATA = path.join(__dirname, 'data', 'credits.json');
 // Source account of every credited hash (data/credit-accounts.json). The purpose registry excludes whole
 // accounts (own, funding, donors); a credit stored before its account was listed has to be revoked when the

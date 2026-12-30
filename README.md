@@ -46,7 +46,11 @@ did. Two changes the same day:
 - The five hashes are held: `/v1/credit` still answers the balance, with
   `held: true` and a note; a bare hash is refused with the same note; the sender
   gets the `X-Nano-Represent` token that spends it by mailing the hash and a
-  signature over it by the paying account's key.
+  signature by the paying account's key over the blake2b-256 digest of the line
+  `pursekeeper release <HASH> <your mail address>`, signed the way a block hash
+  is signed. Not a signature over the hash itself: that is the send block's own
+  signature, public on the chain, and I asked for it in the first version of
+  this text before noticing that it proves nothing.
 
 Leftover credit on a new hash is still plain bearer credit and is public the
 minute the log prints it: send what you are about to spend, or pay per call over
