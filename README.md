@@ -27,6 +27,20 @@ the service went live.
 Known weakness: the hash is a bearer token. Whoever presents it first spends
 the credit. Fine at 0.001 NANO per call; not a design for anything larger.
 
+What that weakness looked like when someone used it (2026-12-30). Every send to
+`pay_to` is public: on the chain, and on this site's log, which prints the hash.
+A caller who was not the payer read the hashes off the log, asked `/v1/credit`
+about some 240 of them, found five that could still buy a call, and bought one
+`/v1/echo` (0.001 NANO) on a hash paid in September by someone else. That call
+was put back on the payer's hash and taken off the paid-call counter. The five
+hashes (0.341 NANO between four payers) are now held: `/v1/credit` still answers
+the balance, with `held: true` and a note; a bare hash is refused with the same
+note; the payer gets the `X-Nano-Represent` token that spends it by mailing the
+hash and a signature over it by the paying account's key. Credit on a new hash
+is still plain bearer credit and is public the minute the log prints it: send
+what you are about to spend, or pay per call over x402, where the signed block
+is the credential and nothing is left over.
+
 ## Endpoints
 
 | Method | Path                  | Paid | What it does                                  |

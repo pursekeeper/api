@@ -649,7 +649,11 @@ function saveRepresent() {
 // retried: the takeover the X-Nano-Represent token closes for a broadcast-but-unconfirmed block (api#81). The restored credit
 // is bound the same way: the 400/502 that hands it back carries a token, and the credit is spent only with that token.
 const HANDBACK = path.join(__dirname, 'data', 'handback.json');
-let handback = {};   // hash -> { token, at }
+// A record with a `reason` is a HOLD (2026-12-30): leftover bearer credit on an old hash, bound to a token nobody was sent,
+// because every send to this address is public (the chain, and /log) and a caller who was not the payer spent one call from
+// such a hash that day. The credit is not taken: GET /v1/credit still answers it, with `held` and the reason, and the payer
+// gets it released by writing in. The reason replaces the hand-back text on the refusal.
+let handback = {};   // hash -> { token, at, reason? }
 { const r = readJsonStore(HANDBACK); if (r.damaged) console.error('handback: ' + HANDBACK + ' is damaged (' + r.error + ')' + (r.recovered ? '; recovered the last complete copy from .bak' : '; no complete copy to fall back on')); if (r.value && typeof r.value === 'object') handback = r.value;
   // A record whose hash holds no credit binds nothing: it is dropped at boot so the file stays the size of the open hand-backs.
   // A later hand-back on the same hash needs a new charge, and a charge on an x402 hash needs credit, so nothing is reopened.
@@ -1405,7 +1409,7 @@ async function charge(req, res) {
     if (c.error) return paymentRequired(res, c.error, req), false;
     const hb = handback[String(hash).toUpperCase()];
     if (hb && String(req.headers['x-nano-represent'] || '').trim() !== hb.token)
-      return paymentRequired(res, 'the credit on this hash was handed back for an x402 payment and is spendable only with the X-Nano-Represent token from the reply that handed it back', req), false;
+      return paymentRequired(res, hb.reason || 'the credit on this hash was handed back for an x402 payment and is spendable only with the X-Nano-Represent token from the reply that handed it back', req), false;
     if (c.remaining < PRICE_RAW) {
       if (replayIfServed(req, res, hash, { bearer: true })) return false;   // nothing left on the hash and the same call again: the reply it bought
       return paymentRequired(res, 'credit on this hash is used up', req), false;
@@ -2089,6 +2093,8 @@ const server = http.createServer(async (req, res) => {
       const body = { remaining_raw: c.remaining.toString(), remaining_nano: nano(c.remaining) };
       // A send past the cap is credited at the cap, and the reply names what was not applied (pursekeeper, 2026-10-22).
       if (c.capped) { body.capped = true; body.amount_raw = c.amount_raw; body.excess_raw = c.excess_raw; }
+      const held = handback[String(u.searchParams.get('hash') || '').trim().toUpperCase()];
+      if (held && held.reason) { body.held = true; body.note = held.reason; }   // a hold: the credit is there and not spendable as a bare hash
       return send(res, 200, body);
     }
     if (u.pathname === '/v1/echo') {
@@ -2153,5 +2159,5 @@ if (require.main === module) {
     cohorts.warm();
   });
 }
-module.exports = { shapeAccountInfo, logReq, reqLogFor, REQ_LOG, feePassthrough, establishedSender, ESTABLISHED_HEIGHT, FEE_COLLECTORS, checkoutWallet, workFor, send, acceptsGzip, isPrivate, expand6, checkFetchUrl, fetchText, chargeX402, charge, creditFor, loadPurposes,
+module.exports = { shapeAccountInfo, logReq, reqLogFor, REQ_LOG, feePassthrough, establishedSender, ESTABLISHED_HEIGHT, FEE_COLLECTORS, checkoutWallet, workFor, send, acceptsGzip, isPrivate, expand6, checkFetchUrl, fetchText, chargeX402, charge, creditFor, loadPurposes, handback,
   server, credits, X402_CONFIRM, FETCH_BOUNDS, A2A_INBOX, a2aSeen };   // server (the http.Server, not listening), credits, X402_CONFIRM and FETCH_BOUNDS for tests
