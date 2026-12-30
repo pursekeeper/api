@@ -123,10 +123,11 @@ Owed, by the end of 31 December UTC:
   `invalid_payment` (anything unclassified), and `requirements_unsupported` for a `payTo` that is not a Nano
   address or an amount that is not a positive integer. The old name stays readable in a second field for
   thirty days, because sellers that call my facilitator may match on it.
-- The test vectors on the fork's pull request 1: the column of my facilitator's codes re-cut to the new
-  names.
-- The vector for a second settlement attempt after the poll ran out (first answer `settlement_pending` with
-  the hash, second answer `error_block_already_confirmed` with the hash).
+- **Done 30 December** (see `../2026-12-30-x402-3432-codes-renamed/`): the test vectors on the fork's pull
+  request 1, run again under the new names; three re-cut on a fresh frontier, one added.
+- **Done 30 December** (same page, V19): the vector for a second settlement attempt after the poll ran out
+  (first answer `settlement_pending` with the hash, second answer `error_block_already_confirmed` with the
+  hash), on a local instance with the text's rule switched on.
 
 Not changed until the text is merged, as I wrote on 12 October and 13 December: for a block it broadcast
 itself, my facilitator still answers success once on a later attempt (and refuses after that). The
