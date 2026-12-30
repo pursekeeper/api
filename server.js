@@ -671,6 +671,19 @@ let handback = {};   // hash -> { token, at, reason? }
   if (pruned) { try { writeJsonAtomic(HANDBACK, handback); } catch {} } }
 const saveHandback = () => { try { writeJsonAtomic(HANDBACK, handback); } catch {} };
 // Restore the price on hash h under its lock; for an x402 charge, bind the credit to a token. Returns { left, token }.
+// One payment hash may have at most FETCH_HANDBACK_MAX fetches handed back within FETCH_HANDBACK_WINDOW_MS (2026-12-30).
+// A fetch that fails before the target answers is not charged, so without a bound one paid call's credit made this
+// server connect to any public host any number of times: on 2026-12-30 one caller had 45 fetches handed back on a
+// single 0.001 NANO payment in three minutes (redirects to refused addresses, and addresses that never answered).
+// Past the bound /v1/fetch answers 429 for that hash, nothing fetched and nothing charged; other routes are not affected.
+const FETCH_HANDBACK_MAX = Number(process.env.FETCH_HANDBACK_MAX || 10), FETCH_HANDBACK_WINDOW_MS = Number(process.env.FETCH_HANDBACK_WINDOW_MS || 3600_000);
+const fetchHandbacks = new Map();   // hash -> [times a fetch on it was handed back]
+function fetchHandbacksLeft(h, now = Date.now()) {
+  const a = (fetchHandbacks.get(h) || []).filter(t => now - t < FETCH_HANDBACK_WINDOW_MS);
+  if (a.length) fetchHandbacks.set(h, a); else fetchHandbacks.delete(h);
+  return FETCH_HANDBACK_MAX - a.length;
+}
+function noteFetchHandback(h) { const a = fetchHandbacks.get(h) || []; a.push(Date.now()); fetchHandbacks.set(h, a); if (fetchHandbacks.size > 10_000) fetchHandbacks.clear(); }
 async function handBack(h, res) {
   return withHashLock(h, async () => {
     credits[h] = (BigInt(credits[h] || '0') + PRICE_RAW).toString(); save(); unpay(res.chargeRail);
@@ -757,6 +770,18 @@ async function chargeX402Locked(req, res, payload, key) {
     }
     if (v.alreadyLanded && landedBlock && landedBlock.local_timestamp !== undefined && Number(landedBlock.local_timestamp) < NOT_BEFORE) {
       return paymentRequired(res, 'x402: block predates this service', req), false;
+    }
+    // An old landed block this server holds no record of is refused like the same hash presented bare (2026-12-30). The
+    // block and its signature are public on the chain, so wrapping it in a PAYMENT-SIGNATURE proves nothing about who
+    // presents it, and until today this branch had no age bound: any send of exactly the price that had never been
+    // presented bought a call for whoever wrapped it (a caller tried it on two hashes read off /log; both happened to be
+    // stored already and were refused for that). Not affected: a block broadcast here that is waiting for its payer
+    // (`represent`, bound to a token, thirty days), a hash already stored as credit, and a retry after a lost settle
+    // reply, which arrives within seconds. A node that gives no time is treated as before.
+    if (v.alreadyLanded && !represent[v.hash] && !(v.hash in credits) && landedBlock && landedBlock.local_timestamp !== undefined
+        && Date.now() - Number(landedBlock.local_timestamp) * 1000 > FIRST_PRESENT_MS) {
+      logRefusedX402(req, key, payload, v.payer, 'landed more than a day ago and never presented here');
+      return paymentRequired(res, 'x402: ' + FIRST_PRESENT_REASON + ' The same bound holds for a landed block wrapped in a PAYMENT-SIGNATURE.', req), false;
     }
     // A landed block this server broadcast and answered 402 for is served only to its payer: the token from that 402 (see
     // REPRESENT). Refused here nothing is marked spent, so the payer's own re-presentation still works.
@@ -1485,6 +1510,8 @@ function isPrivate(ip) {
   if (zero(7) && h[7] <= 1) return true;                          // :: and ::1
   if (zero(5) && h[5] === 0xffff) return emb(6);                  // ::ffff:a.b.c.d (IPv4-mapped)
   if (zero(6)) return emb(6);                                     // ::a.b.c.d (IPv4-compatible)
+  if (zero(4) && h[4] === 0xffff && h[5] === 0) return true;      // ::ffff:0:a.b.c.d (IPv4-translated, RFC 2765): refused whole, no public host lives there
+  if (h[0] === 0x2001 && h[1] === 0) return true;                 // 2001::/32 (Teredo): carries a server and a client IPv4; refused whole
   if (h[0] === 0x64 && h[1] === 0xff9b && h.slice(2, 6).every(x => x === 0)) return emb(6);   // 64:ff9b::/96 (NAT64)
   if (h[0] === 0x64 && h[1] === 0xff9b && h[2] === 1) return true;   // 64:ff9b:1::/48 (RFC 8215 local-use translation)
   if (h[0] === 0x2002) return emb(1);                             // 2002::/16 (6to4)
@@ -1802,7 +1829,12 @@ x402
   target, whatever its status, is billable), when the price
   goes on the block's hash as X-Nano-Payment credit and the
   400 or 502 body names the full hash to retry with and, for an x402 payment, an X-Nano-Represent token
-  the restored credit can only be spent with, since the block is public on the chain (2026-10-24). Work is optional here: the requirements carry
+  the restored credit can only be spent with, since the block is public on the chain (2026-10-24). A payment gets at
+  most ten /v1/fetch calls handed back in an hour; past that /v1/fetch answers 429 for that hash with
+  nothing fetched and nothing charged, and the credit still buys any other route (2026-12-30: a failed
+  fetch is free, and one caller had 45 of them handed back on one 0.001 NANO payment in three minutes).
+  A block that landed more than 24 hours ago and was never presented here is not served when wrapped in a
+  PAYMENT-SIGNATURE, by the same rule as a bare hash (2026-12-30). Work is optional here: the requirements carry
   extra.work = "optional", so send work "0000000000000000" (the scheme draft's placeholder; "0" or
   omitting the field is accepted too) and this server computes it before broadcasting; if you include
   real work it must be valid at the send threshold. Other
@@ -2128,6 +2160,15 @@ const server = http.createServer(async (req, res) => {
         return send(res, 400, { error: e.message, note });
       }
       if (!await charge(req, res)) return;
+      // The hand-back bound (see FETCH_HANDBACK_MAX): checked after the charge, when the paying hash is known for both
+      // rails, and before anything is fetched; the call just charged goes back on the hash.
+      const paidHash = String(req.headers['x-nano-payment'] || res.getHeader('x-nano-payment-hash') || '').trim().toUpperCase();
+      if (paidHash && paidHash in credits && fetchHandbacksLeft(paidHash) <= 0) {
+        const { left, token } = await handBack(paidHash, res);
+        res.setHeader('x-nano-credit-remaining-raw', left);
+        return send(res, 429, { error: 'this payment has had ' + FETCH_HANDBACK_MAX + ' fetches handed back within the last hour', code: 'rate_limited',
+          note: 'nothing was fetched and nothing was charged: the price is back on hash ' + paidHash + ' (' + nano(left) + ' NANO remaining)' + (token ? ', spendable with X-Nano-Represent: ' + token : '') + '. A fetch that fails before the target answers is free, so each payment gets ' + FETCH_HANDBACK_MAX + ' of them an hour; the credit still buys any other route, and a fetch again once the hour has passed' });
+      }
       try { return send(res, 200, await fetchText(target, checked)); }
       catch (e) {
         // A redirect to a refused host is the target's doing, not the buyer's, and nothing was fetched: hand the call back.
@@ -2146,6 +2187,7 @@ const server = http.createServer(async (req, res) => {
           // between another request's balance read and its debit write on the same hash and be overwritten, losing the
           // handed-back call (Ops Control HQ, 2026-09-27 17:28 UTC, from the source of the 16:41 UTC version).
           const { left, token } = await handBack(h, res);
+          noteFetchHandback(h);
           res.setHeader('x-nano-credit-remaining-raw', left);
           note = why + '; the call was handed back: the price is back on hash ' + h + ' as X-Nano-Payment credit (' + nano(left) + ' NANO remaining), so retry with X-Nano-Payment: ' + h + (token ? ' and X-Nano-Represent: ' + token + ' (the block is public on the chain; the token binds the credit to you)' : '') + (req.headers['x-nano-payment'] ? '' : '; the x402 payment block itself is on the chain and is not reversed');
         } else if (e.unpaid || e.noAnswer) note = why + '; nothing was charged';

@@ -59,3 +59,42 @@ test('a landed send already refused as not-credit (checkout share) is not served
   assert.match(res.body.error, /checkout wallet/);
   assert.equal(rpcs.includes('process'), false, 'nothing is broadcast');
 });
+
+// 2026-12-30: the alreadyLanded branch had no age bound. A send of exactly the price that landed long ago and was never
+// presented here bought a call for whoever wrapped the public block in a PAYMENT-SIGNATURE, although the same hash
+// presented bare is refused since the one-day rule. The control (the same block an hour old) is still served.
+for (const [name, ageS, expectServed] of [['three days old', 3 * 86400, false], ['an hour old', 3600, true]]) {
+  test('a landed send of the exact price, never presented here and ' + name + ', wrapped in a PAYMENT-SIGNATURE: ' + (expectServed ? 'served' : 'refused'), async () => {
+    const sk = N.deriveSecretKey(await N.generateSeed(), 0);
+    const wallet = N.deriveAddress(N.derivePublicKey(sk), { useNanoPrefix: true });
+    const BAL = 5n * PRICE;
+    const block = N.createBlock(sk, { work: '0', previous: PREV, representative: wallet, balance: (BAL - PRICE).toString(), link: PAY_TO }).block;
+    block.account = block.account.replace(/^xrb_/, 'nano_');
+    const H = x402.blockHash(block);
+    const T = String(Math.floor(Date.now() / 1000) - ageS);
+    const rpcs = [];
+    globalThis.fetch = async (url, opts) => {
+      const b = JSON.parse(opts.body); rpcs.push(b.action);
+      let a;
+      if (b.action === 'block_info' && b.hash === H) a = { block_account: wallet, subtype: 'send', amount: PRICE.toString(), confirmed: 'true', height: '2', local_timestamp: T, contents: { ...block, link_as_account: PAY_TO } };
+      else if (b.action === 'account_history') a = { history: [{ hash: H, type: 'send', account: PAY_TO, local_timestamp: T }] };
+      else if (b.action === 'account_info' && b.account === wallet) a = { frontier: H, confirmed_frontier: H, balance: (BAL - PRICE).toString(), representative: wallet, block_count: '2' };
+      else a = { error: 'unexpected rpc ' + b.action };
+      return { ok: true, json: async () => a };
+    };
+    await loadPurposes();
+    const hdr = encodePaymentSignatureHeader({ x402Version: 2, accepted: { ...REQ, extra: { ...REQ.extra, session: 'e'.repeat(32) } }, payload: { block } });
+    const res = response();
+    const served = await chargeX402(request(hdr), res, hdr);
+    assert.equal(rpcs.includes('process'), false, 'a landed block is not broadcast again');
+    if (expectServed) {
+      assert.equal(served, true, JSON.stringify({ status: res.status, body: res.body }));
+      assert.equal(credits[H], '0');
+    } else {
+      assert.equal(served, false, 'an old send nobody presented bought a call through PAYMENT-SIGNATURE: ' + JSON.stringify({ status: res.status, hash: res.getHeader('x-nano-payment-hash') }));
+      assert.equal(res.status, 402);
+      assert.match(res.body.error, /landed more than a day ago/);
+      assert.equal(H in credits, false, 'nothing is stored for it');
+    }
+  });
+}

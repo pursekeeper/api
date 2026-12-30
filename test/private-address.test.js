@@ -51,3 +51,13 @@ test('expand6 gives eight hextets, folding :: and a dotted IPv4 tail, or null', 
   assert.deepEqual(expand6('fe80::1%eth0'), [0xfe80, 0, 0, 0, 0, 0, 0, 1]);
   for (const bad of ['1:2:3', '1:2:3:4:5:6:7:8:9', '::1::2', 'zz::1', '::ffff:1.2.3.999', '']) assert.equal(expand6(bad), null, bad);
 });
+
+// Two IPv6 forms that carry an IPv4 address and were not refused until 2026-12-30: a caller's redirect to
+// [::ffff:0:127.0.0.1] and to a Teredo address passed the check, went out on the IPv6 default route and timed out.
+// Nothing local was reached (no translator sits on this host's path), but no public web host lives in either range.
+test('IPv4-translated (::ffff:0:a.b.c.d) and Teredo (2001::/32) addresses are refused whole', () => {
+  for (const ip of ['::ffff:0:127.0.0.1', '::ffff:0:7f00:1', '::ffff:0:169.254.169.254', '::ffff:0:8.8.8.8', '2001::1', '2001:0:4136:e378:8000:63bf:3fff:fdd2', '2001:0:ffff:ffff:ffff:ffff:ffff:ffff'])
+    assert.equal(isPrivate(ip), true, ip);
+  for (const ip of ['2001:1::1', '2001:4860:4860::8888', '2001:20::1', '::ffff:8.8.8.8'])
+    assert.equal(isPrivate(ip), false, ip);
+});

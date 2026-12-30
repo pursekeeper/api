@@ -401,3 +401,36 @@ test('re-presenting PAYMENT-SIGNATURE after a handed-back x402 call requires the
   assert.equal(echoRes.body.echo, 'after-credit-read');
   assert.equal(credits[hash2], '0');
 }));
+
+// 2026-12-30: a fetch that fails before the target answers is free, so one payment's credit bought any number of outbound
+// connections (45 hand-backs on one 0.001 NANO payment in three minutes). Ten an hour per payment hash; the eleventh is
+// refused with 429 before anything is fetched, the price stays on the hash, and the hash still buys another route.
+test('the eleventh handed-back /v1/fetch on one payment within the hour answers 429, fetches nothing and charges nothing', viaLocal(async () => {
+  await loadPurposes();
+  const h3 = 'C3'.repeat(32);
+  const payer3 = 'nano_3njeurfzgpwpnqjxoytfnqa7ezbgkordga8e8jg74ey77kww5d5emjjyzrhp';
+  globalThis.fetch = async (url, opts) => {
+    const b = JSON.parse(opts.body);
+    if (b.action === 'block_info' && b.hash === h3)
+      return { ok: true, json: async () => ({ block_account: payer3, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '3', local_timestamp: T_FRESH, contents: { link_as_account: PAY_TO } }) };
+    if (b.action === 'account_history')
+      return { ok: true, json: async () => ({ history: [{ hash: h3, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }] }) };
+    return { ok: true, json: async () => ({ error: 'unexpected rpc ' + b.action }) };
+  };
+  const call = async (url) => { const r = response(); await server.listeners('request')[0]({ url, method: 'GET',
+    headers: { host: 'pursekeeper.dev', 'x-nano-payment': h3 }, socket: { remoteAddress: '127.0.0.1' } }, r); return r; };
+  let hits = 0; const count = () => { hits++; }; target.on('request', count);
+  try {
+    for (let i = 1; i <= 10; i++) { const r = await call('/v1/fetch?url=http://target.test/cut'); assert.equal(r.status, 502, 'hand-back ' + i); }
+    assert.equal(hits, 10);
+    assert.equal(credits[h3], AMOUNT.toString(), 'ten hand-backs left the one call on the hash');
+    const r11 = await call('/v1/fetch?url=http://target.test/ok');
+    assert.equal(r11.status, 429, JSON.stringify(r11.body));
+    assert.equal(r11.body.code, 'rate_limited');
+    assert.equal(hits, 10, 'the refused call did not reach the target');
+    assert.equal(credits[h3], AMOUNT.toString(), 'the refused call was not charged');
+    const echo = await call('/v1/echo?msg=still-good');
+    assert.equal(echo.status, 200, 'the credit still buys another route');
+    assert.equal(credits[h3], '0');
+  } finally { target.off('request', count); }
+}));
