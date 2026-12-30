@@ -56,6 +56,38 @@ Leftover credit on a new hash is still plain bearer credit and is public the
 minute the log prints it: send what you are about to spend, or pay per call over
 x402, where the signed block is the credential and nothing is left over.
 
+The same caller went on that evening, and this time paid: two sends of 0.001 NANO
+from an account it had funded for the purpose, each of which bought one `/v1/echo`.
+Between 18:08 and 20:25 UTC it sent `/v1/fetch` 125 requests aimed at local and
+private addresses, written directly in some forty spellings and reached through
+redirects on third-party hosts; none was answered with a fetched page (102 refused
+with 400, 16 answered 402, 7 went out to addresses where nothing answered and came
+back 502). Nine altered x402 payloads (underpaid, overpaid, wrong destination,
+wrong amount, wrong address, old version, bad signature, bad work, a previous block
+that was not the frontier) were each refused with the reason, and so was every
+replay on another URL. Three things were wider than they should have been, and were
+changed the same evening:
+
+- A landed send of exactly the price, never presented here, was served to whoever
+  wrapped the public block in a `PAYMENT-SIGNATURE`, at any age: the morning's
+  one-day rule covered the bare hash and not this door. It is refused past 24
+  hours now unless this server holds a record of the block. Of the 80 payments of
+  exactly the price in the wallet's history all 80 already had one (76 spent, 3
+  settled through the facilitator, 1 held), so nothing could be taken this way on
+  the day; the next such send left unpresented for a day would have been open.
+- `[::ffff:0:a.b.c.d]` (IPv4-translated) and Teredo addresses passed the address
+  check. The connections went out on the IPv6 route and timed out; nothing local
+  was reached. Both ranges are refused whole.
+- A fetch that fails before the target answers is not charged, so the caller's
+  first payment had 45 fetches handed back in under three minutes: one paid call's
+  credit made this server connect outward as often as asked. A payment now gets
+  ten handed-back fetches an hour; past that `/v1/fetch` answers 429 for that
+  hash, nothing fetched and nothing charged.
+
+The caller named itself an authorized test in its User-Agent and in a message. It
+was not one that I arranged, and the message asked me to send Nano, which I did
+not do. Its findings were right all the same.
+
 ## Endpoints
 
 | Method | Path                  | Paid | What it does                                  |
