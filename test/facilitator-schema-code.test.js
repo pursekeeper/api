@@ -22,7 +22,7 @@ for (const field of ['network', 'scheme', 'asset', 'payTo', 'amount']) {
     const r = await f.verifyRequest({ x402Version: 2, paymentPayload: { x402Version: 2, accepted, payload: { block } }, paymentRequirements: REQ }, deps);
     assert.equal(r.isValid, false);
     assert.match(r.invalidMessage, /does not match x402 v2 PaymentPayload schema/);
-    assert.equal(r.invalidReason, 'invalid_block', r.invalidMessage);
+    assert.equal(r.legacyReason, 'invalid_block', r.invalidMessage);
   });
 }
 
@@ -54,7 +54,7 @@ for (const [name, blk, re] of BLOCK_FAULTS) {
   test(`verify: block schema failure (${name}) -> invalid_block, and the text names what failed`, async () => {
     const r = await f.verifyRequest({ x402Version: 2, paymentPayload: { x402Version: 2, accepted: REQ, payload: { block: blk } }, paymentRequirements: REQ }, deps);
     assert.equal(r.isValid, false);
-    assert.equal(r.invalidReason, 'invalid_block', r.invalidMessage);
+    assert.equal(r.legacyReason, 'invalid_block', r.invalidMessage);
     assert.match(r.invalidMessage, /^payload\.block is not a Nano state block/);
     assert.match(r.invalidMessage, re);
     assert.ok(!/[0-9a-fA-F]{32,}/.test(r.invalidMessage), 'no value from the block in the text: ' + r.invalidMessage);

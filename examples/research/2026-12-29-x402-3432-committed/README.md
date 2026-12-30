@@ -82,6 +82,20 @@ Done today:
 
 Owed, by the end of 31 December UTC:
 
+- **Done 30 December** (the commit titled "Facilitator: committed code names"; live the same day): the codes are
+  renamed. `invalidReason` and `errorReason` carry the committed names; the old name is beside it as
+  `legacyReason` through 29 January 2027. Applying the mapping below I found it short in three places and added
+  rows, listed in the facilitator's own page (https://facilitator.pursekeeper.dev/):
+  a block that another call is settling at my server at that moment was `block_already_exists` and is now
+  `settlement_pending`, not `error_block_already_confirmed`, because the text lets a server deliver on that
+  name and the block is not known to be confirmed; at broadcast the old name was read from the node's own
+  words (a refusal could come out as `invalid_work`), and every refusal of the block by the node is now
+  `error_block_not_broadcast`, a failed call to the node `error_nano_rpc`; and `requirements_unsupported` also
+  stays for requirements that are not an object. The split in the mapping's row for `error_not_enough_balance`
+  exists since the same commit: until then my code answered a payer whose balance was below the amount as an
+  amount mismatch, whatever its block said. The text's second-attempt rule is in the code behind a switch
+  (`FACILITATOR_SECOND_ATTEMPT=strict`) and is off on the public instance. Tests: 356 (8 new: one row per
+  refusal path, and both second-attempt rules), none failing.
 - My facilitator's codes renamed to the committed vocabulary. The mapping I will apply:
 
   | My facilitator today | Committed text |

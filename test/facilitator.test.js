@@ -74,17 +74,17 @@ test('verify: a valid block is valid and names the payer', async () => {
 
 test('verify: frontier moved -> frontier_moved', async () => {
   const r = await f.verifyRequest(body(makeBlock()), deps(node({ info: () => info({ frontier: 'AA'.repeat(32), confirmation_height_frontier: 'AA'.repeat(32) }) })));
-  assert.equal(r.isValid, false); assert.equal(r.invalidReason, 'frontier_moved');
+  assert.equal(r.isValid, false); assert.equal(r.legacyReason, 'frontier_moved');
 });
 
 test('verify: underpayment -> amount_mismatch', async () => {
   const r = await f.verifyRequest(body(makeBlock({ balance: (BALANCE - AMOUNT + 1n).toString() })), deps(node()));
-  assert.equal(r.invalidReason, 'amount_mismatch');
+  assert.equal(r.legacyReason, 'amount_mismatch');
 });
 
 test('verify: bad work -> invalid_work', async () => {
   const r = await f.verifyRequest(body(makeBlock({ work: '0000000000000000' })), deps(node()));
-  assert.equal(r.invalidReason, 'invalid_work');
+  assert.equal(r.legacyReason, 'invalid_work');
 });
 
 test('verify: block already on the chain -> block_already_exists (check 9)', async () => {
@@ -92,7 +92,7 @@ test('verify: block already on the chain -> block_already_exists (check 9)', asy
   const b = makeBlock();
   await n({ action: 'process', block: b });
   const r = await f.verifyRequest(body(b), deps(n));
-  assert.equal(r.invalidReason, 'block_already_exists');
+  assert.equal(r.legacyReason, 'block_already_exists');
 });
 
 test('verify: a confirmed block on the chain that sends 1 raw, presented at the full price -> amount_mismatch, not block_already_exists (check 10, x402#3432)', async () => {
@@ -101,10 +101,10 @@ test('verify: a confirmed block on the chain that sends 1 raw, presented at the 
   await n({ action: 'process', block: b });
   const r = await f.verifyRequest(body(b), deps(n));
   assert.equal(r.isValid, false);
-  assert.equal(r.invalidReason, 'amount_mismatch', r.detail);
+  assert.equal(r.legacyReason, 'amount_mismatch', r.detail);
   assert.match(r.detail, /sends 1 raw; exactly 1000000000000000000000000000 raw required/);
   const s = await f.settleRequest(body(b), deps(n));
-  assert.equal(s.success, false); assert.equal(s.errorReason, 'amount_mismatch'); assert.equal(s.transaction, '');
+  assert.equal(s.success, false); assert.equal(s.legacyReason, 'amount_mismatch'); assert.equal(s.transaction, '');
   assert.equal([...n.chain.keys()].length, 1, 'nothing else was broadcast');
 });
 
@@ -114,7 +114,7 @@ test('verify: a block on the chain that is not a send -> amount_mismatch (check 
   await n({ action: 'process', block: b });
   const rpc = async q => { const a = await n(q); if (q.action === 'block_info' && !a.error) return { ...a, subtype: 'receive' }; return a; };
   const r = await f.verifyRequest(body(b), deps(rpc));
-  assert.equal(r.invalidReason, 'amount_mismatch'); assert.match(r.detail, /subtype receive/);
+  assert.equal(r.legacyReason, 'amount_mismatch'); assert.match(r.detail, /subtype receive/);
 });
 
 test('verify: a block on the chain with the right amount is still block_already_exists (check 10 order: amount first, then confirmation)', async () => {
@@ -122,21 +122,21 @@ test('verify: a block on the chain with the right amount is still block_already_
   const b = makeBlock();
   await n({ action: 'process', block: b });
   const r = await f.verifyRequest(body(b), deps(n));
-  assert.equal(r.invalidReason, 'block_already_exists');
+  assert.equal(r.legacyReason, 'block_already_exists');
 });
 
 test('verify: requirements for another network or scheme are refused before any rpc', async () => {
   const r = await f.verifyRequest(body(makeBlock(), { ...REQ, network: 'base' }), deps(async () => { throw new Error('rpc must not be called'); }));
-  assert.equal(r.invalidReason, 'requirements_unsupported');
+  assert.equal(r.legacyReason, 'requirements_unsupported');
   const r2 = await f.verifyRequest(body(makeBlock(), { ...REQ, scheme: 'upto' }), deps(async () => { throw new Error('rpc must not be called'); }));
-  assert.equal(r2.invalidReason, 'requirements_unsupported');
+  assert.equal(r2.legacyReason, 'requirements_unsupported');
 });
 
 test('verify: payload accepted != requirements -> requirements_mismatch', async () => {
   const b = body(makeBlock());
   b.paymentPayload.accepted = { ...REQ, amount: '1' };
   const r = await f.verifyRequest(b, deps(node()));
-  assert.equal(r.invalidReason, 'requirements_mismatch');
+  assert.equal(r.legacyReason, 'requirements_mismatch');
 });
 
 test('verify: accepted.network outside the listed names while the requirements name nano:mainnet -> requirements_unsupported, before any rpc (scheme check 3 runs before check 4; kilkelly df654adf, 2026-11-28)', async () => {
@@ -144,7 +144,7 @@ test('verify: accepted.network outside the listed names while the requirements n
     const b = body(makeBlock());
     b.paymentPayload.accepted = { ...REQ, network: net };
     const r = await f.verifyRequest(b, deps(async () => { throw new Error('rpc must not be called'); }));
-    assert.equal(r.invalidReason, 'requirements_unsupported', net);
+    assert.equal(r.legacyReason, 'requirements_unsupported', net);
     assert.equal(r.invalidMessage, 'accepted.network is not one of the Supported Networks (nano:mainnet, nano:betanet, nano:testnet); the requirements name nano:mainnet', net);
     assert.equal(r.payer, '');
   }
@@ -155,7 +155,7 @@ test('verify: accepted.network a listed name that differs from the requirements 
     const b = body(makeBlock());
     b.paymentPayload.accepted = { ...REQ, network: net };
     const r = await f.verifyRequest(b, deps(async () => { throw new Error('rpc must not be called'); }));
-    assert.equal(r.invalidReason, 'requirements_mismatch', net);
+    assert.equal(r.legacyReason, 'requirements_mismatch', net);
     assert.equal(r.invalidMessage, 'network must be nano:mainnet', net);
   }
 });
@@ -164,13 +164,13 @@ test('verify: the same unlisted name on both sides is refused on the requirement
   const b = body(makeBlock(), { ...REQ, network: 'nano:dev' });
   b.paymentPayload.accepted = { ...REQ, network: 'nano:dev' };
   const r = await f.verifyRequest(b, deps(async () => { throw new Error('rpc must not be called'); }));
-  assert.equal(r.invalidReason, 'requirements_unsupported');
+  assert.equal(r.legacyReason, 'requirements_unsupported');
   assert.equal(r.invalidMessage, 'network must be nano:mainnet');
 });
 
 test('verify: node down -> node_unavailable', async () => {
   const r = await f.verifyRequest(body(makeBlock()), deps(async b => { if (b.action === 'block_info') return { error: 'Block not found' }; throw new Error('ECONNREFUSED'); }));
-  assert.equal(r.invalidReason, 'node_unavailable');
+  assert.equal(r.legacyReason, 'node_unavailable');
 });
 
 test('settle: processes, polls, returns the confirmed hash', async () => {
@@ -183,14 +183,14 @@ test('settle: processes, polls, returns the confirmed hash', async () => {
 
 test('settle: process error -> process_failed with the node text', async () => {
   const r = await f.settleRequest(body(makeBlock()), deps(node({ processError: 'Gap previous block' })));
-  assert.equal(r.success, false); assert.equal(r.errorReason, 'process_failed'); assert.match(r.detail, /Gap previous/);
+  assert.equal(r.success, false); assert.equal(r.legacyReason, 'process_failed'); assert.match(r.detail, /Gap previous/);
 });
 
 test('settle: processed but never confirmed -> confirmation_timeout with the hash', async () => {
   const n = node({ confirm: false });
   let t = 0;
   const r = await f.settleRequest(body(makeBlock(), { ...REQ, maxTimeoutSeconds: 1 }), deps(n, { sleep: async ms => { t += ms; } }));
-  assert.equal(r.success, false); assert.equal(r.errorReason, 'confirmation_timeout'); assert.ok(n.chain.has(r.transaction));
+  assert.equal(r.success, false); assert.equal(r.legacyReason, 'confirmation_timeout'); assert.ok(n.chain.has(r.transaction));
 });
 
 test('settle: a second settle of the same block is refused', async () => {
@@ -199,7 +199,7 @@ test('settle: a second settle of the same block is refused', async () => {
   const r1 = await f.settleRequest(body(b), deps(n));
   assert.equal(r1.success, true);
   const r2 = await f.settleRequest(body(b), deps(n));
-  assert.equal(r2.success, false); assert.equal(r2.errorReason, 'block_already_exists');
+  assert.equal(r2.success, false); assert.equal(r2.legacyReason, 'block_already_exists');
   assert.equal(r2.transaction, r1.transaction, 'the replay names the settled hash'); assert.match(r2.detail, /answered success at/);
   assert.equal(r2.errorMessage, r2.detail, 'errorMessage carries the same text as detail (x402 SettleResponse name)');
 });
@@ -214,7 +214,7 @@ test('settle: two concurrent settles of the same block yield one success and one
   const [r1, r2] = await Promise.all([f.settleRequest(body(b), deps(rpc)), f.settleRequest(body(b), deps(rpc))]);
   const ok = [r1, r2].filter(r => r.success), bad = [r1, r2].filter(r => !r.success);
   assert.equal(ok.length, 1, JSON.stringify([r1, r2]));
-  assert.equal(bad[0].errorReason, 'block_already_exists');
+  assert.equal(bad[0].legacyReason, 'block_already_exists');
   assert.equal(processes, 1, 'one block, one broadcast');
   assert.ok(n.chain.has(ok[0].transaction));
 });
@@ -225,14 +225,14 @@ test('settle: an in-flight hash is refused while settling', async () => {
   const h = N.hashBlock({ account: payer, previous: FRONTIER, representative: payer, balance: b.balance, link: PAY_TO });
   settling.add(h);
   const r = await f.verifyRequest(body(b), deps(node(), { settling }));
-  assert.equal(r.invalidReason, 'block_already_exists');
+  assert.equal(r.legacyReason, 'block_already_exists');
 });
 
 // Dalton's docs QA, 2026-09-10: C1 and C2 (research/2026-09-10-dalton-nanogpt-guide-and-facilitator-docs-qa.md)
 test('verify: a v1 envelope -> unsupported_x402_version, not invalid_block (C1)', async () => {
   const b = body(makeBlock()); b.paymentPayload.x402Version = 1;
   const r = await f.verifyRequest(b, deps(node()));
-  assert.equal(r.isValid, false); assert.equal(r.invalidReason, 'unsupported_x402_version'); assert.equal(r.payer, '');
+  assert.equal(r.isValid, false); assert.equal(r.legacyReason, 'unsupported_x402_version'); assert.equal(r.payer, '');
 });
 
 // Ops Control HQ page-extract, 2026-10-18: a 402 whose resource.serviceName has 34 characters is echoed into the payload by
@@ -240,7 +240,7 @@ test('verify: a v1 envelope -> unsupported_x402_version, not invalid_block (C1)'
 test('verify: resource.serviceName over 32 characters -> invalid_block with the field named', async () => {
   const b = body(makeBlock()); b.paymentPayload.resource = { url: 'https://example.com/v1/x', serviceName: 'Ops Control HQ Nano Page Extraction' };
   const r = await f.verifyRequest(b, deps(node()));
-  assert.equal(r.isValid, false); assert.equal(r.invalidReason, 'invalid_block');
+  assert.equal(r.isValid, false); assert.equal(r.legacyReason, 'invalid_block');
   assert.match(r.invalidMessage, /resource\.serviceName: .*32/);
 });
 
@@ -248,7 +248,7 @@ test('verify: accepted.payTo differs from requirements.payTo -> invalid_payto (C
   const other = { ...REQ, payTo: 'nano_3njeurfzgpwpnqjxoytfnqa7ezbgkordga8e8jg74ey77kww5d5emjjyzrhp' };
   const b = body(makeBlock()); b.paymentPayload.accepted = other;
   const r = await f.verifyRequest(b, deps(node()));
-  assert.equal(r.isValid, false); assert.equal(r.invalidReason, 'invalid_payto');
+  assert.equal(r.isValid, false); assert.equal(r.legacyReason, 'invalid_payto');
 });
 
 // Oversized bodies (pyfile-toolkit, 2026-09-11): until then readBody destroyed the socket at the
@@ -276,7 +276,7 @@ test('a body under the limit is parsed as before', async () => {
   req.write(Buffer.from(JSON.stringify({ paymentPayload: 'x'.repeat(30_000), paymentRequirements: {} }))); req.end();
   await p;
   assert.equal(out.status, 200);
-  assert.equal(out.body.invalidReason, 'requirements_unsupported');
+  assert.equal(out.body.legacyReason, 'requirements_unsupported');
 });
 
 // llmrt, 2026-10-23: the facilitator's limiter pushed the timestamp of a refused call into the window, so a client that
@@ -351,7 +351,7 @@ test('settle: a retry of its own broadcast after confirmation_timeout is answere
   const blk = makeBlock();
   const req = { ...REQ, maxTimeoutSeconds: 1 };
   const r1 = await f.settleRequest(body(blk, req), deps(rpc));
-  assert.equal(r1.success, false); assert.equal(r1.errorReason, 'confirmation_timeout'); assert.ok(n.chain.has(r1.transaction));
+  assert.equal(r1.success, false); assert.equal(r1.legacyReason, 'confirmation_timeout'); assert.ok(n.chain.has(r1.transaction));
   confirm = true;
   const r2 = await f.settleRequest(body(blk, req), deps(rpc));
   assert.equal(r2.success, true, r2.detail); assert.equal(r2.transaction, r1.transaction); assert.equal(r2.payer, payer);
@@ -359,16 +359,16 @@ test('settle: a retry of its own broadcast after confirmation_timeout is answere
   // Success answered once: a further /verify or /settle of the same block is a replay, refused as before, and the /settle
   // refusal names the hash and the settle time (a seller that lost the success reply learns the payment went through)
   const v = await f.verifyRequest(body(blk, req), deps(rpc));
-  assert.equal(v.isValid, false); assert.equal(v.invalidReason, 'block_already_exists');
+  assert.equal(v.isValid, false); assert.equal(v.legacyReason, 'block_already_exists');
   const r2b = await f.settleRequest(body(blk, req), deps(rpc));
-  assert.equal(r2b.success, false); assert.equal(r2b.errorReason, 'block_already_exists'); assert.equal(r2b.transaction, r1.transaction); assert.match(r2b.detail, /answered success at/);
+  assert.equal(r2b.success, false); assert.equal(r2b.legacyReason, 'block_already_exists'); assert.equal(r2b.transaction, r1.transaction); assert.match(r2b.detail, /answered success at/);
   assert.equal(processes, 1);
   // For other requirements the block on the chain sends a different amount than asked: since 2026-10-14 that is an
   // amount_mismatch with no hash (check 10 of the scheme document compares subtype and amount before calling it a
   // replay); until then it was block_already_exists with no hash
   const other = { ...req, amount: (AMOUNT + 1n).toString() };
   const r3 = await f.settleRequest(body(blk, other), deps(rpc));
-  assert.equal(r3.success, false); assert.equal(r3.errorReason, 'amount_mismatch'); assert.equal(r3.transaction, '');
+  assert.equal(r3.success, false); assert.equal(r3.legacyReason, 'amount_mismatch'); assert.equal(r3.transaction, '');
   assert.ok(f.broadcast.has(r1.transaction));
 });
 
@@ -376,7 +376,7 @@ test('settle: a remembered broadcast the node no longer holds is processed again
   const blk = makeBlock();
   const req = { ...REQ, maxTimeoutSeconds: 1 };
   const r1 = await f.settleRequest(body(blk, req), deps(node({ confirm: false })));
-  assert.equal(r1.errorReason, 'confirmation_timeout'); assert.ok(f.broadcast.has(r1.transaction));
+  assert.equal(r1.legacyReason, 'confirmation_timeout'); assert.ok(f.broadcast.has(r1.transaction));
   const fresh = node(); let processes = 0;
   const rpc = async b => { if (b.action === 'process') processes++; return fresh(b); };
   const r2 = await f.settleRequest(body(blk, req), deps(rpc));
@@ -399,9 +399,9 @@ test('settle: the retry when the node already shows the block as the payer front
   const blk = makeBlock();
   const req = { ...REQ, maxTimeoutSeconds: 1 };
   const r1 = await f.settleRequest(body(blk, req), deps(rpc));
-  assert.equal(r1.errorReason, 'confirmation_timeout');
+  assert.equal(r1.legacyReason, 'confirmation_timeout');
   const r2 = await f.settleRequest(body(blk, req), deps(rpc));
-  assert.equal(r2.errorReason, 'confirmation_timeout', JSON.stringify(r2)); assert.equal(r2.transaction, r1.transaction);
+  assert.equal(r2.legacyReason, 'confirmation_timeout', JSON.stringify(r2)); assert.equal(r2.transaction, r1.transaction);
   confirm = true;
   const r3 = await f.settleRequest(body(blk, req), deps(rpc));
   assert.equal(r3.success, true, r3.detail); assert.equal(r3.transaction, r1.transaction);
@@ -415,7 +415,7 @@ test('settle: the own-broadcast memory survives a restart between landing and th
   const n = node(over);
   const b = makeBlock();
   const r1 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), deps(n));
-  assert.equal(r1.success, false); assert.equal(r1.errorReason, 'confirmation_timeout');
+  assert.equal(r1.success, false); assert.equal(r1.legacyReason, 'confirmation_timeout');
   f.broadcast.clear();                                   // the process restarts
   assert.equal(f.loadBroadcast(), 1, 'reloaded from ' + f.BROADCAST_FILE);
   assert.ok(f.broadcast.has(r1.transaction)); assert.equal(f.broadcast.get(r1.transaction).answered, false);
@@ -425,7 +425,7 @@ test('settle: the own-broadcast memory survives a restart between landing and th
   f.broadcast.clear(); f.loadBroadcast();
   assert.equal(f.broadcast.get(r1.transaction).answered, true, 'the answered mark is on disk too');
   const r3 = await f.settleRequest(body(b), deps(n));
-  assert.equal(r3.success, false); assert.equal(r3.errorReason, 'block_already_exists'); assert.equal(r3.transaction, r1.transaction);
+  assert.equal(r3.success, false); assert.equal(r3.legacyReason, 'block_already_exists'); assert.equal(r3.transaction, r1.transaction);
   require('node:fs').rmSync(f.BROADCAST_FILE, { force: true });
 });
 
@@ -445,7 +445,7 @@ test('settle: a matching block the chain holds that this facilitator did not bro
   await n({ action: 'process', block: b });   // broadcast elsewhere (the payer's own node, another facilitator)
   const h = N.hashBlock({ account: b.account, previous: b.previous, representative: b.representative, balance: b.balance, link: b.link }).toUpperCase();
   const r = await f.settleRequest(body(b), deps(n));
-  assert.equal(r.success, false); assert.equal(r.errorReason, 'block_already_exists');
+  assert.equal(r.success, false); assert.equal(r.legacyReason, 'block_already_exists');
   assert.equal(r.transaction, h, 'the hash is filled so the seller can apply its own served record');
   assert.match(r.detail, /not broadcast through this facilitator/);
   assert.equal(r.errorMessage, r.detail);
@@ -457,9 +457,9 @@ test('settle: a matching block the chain holds but has not confirmed answers blo
   await n({ action: 'process', block: b });
   const h = N.hashBlock({ account: b.account, previous: b.previous, representative: b.representative, balance: b.balance, link: b.link }).toUpperCase();
   const v = await f.verifyRequest(body(b), deps(n));
-  assert.equal(v.isValid, false); assert.equal(v.invalidReason, 'block_awaiting_confirmation');
+  assert.equal(v.isValid, false); assert.equal(v.legacyReason, 'block_awaiting_confirmation');
   const r = await f.settleRequest(body(b), deps(n));
-  assert.equal(r.success, false); assert.equal(r.errorReason, 'block_awaiting_confirmation'); assert.equal(r.transaction, h);
+  assert.equal(r.success, false); assert.equal(r.legacyReason, 'block_awaiting_confirmation'); assert.equal(r.transaction, h);
 });
 
 test('settle: a chain-held block that sends the wrong amount still answers amount_mismatch with transaction "" (check 10 order unchanged)', async () => {
@@ -467,5 +467,125 @@ test('settle: a chain-held block that sends the wrong amount still answers amoun
   const b = makeBlock({ balance: (BALANCE - 1n).toString() });   // sends 1 raw
   await n({ action: 'process', block: b });
   const r = await f.settleRequest(body(b), deps(n));
-  assert.equal(r.success, false); assert.equal(r.errorReason, 'amount_mismatch'); assert.equal(r.transaction, '');
+  assert.equal(r.success, false); assert.equal(r.legacyReason, 'amount_mismatch'); assert.equal(r.transaction, '');
+});
+
+// --- 2026-12-30: invalidReason / errorReason carry the names of the scheme text committed on x402-foundation/x402 #3432
+// (9ab55a9c); the name used until then goes out beside it as legacyReason through 2027-01-29. One row per refusal path.
+const both = r => [r.isValid === false ? r.invalidReason : r.errorReason, r.legacyReason];
+const noRpc = async () => { throw new Error('rpc must not be called'); };
+const OTHER = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3';
+
+test('codes: refusals of the requirements and of the accepted side', async () => {
+  const rq = async over => both(await f.verifyRequest(body(makeBlock(), { ...REQ, ...over }), deps(noRpc)));
+  assert.deepEqual(both(await f.verifyRequest({ paymentRequirements: REQ }, deps(noRpc))), ['invalid_request', 'invalid_request']);
+  assert.deepEqual(await rq({ scheme: 'upto' }), ['error_unsupported_scheme', 'requirements_unsupported']);
+  assert.deepEqual(await rq({ network: 'nano:testnet' }), ['error_unsupported_network', 'requirements_unsupported']);
+  assert.deepEqual(await rq({ asset: 'USDC' }), ['error_invalid_asset', 'requirements_unsupported']);
+  assert.deepEqual(await rq({ payTo: 'nano_notanaddress' }), ['requirements_unsupported', 'requirements_unsupported']);
+  assert.deepEqual(await rq({ amount: '0' }), ['requirements_unsupported', 'requirements_unsupported']);
+  const acc = async over => { const b = body(makeBlock()); b.paymentPayload = { ...b.paymentPayload, accepted: { ...REQ, ...over } }; return both(await f.verifyRequest(b, deps(noRpc))); };
+  assert.deepEqual(await acc({ scheme: 'upto' }), ['error_unsupported_scheme', 'requirements_mismatch']);
+  assert.deepEqual(await acc({ network: 'nano:live' }), ['error_unsupported_network', 'requirements_unsupported']);
+  assert.deepEqual(await acc({ network: 'nano:testnet' }), ['error_network_mismatch', 'requirements_mismatch']);
+  assert.deepEqual(await acc({ payTo: OTHER }), ['error_payto_link_mismatch', 'invalid_payto']);
+  assert.deepEqual(await acc({ amount: '5' }), ['error_amount_mismatch', 'requirements_mismatch']);
+  assert.deepEqual(await acc({ asset: 'USDC' }), ['error_invalid_asset', 'requirements_mismatch']);
+  const v1 = body(makeBlock()); v1.paymentPayload = { ...v1.paymentPayload, x402Version: 1 };
+  assert.deepEqual(both(await f.verifyRequest(v1, deps(noRpc))), ['error_x402_version_not_supported', 'unsupported_x402_version']);
+});
+
+test('codes: refusals of the block itself', async () => {
+  const v = async (block, d = deps(node())) => both(await f.verifyRequest(body(block), d));
+  const noSig = makeBlock(); delete noSig.signature;
+  assert.deepEqual(await v(noSig), ['error_invalid_block', 'invalid_block']);
+  assert.deepEqual(await v({ ...makeBlock(), signature: '0'.repeat(128) }), ['error_invalid_block', 'invalid_signature']);
+  assert.deepEqual(await v(makeBlock({ work: '0000000000000000' })), ['error_invalid_work', 'invalid_work']);
+  assert.deepEqual(await v(makeBlock({ link: OTHER })), ['error_payto_link_mismatch', 'invalid_payto']);
+});
+
+test('codes: refusals read from the node', async () => {
+  const v = async (over, block = makeBlock()) => both(await f.verifyRequest(body(block), deps(node(over))));
+  assert.deepEqual(await v({ info: () => ({ error: 'Account not found' }) }), ['error_account_not_found', 'account_not_found']);
+  assert.deepEqual(await v({ info: () => ({ error: 'Busy' }) }), ['error_nano_rpc', 'node_unavailable']);
+  assert.deepEqual(await v({ info: () => info({ frontier: 'AA'.repeat(32), confirmation_height_frontier: 'AA'.repeat(32) }) }), ['error_previous_not_frontier', 'frontier_moved']);
+  assert.deepEqual(await v({ info: () => info({ confirmation_height_frontier: 'BB'.repeat(32) }) }), ['error_frontier_not_confirmed', 'frontier_unconfirmed']);
+  // the split that is new on 2026-12-30: a payer whose confirmed balance is below the amount (check 13 of the text)
+  const poor = await f.verifyRequest(body(makeBlock()), deps(node({ info: () => info({ balance: (AMOUNT - 1n).toString() }) })));
+  assert.deepEqual(both(poor), ['error_not_enough_balance', 'amount_mismatch']); assert.match(poor.invalidMessage, /is below the required/);
+  assert.deepEqual(await v({}, makeBlock({ balance: (BALANCE - AMOUNT + 1n).toString() })), ['error_block_amount_mismatch', 'amount_mismatch']);
+  assert.deepEqual(await v({}, makeBlock({ balance: (BALANCE - AMOUNT - 1n).toString() })), ['error_block_amount_mismatch', 'amount_mismatch']);
+  assert.deepEqual(both(await f.verifyRequest(body(makeBlock()), deps(async b => { if (b.action === 'block_info') return { error: 'Block not found' }; throw new Error('ECONNREFUSED'); }))), ['error_nano_rpc', 'node_unavailable']);
+  assert.deepEqual(both(await f.verifyRequest(body(makeBlock()), deps(async () => { throw new Error('ECONNREFUSED'); }))), ['error_nano_rpc', 'node_unavailable']);
+});
+
+test('codes: a block the chain already holds, and a block in flight here', async () => {
+  const held = async (nodeOver, blockOver, tweak) => {
+    const n = node(nodeOver); const b = makeBlock(blockOver); await n({ action: 'process', block: b });
+    const rpc = tweak ? async q => tweak(q, await n(q)) : n;
+    return [await f.verifyRequest(body(b), deps(rpc)), await f.settleRequest(body(b), deps(rpc)), N.hashBlock({ account: b.account, previous: b.previous, representative: b.representative, balance: b.balance, link: b.link })];
+  };
+  let [v, s, h] = await held();
+  assert.deepEqual(both(v), ['error_block_already_confirmed', 'block_already_exists']);
+  assert.deepEqual(both(s), ['error_block_already_confirmed', 'block_already_exists']); assert.equal(s.transaction, h); assert.match(s.errorMessage, /not broadcast through this facilitator/);
+  [v, s, h] = await held({ confirm: false });
+  assert.deepEqual(both(v), ['settlement_pending', 'block_awaiting_confirmation']);
+  assert.deepEqual(both(s), ['settlement_pending', 'block_awaiting_confirmation']); assert.equal(s.transaction, h);
+  [v, s] = await held({}, { balance: (BALANCE - 1n).toString() });
+  assert.deepEqual(both(v), ['error_block_amount_mismatch', 'amount_mismatch']); assert.deepEqual(both(s), ['error_block_amount_mismatch', 'amount_mismatch']); assert.equal(s.transaction, '');
+  [v, s] = await held({}, {}, (q, a) => (q.action === 'block_info' && !a.error ? { ...a, subtype: 'receive' } : a));
+  assert.deepEqual(both(v), ['error_invalid_block', 'amount_mismatch']); assert.equal(s.transaction, '');
+  // in flight: named pending, never already-confirmed (the text lets a server deliver on that one)
+  const b = makeBlock(); const hash = N.hashBlock({ account: b.account, previous: b.previous, representative: b.representative, balance: b.balance, link: b.link });
+  const r = await f.verifyRequest(body(b), deps(node(), { settling: new Set([hash]) }));
+  assert.deepEqual(both(r), ['settlement_pending', 'block_already_exists']);
+});
+
+test('codes: settlement failures', async () => {
+  const st = async (over, d = {}) => f.settleRequest(body(makeBlock(), { ...REQ, maxTimeoutSeconds: 1 }), deps(node(over), d));
+  assert.deepEqual(both(await st({ processError: 'Gap previous block' })), ['error_block_not_broadcast', 'process_failed']);
+  // the node's own words used to choose the legacy name; the committed name is the same for every refusal at broadcast
+  assert.deepEqual(both(await st({ processError: 'Block work is less than threshold' })), ['error_block_not_broadcast', 'invalid_work']);
+  const n = node(); const down = async q => { if (q.action === 'process') throw new Error('socket hang up'); return n(q); };
+  const thrown = await f.settleRequest(body(makeBlock()), deps(down));
+  assert.deepEqual(both(thrown), ['error_nano_rpc', 'node_unavailable']); assert.equal(thrown.transaction, '');
+  let t = 0; const pending = await st({ confirm: false }, { sleep: async ms => { t += ms; } });
+  assert.deepEqual(both(pending), ['settlement_pending', 'confirmation_timeout']); assert.match(pending.transaction, /^[0-9A-F]{64}$/);
+});
+
+test('second attempt, default rule: pending, then success once, then error_block_already_confirmed with the hash', async () => {
+  const over = { confirm: false }; const n = node(over); const b = makeBlock(); const d = deps(n);
+  const r1 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.deepEqual(both(r1), ['settlement_pending', 'confirmation_timeout']);
+  over.confirm = true;
+  const r2 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.equal(r2.success, true); assert.equal(r2.transaction, r1.transaction); assert.equal(r2.legacyReason, undefined);
+  const r3 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.deepEqual(both(r3), ['error_block_already_confirmed', 'block_already_exists']); assert.equal(r3.transaction, r1.transaction);
+  assert.equal(n.chain.size, 1, 'one broadcast');
+});
+
+test('second attempt, strict rule (deps.secondAttempt): pending with the hash, then error_block_already_confirmed with the hash, never success', async () => {
+  const over = { confirm: false }; const n = node(over); const b = makeBlock(); const d = deps(n, { secondAttempt: 'strict' });
+  const r1 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.deepEqual(both(r1), ['settlement_pending', 'confirmation_timeout']); assert.match(r1.transaction, /^[0-9A-F]{64}$/);
+  const v2 = await f.verifyRequest(body(b), d);
+  assert.deepEqual(both(v2), ['settlement_pending', 'block_awaiting_confirmation']);
+  const r2 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.deepEqual(both(r2), ['settlement_pending', 'block_awaiting_confirmation']); assert.equal(r2.transaction, r1.transaction);
+  assert.match(r2.errorMessage, /, broadcast through this facilitator\)/);
+  over.confirm = true;
+  const r3 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.equal(r3.success, false); assert.deepEqual(both(r3), ['error_block_already_confirmed', 'block_already_exists']); assert.equal(r3.transaction, r1.transaction);
+  const r4 = await f.settleRequest(body(b, { ...REQ, maxTimeoutSeconds: 1 }), d);
+  assert.equal(r4.success, false); assert.deepEqual(both(r4), ['error_block_already_confirmed', 'block_already_exists']);
+  assert.equal(n.chain.size, 1, 'one broadcast');
+});
+
+test('codes: every legacy name has a committed name, and the legacy field has an end date', () => {
+  for (const legacy of ['unsupported_x402_version', 'invalid_block', 'invalid_signature', 'invalid_payto', 'account_not_found', 'frontier_moved', 'frontier_unconfirmed', 'amount_mismatch', 'invalid_work', 'block_already_exists', 'block_awaiting_confirmation', 'confirmation_timeout', 'process_failed', 'node_unavailable'])
+    assert.match(f.committedCode(undefined, legacy), /^(error_[a-z0-9_]+|settlement_pending)$/, legacy);
+  assert.equal(f.committedCode(undefined, 'invalid_payment'), 'invalid_payment');
+  assert.equal(f.committedCode('error_not_enough_balance', 'amount_mismatch'), 'error_not_enough_balance');
+  assert.equal(f.LEGACY_UNTIL, '2027-01-29');
 });

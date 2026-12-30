@@ -28,10 +28,10 @@ for (const failure of ['fetch failed', 'rpc HTTP 502', 'The operation was aborte
     const deps = { rpc: async () => { throw new Error(failure); } };
     const v = await f.verifyRequest(body, deps);
     assert.equal(v.isValid, false);
-    assert.equal(v.invalidReason, 'node_unavailable', v.invalidMessage);
+    assert.equal(v.legacyReason, 'node_unavailable', v.invalidMessage);
     const s = await f.settleRequest(body, deps);
     assert.equal(s.success, false);
-    assert.equal(s.errorReason, 'node_unavailable', s.errorMessage);
+    assert.equal(s.legacyReason, 'node_unavailable', s.errorMessage);
     assert.equal(s.transaction, '');
   });
 }

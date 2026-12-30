@@ -1953,7 +1953,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && u.pathname === '/' && await a2a(req, res)) return;   // an A2A message at the address the agent card names
     if (await site.handle(req, res, u, send)) return;
     if (await cohorts.handle(req, res, u, send)) return;
-    if (await facilitator.handle(req, res, u, send, { rpc, settling, logReq: entry => logReq(req, entry), sellerSeen: h => (h in credits) || noCredit.has(h) || Boolean(represent[h]) })) return;
+    if (await facilitator.handle(req, res, u, send, { rpc, settling, logReq: entry => logReq(req, entry), sellerSeen: h => (h in credits) || noCredit.has(h) || Boolean(represent[h]), secondAttempt: process.env.FACILITATOR_SECOND_ATTEMPT === 'strict' ? 'strict' : undefined })) return;
     if (u.pathname === '/' || u.pathname === '/api') return send(res, 200, DOCS, 'text/plain');
     if (u.pathname.startsWith('/examples/')) {
       const root = path.join(__dirname, 'examples');

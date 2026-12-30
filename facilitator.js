@@ -6,8 +6,10 @@
 //
 //   GET  /supported  -> { kinds: [{ x402Version, scheme, network, extra }], extensions, signers }
 //   POST /verify     { x402Version?, paymentPayload, paymentRequirements }
-//                    -> { isValid, invalidReason?, invalidMessage?, payer }   (detail = invalidMessage, deprecated, until 0.3.0)
-//   POST /settle     same body -> { success, errorReason?, errorMessage?, transaction, network, payer }   (detail = errorMessage, deprecated)
+//                    -> { isValid, invalidReason?, legacyReason?, invalidMessage?, payer }   (detail = invalidMessage, deprecated, until 0.3.0)
+//   POST /settle     same body -> { success, errorReason?, legacyReason?, errorMessage?, transaction, network, payer }   (detail = errorMessage, deprecated)
+//   invalidReason / errorReason carry the names of the committed scheme text since 2026-12-30; legacyReason carries the name
+//   this facilitator used until then, through 2027-01-29.
 //   GET  /stats      counters since start, settled blocks
 //   GET  /           this documentation
 //
@@ -48,6 +50,11 @@ if (!stats.pay_to_since) stats.pay_to_since = new Date().toISOString();   // per
 function saveStats() { try { fs.mkdirSync(path.dirname(STATS_FILE), { recursive: true }); writeJsonAtomic(STATS_FILE, stats); } catch {} }
 
 // Map the descriptive reasons of x402.verify() to short codes a client can branch on.
+// SINCE 2026-12-30 THESE ARE THE LEGACY NAMES. The scheme text committed on x402-foundation/x402 #3432 (9ab55a9c,
+// 2026-12-29) has its own vocabulary, and invalidReason / errorReason now carry that: x402.verify() names the committed
+// code at each refusal, the facilitator's own refusals name it below. The name computed here goes out beside it as
+// legacyReason through LEGACY_UNTIL, because a seller that calls this facilitator may match on it. After that date the
+// field and this table go.
 // The text itself is returned as `invalidMessage` (verify) / `errorMessage` (settle), the names the x402 reference types and
 // the SDK's facilitator client parse (typescript/packages/core/src/types/facilitator.ts, httpFacilitatorClient.ts; upstream
 // #1030), and as `detail` until 0.3.0 for callers that read that name. Codes are the contract; the text is free and may change.
@@ -67,7 +74,7 @@ const CODES = [
   [/not the account frontier/i, 'frontier_moved'],
   [/not confirmed yet/i, 'frontier_unconfirmed'],
   [/not opened|no frontier/i, 'account_not_found'],
-  [/sends .* raw|does not send anything|bad balance/i, 'amount_mismatch'],
+  [/sends .* raw|does not send anything|bad balance|is below the required/i, 'amount_mismatch'],
   [/signature/i, 'invalid_signature'],
   [/\bwork\b/i, 'invalid_work'], // word-bounded: 'network must be nano:mainnet' coded invalid_work until 2026-10-01 (found generating spec test vectors)
   [/link|payTo/i, 'invalid_payto'],
@@ -77,6 +84,25 @@ const CODES = [
   [/node rpc|account_info failed/i, 'node_unavailable'],
 ];
 function codeFor(reason) { for (const [re, c] of CODES) if (re.test(reason)) return c; return 'invalid_payment'; }
+const LEGACY_UNTIL = '2027-01-29';
+// Legacy name -> committed name, for a refusal that reaches the facilitator without a code of its own (a dependency's
+// text). requirements_unsupported and requirements_mismatch are absent on purpose: each splits by field, and every
+// path that produces them names its code where it refuses. invalid_request and invalid_payment have no name in the
+// text and stay as they are.
+const RENAMED = {
+  unsupported_x402_version: 'error_x402_version_not_supported', invalid_block: 'error_invalid_block', invalid_signature: 'error_invalid_block',
+  invalid_payto: 'error_payto_link_mismatch', account_not_found: 'error_account_not_found', frontier_moved: 'error_previous_not_frontier',
+  frontier_unconfirmed: 'error_frontier_not_confirmed', amount_mismatch: 'error_block_amount_mismatch', invalid_work: 'error_invalid_work',
+  block_already_exists: 'error_block_already_confirmed', block_awaiting_confirmation: 'settlement_pending', confirmation_timeout: 'settlement_pending',
+  process_failed: 'error_block_not_broadcast', node_unavailable: 'error_nano_rpc',
+};
+function committedCode(code, legacy) { return code || RENAMED[legacy] || legacy; }
+// The requirements the resource server sent (check 0 below): the committed text names scheme, network and asset; a payTo
+// that is not a Nano address and an amount that is not a positive integer have no name there and keep this one.
+function requirementsCode(bad) {
+  return /^scheme must be/.test(bad) ? 'error_unsupported_scheme' : /^network must be/.test(bad) ? 'error_unsupported_network'
+    : /^asset must be/.test(bad) ? 'error_invalid_asset' : 'requirements_unsupported';
+}
 
 const up = s => String(s || '').toUpperCase();
 const nanoPrefix = a => String(a || '').replace(/^xrb_/, 'nano_');
@@ -152,9 +178,14 @@ function withMessage(r) {
 async function verifyRequest(body, deps) { return withMessage(await verifyRequestInner(body, deps)); }
 async function verifyRequestInner(body, deps) {
   const { paymentPayload, paymentRequirements } = body || {};
-  if (!paymentPayload) return { isValid: false, invalidReason: 'invalid_request', detail: 'paymentPayload is required', payer: '' };
+  if (!paymentPayload) return { isValid: false, invalidReason: 'invalid_request', legacyReason: 'invalid_request', detail: 'paymentPayload is required', payer: '' };
   const bad = checkRequirements(paymentRequirements);
-  if (bad) return { isValid: false, invalidReason: 'requirements_unsupported', detail: bad, payer: '' };
+  if (bad) return { isValid: false, invalidReason: requirementsCode(bad), legacyReason: 'requirements_unsupported', detail: bad, payer: '' };
+  // deps.secondAttempt === 'strict': the committed text's rule for a later attempt at a block this facilitator broadcast
+  // itself. The own-broadcast memory is then not consulted: the chain answers, as for anyone's block
+  // (error_block_already_confirmed with the hash once confirmed, settlement_pending with the hash before). The default,
+  // and what the public instance runs until the text is merged, is the rule of 2026-09-29: success once, then refused.
+  const strict = deps.secondAttempt === 'strict';
   const req = { ...paymentRequirements, payTo: nanoPrefix(paymentRequirements.payTo), asset: x402.ASSET, amount: String(paymentRequirements.amount) };
   const settling = deps.settling || new Set();
   const v = await x402.verify(paymentPayload, req, {
@@ -164,24 +195,26 @@ async function verifyRequestInner(body, deps) {
     // for the same payTo and amount passes until success has been answered for it once (a retry after
     // confirmation_timeout; /settle answers it from the chain), and is a replay after that
     seen: async h => {
-      if (settling.has(h)) return true;
-      const own = ownBroadcast(h, req);
-      if (own) return !!own.answered;
+      // In flight here (a /settle or the seller path holds the hash): not known to be confirmed, so it is named pending,
+      // never already-confirmed, which the text lets a server deliver on. The legacy name stays block_already_exists.
+      if (settling.has(h)) return { reason: 'this block is already being settled through this server; present it again when that call has answered', code: 'settlement_pending' };
+      const own = strict ? null : ownBroadcast(h, req);
+      if (own) return own.answered ? { reason: 'this block was already used to pay', code: 'error_block_already_confirmed' } : false;
       // The first node call of /verify and /settle: a node that is down, times out or answers a non-2xx page throws here, and
       // unwrapped that left verify through its outer catch as "verify error: ..." and the code invalid_payment. Named as the
       // documented node_unavailable instead, the same wording the account_info read uses.
       let b;
-      try { b = await deps.rpc({ action: 'block_info', json_block: 'true', hash: h }); } catch (e) { return 'node rpc failed: ' + e.message; }
-      if (!(b && !b.error && b.block_account)) return !!(deps.sellerSeen && deps.sellerSeen(h));
+      try { b = await deps.rpc({ action: 'block_info', json_block: 'true', hash: h }); } catch (e) { return { reason: 'node rpc failed: ' + e.message, code: 'error_nano_rpc' }; }
+      if (!(b && !b.error && b.block_account)) return deps.sellerSeen && deps.sellerSeen(h) ? { reason: 'this block was already used to pay', code: 'error_block_already_confirmed' } : false;
       // Check 10 of the scheme document (kilkelly's draft of 2026-10-13, x402#3432): a block the chain already holds is
       // compared on subtype and amount before it is called a replay, so a confirmed 1-raw send presented at the full
       // price is amount_mismatch (transaction stays empty), not block_already_exists.
-      if (b.subtype && b.subtype !== 'send') return 'the block on the chain does not send anything (subtype ' + b.subtype + ')';
-      if (b.amount !== undefined && String(b.amount) !== String(req.amount)) return 'the block on the chain sends ' + b.amount + ' raw; exactly ' + req.amount + ' raw required';
+      if (b.subtype && b.subtype !== 'send') return { reason: 'the block on the chain does not send anything (subtype ' + b.subtype + ')', code: 'error_invalid_block' };
+      if (b.amount !== undefined && String(b.amount) !== String(req.amount)) return { reason: 'the block on the chain sends ' + b.amount + ' raw; exactly ' + req.amount + ' raw required', code: 'error_block_amount_mismatch' };
       // A matching block (send, this amount, this payTo: the link was checked before seen() ran) is a payment to these
       // requirements whoever broadcast it, so the chain's view is named: confirmed, or awaiting confirmation. settle fills
       // transaction with the hash for both (scheme document head 2c5607a2, 2026-10-16: Scenarios 2 and 3).
-      return String(b.confirmed) === 'true' ? 'block already on the chain and confirmed' : 'block already on the chain, awaiting confirmation';
+      return String(b.confirmed) === 'true' ? { reason: 'block already on the chain and confirmed', code: 'error_block_already_confirmed' } : { reason: 'block already on the chain, awaiting confirmation', code: 'settlement_pending' };
     },
     // A retried block is by now the payer's frontier: verify reads its amount and confirmation from the chain (alreadyLanded)
     blockInfo: h => deps.rpc({ action: 'block_info', json_block: 'true', hash: h }),
@@ -191,9 +224,10 @@ async function verifyRequestInner(body, deps) {
     // Own broadcast, on the node but not confirmed yet: verify refuses a resend until confirmation, but that is what the
     // /settle poll waits for, so it is passed on with its hash and no block to process.
     let own = null;
-    try { const h = up(x402.blockHash(paymentPayload.payload.block)); const b = /on the node but not confirmed/.test(v.reason) && ownBroadcast(h, req); if (b && !b.answered) own = { isValid: true, payer: b.payer, _hash: h, _block: null, _timeout: timeout }; } catch { /* verify said what is wrong */ }
+    try { const h = up(x402.blockHash(paymentPayload.payload.block)); const b = !strict && /on the node but not confirmed/.test(v.reason) && ownBroadcast(h, req); if (b && !b.answered) own = { isValid: true, payer: b.payer, _hash: h, _block: null, _timeout: timeout }; } catch { /* verify said what is wrong */ }
     if (own) return own;
-    return { isValid: false, invalidReason: codeFor(v.reason), detail: v.reason, payer: v.payer || '' };
+    const legacy = codeFor(v.reason);
+    return { isValid: false, invalidReason: committedCode(v.code, legacy), legacyReason: legacy, detail: v.reason, payer: v.payer || '' };
   }
   return { isValid: true, payer: v.payer, _hash: v.hash, _block: v.block, _timeout: timeout };
 }
@@ -218,10 +252,10 @@ async function settleLocked(body, deps) {
     // hash and when it was settled, so a seller whose success reply was lost can learn that the payment went through
     // without being handed a second success to serve on.
     let done = null;
-    if (v.invalidReason === 'block_already_exists') {
+    if (v.legacyReason === 'block_already_exists') {
       try { const h = up(x402.blockHash(body.paymentPayload.payload.block)); const b = ownBroadcast(h, req); if (b && b.answered) done = { hash: h, at: b.answeredAt }; } catch { /* verify said what is wrong */ }
     }
-    if (done) return { success: false, errorReason: 'block_already_exists', detail: 'block ' + done.hash + ' was settled through this facilitator for the same payTo and amount and answered success at ' + done.at + '; a second success is not given for the same block', transaction: done.hash, network, payer: v.payer };
+    if (done) return { success: false, errorReason: 'error_block_already_confirmed', legacyReason: 'block_already_exists', detail: 'block ' + done.hash + ' was settled through this facilitator for the same payTo and amount and answered success at ' + done.at + '; a second success is not given for the same block', transaction: done.hash, network, payer: v.payer };
     // A block the chain already holds that sends exactly this amount to this payTo, broadcast by someone else (the payer's
     // own node, another facilitator): the hash is filled so the seller can tell a paid replay from a bad block and apply its
     // own served record (Scenario 2 of the scheme document, head 2c5607a2), and block_awaiting_confirmation with the hash
@@ -229,9 +263,9 @@ async function settleLocked(body, deps) {
     // with transaction "", on the ground that only own broadcasts were known to have paid; the subtype, amount and link
     // checks in seen() now establish that from the chain.
     if (/already on the chain/.test(v.detail || '')) {
-      try { const h = up(x402.blockHash(body.paymentPayload.payload.block)); return { success: false, errorReason: v.invalidReason, detail: v.detail + ' (hash ' + h + ', not broadcast through this facilitator)', transaction: h, network, payer: v.payer }; } catch { /* verify said what is wrong */ }
+      try { const h = up(x402.blockHash(body.paymentPayload.payload.block)); const mine = ownBroadcast(h, req); return { success: false, errorReason: v.invalidReason, legacyReason: v.legacyReason, detail: v.detail + ' (hash ' + h + (mine ? ', broadcast through this facilitator)' : ', not broadcast through this facilitator)'), transaction: h, network, payer: v.payer }; } catch { /* verify said what is wrong */ }
     }
-    return { success: false, errorReason: v.invalidReason, detail: v.detail, transaction: '', network, payer: v.payer };
+    return { success: false, errorReason: v.invalidReason, legacyReason: v.legacyReason, detail: v.detail, transaction: '', network, payer: v.payer };
   }
   const settling = deps.settling || new Set();
   settling.add(v._hash);
@@ -254,7 +288,9 @@ async function settleLocked(body, deps) {
       // found; null: cannot tell (Enrico / Practical Automation Lab, item 5, 2026-09-29).
       s = await x402.settle(v._block, v.payer, { hash: v._hash, process: block => deps.rpc({ action: 'process', json_block: 'true', subtype: 'send', block }),
         landed: async h => { try { const b = await blockInfo(h); if (b && b.error) return /not found/i.test(b.error) ? false : null; return b && b.contents ? true : null; } catch { return null; } } });
-      if (!s.success) return { success: false, errorReason: codeFor(s.errorReason) === 'invalid_payment' ? 'process_failed' : codeFor(s.errorReason), detail: s.errorReason, transaction: '', network, payer: v.payer };
+      // x402.settle fails two ways: the call to the node threw (error_nano_rpc), or the node refused the block
+      // (error_block_not_broadcast, whatever the node's own words; the legacy name was read from those words).
+      if (!s.success) return { success: false, errorReason: /^node rpc failed/.test(s.errorReason) ? 'error_nano_rpc' : 'error_block_not_broadcast', legacyReason: codeFor(s.errorReason) === 'invalid_payment' ? 'process_failed' : codeFor(s.errorReason), detail: s.errorReason, transaction: '', network, payer: v.payer };
       rememberBroadcast(s.transaction, v.payer, req);
       // pursekeeper.dev's /v1/requests answers "was H broadcast through this server?"; a facilitator broadcast is one.
       if (deps.logReq) { try { deps.logReq({ kind: 'facilitator_settle', hash: up(s.transaction), previous: up(v._block && v._block.previous || '') || null, account: v.payer, ok: true }); } catch {} }
@@ -270,7 +306,7 @@ async function settleLocked(body, deps) {
       if (Date.now() >= deadline) break;
       await sleep(1000);
     }
-    if (!confirmed) return { success: false, errorReason: 'confirmation_timeout', detail: 'block ' + s.transaction + ' was processed but not confirmed within the timeout; it may still confirm: retry the same /settle (answered from the chain by this facilitator for 24 hours) or check block_info', transaction: s.transaction, network, payer: v.payer };
+    if (!confirmed) return { success: false, errorReason: 'settlement_pending', legacyReason: 'confirmation_timeout', detail: 'block ' + s.transaction + ' was processed but not confirmed within the timeout; it may still confirm: retry the same /settle (answered from the chain by this facilitator for 24 hours) or check block_info', transaction: s.transaction, network, payer: v.payer };
     const b = broadcast.get(up(s.transaction)); if (b) { b.answered = true; b.answeredAt = new Date().toISOString(); saveBroadcast(); }
     return { success: true, transaction: s.transaction, network, payer: v.payer, _polls: polls, _retry: onNode };
   } finally { settling.delete(v._hash); }
@@ -458,18 +494,18 @@ Endpoints (the x402 facilitator HTTP API; @x402/core and the x402 Python package
 
   POST /verify   body {"x402Version":2,"paymentPayload":{...},"paymentRequirements":{...}}
        -> {"isValid":true,"payer":"nano_..."}
-       -> {"isValid":false,"invalidReason":"<code>","invalidMessage":"<why>","detail":"<why>","payer":"nano_..."}
+       -> {"isValid":false,"invalidReason":"<code>","legacyReason":"<old code>","invalidMessage":"<why>","detail":"<why>","payer":"nano_..."}
 
   POST /settle   same body
        -> {"success":true,"transaction":"<block hash>","network":"nano:mainnet","payer":"nano_..."}
-       -> {"success":false,"errorReason":"<code>","errorMessage":"<why>","detail":"<why>","transaction":"","network":"nano:mainnet","payer":"..."}
-          transaction is "" on every failure except confirmation_timeout, where it is the hash of the block that
-          was processed but not confirmed within the poll budget (retry the same /settle: it is answered from the
-          chain for 24 hours, success once confirmed; or check block_info), block_already_exists for a block the
-          chain already holds that sends exactly the required amount to payTo (the hash; errorMessage names the
-          settle time when this facilitator settled it, else says it was not broadcast here), and
-          block_awaiting_confirmation for such a block that is on the chain but not yet confirmed (the hash;
-          resettle until it is block_already_exists, do not serve before)
+       -> {"success":false,"errorReason":"<code>","legacyReason":"<old code>","errorMessage":"<why>","detail":"<why>","transaction":"","network":"nano:mainnet","payer":"..."}
+          transaction is "" on every failure except three, where it is the block's hash:
+          settlement_pending when this facilitator processed the block and the poll budget ran out before it was
+          confirmed (retry the same /settle: it is answered from the chain for 24 hours, success once confirmed;
+          or check block_info); error_block_already_confirmed for a block the chain already holds that sends
+          exactly the required amount to payTo (errorMessage names the settle time when this facilitator settled
+          it, else says it was not broadcast here); and settlement_pending for such a block that is on the chain
+          but not yet confirmed (resettle until it is error_block_already_confirmed, do not serve before)
 
   GET  /stats    counters, one row per payTo address, the last settled blocks (human page: https://pursekeeper.dev/facilitator)
 
@@ -486,6 +522,46 @@ answer does not mention it. A Nano exact payment is one send to one payTo; anyth
 seller needs bound to the payment has to be checked by the seller. The x402Version beside
 paymentPayload is not read either; the one inside paymentPayload is (check 1).
 
+Code names. Since 2026-12-30 invalidReason and errorReason carry the names of the scheme
+text committed on x402-foundation/x402#3432 on 2026-12-29 (head 9ab55a9c). The name this
+facilitator used until then is sent beside it as legacyReason through ${LEGACY_UNTIL}; after
+that date the field is dropped. If you match on a code, match on the new one.
+
+  until 2026-12-30                          now
+  unsupported_x402_version                  error_x402_version_not_supported
+  requirements_unsupported (scheme)         error_unsupported_scheme
+  requirements_mismatch (scheme)            error_unsupported_scheme
+  requirements_unsupported (network)        error_unsupported_network
+  requirements_mismatch (network)           error_network_mismatch
+  requirements_unsupported (asset)          error_invalid_asset
+  requirements_mismatch (asset)             error_invalid_asset
+  requirements_mismatch (amount)            error_amount_mismatch
+  invalid_block, invalid_signature          error_invalid_block
+  amount_mismatch (the block on the chain
+    is not a send)                          error_invalid_block
+  invalid_payto                             error_payto_link_mismatch
+  account_not_found                         error_account_not_found
+  frontier_moved                            error_previous_not_frontier
+  frontier_unconfirmed                      error_frontier_not_confirmed
+  amount_mismatch (the block sends another
+    amount than required)                   error_block_amount_mismatch
+  amount_mismatch (the payer's balance is
+    below the amount; a new split)          error_not_enough_balance
+  invalid_work                              error_invalid_work
+  block_already_exists                      error_block_already_confirmed
+  block_already_exists (the same block is
+    being settled here at this moment)      settlement_pending
+  block_awaiting_confirmation               settlement_pending
+  confirmation_timeout                      settlement_pending
+  process_failed, and every other refusal
+    of the block by the node at broadcast   error_block_not_broadcast
+  node_unavailable                          error_nano_rpc
+
+Unchanged, because the text has no name for them: invalid_request (no paymentPayload),
+invalid_payment (anything unclassified) and requirements_unsupported (paymentRequirements
+that is not an object, a payTo that is not a Nano address, an amount that is not a positive
+integer). The order of the checks is still this implementation's own, listed below.
+
 What /verify checks. The first failing check names the code; the list is the order the
 implementation runs them. They are the checks of the scheme document in
 x402-foundation/x402#3432 (specs/schemes/exact/scheme_exact_nano.md), which had nine when
@@ -496,46 +572,53 @@ said "the nine checks ... plus two" after the document had grown). Anything that
 before a block is parsed answers with payer "".
 
   0. paymentRequirements are ones this facilitator serves:
-     scheme exact, network nano:mainnet, asset XNO,
-     a valid nano_ payTo, amount a positive raw integer      requirements_unsupported
+     scheme exact                                            error_unsupported_scheme
+     network nano:mainnet                                    error_unsupported_network
+     asset XNO                                               error_invalid_asset
+     a valid nano_ payTo, amount a positive raw integer
+     (the text has no name for these two)                    requirements_unsupported
   1. paymentPayload.x402Version is 2 (checked before the
-     schema, so a v1 envelope gets this code)               unsupported_x402_version
+     schema, so a v1 envelope gets this code)               error_x402_version_not_supported
   2. paymentPayload matches the x402 v2 PaymentPayload
-     schema                                                  invalid_block
-  3. accepted.scheme equals the requirements' scheme         requirements_mismatch
+     schema (the text has no name for an envelope fault;
+     the block's code is used)                               error_invalid_block
+  3. accepted.scheme equals the requirements' scheme         error_unsupported_scheme
      accepted.network is one of the three names the scheme
      document lists (nano:mainnet, nano:betanet,
      nano:testnet); checked before the comparison below,
-     as the document's check 3 is before its check 4
-     (since 2026-11-28)                                      requirements_unsupported
-     accepted.{network,amount,asset} equal the
-     requirements you sent                                   requirements_mismatch
-     accepted.payTo equals requirements.payTo                invalid_payto
-  4. payload.block is a Nano state block                     invalid_block
-     (since 2026-12-17 the text names the first thing the
-     block schema refuses: block.signature, block.balance,
-     or the block itself for a key the scheme's block does
-     not have, such as a subtype placed inside the block)
+     as the document's check 3 is before its check 4         error_unsupported_network
+     accepted.network equals the requirements' network       error_network_mismatch
+     accepted.payTo equals requirements.payTo                error_payto_link_mismatch
+     accepted.amount equals the requirements' amount         error_amount_mismatch
+     accepted.asset is XNO                                   error_invalid_asset
+  4. payload.block is a Nano state block                     error_invalid_block
+     (the text names the first thing the block schema
+     refuses: block.signature, block.balance, or the block
+     itself for a key the scheme's block does not have,
+     such as a subtype placed inside the block)
      block.work is present and 16 hex characters; a missing,
      "0" or all-zero work field fails here, before the
-     account is looked up (pyfile-toolkit's suite, 2026-09-11) invalid_work
-  5. block.link is the public key of payTo                   invalid_payto
-  6. signature verifies against the block hash               invalid_signature
+     account is looked up                                    error_invalid_work
+  5. block.link is the public key of payTo                   error_payto_link_mismatch
+  6. signature verifies against the block hash               error_invalid_block
   7. the block hash has not been presented before, unless
      this facilitator broadcast it in the last 24 h for the
      same payTo and amount and has not yet answered success
      for it (a /settle retry; see below). A block the chain
      already holds is compared on subtype and amount first:
-     one that sends another amount than required is refused
-     as amount_mismatch, not as a replay (check 10 of the
-     scheme document, 2026-10-14); one that matches is named
-     confirmed or awaiting confirmation (since 2026-10-16)      block_already_exists / block_awaiting_confirmation / amount_mismatch
-  8. block.previous is the payer's confirmed frontier        frontier_moved / frontier_unconfirmed / account_not_found
-  9. account balance - block.balance == amount, exactly      amount_mismatch
+     one that is not a send is error_invalid_block, one that
+     sends another amount than required is
+     error_block_amount_mismatch, neither is a replay; one
+     that matches is named confirmed or pending. A block
+     that another call is settling here at this moment is
+     pending too                                             error_block_already_confirmed / settlement_pending
+  8. block.previous is the payer's confirmed frontier        error_previous_not_frontier / error_frontier_not_confirmed / error_account_not_found
+  9. the payer's balance covers the amount                   error_not_enough_balance
+     account balance - block.balance == amount, exactly      error_block_amount_mismatch
  10. work is above the send threshold fffffff800000000 over
-     previous (presence and format were checked at 4)        invalid_work
- 11. the block hash is not on the chain already              block_already_exists / block_awaiting_confirmation
-  node unreachable                                           node_unavailable
+     previous (presence and format were checked at 4)        error_invalid_work
+  node unreachable or answering nonsense                     error_nano_rpc
+  at /settle only: the node refused the block at broadcast   error_block_not_broadcast
 
 Envelope errors, outside the isValid/invalidReason shape:
   405 {"error":...}   anything but POST on /verify or /settle
@@ -549,22 +632,29 @@ the moment process returns; it is not an HTTP deadline. A poll may start up to a
 after the budget ends and is allowed to finish, and a confirmation seen on it is answered
 success, so the response can arrive about 1.5 s plus one node round trip after the budget,
 on top of the time process itself took. Set the HTTP timeout above that. A
-processed-but-unconfirmed block answers confirmation_timeout with the hash. A retry of the
-same block through this facilitator after confirmation_timeout (or after a lost reply) is
-answered from the chain for 24 hours: no second broadcast, the confirmation poll runs again,
-success once the block is confirmed, confirmation_timeout until then. Once this facilitator
-has answered success for a block, a further /settle of it is a replay: block_already_exists as
-before, with transaction set to the hash and errorMessage naming when it was settled, so a seller
-whose success reply was lost still learns that the payment went through, and a seller that
-serves on success alone is not served twice. A block this facilitator did not broadcast but the
-chain holds, sending exactly the required amount to payTo, answers block_already_exists with the
-hash once confirmed and block_awaiting_confirmation with the hash before that (since 2026-10-16;
-until then both were block_already_exists with transaction ""): a seller keeps its own record of
-hashes served and serves once per hash (Scenarios 2 and 3 of the scheme document). When process itself fails
-or its reply is lost, the node's view of the hash decides: a block that landed is settled and
-polled as above; one that did not is reported with whether a rebuilt payment is safe.
+processed-but-unconfirmed block answers settlement_pending with the hash. A retry of the
+same block through this facilitator after that (or after a lost reply) is answered from the
+chain for 24 hours: no second broadcast, the confirmation poll runs again, success once the
+block is confirmed, settlement_pending until then. Once this facilitator has answered success
+for a block, a further /settle of it is a replay: error_block_already_confirmed, with
+transaction set to the hash and errorMessage naming when it was settled, so a seller whose
+success reply was lost still learns that the payment went through, and a seller that serves
+on success alone is not served twice. A block this facilitator did not broadcast but the
+chain holds, sending exactly the required amount to payTo, answers
+error_block_already_confirmed with the hash once confirmed and settlement_pending with the
+hash before that: a seller keeps its own record of hashes served and serves once per hash
+(Scenarios 2 and 3 of the scheme document). When process itself fails or its reply is lost,
+the node's view of the hash decides: a block that landed is settled and polled as above; one
+that did not is reported with whether a rebuilt payment is safe.
 
-Clients: on frontier_moved, refetch account_info, re-sign with the new previous and
+Where this differs from the committed text, on purpose and until the text is merged: for a
+block this facilitator broadcast itself, the text answers error_block_already_confirmed on
+any later attempt and leaves the decision to the server's own record of hashes served; this
+facilitator answers success once, as described above, because sellers that serve on success
+alone depend on it. The text's rule can be run on a private instance of this code with
+FACILITATOR_SECOND_ATTEMPT=strict; the public instance does not run it.
+
+Clients: on error_previous_not_frontier, refetch account_info, re-sign with the new previous and
 balance, and re-present. A signed send block has no expiry; to withdraw an unsettled one,
 publish any block on your own account.
 
@@ -577,4 +667,4 @@ Reference client/server code for the same block shape: https://github.com/x402na
 A seller recipe with no node at all: https://pursekeeper.dev/examples/no-node.md
 `;
 
-module.exports = { handle, verifyRequest, settleRequest, checkRequirements, codeFor, refusalText, rollup, publicStats, settledPayTo, broadcast, loadBroadcast, saveBroadcast, BROADCAST_FILE, SUPPORTED, HOST, PREFIX, LIMITS, MAX_POLL_S, BROADCAST_TTL_MS };
+module.exports = { handle, verifyRequest, settleRequest, checkRequirements, codeFor, committedCode, requirementsCode, RENAMED, LEGACY_UNTIL, refusalText, rollup, publicStats, settledPayTo, broadcast, loadBroadcast, saveBroadcast, BROADCAST_FILE, SUPPORTED, HOST, PREFIX, LIMITS, MAX_POLL_S, BROADCAST_TTL_MS };
