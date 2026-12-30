@@ -7,6 +7,7 @@
 // and then cut or stalled the body kept the price with no hash named. The body read now has its own bound and a cut or
 // stalled body is handed back like a target that never answered.
 'use strict';
+const T_FRESH = String(Math.floor(Date.now() / 1000) - 3600);   // the fixture send landed an hour ago: since 2026-12-30 a send is credit only when first presented within a day of landing
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const dnsp = require('node:dns').promises;
@@ -223,9 +224,9 @@ test('a handed-back /v1/fetch on a multi-call bearer hash does not overwrite an 
   globalThis.fetch = async (url, opts) => {
     const b = JSON.parse(opts.body);
     if (b.action === 'block_info' && b.hash === h2)
-      return { ok: true, json: async () => ({ block_account: payer2, subtype: 'send', amount: (2n * AMOUNT).toString(), confirmed: 'true', height: '3', local_timestamp: '1758000000', contents: { link_as_account: PAY_TO } }) };
+      return { ok: true, json: async () => ({ block_account: payer2, subtype: 'send', amount: (2n * AMOUNT).toString(), confirmed: 'true', height: '3', local_timestamp: T_FRESH, contents: { link_as_account: PAY_TO } }) };
     if (b.action === 'account_history')
-      return { ok: true, json: async () => ({ history: [{ hash: h2, type: 'send', account: PAY_TO, local_timestamp: '1758000000' }] }) };
+      return { ok: true, json: async () => ({ history: [{ hash: h2, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }] }) };
     return { ok: true, json: async () => ({ error: 'unexpected rpc ' + b.action }) };
   };
   // Call 1: 200 on /v1/echo (1 call left).
@@ -316,10 +317,10 @@ test('re-presenting PAYMENT-SIGNATURE after a handed-back x402 call requires the
       processCalls++; chain.set(hash, b.block); a = { hash };
     } else if (b.action === 'block_info') {
       a = chain.has(b.hash)
-        ? { block_account: payer, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '2', local_timestamp: '1758000000', contents: { ...chain.get(b.hash), link_as_account: PAY_TO } }
+        ? { block_account: payer, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '2', local_timestamp: T_FRESH, contents: { ...chain.get(b.hash), link_as_account: PAY_TO } }
         : { error: 'Block not found' };
     } else if (b.action === 'account_history') {
-      a = { history: [{ hash, type: 'send', account: PAY_TO, local_timestamp: '1758000000' }] };
+      a = { history: [{ hash, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }] };
     } else a = { error: 'unexpected rpc ' + b.action };
     return { ok: true, json: async () => a };
   };
@@ -384,8 +385,8 @@ test('re-presenting PAYMENT-SIGNATURE after a handed-back x402 call requires the
   globalThis.fetch = async (url, opts) => {
     const b = JSON.parse(opts.body);
     if (b.action === 'account_info') return { ok: true, json: async () => ({ frontier: hash2, confirmed_frontier: hash2, balance: (BALANCE - AMOUNT).toString(), representative: payer2, block_count: '2' }) };
-    if (b.action === 'block_info' && b.hash === hash2) return { ok: true, json: async () => ({ block_account: payer2, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '2', local_timestamp: '1758000000', contents: { ...block2, link_as_account: PAY_TO } }) };
-    if (b.action === 'account_history') return { ok: true, json: async () => ({ history: [{ hash: hash2, type: 'send', account: PAY_TO, local_timestamp: '1758000000' }] }) };
+    if (b.action === 'block_info' && b.hash === hash2) return { ok: true, json: async () => ({ block_account: payer2, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '2', local_timestamp: T_FRESH, contents: { ...block2, link_as_account: PAY_TO } }) };
+    if (b.action === 'account_history') return { ok: true, json: async () => ({ history: [{ hash: hash2, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }] }) };
     return { ok: true, json: async () => ({ error: 'unexpected rpc ' + b.action }) };
   };
   const credRes = response();

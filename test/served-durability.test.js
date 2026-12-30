@@ -7,6 +7,7 @@
 // server twice over the same data directory and expects the replay to survive, and expects an entry past the ten minutes
 // not to be replayed from disk.
 'use strict';
+const T_FRESH = String(Math.floor(Date.now() / 1000) - 3600);   // the fixture send landed an hour ago: since 2026-12-30 a send is credit only when first presented within a day of landing
 const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -101,9 +102,9 @@ test('a bearer reply kept for a lost reply survives a restart too', async () => 
   globalThis.fetch = async (url, opts) => {
     const b = JSON.parse(opts.body);
     if (b.action === 'block_info' && b.hash === h)
-      return { ok: true, json: async () => ({ block_account: payer, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '3', local_timestamp: '1758000000', contents: { link_as_account: PAY_TO } }) };
+      return { ok: true, json: async () => ({ block_account: payer, subtype: 'send', amount: AMOUNT.toString(), confirmed: 'true', height: '3', local_timestamp: T_FRESH, contents: { link_as_account: PAY_TO } }) };
     if (b.action === 'account_history')
-      return { ok: true, json: async () => ({ history: [{ hash: h, type: 'send', account: PAY_TO, local_timestamp: '1758000000' }] }) };
+      return { ok: true, json: async () => ({ history: [{ hash: h, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }] }) };
     return { ok: true, json: async () => ({ error: 'unexpected rpc ' + b.action }) };
   };
   const call = (msg) => ({ method: 'GET', url: '/v1/echo?msg=' + msg, headers: { host: 'pursekeeper.dev', 'x-nano-payment': h }, socket: { remoteAddress: '198.51.100.8' } });

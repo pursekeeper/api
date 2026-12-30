@@ -75,3 +75,37 @@ test('a hash with no hold reads as before: no held field', async () => {
     assert.equal(read.body.note, undefined);
   } finally { delete credits[H2]; }
 });
+
+// The second half of the same day's change: a send becomes credit only when first presented within a day of landing.
+test('an old send never presented is not turned into credit by whoever names it; a fresh one is; a stored one is untouched', async () => {
+  const OLD = 'A11D0000'.repeat(8), FRESH = 'F4E50000'.repeat(8), STORED = '5704ED00'.repeat(8);
+  const now = Math.floor(Date.now() / 1000);
+  const when = { [OLD]: now - 3 * 86400, [FRESH]: now - 3600, [STORED]: now - 90 * 86400 };
+  let asked = [];
+  globalThis.fetch = async (url, opts) => {
+    const b = JSON.parse(opts.body); let a;
+    if (b.action === 'block_info' && when[b.hash]) { asked.push(b.hash); a = { block_account: PAYER, subtype: 'send', amount: (2n * PRICE).toString(), confirmed: 'true', local_timestamp: String(when[b.hash]), contents: { link_as_account: 'nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue' } }; }
+    else if (b.action === 'account_info') a = { frontier: 'AB'.repeat(32), confirmed_frontier: 'AB'.repeat(32), balance: '0', block_count: '900', confirmation_height: '900' };
+    else if (b.action === 'account_history' || b.action === 'chain' || b.action === 'successors' || b.action === 'blocks_info') a = { history: [], blocks: [] };
+    else a = { error: 'Block not found' };
+    return { ok: true, json: async () => a };
+  };
+  await loadPurposes();
+  credits[STORED] = PRICE.toString();
+  try {
+    const old = await get('/v1/credit?hash=' + OLD, {}, '198.51.100.9');
+    assert.equal(old.status, 400, JSON.stringify(old.body));
+    assert.match(old.body.error, /more than a day ago and was never presented/);
+    assert.equal(OLD in credits, false, 'nothing was stored for the old send');
+    const spend = await get('/v1/echo?msg=old', { 'x-nano-payment': OLD }, '198.51.100.9');
+    assert.equal(spend.status, 402, JSON.stringify(spend.body));
+    assert.equal(OLD in credits, false);
+
+    const fresh = await get('/v1/credit?hash=' + FRESH, {}, '198.51.100.9');
+    assert.ok(!/more than a day ago/.test(JSON.stringify(fresh.body)), 'a send an hour old is not refused by the one-day rule: ' + JSON.stringify(fresh.body));
+
+    const stored = await get('/v1/credit?hash=' + STORED, {}, '198.51.100.9');
+    assert.equal(stored.status, 200, JSON.stringify(stored.body));
+    assert.equal(stored.body.remaining_raw, PRICE.toString(), 'a hash already in the store is answered as before, however old');
+  } finally { delete credits[STORED]; delete credits[OLD]; delete credits[FRESH]; }
+});

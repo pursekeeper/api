@@ -3,6 +3,7 @@
 // the earlier call inside the ten minutes was told the credit was used up, with that reply gone (llmrt, 2026-11-04).
 // The cache is now keyed by hash and call key, and this is the reproduction.
 'use strict';
+const T_FRESH = String(Math.floor(Date.now() / 1000) - 3600);   // the fixture send landed an hour ago: since 2026-12-30 a send is credit only when first presented within a day of landing
 const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -38,9 +39,9 @@ test('a bearer hash that pays two different calls keeps both replays', async () 
   globalThis.fetch = async (url, opts) => {
     const b = JSON.parse(opts.body);
     if (b.action === 'block_info' && b.hash === h)
-      return { ok: true, json: async () => ({ block_account: payer, subtype: 'send', amount: (2n * AMOUNT).toString(), confirmed: 'true', height: '3', local_timestamp: '1758000000', contents: { link_as_account: PAY_TO } }) };
+      return { ok: true, json: async () => ({ block_account: payer, subtype: 'send', amount: (2n * AMOUNT).toString(), confirmed: 'true', height: '3', local_timestamp: T_FRESH, contents: { link_as_account: PAY_TO } }) };
     if (b.action === 'account_history')
-      return { ok: true, json: async () => ({ history: [{ hash: h, type: 'send', account: PAY_TO, local_timestamp: '1758000000' }] }) };
+      return { ok: true, json: async () => ({ history: [{ hash: h, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }] }) };
     return { ok: true, json: async () => ({ error: 'unexpected rpc ' + b.action }) };
   };
   const r1 = response();

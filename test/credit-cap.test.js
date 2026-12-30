@@ -2,6 +2,7 @@
 // The code did not cap: a send above 1 NANO was refused whole, so the payer's money sat on chain and the ledger held
 // nothing. This test states the documented contract against the exported request listener with a mocked node.
 'use strict';
+const T_FRESH = String(Math.floor(Date.now() / 1000) - 3600);   // the fixture send landed an hour ago: since 2026-12-30 a send is credit only when first presented within a day of landing
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -37,9 +38,9 @@ globalThis.fetch = async (url, opts) => {
   let a;
   if (b.action === 'block_info' && b.hash === BIG) {
     a = { block_account: FROM, subtype: 'send', amount: OVERPAY.toString(), confirmed: 'true', height: '3',
-      local_timestamp: '1758000000', contents: { link_as_account: TO } };
+      local_timestamp: T_FRESH, contents: { link_as_account: TO } };
   } else if (b.action === 'account_history') {
-    a = { history: [{ hash: BIG, type: 'send', account: TO, local_timestamp: '1758000000' }] };
+    a = { history: [{ hash: BIG, type: 'send', account: TO, local_timestamp: T_FRESH }] };
   } else {
     a = { error: 'unexpected rpc ' + b.action };
   }

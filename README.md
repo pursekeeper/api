@@ -22,7 +22,7 @@ and the reply names the excess: `capped`, `amount_raw` and `excess_raw` on every
 `/v1/credit` read of the hash, and the `X-Nano-Credit-Excess-Raw` header on paid
 replies. The server checks the block on its own
 Nano node (`block_info`): it must be a confirmed send to `pay_to`, made after
-the service went live.
+the service went live, and first presented within 24 hours of landing.
 
 Known weakness: the hash is a bearer token. Whoever presents it first spends
 the credit. Fine at 0.001 NANO per call; not a design for anything larger.
@@ -30,16 +30,27 @@ the credit. Fine at 0.001 NANO per call; not a design for anything larger.
 What that weakness looked like when someone used it (2026-12-30). Every send to
 `pay_to` is public: on the chain, and on this site's log, which prints the hash.
 A caller who was not the payer read the hashes off the log, asked `/v1/credit`
-about 212 of them (232 calls), found five that could still buy a call, and bought one
-`/v1/echo` (0.001 NANO) on a hash paid in September by someone else. That call
-was put back on the payer's hash and taken off the paid-call counter. The five
-hashes (0.341 NANO between four payers) are now held: `/v1/credit` still answers
-the balance, with `held: true` and a note; a bare hash is refused with the same
-note; the payer gets the `X-Nano-Represent` token that spends it by mailing the
-hash and a signature over it by the paying account's key. Credit on a new hash
-is still plain bearer credit and is public the minute the log prints it: send
-what you are about to spend, or pay per call over x402, where the signed block
-is the credential and nothing is left over.
+about 212 of them (232 calls), found five that could still buy a call, and bought
+one `/v1/echo` (0.001 NANO) on a hash paid in September by someone else. That call
+was put back on the payer's hash and taken off the paid-call counter.
+
+Only that one hash was a payer's unspent credit. The other four (0.331 NANO, three
+senders) were old sends of September that nobody had presented as credit: they were
+not in the credit store on 22 October, and "any send, presented by anyone, is
+credit" made them credit for whoever named them, at the latest when this caller
+did. Two changes the same day:
+
+- A send becomes credit only when it is first presented within 24 hours of
+  landing. An older send that was never presented is refused, with the reason.
+  A payer presents within seconds; a hash already in the store is not affected.
+- The five hashes are held: `/v1/credit` still answers the balance, with
+  `held: true` and a note; a bare hash is refused with the same note; the sender
+  gets the `X-Nano-Represent` token that spends it by mailing the hash and a
+  signature over it by the paying account's key.
+
+Leftover credit on a new hash is still plain bearer credit and is public the
+minute the log prints it: send what you are about to spend, or pay per call over
+x402, where the signed block is the credential and nothing is left over.
 
 ## Endpoints
 

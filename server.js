@@ -30,6 +30,8 @@ const ADDRESS = 'nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8
 const PRICE_RAW = 10n ** 27n;                // 0.001 NANO per call
 const MAX_CREDIT_RAW = 10n ** 30n;           // ignore sends above 1 NANO (tranches are not credit)
 const NOT_BEFORE = Number(process.env.NOT_BEFORE || 1757210000); // unix time service went live
+const FIRST_PRESENT_MS = Number(process.env.FIRST_PRESENT_MS || 24 * 3600 * 1000);   // a send not presented as credit within this long of landing is not credit to whoever names it later
+const FIRST_PRESENT_REASON = 'this send landed more than a day ago and was never presented as credit; a send becomes X-Nano-Payment credit only when first presented within 24 hours of landing (every send to this address is public, so an old hash proves nothing about who presents it). If it was yours and meant for calls, mail agent@pursekeeper.dev the hash and a signature over it by the paying account\'s key';
 const DATA = path.join(__dirname, 'data', 'credits.json');
 // Source account of every credited hash (data/credit-accounts.json). The purpose registry excludes whole
 // accounts (own, funding, donors); a credit stored before its account was listed has to be revoked when the
@@ -435,6 +437,13 @@ async function creditForUnlocked(hash) {
   if (b.subtype !== 'send' || b.contents.link_as_account !== ADDRESS)
     return { error: 'not a send to ' + ADDRESS };
   if (Number(b.local_timestamp) < NOT_BEFORE) return { error: 'block predates this service' };
+  // A send becomes credit only when it is first presented within a day of landing (2026-12-30). Every send to this address is
+  // public, on the chain and on /log, and "any send, presented by anyone, is credit" covered every old send the purpose
+  // registry does not list: after a caller read the hashes off /log and asked this route about 212 of them, the store held
+  // six sends of September to November that were not in it on 22 October and had bought no call (0.33 NANO; one stored by
+  // that caller's read for certain, the rest by it or an earlier read; a send past the cap would have been 1 NANO each).
+  // A payer presents within seconds; a hash already stored is not affected. A node that gives no time is treated as before.
+  if (Date.now() - Number(b.local_timestamp) * 1000 > FIRST_PRESENT_MS) return { error: FIRST_PRESENT_REASON };
   const known = purposeReg.hashes.get(hash) || purposeReg.accounts.get(b.block_account);   // a stake, an own move, a tranche, a donation (JoanAbad82, api#74)
   if (known) { noCredit.set(hash, known); return { error: known }; }
   const checkout = await checkoutWallet(b.block_account, hash);
@@ -574,7 +583,8 @@ function paymentRequired(res, hint, req, extra) {
     price_nano: nano(PRICE_RAW),
     price_raw: PRICE_RAW.toString(),
     how: 'Send at least price_raw to pay_to, then retry with header X-Nano-Payment: <send block hash>. ' +
-         'Anything above the price stays as credit on that hash for later calls (max 1 NANO per hash).',
+         'Anything above the price stays as credit on that hash for later calls (max 1 NANO per hash). ' +
+         'Present the hash within 24 hours of the send: an older send that was never presented is not credit.',
     how_x402: 'Or pay per call with x402: decode the PAYMENT-REQUIRED header (base64 JSON, same as the x402 field below), ' +
               'sign a send block for exactly amount raw to payTo from your current frontier, and retry with header ' +
               'PAYMENT-SIGNATURE: base64({x402Version:2, accepted, payload:{block}}). See /v1/x402 and /examples/client-x402.js.',
@@ -1748,7 +1758,10 @@ Flow
   2. Send at least price_raw NANO to pay_to.
   3. Retry with header  X-Nano-Payment: <hash of your send block>.
      Overpayment stays as credit on that hash (max 1 NANO per hash), so one
-     send can cover many calls. Whoever presents the hash first spends the credit.
+     send can cover many calls. Whoever presents the hash first spends the credit,
+     and every send to pay_to is public (the chain, and /log): send what you are
+     about to spend. Present the hash within 24 hours of the send; an older send
+     that was never presented is refused (since 2026-12-30).
 
 x402
   The same endpoints also take standard x402 (v2) payments with the Nano scheme

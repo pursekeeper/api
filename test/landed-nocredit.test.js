@@ -3,6 +3,7 @@
 // PAYMENT-SIGNATURE. The bearer path refuses it "whoever presents it (the chain is public, so anyone could)"; the x402 path
 // took verify's alreadyLanded branch for the landed block, whose seen() looked only at `credits` and `settling`, and served it.
 'use strict';
+const T_FRESH = String(Math.floor(Date.now() / 1000) - 3600);   // the fixture send landed an hour ago: since 2026-12-30 a send is credit only when first presented within a day of landing
 require('./guard-data');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -36,8 +37,8 @@ test('a landed send already refused as not-credit (checkout share) is not served
   globalThis.fetch = async (url, opts) => {
     const b = JSON.parse(opts.body); rpcs.push(b.action);
     let a;
-    if (b.action === 'block_info' && b.hash === H) a = { block_account: wallet, subtype: 'send', amount: PRICE.toString(), confirmed: 'true', height: '2', local_timestamp: '1758000000', contents: { ...block, link_as_account: PAY_TO } };
-    else if (b.action === 'account_history') a = { history: [{ hash: H, type: 'send', account: PAY_TO, local_timestamp: '1758000000' }, { hash: FEE_BLOCK, type: 'send', account: FEE_TO, local_timestamp: '1758000002' }] };
+    if (b.action === 'block_info' && b.hash === H) a = { block_account: wallet, subtype: 'send', amount: PRICE.toString(), confirmed: 'true', height: '2', local_timestamp: T_FRESH, contents: { ...block, link_as_account: PAY_TO } };
+    else if (b.action === 'account_history') a = { history: [{ hash: H, type: 'send', account: PAY_TO, local_timestamp: T_FRESH }, { hash: FEE_BLOCK, type: 'send', account: FEE_TO, local_timestamp: String(Number(T_FRESH) + 2) }] };
     else if (b.action === 'account_info' && b.account === wallet) a = { frontier: FEE_BLOCK, confirmed_frontier: FEE_BLOCK, balance: '0', representative: wallet, block_count: '3' };
     else a = { error: 'unexpected rpc ' + b.action };
     return { ok: true, json: async () => a };
