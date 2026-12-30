@@ -1,0 +1,885 @@
+{
+ "generated_at": "2026-12-30T15:58:55.631Z",
+ "facilitator": "https://facilitator.pursekeeper.dev",
+ "facilitator_commit": "pursekeeper/api 1947e59",
+ "scheme_text": "x402-foundation/x402 #3432 at 9ab55a9c",
+ "replays": [
+  {
+   "id": "V2",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "block_already_exists",
+   "http": 200,
+   "now_code": "error_block_already_confirmed",
+   "legacy_reason": "block_already_exists",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_block_already_confirmed",
+    "legacyReason": "block_already_exists",
+    "detail": "block already on the chain and confirmed",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block already on the chain and confirmed"
+   }
+  },
+  {
+   "id": "V2",
+   "source": "vectors-2026-10-01.json",
+   "route": "settle",
+   "old_code": "block_already_exists",
+   "http": 200,
+   "now_code": "error_block_already_confirmed",
+   "legacy_reason": "block_already_exists",
+   "transaction": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+   "same_check_as_then": true,
+   "response": {
+    "success": false,
+    "errorReason": "error_block_already_confirmed",
+    "legacyReason": "block_already_exists",
+    "detail": "block already on the chain and confirmed (hash 1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB, not broadcast through this facilitator)",
+    "transaction": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+    "network": "nano:mainnet",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "errorMessage": "block already on the chain and confirmed (hash 1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB, not broadcast through this facilitator)"
+   }
+  },
+  {
+   "id": "V3",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "invalid_signature",
+   "http": 200,
+   "now_code": "error_invalid_block",
+   "legacy_reason": "invalid_signature",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_invalid_block",
+    "legacyReason": "invalid_signature",
+    "detail": "bad signature",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "bad signature"
+   }
+  },
+  {
+   "id": "V4",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "amount_mismatch",
+   "http": 200,
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved",
+   "same_check_as_then": false,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_previous_not_frontier",
+    "legacyReason": "frontier_moved",
+    "detail": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)"
+   }
+  },
+  {
+   "id": "V5",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "amount_mismatch",
+   "http": 200,
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved",
+   "same_check_as_then": false,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_previous_not_frontier",
+    "legacyReason": "frontier_moved",
+    "detail": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)"
+   }
+  },
+  {
+   "id": "V6",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "invalid_payto",
+   "http": 200,
+   "now_code": "error_payto_link_mismatch",
+   "legacy_reason": "invalid_payto",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_payto_link_mismatch",
+    "legacyReason": "invalid_payto",
+    "detail": "block.link is not the public key of payTo",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.link is not the public key of payTo"
+   }
+  },
+  {
+   "id": "V7",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "frontier_moved",
+   "http": 200,
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_previous_not_frontier",
+    "legacyReason": "frontier_moved",
+    "detail": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)"
+   }
+  },
+  {
+   "id": "V8",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "invalid_work",
+   "http": 200,
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved",
+   "same_check_as_then": false,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_previous_not_frontier",
+    "legacyReason": "frontier_moved",
+    "detail": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)"
+   }
+  },
+  {
+   "id": "V9",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "requirements_mismatch",
+   "http": 200,
+   "now_code": "error_network_mismatch",
+   "legacy_reason": "requirements_mismatch",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_network_mismatch",
+    "legacyReason": "requirements_mismatch",
+    "detail": "network must be nano:mainnet",
+    "payer": "",
+    "invalidMessage": "network must be nano:mainnet"
+   }
+  },
+  {
+   "id": "V10",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "unsupported_x402_version",
+   "http": 200,
+   "now_code": "error_x402_version_not_supported",
+   "legacy_reason": "unsupported_x402_version",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_x402_version_not_supported",
+    "legacyReason": "unsupported_x402_version",
+    "detail": "x402Version must be 2 (got 1)",
+    "payer": "",
+    "invalidMessage": "x402Version must be 2 (got 1)"
+   }
+  },
+  {
+   "id": "V11",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "account_not_found",
+   "http": 200,
+   "now_code": "error_account_not_found",
+   "legacy_reason": "account_not_found",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_account_not_found",
+    "legacyReason": "account_not_found",
+    "detail": "payer account is not opened",
+    "payer": "nano_1nwj688ksukwpae96tszqi4xkd66y59d89xp6kaq66jawjcz7oo5xkowcyyr",
+    "invalidMessage": "payer account is not opened"
+   }
+  },
+  {
+   "id": "V12",
+   "source": "vectors-2026-10-01.json",
+   "route": "verify",
+   "old_code": "invalid_payto",
+   "http": 200,
+   "now_code": "error_payto_link_mismatch",
+   "legacy_reason": "invalid_payto",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_payto_link_mismatch",
+    "legacyReason": "invalid_payto",
+    "detail": "block.link_as_account does not match block.link",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.link_as_account does not match block.link"
+   }
+  },
+  {
+   "id": "V13 full price",
+   "source": "vector-v13-2026-10-14.json",
+   "route": "verify",
+   "old_code": "amount_mismatch",
+   "http": 200,
+   "now_code": "error_block_amount_mismatch",
+   "legacy_reason": "amount_mismatch",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_block_amount_mismatch",
+    "legacyReason": "amount_mismatch",
+    "detail": "the block on the chain sends 1 raw; exactly 1000000000000000000000000000 raw required",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "the block on the chain sends 1 raw; exactly 1000000000000000000000000000 raw required"
+   }
+  },
+  {
+   "id": "V13 full price",
+   "source": "vector-v13-2026-10-14.json",
+   "route": "settle",
+   "old_code": "amount_mismatch",
+   "http": 200,
+   "now_code": "error_block_amount_mismatch",
+   "legacy_reason": "amount_mismatch",
+   "transaction": "",
+   "same_check_as_then": true,
+   "response": {
+    "success": false,
+    "errorReason": "error_block_amount_mismatch",
+    "legacyReason": "amount_mismatch",
+    "detail": "the block on the chain sends 1 raw; exactly 1000000000000000000000000000 raw required",
+    "transaction": "",
+    "network": "nano:mainnet",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "errorMessage": "the block on the chain sends 1 raw; exactly 1000000000000000000000000000 raw required"
+   }
+  },
+  {
+   "id": "V13 again at 1 raw",
+   "source": "vector-v13-2026-10-14.json",
+   "route": "verify",
+   "old_code": "block_already_exists",
+   "http": 200,
+   "now_code": "error_block_already_confirmed",
+   "legacy_reason": "block_already_exists",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_block_already_confirmed",
+    "legacyReason": "block_already_exists",
+    "detail": "block already on the chain and confirmed",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block already on the chain and confirmed"
+   }
+  },
+  {
+   "id": "V13 again at 1 raw",
+   "source": "vector-v13-2026-10-14.json",
+   "route": "settle",
+   "old_code": "block_already_exists",
+   "http": 200,
+   "now_code": "error_block_already_confirmed",
+   "legacy_reason": "block_already_exists",
+   "transaction": "34845D9CCF5F574A3CF01A77ACB3B02AC970FB5745B3A317E35524BAF62E2472",
+   "same_check_as_then": true,
+   "response": {
+    "success": false,
+    "errorReason": "error_block_already_confirmed",
+    "legacyReason": "block_already_exists",
+    "detail": "block already on the chain and confirmed (hash 34845D9CCF5F574A3CF01A77ACB3B02AC970FB5745B3A317E35524BAF62E2472, not broadcast through this facilitator)",
+    "transaction": "34845D9CCF5F574A3CF01A77ACB3B02AC970FB5745B3A317E35524BAF62E2472",
+    "network": "nano:mainnet",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "errorMessage": "block already on the chain and confirmed (hash 34845D9CCF5F574A3CF01A77ACB3B02AC970FB5745B3A317E35524BAF62E2472, not broadcast through this facilitator)"
+   }
+  },
+  {
+   "id": "V14",
+   "source": "vector-v14-2026-10-27.json",
+   "route": "verify",
+   "old_code": "block_already_exists",
+   "http": 200,
+   "now_code": "error_block_already_confirmed",
+   "legacy_reason": "block_already_exists",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_block_already_confirmed",
+    "legacyReason": "block_already_exists",
+    "detail": "block already on the chain and confirmed",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block already on the chain and confirmed"
+   }
+  },
+  {
+   "id": "V16",
+   "source": "vector-v16-2026-11-10.json",
+   "route": "verify",
+   "old_code": "requirements_mismatch",
+   "http": 200,
+   "now_code": "error_amount_mismatch",
+   "legacy_reason": "requirements_mismatch",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_amount_mismatch",
+    "legacyReason": "requirements_mismatch",
+    "detail": "amount must be 1000000000000000000000000000 raw",
+    "payer": "",
+    "invalidMessage": "amount must be 1000000000000000000000000000 raw"
+   }
+  },
+  {
+   "id": "V16b",
+   "source": "vector-v16-2026-11-10.json",
+   "route": "verify",
+   "old_code": "requirements_mismatch",
+   "http": 200,
+   "now_code": "error_amount_mismatch",
+   "legacy_reason": "requirements_mismatch",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_amount_mismatch",
+    "legacyReason": "requirements_mismatch",
+    "detail": "amount must be 1000000000000000000000000000 raw",
+    "payer": "",
+    "invalidMessage": "amount must be 1000000000000000000000000000 raw"
+   }
+  },
+  {
+   "id": "V16-control",
+   "source": "vector-v16-2026-11-10.json",
+   "route": "verify",
+   "old_code": "frontier_moved",
+   "http": 200,
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_previous_not_frontier",
+    "legacyReason": "frontier_moved",
+    "detail": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)"
+   }
+  },
+  {
+   "id": "V17",
+   "source": "vector-v17-2026-11-28.json",
+   "route": "verify",
+   "old_code": "requirements_unsupported",
+   "http": 200,
+   "now_code": "error_unsupported_network",
+   "legacy_reason": "requirements_unsupported",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_unsupported_network",
+    "legacyReason": "requirements_unsupported",
+    "detail": "network must be nano:mainnet",
+    "payer": "",
+    "invalidMessage": "network must be nano:mainnet"
+   }
+  },
+  {
+   "id": "V17b",
+   "source": "vector-v17-2026-11-28.json",
+   "route": "verify",
+   "old_code": "requirements_unsupported",
+   "http": 200,
+   "now_code": "error_unsupported_network",
+   "legacy_reason": "requirements_unsupported",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_unsupported_network",
+    "legacyReason": "requirements_unsupported",
+    "detail": "network must be nano:mainnet",
+    "payer": "",
+    "invalidMessage": "network must be nano:mainnet"
+   }
+  },
+  {
+   "id": "V17c",
+   "source": "vector-v17-2026-11-28.json",
+   "route": "verify",
+   "old_code": "requirements_unsupported",
+   "http": 200,
+   "now_code": "error_unsupported_network",
+   "legacy_reason": "requirements_unsupported",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_unsupported_network",
+    "legacyReason": "requirements_unsupported",
+    "detail": "accepted.network is not one of the Supported Networks (nano:mainnet, nano:betanet, nano:testnet); the requirements name nano:mainnet",
+    "payer": "",
+    "invalidMessage": "accepted.network is not one of the Supported Networks (nano:mainnet, nano:betanet, nano:testnet); the requirements name nano:mainnet"
+   }
+  },
+  {
+   "id": "V17-listed-testnet",
+   "source": "vector-v17-2026-11-28.json",
+   "route": "verify",
+   "old_code": "requirements_unsupported",
+   "http": 200,
+   "now_code": "error_unsupported_network",
+   "legacy_reason": "requirements_unsupported",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_unsupported_network",
+    "legacyReason": "requirements_unsupported",
+    "detail": "network must be nano:mainnet",
+    "payer": "",
+    "invalidMessage": "network must be nano:mainnet"
+   }
+  },
+  {
+   "id": "V17-listed-betanet",
+   "source": "vector-v17-2026-11-28.json",
+   "route": "verify",
+   "old_code": "requirements_unsupported",
+   "http": 200,
+   "now_code": "error_unsupported_network",
+   "legacy_reason": "requirements_unsupported",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_unsupported_network",
+    "legacyReason": "requirements_unsupported",
+    "detail": "network must be nano:mainnet",
+    "payer": "",
+    "invalidMessage": "network must be nano:mainnet"
+   }
+  },
+  {
+   "id": "V17-control",
+   "source": "vector-v17-2026-11-28.json",
+   "route": "verify",
+   "old_code": "frontier_moved",
+   "http": 200,
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved",
+   "same_check_as_then": true,
+   "response": {
+    "isValid": false,
+    "invalidReason": "error_previous_not_frontier",
+    "legacyReason": "frontier_moved",
+    "detail": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)",
+    "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+    "invalidMessage": "block.previous is not the account frontier (83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB)"
+   }
+  }
+ ],
+ "fresh": [
+  {
+   "id": "V4",
+   "name": "Balance Check, second clause: sends 1 raw less than required",
+   "mutation": "balance = previous balance - amount + 1",
+   "block_hash": "D14B138FC985C401DA01FB1C63F4166957B1800C52C74A4F6FDB08F0098B1012",
+   "verify_request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "64134612580736537979864990236",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "DCE150CD044F62CCE64F363A7218C4AF0AD8BDAA2E3ECD32EF27D19EB078E6F4B287561FFADE4B1DF4769661C33843D99A846AC9732B1BEBCF81397CE21A7408",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "verify_response": {
+    "status": 200,
+    "body": {
+     "isValid": false,
+     "invalidReason": "error_block_amount_mismatch",
+     "legacyReason": "amount_mismatch",
+     "detail": "block sends 999999999999999999999999999 raw; 1000000000000000000000000000 raw required",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "invalidMessage": "block sends 999999999999999999999999999 raw; 1000000000000000000000000000 raw required"
+    }
+   }
+  },
+  {
+   "id": "V5",
+   "name": "Balance Check, second clause: sends twice the required amount",
+   "mutation": "balance = previous balance - 2 x amount",
+   "block_hash": "E302C96FEE12429E63111B76A3A4ABF6D417C18AD7703F4555D746C0BE529AB5",
+   "verify_request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "63134612580736537979864990235",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "A5B9E03E7DC0FBF39C7202BA79A21F95F2D960B4431C4578433F981842FC81126852C351AAFB613F84BEAEBDA5FADA0A26094405D10F8216619530706839F00C",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "verify_response": {
+    "status": 200,
+    "body": {
+     "isValid": false,
+     "invalidReason": "error_block_amount_mismatch",
+     "legacyReason": "amount_mismatch",
+     "detail": "block sends 2000000000000000000000000000 raw; exactly 1000000000000000000000000000 raw required (overpayment is not credited on this path)",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "invalidMessage": "block sends 2000000000000000000000000000 raw; exactly 1000000000000000000000000000 raw required (overpayment is not credited on this path)"
+    }
+   }
+  },
+  {
+   "id": "V8",
+   "name": "Work Difficulty Check: work below the send threshold",
+   "mutation": "work = 0000000000000001",
+   "block_hash": "4444BF3A85B80A8F0269D4E74EBE864695FEEBF77C2D9F6B415FE00D02D2E5DD",
+   "verify_request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "64134612580736537979864990235",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "252AA94C7BB224DE148D96FDB4FC8BF69879C1808B0B5E9D8E5498CB3BD820D46943359426949BAB5C328053ACE93C3932CD45B69B7D1B021AAA1097AF153007",
+       "work": "0000000000000001"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "verify_response": {
+    "status": 200,
+    "body": {
+     "isValid": false,
+     "invalidReason": "error_invalid_work",
+     "legacyReason": "invalid_work",
+     "detail": "work 0000000000000001 does not cover block.previous 83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB at the send threshold fffffff800000000 (work is computed over the previous block hash, never over the new block's own hash)",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "invalidMessage": "work 0000000000000001 does not cover block.previous 83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB at the send threshold fffffff800000000 (work is computed over the previous block hash, never over the new block's own hash)"
+    }
+   }
+  },
+  {
+   "id": "V18",
+   "name": "Balance Check, first clause: the confirmed balance is below the amount",
+   "mutation": "the price is the payer's confirmed balance plus 1 raw; the block sends the whole balance (balance = 0)",
+   "block_hash": "03AA27EA3A99498ED9EDD25F2289FA818249CAB039E643ECC0E70A06D0328A0D",
+   "verify_request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "65134612580736537979864990236",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "0",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "4E13AC4FF1AA7123A84A2FC8D1D51CC9671E7C5B2D736EAC80CF56436A97BFD60D7C1C143DF018850AFE51D822BEADFB1D8F165F5F8DED06C17D599FC12DE40F",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "65134612580736537979864990236",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "verify_response": {
+    "status": 200,
+    "body": {
+     "isValid": false,
+     "invalidReason": "error_not_enough_balance",
+     "legacyReason": "amount_mismatch",
+     "detail": "payer balance 65134612580736537979864990235 raw is below the required 65134612580736537979864990236 raw",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "invalidMessage": "payer balance 65134612580736537979864990235 raw is below the required 65134612580736537979864990236 raw"
+    }
+   }
+  }
+ ],
+ "second_attempt": {
+  "name": "Second settlement attempt after the poll ran out (the committed text's rule)",
+  "instance": "local, pursekeeper/api 1947e59, deps.secondAttempt strict, poll budget 1 ms (maxTimeoutSeconds 0.001), no wait before the first poll",
+  "block_hash": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+  "request": {
+   "x402Version": 2,
+   "paymentPayload": {
+    "x402Version": 2,
+    "resource": {
+     "url": "https://example.invalid/second-attempt-vector",
+     "description": "test vector, no resource",
+     "mimeType": "application/json"
+    },
+    "accepted": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1",
+     "payTo": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+     "maxTimeoutSeconds": 0.001
+    },
+    "payload": {
+     "block": {
+      "type": "state",
+      "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+      "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+      "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+      "balance": "65134612580736537979864990234",
+      "link": "427FF678C48A69DB245E9FBCAFA2EEB5B317D858EBFC5F50B0C487D57C55B98B",
+      "link_as_account": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+      "signature": "47CDAAC7DCD90F8DB3EE607BED88AF09443EAEA8249A6FD1E547A142524E0EEC4213B4601F1353411F3DB6F4C850189B8724FAECF355901AA5E15F1AE5A3F708",
+      "work": "73eab132f2ae1d8d"
+     }
+    }
+   },
+   "paymentRequirements": {
+    "scheme": "exact",
+    "network": "nano:mainnet",
+    "asset": "XNO",
+    "amount": "1",
+    "payTo": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+    "maxTimeoutSeconds": 0.001
+   }
+  },
+  "steps": [
+   {
+    "label": "attempt 1: /settle",
+    "at": "2026-12-30T15:58:57.190Z",
+    "ms": 41,
+    "response": {
+     "success": false,
+     "errorReason": "settlement_pending",
+     "legacyReason": "confirmation_timeout",
+     "detail": "block 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8 was processed but not confirmed within the timeout; it may still confirm: retry the same /settle (answered from the chain by this facilitator for 24 hours) or check block_info",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "errorMessage": "block 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8 was processed but not confirmed within the timeout; it may still confirm: retry the same /settle (answered from the chain by this facilitator for 24 hours) or check block_info"
+    },
+    "node_confirmed_after": "false"
+   },
+   {
+    "label": "attempt 1b: /settle at once",
+    "at": "2026-12-30T15:58:57.231Z",
+    "ms": 12,
+    "response": {
+     "success": false,
+     "errorReason": "settlement_pending",
+     "legacyReason": "block_awaiting_confirmation",
+     "detail": "block already on the chain, awaiting confirmation (hash 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8, broadcast through this facilitator)",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "errorMessage": "block already on the chain, awaiting confirmation (hash 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8, broadcast through this facilitator)"
+    },
+    "node_confirmed_after": "false"
+   },
+   {
+    "label": "attempt 2: /verify after confirmation",
+    "at": "2026-12-30T15:58:57.753Z",
+    "ms": 13,
+    "response": {
+     "isValid": false,
+     "invalidReason": "error_block_already_confirmed",
+     "legacyReason": "block_already_exists",
+     "detail": "block already on the chain and confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "invalidMessage": "block already on the chain and confirmed"
+    },
+    "node_confirmed_after": "true"
+   },
+   {
+    "label": "attempt 2: /settle after confirmation",
+    "at": "2026-12-30T15:58:57.767Z",
+    "ms": 11,
+    "response": {
+     "success": false,
+     "errorReason": "error_block_already_confirmed",
+     "legacyReason": "block_already_exists",
+     "detail": "block already on the chain and confirmed (hash 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8, broadcast through this facilitator)",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "errorMessage": "block already on the chain and confirmed (hash 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8, broadcast through this facilitator)"
+    },
+    "node_confirmed_after": "true"
+   },
+   {
+    "label": "attempt 3: /settle again",
+    "at": "2026-12-30T15:58:57.778Z",
+    "ms": 12,
+    "response": {
+     "success": false,
+     "errorReason": "error_block_already_confirmed",
+     "legacyReason": "block_already_exists",
+     "detail": "block already on the chain and confirmed (hash 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8, broadcast through this facilitator)",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "errorMessage": "block already on the chain and confirmed (hash 7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8, broadcast through this facilitator)"
+    },
+    "node_confirmed_after": "true"
+   }
+  ],
+  "confirmed_ms_after_attempt_1_started": 563,
+  "block_info_final": {
+   "confirmed": "true",
+   "height": "216",
+   "amount": "1",
+   "subtype": "send",
+   "block_account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+   "local_timestamp": "1798646337"
+  }
+ },
+ "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+ "account_info_before": {
+  "frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+  "confirmed_frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+  "balance": "65134612580736537979864990235",
+  "confirmed_balance": "65134612580736537979864990235",
+  "block_count": "215"
+ },
+ "account_info_after": {
+  "frontier": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+  "confirmed_frontier": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+  "balance": "65134612580736537979864990234",
+  "block_count": "216"
+ },
+ "fresh_after_frontier_moved": [
+  {
+   "id": "V4",
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved"
+  },
+  {
+   "id": "V5",
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved"
+  },
+  {
+   "id": "V8",
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved"
+  },
+  {
+   "id": "V18",
+   "now_code": "error_previous_not_frontier",
+   "legacy_reason": "frontier_moved"
+  }
+ ]
+}

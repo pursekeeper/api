@@ -31,6 +31,10 @@
   {
    "address": "nano_3ydt5r1rt549qng8jbzetyrzdhbteyd9bgw75fgrmszqbbfo6pdd57pe8jwe",
    "note": "pursekeeper's throwaway for the llmrt v3.3 payer-proxy re-run of 2026-10-16 (seed index 14, seed private on the box); funded 0.01 XNO from the hot wallet, swept back after; never a counterparty."
+  },
+  {
+   "address": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+   "note": "pursekeeper's own x402 test seed, index 9: the receiving side of test vector V19 (2026-12-30), one send of 1 raw from the test client, never opened. An internal move; never a counterparty."
   }
  ]
 }
