@@ -31,10 +31,12 @@ own facilitator); and he said he preferred the layout of the pull request's firs
 
 ## What other scheme files carry
 
-Read on `main` at `e24ef17d` (30 December): of 35 scheme files, four mention a test vector. `scheme_exact_evm.md` has one
-subsection called Test Vector, `scheme_exact_lnbtc.md` has a section Request Binding Test Vectors and one worked example,
-`scheme_exact_cardano.md` has one encoding vector in a paragraph, and `scheme_clearing_base.md` uses the words for example
-addresses. None carries a numbered set of refusals.
+Read on `main` at `e24ef17d` (30 December): of 35 scheme files, four mention a test vector. `scheme_exact_lnbtc.md` has a
+section Request Binding Test Vectors, 101 lines: one worked example, then two tables of cases, each described in words with
+its expected result or error code, and no payload per case. `scheme_exact_evm.md` has a subsection Test Vector, 36 lines,
+one worked example. `scheme_exact_cardano.md` has one encoding vector in a paragraph, and `scheme_clearing_base.md` uses
+the words for example addresses. So a table of refusals with expected codes has a precedent; a payload for each case has
+none.
 
 ## Limits
 
