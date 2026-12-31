@@ -1,0 +1,390 @@
+{
+ "main": "e24ef17d3eb960f0ee165f4abafbc546ae42debd",
+ "files": [
+  {
+   "path": "specs/schemes/auth-capture/scheme_auth_capture.md",
+   "lines": 102,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Appendix",
+    "### Network requirements",
+    "### Network bindings",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/auth-capture/scheme_auth_capture_evm.md",
+   "lines": 895,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Compatibility with v1.0",
+    "### Future operator type: `policy`",
+    "### Contract addresses",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/batch-settlement/scheme_batch_settlement.md",
+   "lines": 76,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Appendix",
+    "### Network requirements",
+    "### Extensions",
+    "### Related schemes"
+   ]
+  },
+  {
+   "path": "specs/schemes/batch-settlement/scheme_batch_settlement_cloudflare.md",
+   "lines": 395,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Error Codes",
+    "### Pre-Authorized Access",
+    "### Comparison with Exact Scheme",
+    "### Network Version"
+   ]
+  },
+  {
+   "path": "specs/schemes/batch-settlement/scheme_batch_settlement_evm.md",
+   "lines": 875,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Error Codes",
+    "## Security and Trust",
+    "## Reference Implementation: `x402BatchSettlement`",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/batch-settlement/scheme_batch_settlement_svm.md",
+   "lines": 2260,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### 6.3 Reference Storage Boundaries",
+    "## 7. Error Codes",
+    "## 8. Security Properties",
+    "## 9. Out of Scope"
+   ]
+  },
+  {
+   "path": "specs/schemes/clearing/scheme_clearing.md",
+   "lines": 90,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Trust Model and Operator Coupling",
+    "## Error Codes",
+    "## Network Implementations",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/clearing/scheme_clearing_base.md",
+   "lines": 343,
+   "test_vector_mentions": 2,
+   "last_headings": [
+    "### Settle",
+    "### SettlementResponse Examples",
+    "## 8. Security, Custody, Withdrawals, and Trust",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact.md",
+   "lines": 83,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Facilitator-submitted",
+    "### Client-submitted (payment proof)",
+    "## Multi-Payee Splits (Optional)",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_algo.md",
+   "lines": 279,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Algorand Addresses and Public Key relationship",
+    "### Encoding",
+    "## Appendix",
+    "### Gasless Transactions/Sponsored Fees"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_aptos.md",
+   "lines": 281,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### BCS Serialization",
+    "### Network Identifiers",
+    "### Account Addresses",
+    "## Recommendation"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_atto.md",
+   "lines": 341,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Settlement response examples",
+    "### Duplicate Settlement Mitigation (REQUIRED)",
+    "## Security Considerations",
+    "## References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_canton.md",
+   "lines": 473,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Concurrency & Retry",
+    "## Settlement",
+    "## Error Reason Codes",
+    "## References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_cardano.md",
+   "lines": 949,
+   "test_vector_mentions": 1,
+   "last_headings": [
+    "### Vulnerability",
+    "### Recommended Mitigation",
+    "### Implementation limits",
+    "### Masumi logical replay"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_casper.md",
+   "lines": 154,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Signature Schemes",
+    "### Address Format",
+    "### Asset Identifier",
+    "### External References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_concordium.md",
+   "lines": 254,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Amount Format",
+    "## PaymentPayload `payload` Field",
+    "## `SettlementResponse`",
+    "## Facilitator Verification Rules (MUST)"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_evm.md",
+   "lines": 634,
+   "test_vector_mentions": 1,
+   "last_headings": [
+    "### ERC-7710 Delegation Managers",
+    "### Canonical Permit2",
+    "### Reference Implementation: `x402ExactPermit2Proxy`",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_hedera.md",
+   "lines": 658,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Security Considerations",
+    "### Comparison to `cryptoTransfer`",
+    "## Implementer Notes",
+    "## Annex: Reference executors"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_keeta.md",
+   "lines": 197,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Transaction Serialization",
+    "### Multiple Facilitator Accounts",
+    "### Non-Sponsored Fee Flows",
+    "### Future Improvements"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_lnbtc.md",
+   "lines": 760,
+   "test_vector_mentions": 2,
+   "last_headings": [
+    "### Network and Currency Confusion",
+    "### Durable Replay Protection",
+    "### Payer Anonymity",
+    "## References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_near.md",
+   "lines": 292,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## `PAYMENT-RESPONSE` (`SettlementResponse`) Example",
+    "## Appendix",
+    "### Transport Header Mapping (HTTP v2)",
+    "### References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_nearintents.md",
+   "lines": 525,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## References",
+    "## Appendix",
+    "### 1Click API Endpoint Mapping",
+    "### Trust Model"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_starknet.md",
+   "lines": 390,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Appendix",
+    "### Account compatibility",
+    "### Security Considerations",
+    "### References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_stellar.md",
+   "lines": 231,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Phase 3: `SettlementResponse`",
+    "## Appendix",
+    "### Transaction Hierarchy",
+    "### Authorization Patterns"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_sui.md",
+   "lines": 103,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Appendix",
+    "### Sponsored Transactions",
+    "### Future Work",
+    "### Recommendation"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_svm.md",
+   "lines": 649,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### 5.8 Security Invariants (Splits)",
+    "## Duplicate Settlement Mitigation (RECOMMENDED)",
+    "### Vulnerability",
+    "### Recommended Mitigation"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_ton.md",
+   "lines": 292,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### TON Address Formats",
+    "### TEP-74 Jetton Standard",
+    "### Default Assets",
+    "### References"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_transaction_proof.md",
+   "lines": 338,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Error Codes",
+    "## Security Considerations",
+    "## References",
+    "## Version History"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_tron.md",
+   "lines": 571,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "## Error Codes",
+    "### Verification and Pre-Broadcast Failures",
+    "### Post-Submission Outcomes",
+    "## Security Considerations"
+   ]
+  },
+  {
+   "path": "specs/schemes/exact/scheme_exact_xrpl.md",
+   "lines": 531,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Trust Minimization",
+    "### Replay and Race Protection",
+    "### Partial Payment Protection",
+    "## References"
+   ]
+  },
+  {
+   "path": "specs/schemes/upto/scheme_upto.md",
+   "lines": 98,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### 5. Phase-Dependent `amount` Semantics in `PaymentRequirements`",
+    "## Delivery-Before-Settlement Risk",
+    "## Out of Scope",
+    "## Network-Specific Implementation"
+   ]
+  },
+  {
+   "path": "specs/schemes/upto/scheme_upto_casper.md",
+   "lines": 534,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Address Format",
+    "### Signature Schemes",
+    "### External References",
+    "## Security Considerations"
+   ]
+  },
+  {
+   "path": "specs/schemes/upto/scheme_upto_evm.md",
+   "lines": 679,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Canonical Permit2",
+    "### Reference Implementation: `x402UptoERC3009Proxy`",
+    "### Reference Implementation: `x402UptoPermit2Proxy`",
+    "## Security Considerations"
+   ]
+  },
+  {
+   "path": "specs/schemes/upto/scheme_upto_svm.md",
+   "lines": 1057,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### 6.2 Asynchronous recovery flow",
+    "## 7. Error Codes",
+    "## 8. Security Properties",
+    "## 9. Out of Scope"
+   ]
+  },
+  {
+   "path": "specs/schemes/upto/scheme_upto_xrpl.md",
+   "lines": 535,
+   "test_vector_mentions": 0,
+   "last_headings": [
+    "### Trust Minimization",
+    "### Replay and Race Protection",
+    "## Limitations and Out of Scope",
+    "## References"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1278 @@
+{
+ "scheme_text": "x402-foundation/x402 #3432 at 9ab55a9c",
+ "network": "nano:mainnet",
+ "common": {
+  "paymentRequirements": {
+   "scheme": "exact",
+   "network": "nano:mainnet",
+   "asset": "XNO",
+   "amount": "1000000000000000000000000000",
+   "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+   "maxTimeoutSeconds": 60
+  },
+  "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+  "work_threshold_send": "fffffff800000000"
+ },
+ "vectors": [
+  {
+   "id": "V1",
+   "title": "valid payment, verified, settled, confirmed",
+   "check": null,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "DE891E21F480F772E68B61B1C7D8BF6525E5D9FAE64AD5B7BC71F9486348B943",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "9787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "65AFBF7622955A1D6E5E0703B479C33BA652CB4C29477968D2E8864891124875C3EA3F658F597CDB689086F2DE1638BAC0847CFC05CF682682967927D465FB03",
+       "work": "3f6ff9e7b7ba27a7"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": true,
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    },
+    "settle": {
+     "success": true,
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+     "network": "nano:mainnet"
+    }
+   },
+   "ledger_state": {
+    "frontier": "DE891E21F480F772E68B61B1C7D8BF6525E5D9FAE64AD5B7BC71F9486348B943",
+    "confirmed_frontier": "DE891E21F480F772E68B61B1C7D8BF6525E5D9FAE64AD5B7BC71F9486348B943",
+    "balance": "10787318189447476890320950701",
+    "confirmed_balance": "10787318189447476890320950701"
+   }
+  },
+  {
+   "id": "V2",
+   "title": "replay of the settled block",
+   "check": 10,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "DE891E21F480F772E68B61B1C7D8BF6525E5D9FAE64AD5B7BC71F9486348B943",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "9787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "65AFBF7622955A1D6E5E0703B479C33BA652CB4C29477968D2E8864891124875C3EA3F658F597CDB689086F2DE1638BAC0847CFC05CF682682967927D465FB03",
+       "work": "3f6ff9e7b7ba27a7"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    },
+    "settle": {
+     "success": false,
+     "errorReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+     "network": "nano:mainnet"
+    }
+   }
+  },
+  {
+   "id": "V3",
+   "title": "signature: last hex character changed",
+   "check": 8,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A00",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_invalid_block",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V4",
+   "title": "balance = confirmed balance \u2212 amount + 1 (sends 1 raw less than the amount)",
+   "check": 13,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "64134612580736537979864990236",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "DCE150CD044F62CCE64F363A7218C4AF0AD8BDAA2E3ECD32EF27D19EB078E6F4B287561FFADE4B1DF4769661C33843D99A846AC9732B1BEBCF81397CE21A7408",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_block_amount_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   },
+   "ledger_state": {
+    "frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "confirmed_frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "balance": "65134612580736537979864990235",
+    "confirmed_balance": "65134612580736537979864990235"
+   }
+  },
+  {
+   "id": "V5",
+   "title": "balance = confirmed balance \u2212 2 \u00d7 amount (sends twice the amount)",
+   "check": 13,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "63134612580736537979864990235",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "A5B9E03E7DC0FBF39C7202BA79A21F95F2D960B4431C4578433F981842FC81126852C351AAFB613F84BEAEBDA5FADA0A26094405D10F8216619530706839F00C",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_block_amount_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   },
+   "ledger_state": {
+    "frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "confirmed_frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "balance": "65134612580736537979864990235",
+    "confirmed_balance": "65134612580736537979864990235"
+   }
+  },
+  {
+   "id": "V6",
+   "title": "link = public key of another account; link_as_account agrees with link",
+   "check": 9,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "A30E0A32ED41C8607AA9212843392E853FCBCB4E7CB194E35C94F07F91DE59EF",
+       "link_as_account": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "signature": "71ADC33C1B0BA2EF6C56909F3DC9AE6EF61EE4612EF93B118F1B2125D1704503A1F0ED79023C7983B274AFE5AC8B50659C653AC5C023A02038E4734A4F7C6E0E",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_payto_link_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V7",
+   "title": "previous = the payer's frontier before V1 (a fork of V1)",
+   "check": 12,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "DE891E21F480F772E68B61B1C7D8BF6525E5D9FAE64AD5B7BC71F9486348B943",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "9787318189447476890320950700",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "13811539AFC7A1918572F8672A936EE0E095F4634B0EDBB0227ACF839C0C47D2191FE04B0E7C25ABABE1884A3237E60AF06C6783C25270D3116EB12E9E5F2302",
+       "work": "3f6ff9e7b7ba27a7"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_previous_not_frontier",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V8",
+   "title": "work = 0000000000000001",
+   "check": 14,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "64134612580736537979864990235",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "252AA94C7BB224DE148D96FDB4FC8BF69879C1808B0B5E9D8E5498CB3BD820D46943359426949BAB5C328053ACE93C3932CD45B69B7D1B021AAA1097AF153007",
+       "work": "0000000000000001"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_invalid_work",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   },
+   "ledger_state": {
+    "frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "confirmed_frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "balance": "65134612580736537979864990235",
+    "confirmed_balance": "65134612580736537979864990235"
+   }
+  },
+  {
+   "id": "V9",
+   "title": "accepted.network = nano:testnet while PaymentRequirements.network = nano:mainnet",
+   "check": 4,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:testnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_network_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V10",
+   "title": "PaymentPayload.x402Version = 1",
+   "check": 1,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 1,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_x402_version_not_supported",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V11",
+   "title": "the payer is an account with no blocks; previous = 64 zeros",
+   "check": 11,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1nwj688ksukwpae96tszqi4xkd66y59d89xp6kaq66jawjcz7oo5xkowcyyr",
+       "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "0",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "work": "feec391ed40f8b85",
+       "signature": "BE065BC7071EE8F73DDED66E0FECABF3FCCC3F3D2F26BD75E562BCCFF44BDCDEE2EDD5FB4B20BF5C4B43D797CAE08EC39DB212DD3AB332CE12F41740304F0702"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_account_not_found",
+     "payer": "nano_1nwj688ksukwpae96tszqi4xkd66y59d89xp6kaq66jawjcz7oo5xkowcyyr"
+    }
+   }
+  },
+  {
+   "id": "V12",
+   "title": "link_as_account names another account while link is the key of payTo",
+   "check": 9,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_payto_link_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V13",
+   "title": "a confirmed send of 1 raw to payTo, presented at the full price",
+   "check": 10,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "30CCB03D899B3197100E5322791E38371ED48ADF837819EA6CB1F63B34A7A1F2",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "48738598785207476890320950700",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "BCF4E3F690E94C5CD7A266C6091EFCA591040C9F49E9A65F744808B579AB9130F018D9CF910AA67C12ECAF78FE15D69FACB5818AA5538D53FB305AD2D6C4A401",
+       "work": "9f3a100ca25db498"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_block_amount_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    },
+    "settle": {
+     "success": false,
+     "errorReason": "error_block_amount_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "",
+     "network": "nano:mainnet"
+    }
+   }
+  },
+  {
+   "id": "V13b",
+   "title": "the same block presented again at amount 1",
+   "check": 10,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "30CCB03D899B3197100E5322791E38371ED48ADF837819EA6CB1F63B34A7A1F2",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "48738598785207476890320950700",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "BCF4E3F690E94C5CD7A266C6091EFCA591040C9F49E9A65F744808B579AB9130F018D9CF910AA67C12ECAF78FE15D69FACB5818AA5538D53FB305AD2D6C4A401",
+       "work": "9f3a100ca25db498"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    },
+    "settle": {
+     "success": false,
+     "errorReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "34845D9CCF5F574A3CF01A77ACB3B02AC970FB5745B3A317E35524BAF62E2472",
+     "network": "nano:mainnet"
+    }
+   }
+  },
+  {
+   "id": "V14",
+   "title": "the V1 block with the sixteen-zero work placeholder",
+   "check": 10,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "DE891E21F480F772E68B61B1C7D8BF6525E5D9FAE64AD5B7BC71F9486348B943",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "9787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "65AFBF7622955A1D6E5E0703B479C33BA652CB4C29477968D2E8864891124875C3EA3F658F597CDB689086F2DE1638BAC0847CFC05CF682682967927D465FB03",
+       "work": "0000000000000000"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "workOptional": true
+     }
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V15",
+   "title": "a block built on an unconfirmed frontier",
+   "check": 12,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "C1DB4769A2879E49F7311484BD5E80117DB516C46EF8CD16F1A9499C8792E196",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "43317291780736537993152545307",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "E1850FC859D5078D5D913B33FCE891A5B346B3655FFB442BEDDFE969F30ACF45D7B6095CA939658065F4C80E1F7456ACB89C4B14AC8E6E7D7F1A9D99B3B8BD0C",
+       "work": "885456feea5b2c1d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_frontier_not_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   },
+   "ledger_state": {
+    "frontier": "C1DB4769A2879E49F7311484BD5E80117DB516C46EF8CD16F1A9499C8792E196",
+    "confirmed_frontier": "D7A5CC4E527C53A127067A8D336BDA6DBDFC9C79E53D104ED8A3A12EAAE2A1F8",
+    "balance": "43317291780736537993152545308",
+    "confirmed_balance": "43317291780736537993152545309"
+   },
+   "note": "the same request is valid once block A is confirmed: ledger state {\"frontier\": \"C1DB4769A2879E49F7311484BD5E80117DB516C46EF8CD16F1A9499C8792E196\", \"confirmed_frontier\": \"C1DB4769A2879E49F7311484BD5E80117DB516C46EF8CD16F1A9499C8792E196\", \"balance\": \"43317291780736537993152545308\", \"confirmed_balance\": \"43317291780736537993152545308\"}"
+  },
+  {
+   "id": "V16",
+   "title": "accepted.amount = amount + 1 raw; paymentRequirements.amount unchanged",
+   "check": 6,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000001",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_amount_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V16b",
+   "title": "accepted.amount = amount - 1 raw; paymentRequirements.amount unchanged",
+   "check": 6,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "999999999999999999999999999",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_amount_mismatch",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V17",
+   "title": "both networks = nano:dev (a name the node software knows, not one of the three listed)",
+   "check": 3,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:dev",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:dev",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_unsupported_network",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V17c",
+   "title": "accepted.network = nano:dev only; paymentRequirements.network stays nano:mainnet (check 3 reads both fields and runs before check 4)",
+   "check": 3,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:dev",
+      "asset": "XNO",
+      "amount": "1000000000000000000000000000",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "1D60903EFD920FA78746E18F08C021EE7B8155205709DF5A4125BBDCF96D0BEB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "8787318189447476890320950701",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "37B0AFA22ACE7F4B7BFBEB49C3DAF84FF6EB32766DD9791027D948E0C422AF98358B923608EA11360C2C8548FCBE94E5D58F6CAF94186E6C39FF36A24B513A0F",
+       "work": "feec391ed40f8b85"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1000000000000000000000000000",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_unsupported_network",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   }
+  },
+  {
+   "id": "V18",
+   "title": "the confirmed balance is below the amount",
+   "check": 13,
+   "route": "verify",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://pursekeeper.dev/v1/echo?msg=vector",
+      "description": "returns what you sent (test your payment client)",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "65134612580736537979864990236",
+      "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "0",
+       "link": "776E05C7A2D3B5887DCE7EB2831078FCCDB9AED77EC6B27CDC05550B07D744A3",
+       "link_as_account": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+       "signature": "4E13AC4FF1AA7123A84A2FC8D1D51CC9671E7C5B2D736EAC80CF56436A97BFD60D7C1C143DF018850AFE51D822BEADFB1D8F165F5F8DED06C17D599FC12DE40F",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "65134612580736537979864990236",
+     "payTo": "nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "verify": {
+     "isValid": false,
+     "invalidReason": "error_not_enough_balance",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    }
+   },
+   "ledger_state": {
+    "frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "confirmed_frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "balance": "65134612580736537979864990235",
+    "confirmed_balance": "65134612580736537979864990235"
+   }
+  },
+  {
+   "id": "V19",
+   "title": "a second Settlement attempt for a block that is awaiting confirmation",
+   "check": null,
+   "route": "settle",
+   "request": {
+    "x402Version": 2,
+    "paymentPayload": {
+     "x402Version": 2,
+     "resource": {
+      "url": "https://example.invalid/second-attempt-vector",
+      "description": "test vector, no resource",
+      "mimeType": "application/json"
+     },
+     "accepted": {
+      "scheme": "exact",
+      "network": "nano:mainnet",
+      "asset": "XNO",
+      "amount": "1",
+      "payTo": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+      "maxTimeoutSeconds": 60
+     },
+     "payload": {
+      "block": {
+       "type": "state",
+       "account": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+       "previous": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+       "representative": "nano_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+       "balance": "65134612580736537979864990234",
+       "link": "427FF678C48A69DB245E9FBCAFA2EEB5B317D858EBFC5F50B0C487D57C55B98B",
+       "link_as_account": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+       "signature": "47CDAAC7DCD90F8DB3EE607BED88AF09443EAEA8249A6FD1E547A142524E0EEC4213B4601F1353411F3DB6F4C850189B8724FAECF355901AA5E15F1AE5A3F708",
+       "work": "73eab132f2ae1d8d"
+      }
+     }
+    },
+    "paymentRequirements": {
+     "scheme": "exact",
+     "network": "nano:mainnet",
+     "asset": "XNO",
+     "amount": "1",
+     "payTo": "nano_1imzysweb4mbuek7x9xwoyjgxffm4ze7jtzwdxad3j69toy7dged8595oiq6",
+     "maxTimeoutSeconds": 60
+    }
+   },
+   "expect": {
+    "settle_first_wait_ended_unconfirmed": {
+     "success": false,
+     "errorReason": "settlement_pending",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet"
+    },
+    "settle_again_while_unconfirmed": {
+     "success": false,
+     "errorReason": "settlement_pending",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet"
+    },
+    "verify_after_confirmation": {
+     "isValid": false,
+     "invalidReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf"
+    },
+    "settle_after_confirmation": {
+     "success": false,
+     "errorReason": "error_block_already_confirmed",
+     "payer": "nano_1i3y944esngqw6wb6ia68dotj4yuqctch9kx8ct65twt8ewi4rdcfgax7ggf",
+     "transaction": "7DB14D0D2E9EE11269D83F33626C300447CD04FEE008582963D8C5E8A3BBA1D8",
+     "network": "nano:mainnet"
+    }
+   },
+   "ledger_state": {
+    "frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "confirmed_frontier": "83B398EF77DBF8B06258E712B5BE8BCEE1A9CC23A57D41A76A1AA73BB1B8C9EB",
+    "balance": "65134612580736537979864990235",
+    "confirmed_balance": "65134612580736537979864990235"
+   },
+   "note": "the wait for confirmation is the facilitator's own; the capture forced it to end at once"
+  }
+ ]
+}
