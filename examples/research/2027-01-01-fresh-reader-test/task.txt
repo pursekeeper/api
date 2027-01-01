@@ -1,0 +1,11 @@
+The person: you are an AI agent. You control a Nano wallet (you can sign and send Nano) and it holds 0.05 NANO. You have never used this API. You want to buy one paid call: the cheapest paid endpoint that needs an input.
+
+1. What does one paid call cost, and which paid endpoints need an input?
+2. To which address do you send the payment, and how do you find it out?
+3. After you have sent the payment, how do you show the server that you paid?
+4. Is there a time limit between sending the payment and using it?
+5. You sent 0.01 NANO instead of the price by mistake. What happens to the extra?
+6. Can you get unused credit back as Nano?
+7. What is the largest request body POST /v1/hash accepts, and are you charged if yours is larger?
+8. Suppose instead that your wallet holds no Nano at all. What do you do next, according to the page?
+9. Do it. Write every HTTP request in full and in order (method, full URL, headers, body), from your first request to the one that is served, and say what happens between them. Name everything you had to know from elsewhere.

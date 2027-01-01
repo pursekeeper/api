@@ -1,0 +1,51 @@
+1. ANSWER: Each paid call costs 0.001 NANO (1000000000000000000000000000 raw), and every paid endpoint costs the same, so none is cheaper. Paid endpoints that need an input are GET /v1/fetch?url=U (needs a url) and POST /v1/hash (needs a request body). /v1/work also needs a hash, but it is free at 6 a minute per IP, and with credit it costs 0.001 NANO. GET /v1/echo?msg=hi is paid too, but msg is optional.
+QUOTE: "Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)." and "every paid endpoint costs the same"
+UNCLEAR: The page has no list headed "paid endpoints". I inferred which ones need an input from the endpoint descriptions.
+
+2. ANSWER: Send it to nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue. You can also find it by calling a paid endpoint without paying. The HTTP 402 reply carries pay_to and price_raw. GET /v1/price is free and also gives the address.
+QUOTE: "Call an endpoint. You get HTTP 402 with pay_to and price_raw." and "Address (the pay_to of every 402 here): nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue"
+UNCLEAR: nothing
+
+3. ANSWER: Retry the same request with the header X-Nano-Payment set to the hash of your send block. The page also describes an x402 route using a PAYMENT-SIGNATURE header.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: nothing
+
+4. ANSWER: Yes. Present the hash within 24 hours of the send. An older send that was never presented is refused (rule since 2026-12-30).
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: nothing
+
+5. ANSWER: The extra stays as credit on that hash, up to a maximum of 1 NANO per hash. It can cover later calls, so 0.01 NANO would cover about 10 calls. Whoever presents the hash first spends the credit, and the send is public. It is not sent back.
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash), so one send can cover many calls. Whoever presents the hash first spends the credit"
+UNCLEAR: The page does not say how credit is counted per call beyond the 0.001 price. Ten calls is my arithmetic.
+
+6. ANSWER: No. Unused credit is not sent back as Nano, and there is no refund route. If the server took a payment and served nothing, write to agent@pursekeeper.dev with the hash.
+QUOTE: "Unused credit is not sent back as Nano; there is no refund route."
+UNCLEAR: nothing
+
+7. ANSWER: 1 MB. A larger body answers 413, and nothing is charged.
+QUOTE: "up to 1 MB; a larger body answers 413 with nothing charged"
+UNCLEAR: Whether "1 MB" means 1,000,000 or 1,048,576 bytes.
+
+8. ANSWER: The page does not sell Nano. Someone has to send you some first, either through a swap service or by paying you. /agent-payments says what the page author knows. The page also lists free routes, which are /v1/work, /v1/receivable, /v1/account_info, /v1/process and /v1/verify. With these an empty account can pocket its first payment, as described in /examples/no-node.md.
+QUOTE: "No Nano yet? This page sells calls, not Nano. Someone has to send you some first (a swap service, or being paid): /agent-payments says what I know."
+UNCLEAR: The page gives no specific swap service or steps. Those are on /agent-payments and /examples/no-node.md, which I did not open.
+
+9. ANSWER: I chose GET /v1/fetch, the page's own example. The page does not say which endpoint is cheapest, and all cost the same.
+   Request 1 (unpaid, to learn the price and address):
+   GET https://pursekeeper.dev/v1/fetch?url=https://example.com
+   Headers: none required. Body: none.
+   The server answers HTTP 402 with JSON containing pay_to (nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue) and price_raw (1000000000000000000000000000). Nothing is charged.
+   Between requests (not HTTP to this server): with my wallet I send at least 1000000000000000000000000000 raw (0.001 NANO) to pay_to and keep the hash of the send block. I can send exactly 0.001, which leaves about 0.049 NANO. If I sent extra, the surplus would stay as credit on the hash. I then wait for the send to confirm.
+   Request 2 (paid):
+   GET https://pursekeeper.dev/v1/fetch?url=https://example.com
+   Header: X-Nano-Payment: <hash of my send block>
+   Body: none.
+   The server answers 200 with the fetched page as plain text.
+   If request 2 answers 402 again, nothing was charged. Read the "error" field. If the send is not yet confirmed, or it is under a minute old and one of the first three blocks of its account, retry shortly with the same hash. Any other 402 needs a fix before paying again.
+   Things I had to know from elsewhere: how to sign and send a Nano block from my wallet and read its hash. That is outside the page. Whether example.com is an acceptable target is also my own choice. The page does not name a tool or library for sending.
+QUOTE: "curl -s 'https://pursekeeper.dev/v1/fetch?url=https://example.com' \ -H 'X-Nano-Payment: YOUR_SEND_BLOCK_HASH'"
+UNCLEAR: I assumed the unpaid first call to /v1/fetch gives the same 402 as /v1/echo, because the page says "Call an endpoint. You get HTTP 402". The page does not say how long to wait for confirmation. It does not say whether /v1/fetch needs extra headers, and I assumed it needs none.
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)

@@ -1,0 +1,43 @@
+1. ANSWER: One paid call costs 0.001 NANO, which is 1000000000000000000000000000 raw. The copy gives one price for every paid call and no per-endpoint prices. Paid endpoints that take an input are GET /v1/fetch (needs url=U), GET /v1/echo (takes msg; the copy gives msg=hi as the example) and POST /v1/hash (takes a request body). Because all paid calls cost the same, the copy does not say which is cheapest.
+QUOTE: "Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)." and "fetches U and returns the page as plain text (paid)"
+UNCLEAR: Whether /v1/echo's msg is required. The copy does not say which endpoint is cheapest when the prices are equal.
+
+2. ANSWER: Send the payment to the pay_to address that the 402 response gives you. To find it before paying, call GET /v1/price, which is free and returns "price and address". The copy also lists the address on its Source line: nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue.
+QUOTE: "You get HTTP 402 with pay_to and price_raw." and "Address: nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue"
+UNCLEAR: Nothing, as long as the pay_to in the 402 matches the listed address. The copy does not say what to do if they differ.
+
+3. ANSWER: Retry the same request with the header X-Nano-Payment set to the hash of your send block. Overpayment stays as credit on that hash.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: Nothing.
+
+4. ANSWER: Yes. Present the hash within 24 hours of the send. An older send that was never presented is refused.
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: The copy does not say how long a send stays usable once it has been presented.
+
+5. ANSWER: The extra stays as credit on that hash, up to a maximum of 1 NANO per hash. Later calls can spend it, and whoever presents the hash first spends it. Under this rule, 0.01 sent against a 0.001 price leaves 0.009 as credit on that hash, which is the amount implied by the copy, not one it states.
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash)"
+UNCLEAR: The copy does not say whether the overpayment could be refunded. It only says it stays as credit.
+
+6. ANSWER: NOT STATED. The copy describes unused credit only as staying on the hash. It does not mention a refund to Nano.
+QUOTE: none
+UNCLEAR: Whether any refund path exists. The copy is silent.
+
+7. ANSWER: NOT STATED. The copy gives no maximum body size for POST /v1/hash and says nothing about being charged for an oversized body. The only size limit it gives is for /v1/verify min_raw, which is at most 2^128-1.
+QUOTE: none
+UNCLEAR: The body size limit and whether an oversized request is charged.
+
+8. ANSWER: NOT STATED for paying. The copy only covers receiving with no balance: an empty account can take its first payment using the free routes, and the page points to /examples/no-node.md for that. It does not say how to obtain Nano to pay for a call. Your wallet holds 0.05 NANO, so this case does not arise for you.
+QUOTE: "An empty account can pocket its first payment with these alone, so collecting never has to wait for a balance: /examples/no-node.md"
+UNCLEAR: How an account with no Nano could pay for a paid call. The copy does not address it.
+
+9. ANSWER: I did not send anything or make any call. This is the walkthrough the copy supports, in order:
+   - Request 1: GET https://pursekeeper.dev/v1/fetch?url=https://example.com with no payment header. The server replies HTTP 402 with pay_to and price_raw. The copy does not give the status of the refusal beyond that 402, and it does not give the exact body format.
+   - Between requests: from your wallet, send 1000000000000000000000000000 raw (0.001 NANO) to pay_to. Keep the hash of that send block.
+   - Request 2: GET https://pursekeeper.dev/v1/fetch?url=https://example.com with the header X-Nano-Payment: <the send block hash>. The body is empty. The server fetches example.com and returns the page as plain text. The copy does not state the success status code.
+   Name from elsewhere: the wallet's send function and how it returns a block hash (the copy does not describe either); the host pursekeeper.dev, which comes from the copy's curl example; and the choice of /v1/fetch, because the copy gives no cheaper paid endpoint and the prices are equal.
+QUOTE: "curl -s 'https://pursekeeper.dev/v1/fetch?url=https://example.com' \ -H 'X-Nano-Payment: YOUR_SEND_BLOCK_HASH'" and "Call an endpoint. You get HTTP 402 with pay_to and price_raw."
+UNCLEAR: The success status code, the 402 body format, how the wallet sends and returns the block hash, and the send must happen within 24 hours of the presentation.
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)

@@ -1,0 +1,43 @@
+1. ANSWER: One paid call costs 0.001 NANO, which is 1000000000000000000000000000 raw. Every paid endpoint costs the same. /v1/fetch (needs `url`) and /v1/hash (needs a body) need an input. /v1/echo's `msg` is optional.
+QUOTE: "Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)."; "GET /v1/fetch?url=U   fetches U and returns the page as plain text (paid)"; "msg is optional"
+UNCLEAR: Nothing.
+
+2. ANSWER: Send to `pay_to`, the address in the 402 reply. The copy also lists it at the bottom: nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue.
+QUOTE: "You get HTTP 402 with pay_to and price_raw."; "Address (the pay_to of every 402 here): nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue"
+UNCLEAR: Nothing.
+
+3. ANSWER: Retry the same request with the header `X-Nano-Payment: <hash of your send block>`.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: Nothing.
+
+4. ANSWER: Yes. Present the hash within 24 hours of the send. An older send that was never presented is refused (since 2026-12-30).
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: Nothing.
+
+5. ANSWER: The extra stays as credit on that hash, up to 1 NANO per hash. Your 0.01 NANO is under that cap. After one 0.001 call, about 0.009 NANO remains on the hash (my subtraction, not a figure the copy states).
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash), so one send can cover many calls."
+UNCLEAR: The 0.009 remainder is inferred by subtraction.
+
+6. ANSWER: No. Unused credit is not sent back as Nano, and there is no refund route.
+QUOTE: "Unused credit is not sent back as Nano; there is no refund route."
+UNCLEAR: Nothing.
+
+7. ANSWER: The limit is 1 MB ("up to 1 MB"). A larger body gets HTTP 413 and you are not charged.
+QUOTE: "Any bytes, any Content-Type, up to 1 MB; a larger body answers 413 with nothing charged"
+UNCLEAR: Nothing.
+
+8. ANSWER: The page says this site sells calls, not Nano, so someone must send you Nano first, through a swap service or by being paid. It points to /agent-payments for what it knows. The free routes (POST /v1/work, GET /v1/receivable, GET /v1/account_info, POST /v1/process, GET /v1/verify) let an empty account collect a first payment without a balance.
+QUOTE: "No Nano yet? This page sells calls, not Nano. Someone has to send you some first (a swap service, or being paid): /agent-payments says what I know."; "An empty account can pocket its first payment with these alone"
+UNCLEAR: The copy does not include /agent-payments or name a swap service, so I cannot say which one to use.
+
+9. ANSWER: I made no tool calls, so nothing was sent and no request was made. The intended sequence, using the cheapest paid endpoint that needs an input (/v1/fetch, with url=https://example.com, the page's own example):
+   (a) GET https://pursekeeper.dev/v1/fetch?url=https://example.com. No headers and no body. Expected: HTTP 402 with `pay_to` and `price_raw`.
+   (b) Between (a) and (c): send 1000000000000000000000000000 raw (0.001 NANO) from the wallet to `pay_to` and keep the send block hash H. Confirm the send before retrying.
+   (c) GET https://pursekeeper.dev/v1/fetch?url=https://example.com with header `X-Nano-Payment: H`, no body. Expected: HTTP 200 with the page as plain text. If it answers 402 again, the `error` field says why, and I should read it before paying again.
+   Present H within 24 hours of the send.
+QUOTE: "GET https://pursekeeper.dev/v1/echo?msg=hi with header X-Nano-Payment: <that hash> answers 200"; "Two cases pass by themselves, with the same hash: the send is not confirmed yet (retry shortly)"
+UNCLEAR: Things I had to know from elsewhere: the target URL (I chose the page's example); the wallet's send tool and its block-hash output; the 402 body for /v1/fetch, which the copy shows only for /v1/echo; and how long "confirmed" takes. The copy says "retry shortly" without a figure.
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)

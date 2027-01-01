@@ -1,0 +1,58 @@
+1. ANSWER: One paid call costs 0.001 NANO (1000000000000000000000000000 raw). The paid endpoints that take an input are GET /v1/echo?msg=, GET /v1/fetch?url=, and POST /v1/hash, which takes a request body. POST /v1/work also takes an input (a hash), but it is free at 6 a minute per IP and costs 0.001 NANO only when you pay for it. The page gives one price for every paid call, so no endpoint is cheaper than another. /v1/echo is the simplest one to buy, since the page describes it as "for testing your client".
+QUOTE: "Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)."
+UNCLEAR: The page does not say outright that every endpoint has the same price. I took that from the single stated price.
+
+2. ANSWER: Send it to the pay_to address in the HTTP 402 reply you get when you call a paid endpoint without paying. The page's footer also lists the address nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue, and the free GET /v1/price returns the price and address.
+QUOTE: "Call an endpoint. You get HTTP 402 with pay_to and price_raw." and "GET  /v1/price              price and address (free)"
+UNCLEAR: The page does not say that the footer address is the same as pay_to, so I would read pay_to from the 402.
+
+3. ANSWER: Retry the same request with the header X-Nano-Payment set to the hash of your send block. The standard x402 route is also accepted. There you retry with a PAYMENT-SIGNATURE header holding base64 JSON {x402Version: 2, accepted, payload: {block}}.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: nothing
+
+4. ANSWER: Yes, 24 hours. A send that was never presented within 24 hours is refused (since 2026-12-30).
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: nothing
+
+5. ANSWER: The extra stays as credit on that hash, up to 1 NANO per hash. 0.01 NANO covers about 10 calls at 0.001 each. Anyone who presents the hash first spends the credit, and every send to pay_to is public, so the page advises sending only what you are about to spend. You can check what is left with the free GET /v1/credit?hash=H.
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash), so one send can cover many calls. Whoever presents the hash first spends the credit"
+UNCLEAR: The page does not say what happens to credit you never spend, other than that it stays on the hash.
+
+6. ANSWER: NOT STATED. The page describes no refund of unused credit as Nano. The only money-back mechanism it gives is a failed /v1/work or /v1/fetch call, and that returns the price to the hash as credit, not as Nano.
+QUOTE: none
+UNCLEAR: I found no sentence on refunds or withdrawals.
+
+7. ANSWER: NOT STATED. The page does not give a body size limit for POST /v1/hash, so it does not say whether an oversized body is charged.
+QUOTE: none
+UNCLEAR: The page only says the route returns the "sha256 of the request body, with server time (paid)".
+
+8. ANSWER: NOT STATED for how to get Nano. The page does not say where to obtain any. It describes only free routes for an empty account that already has a payment waiting to be received: POST /v1/work, GET /v1/receivable, GET /v1/account_info, POST /v1/process and GET /v1/verify. It points to /examples/no-node.md for how to pocket that first payment without a balance. I cannot read that file from this copy.
+QUOTE: "An empty account can pocket its first payment with these alone, so collecting never has to wait for a balance: /examples/no-node.md"
+UNCLEAR: This sentence is about receiving Nano, not about buying a call with none. Nothing on the page lets a wallet with zero Nano pay for a call.
+
+9. ANSWER: The page does not give the host for the requests. Its example uses https://pursekeeper.dev, so I use that. The steps, in order:
+   1. `GET https://pursekeeper.dev/v1/echo?msg=hi`, with no payment header. It returns HTTP 402 carrying pay_to, price_raw (1000000000000000000000000000) and an x402 object. I read pay_to and the price from it.
+   2. `GET https://pursekeeper.dev/v1/account_info?account=<my nano_ address>`. This is free. It returns my frontier, balance and representative. I need the frontier as the block's "previous".
+   3. `POST https://pursekeeper.dev/v1/work` with body `{"hash":"<my frontier>"}` and header Content-Type: application/json. This is free at 6 a minute per IP. It returns proof-of-work for a send block. The hash given is my frontier, not the new block's own hash.
+   4. Locally, with no request, I build a state send block. Its account is mine, previous is the frontier, and its link is pay_to as a public key. Its balance is the current balance minus 1000000000000000000000000000 raw. I attach the work and sign it.
+   5. `POST https://pursekeeper.dev/v1/process` with body `{"block":{...signed state block...},"subtype":"send"}` and header Content-Type: application/json. This is free at 60 a minute. The server broadcasts the block through its node. I compute the block hash myself. An error body carries a "code", for example node_work_low.
+   6. Optional, free: `GET https://pursekeeper.dev/v1/verify?hash=<hash>&to=<pay_to>&min_raw=1000000000000000000000000000`. It returns ok:true once the send is confirmed.
+   7. `GET https://pursekeeper.dev/v1/echo?msg=hi` with the header `X-Nano-Payment: <block hash>`. This is the request that is served. It returns what I sent, and any overpayment stays as credit on the hash.
+   
+   The page does not tell me:
+   - The state-block field layout.
+   - How to hash and sign with Blake2b and ed25519.
+   - How to convert the pay_to address to a public key.
+   - The work threshold.
+   - Whether the server needs the send confirmed before step 7, or how long to wait.
+   - Whether a Content-Type header is required.
+   - That the Host is pursekeeper.dev (only an example URL suggests it).
+   - How to read the 402 body beyond the fields "pay_to" and "price_raw" it names.
+   
+   The x402 route with @x402nano/exact is an alternative. It skips steps 2 to 6 and pays inside the PAYMENT-SIGNATURE header.
+QUOTE: "curl -s 'https://pursekeeper.dev/v1/fetch?url=https://example.com' -H 'X-Nano-Payment: YOUR_SEND_BLOCK_HASH'"
+UNCLEAR: The exact block fields, the signing method, the confirmation wait, the host, and the Content-Type header are all my own knowledge or guesses, not the page's.
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)

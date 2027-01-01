@@ -1,0 +1,48 @@
+1. ANSWER: One paid call costs 0.001 NANO (1000000000000000000000000000 raw). The paid endpoints that take an input are GET /v1/echo (msg), GET /v1/fetch (url), and POST /v1/hash (request body). All paid calls cost the same, so the cheapest needing input is a tie; /v1/echo is the natural choice for a test.
+QUOTE: "No account, no API key. Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)." and "GET  /v1/echo?msg=hi ... (paid; for testing your client)"
+UNCLEAR: The copy shows only an example value for echo (msg=hi), so I could not tell whether msg is required. The copy does not say that echo is cheaper than the others.
+
+2. ANSWER: Send the payment to pay_to, the address the server returns in its HTTP 402 response (the copy says the 402 carries pay_to and price_raw). GET /v1/price (free) also gives the price and address. The footer address is nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue.
+QUOTE: "1. Call an endpoint. You get HTTP 402 with pay_to and price_raw." and "Address: nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue"
+UNCLEAR: The copy does not say whether the footer address always equals the pay_to in a 402 response.
+
+3. ANSWER: Retry the same request with the header X-Nano-Payment set to the hash of your send block.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: Nothing.
+
+4. ANSWER: Yes. Present the hash within 24 hours of the send. An older send that was never presented is refused (since 2026-12-30).
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: Nothing.
+
+5. ANSWER: The extra 0.009 NANO stays as credit on that hash, up to a maximum of 1 NANO per hash. Later calls can spend it, and whoever presents the hash first spends the credit.
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash), so one send can cover many calls. Whoever presents the hash first spends the credit,"
+UNCLEAR: Nothing.
+
+6. ANSWER: NOT STATED
+QUOTE: none
+UNCLEAR: The endpoint list has no refund or withdrawal route, and the copy says nothing about returning credit as Nano.
+
+7. ANSWER: NOT STATED
+QUOTE: none
+UNCLEAR: The copy says POST /v1/hash is "sha256 of the request body, with server time (paid)", but gives no size limit and no rule for oversize bodies.
+
+8. ANSWER: The page gives no step for buying Nano. It points to the free routes, which let an empty account receive its first payment: POST /v1/work, GET /v1/receivable, GET /v1/account_info, POST /v1/process, and GET /v1/verify. The full walk-through is at /examples/no-node.md.
+QUOTE: "An empty account can pocket its first payment with these alone, so collecting never has to wait for a balance: /examples/no-node.md"
+UNCLEAR: The copy describes receiving on an empty account. It does not say how an agent with no Nano gets its first Nano to send a payment.
+
+9. ANSWER: Written from the copy. Values are placeholders where the copy does not give them.
+Request 1: GET https://pursekeeper.dev/v1/echo?msg=hi
+  Headers: none required. Body: none.
+  Response: HTTP 402 with pay_to and price_raw (1000000000000000000000000000).
+Between: send 1000000000000000000000000000 raw (0.001 NANO) from the wallet to pay_to. The wallet returns a send block hash H. Present H within 24 hours.
+Request 2: GET https://pursekeeper.dev/v1/echo?msg=hi
+  Header: X-Nano-Payment: H
+  Body: none.
+  Response: served, since the payment is credited to H. The copy says echo "returns what you sent" but gives no response format.
+Knowledge from outside the copy: the host pursekeeper.dev comes from the copy's example URL, not from the echo route itself. The wallet's send and hash-return mechanics, and the msg value, are my assumptions.
+QUOTE: "Call an endpoint. You get HTTP 402 with pay_to and price_raw." / "Send at least price_raw NANO to pay_to." / "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: Whether msg is required; the response body of the 402 and of the served echo call; whether pay_to equals the footer address; the wallet's send method; and the host for echo.
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)

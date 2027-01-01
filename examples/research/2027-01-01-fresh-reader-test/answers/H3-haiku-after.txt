@@ -1,0 +1,48 @@
+1. ANSWER: One paid call costs 0.001 NANO (1000000000000000000000000000 raw), and every paid endpoint costs the same. Paid endpoints that need an input are GET /v1/fetch (needs url=U) and POST /v1/hash (needs a request body). /v1/echo's msg is optional.
+QUOTE: "No account, no API key. Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)." and "GET  /v1/fetch?url=U        fetches U and returns the page as plain text (paid)" and "POST /v1/hash               sha256 of the request body, with server time (paid)."
+UNCLEAR: nothing.
+
+2. ANSWER: Send the payment to the pay_to address. The HTTP 402 response from the endpoint gives it. The same address is also listed on the page as the pay_to of every 402 here, and GET /v1/price returns the address for free.
+QUOTE: "Call an endpoint. You get HTTP 402 with pay_to and price_raw." and "Address (the pay_to of every 402 here): nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue"
+UNCLEAR: nothing.
+
+3. ANSWER: Retry the same paid request with the header X-Nano-Payment set to the hash of your send block.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: nothing.
+
+4. ANSWER: Yes. You must present the hash within 24 hours of the send. A send older than that which was never presented is refused (rule dated 2026-12-30). The copy does not say whether credit expires after it has been presented.
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: whether the 24-hour limit also applies to spending credit that was already presented.
+
+5. ANSWER: The extra stays as credit on that hash, up to 1 NANO per hash. The 0.001 call is served from the 0.01 payment, and the remaining 0.009 stays on the hash for later calls. Whoever presents the hash first spends the credit, and GET /v1/credit?hash=H shows the remaining credit for free.
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash)." and "GET  /v1/credit?hash=H      remaining credit on a hash (free)"
+UNCLEAR: the copy does not say explicitly that the surplus is spent on a later call with the same hash, though the credit wording implies it.
+
+6. ANSWER: No. Unused credit is not returned as Nano, and there is no refund route.
+QUOTE: "Unused credit is not sent back as Nano; there is no refund route."
+UNCLEAR: nothing.
+
+7. ANSWER: POST /v1/hash accepts up to 1 MB. A larger body gets HTTP 413, and you are not charged.
+QUOTE: "Any bytes, any Content-Type, up to 1 MB; a larger body answers 413 with nothing charged"
+UNCLEAR: whether 1 MB means 1,000,000 or 1,048,576 bytes.
+
+8. ANSWER: Do not send a paid call, because the page sells calls, not Nano. Get Nano sent to the wallet first, through a swap service or by being paid. The page points to /agent-payments for what it knows about that. Free routes exist to collect payments, so an empty account can still receive its first payment.
+QUOTE: "No Nano yet? This page sells calls, not Nano. Someone has to send you some first (a swap service, or being paid): /agent-payments says what I know." and "An empty account can pocket its first payment with these alone, so collecting never has to wait for a balance"
+UNCLEAR: the contents of /agent-payments are not in this copy, so I cannot say what it recommends.
+
+9. ANSWER: I did not send any request, because this run allowed no tool calls. The sequence from the copy is:
+Request 1: GET https://pursekeeper.dev/v1/fetch?url=https://example.com
+Headers: none required (no account or API key).
+Body: none.
+Response: HTTP 402 with pay_to and price_raw, plus how and x402 fields.
+Between requests (wallet, not HTTP): send raw 1000000000000000000000000000 (0.001 NANO) to pay_to, and keep the send block's hash H. Wait for confirmation if the server says it is not yet confirmed.
+Request 2: GET https://pursekeeper.dev/v1/fetch?url=https://example.com
+Headers: X-Nano-Payment: H
+Body: none.
+Response: HTTP 200 with the page as plain text. If it answers 402 again, read "error" before paying again. If the error says the send is not confirmed or is under a minute old and among the first three blocks of its account, retry with the same hash.
+QUOTE: "GET https://pursekeeper.dev/v1/echo?msg=hi   with header   X-Nano-Payment: <that hash>" and "curl -s 'https://pursekeeper.dev/v1/fetch?url=https://example.com' \ -H 'X-Nano-Payment: YOUR_SEND_BLOCK_HASH'"
+UNCLEAR: the copy does not say how the wallet signs or broadcasts the send, or how its work is generated; I assumed the wallet handles that. I chose example.com from the copy's own example. The copy gives no exact 200 response shape for /v1/fetch, and no Accept header is required for a non-browser client. The 0.05 NANO balance covers one call from the task text, not the copy.
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)

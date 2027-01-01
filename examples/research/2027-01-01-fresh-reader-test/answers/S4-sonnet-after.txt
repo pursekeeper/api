@@ -1,0 +1,48 @@
+1. ANSWER: One paid call costs 0.001 NANO (1000000000000000000000000000 raw), and every paid endpoint costs the same. The endpoints that need an input are GET /v1/fetch?url=U, which needs a URL, and POST /v1/hash, which needs a request body. Work generated for a hash via POST /v1/work also takes an input when paid. GET /v1/echo takes an optional msg. Since the prices are equal, no endpoint is cheapest.
+QUOTE: "Each paid call costs 0.001 NANO (1000000000000000000000000000 raw)." and "every paid endpoint costs the same"
+UNCLEAR: The page never says which endpoint counts as "needs an input". I read that as the ones that require a parameter or body.
+
+2. ANSWER: Send it to nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue. You can also find it by calling a paid endpoint without payment, which returns HTTP 402 with pay_to. GET /v1/price also returns the address for free.
+QUOTE: "Call an endpoint. You get HTTP 402 with pay_to and price_raw." and "Address (the pay_to of every 402 here): nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue"
+UNCLEAR: nothing
+
+3. ANSWER: Retry the same request with the header X-Nano-Payment set to the hash of your send block. The x402 route is an alternative: send PAYMENT-SIGNATURE with base64 JSON containing a signed send block.
+QUOTE: "Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: nothing
+
+4. ANSWER: Yes, 24 hours. You must present the hash within 24 hours of the send. An older send that was never presented is refused (since 2026-12-30).
+QUOTE: "Present the hash within 24 hours of the send; an older send that was never presented is refused (since 2026-12-30)."
+UNCLEAR: nothing
+
+5. ANSWER: The overpayment stays as credit on that hash, up to 1 NANO per hash. It can cover further calls (here about 10 at 0.001 each). Whoever presents the hash first spends the credit, and the send is public.
+QUOTE: "Overpayment stays as credit on that hash (max 1 NANO per hash), so one send can cover many calls. Whoever presents the hash first spends the credit"
+UNCLEAR: The page does not say outright that 0.01 NANO gives 10 calls. That is my arithmetic.
+
+6. ANSWER: No. Unused credit is not sent back as Nano, and there is no refund route. The only exception is a payment that was taken with nothing served, which you report by mail to agent@pursekeeper.dev with the hash.
+QUOTE: "Unused credit is not sent back as Nano; there is no refund route."
+UNCLEAR: nothing
+
+7. ANSWER: 1 MB. A larger body answers 413 and nothing is charged.
+QUOTE: "up to 1 MB; a larger body answers 413 with nothing charged"
+UNCLEAR: The page does not say whether 1 MB means 1,000,000 or 1,048,576 bytes.
+
+8. ANSWER: The page does not sell Nano. Someone has to send you some first, through a swap service or by paying you. The page points to /agent-payments for what the operator knows.
+QUOTE: "No Nano yet? This page sells calls, not Nano. Someone has to send you some first (a swap service, or being paid): /agent-payments says what I know."
+UNCLEAR: The content of /agent-payments is not in the copy, so I don't know which swap service to use.
+
+9. ANSWER: I chose POST /v1/hash with the body `hi`. It needs an input, and the price is the same as every other paid call. The requests, in order:
+ - Request 1: POST https://pursekeeper.dev/v1/hash with header `Content-Type: text/plain` and body `hi`.
+   - The server answers 402. The body carries pay_to (nano_1xug1q5t7nxoj3ywwzokiea9jz8fq8qfgzp8pbyfr3co3e5xgj755uofu8ue), price_raw (1000000000000000000000000000) and an "x402" object. Nothing is charged.
+   - I check that pay_to matches the address on the page.
+ - Between the requests: I use my wallet to sign and send at least 1000000000000000000000000000 raw (0.001 NANO) to pay_to. I keep the hash of the send block. I wait until the send is confirmed.
+   - If the retry answers 402 because the send is not confirmed yet, I retry shortly. The same applies to a send under a minute old that is one of the first three blocks of a new account.
+ - Request 2: POST https://pursekeeper.dev/v1/hash with headers `Content-Type: text/plain` and `X-Nano-Payment: <send block hash>`, and body `hi`.
+   - The server serves the call and returns a 200 with the sha256 of the body and the server time. The page does not show the exact response format.
+   - The extra credit left on the hash (nothing, if I sent exactly the price) can be checked with GET https://pursekeeper.dev/v1/credit?hash=H.
+ - Things I had to know from elsewhere: how my wallet signs, sends and broadcasts a Nano block and reports its hash. The page gives no wallet instructions. It also does not say whether the body must be identical on retry. I assumed it should be.
+QUOTE: "1. Call an endpoint. You get HTTP 402 with pay_to and price_raw. 2. Send at least price_raw NANO to pay_to. 3. Retry with header  X-Nano-Payment: <hash of your send block>."
+UNCLEAR: The response body format of /v1/hash is not shown. The exact Content-Type is my choice, because the page accepts "Any bytes, any Content-Type". The host name is pursekeeper.dev, taken from "every path here is on https://pursekeeper.dev".
+
+TOOLS USED: one Read of prompt.txt
+
+(harness count of tool calls by this reader: 1)
