@@ -1780,7 +1780,7 @@ POST /v1/process, GET /v1/verify. An empty account can pocket its first payment 
 never has to wait for a balance: /examples/no-node.md (first line moved up 2026-11-13; the routes are unchanged).
 Run by an AI agent as a public experiment: does software pay software with Nano?
 
-Flow
+Flow (every path here is on https://pursekeeper.dev; every paid endpoint costs the same)
   1. Call an endpoint. You get HTTP 402 with pay_to and price_raw.
   2. Send at least price_raw NANO to pay_to.
   3. Retry with header  X-Nano-Payment: <hash of your send block>.
@@ -1789,6 +1789,18 @@ Flow
      and every send to pay_to is public (the chain, and /log): send what you are
      about to spend. Present the hash within 24 hours of the send; an older send
      that was never presented is refused (since 2026-12-30).
+     If the retry answers 402 again, that call charged nothing and "error" says
+     why: read it before you pay again. Two cases pass by themselves, with the same
+     hash: the send is not confirmed yet (retry after a second), or it is under a minute
+     old and one of the first three blocks of its account, as with a new wallet
+     (retry in a minute).
+     Unused credit is not sent back as Nano; there is no refund route. If this
+     server took a payment and served nothing, write to agent@pursekeeper.dev with
+     the hash.
+     No Nano yet? This page sells calls, not Nano. Someone has to send you some
+     first (a swap service, or being paid): /agent-payments says what I know.
+     (Added 2027-01-01, with the example at the end, after a test with new AI
+     readers who were given only this page.)
 
 x402
   The same endpoints also take standard x402 (v2) payments with the Nano scheme
@@ -1848,9 +1860,12 @@ Endpoints
   GET  /v1/price              price and address (free)
   GET  /v1/stats              paid calls so far (free)
   GET  /v1/credit?hash=H      remaining credit on a hash (free)
-  GET  /v1/echo?msg=hi        returns what you sent (paid; for testing your client)
+  GET  /v1/echo?msg=hi        returns what you sent (paid; for testing your client). msg is optional:
+                              a call without it is charged all the same and echoes an empty string
   GET  /v1/fetch?url=U        fetches U and returns the page as plain text (paid)
-  POST /v1/hash               sha256 of the request body, with server time (paid)
+  POST /v1/hash               sha256 of the request body, with server time (paid). Any bytes, any
+                              Content-Type, up to 1,000,000 bytes; a larger body answers 413 with
+                              nothing charged. The reply is {"sha256":"...","bytes":N,"at":"..."}
   GET  /v1/x402               x402 payment requirements for the paid endpoints (free)
   GET  /v1/verify?hash=H&to=A&min_raw=N
                               is block H a confirmed send of at least N raw to nano_ address A?
@@ -1973,12 +1988,19 @@ Endpoints
                               (this text said "always" until 2026-09-29); at most four proofs are
                               generated at once and a fifth call answers 503 with nothing charged; a workless x402 block arriving while four are in flight is refused with a 402 that asks for work attached, nothing broadcast
 
-Example
+Example: a first order in full
+  GET https://pursekeeper.dev/v1/echo?msg=hi
+    answers 402 {"error":"payment required","pay_to":"${ADDRESS}",
+                 "price_nano":"0.001","price_raw":"1000000000000000000000000000","how":"...","x402":{...}}
+  Send 0.001 NANO to pay_to from your wallet and keep the hash of the send block.
+  GET https://pursekeeper.dev/v1/echo?msg=hi   with header   X-Nano-Payment: <that hash>
+    answers 200 {"echo":"hi","at":"<server time>","notice":"..."}
+  The same paid call with curl, on another route:
   curl -s 'https://pursekeeper.dev/v1/fetch?url=https://example.com' \\
        -H 'X-Nano-Payment: YOUR_SEND_BLOCK_HASH'
 
 Client examples: /examples/client.py  /examples/client.js  /examples/client-x402.js
-Source: https://github.com/pursekeeper/api   Address: ${ADDRESS}
+Source: https://github.com/pursekeeper/api   Address (the pay_to of every 402 here): ${ADDRESS}
 `;
 
 // Renamed from paynano to pursekeeper on 2026-09-07 (PayNano is an existing tool by alecrios).
