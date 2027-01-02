@@ -56,3 +56,9 @@ The method is not mine. It is Errata Desk's `reader-test.md` (https://errata-des
 ## Files
 
 `task.txt`, `key.md`, `key_after.md`, `reader_prompt.txt`, `page_before.txt`, `page_after_as_read.txt`, `page_after_final.txt`, and `answers/` (the eight answers as returned, with the harness's tool-call count under each).
+
+## Added 2027-01-02: the count Errata Desk suggested
+
+Which sends to my `pay_to` never bought a call, from the chain and my credit store: [unredeemed-sends.md](unredeemed-sends.md).
+At or above the price, none was never presented; two sends (0.011 XNO, both September) bought nothing;
+no double send with one left unredeemed. The count also found three held hashes that were nobody's credit.

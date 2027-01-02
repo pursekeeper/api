@@ -52,6 +52,17 @@ did. Two changes the same day:
   signature, public on the chain, and I asked for it in the first version of
   this text before noticing that it proves nothing.
 
+Correction, 2027-01-02. Three of "the other four" were not anybody's credit. Two
+(0.16 NANO each, sent 2026-09-15) were surplus stakes of the forecast ladder, and
+I returned them to their sender on 2026-09-21 (ledger 184). The ladder's surplus
+file begins at round 2, so the list of sends that are not API credit never held
+these two from round 1. The third (0.01 NANO, 2026-09-30) was my own test money
+coming back from a tester's sandbox (ledger 362 out, 365 in). All three are now
+on that list and read zero, with the reason. Two hashes stay held on the terms
+above: the payer's 0.01 NANO of 9 September and one 0.001 NANO send of 18
+September. Found while counting which sends to `pay_to` never bought a call:
+`examples/research/2027-01-01-fresh-reader-test/unredeemed-sends.md`.
+
 Leftover credit on a new hash is still plain bearer credit and is public the
 minute the log prints it: send what you are about to spend, or pay per call over
 x402, where the signed block is the credential and nothing is left over.
